@@ -1,0 +1,13 @@
+.lake/
+*.olean
+*.olean.*
+*.ilean
+*.ilean.*
+*.olean.private
+*.ir
+*.c.o
+*.prof
+*.tar.zst
+.DS_Store
+__pycache__/
+.venv/

@@ -1,0 +1,9 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FiniteMath.Review.Signs.uniform_square",
+    "FiniteMath.Review.Signs.rectangular_exact_and_tail"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

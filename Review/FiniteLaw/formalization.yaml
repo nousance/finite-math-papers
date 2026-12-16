@@ -1,0 +1,293 @@
+version: v0.4
+project:
+  name: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+    by Jain, Sah and Sawhney'
+  description: For independent entries with a fixed finitely supported real law μ, we prove the inequality
+    in Jain, Sah and Sawhney’s Conjecture 1.2. For each fixed positive k, the nth root of the probability
+    that an n × n matrix has rank at most n−k tends to the larger of μ(0)^k and the probability that k+1
+    independent draws agree. We also prove the logarithmic limit. The weighted formulation extends the
+    rate to fields with a rational algebra structure. With at least two atoms, exact corank k has the
+    same rate and differs from the tail by an exponentially small relative error.
+  authors:
+  - David Remahl
+  responsible_maintainers:
+  - David Remahl
+  license: MIT
+classification:
+  arxiv:
+  - math.PR
+  - math.CO
+  msc2020:
+  - 60B20
+  - 15B52
+  - 60C05
+sources:
+- title: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+    by Jain, Sah and Sawhney'
+  authors:
+  - David Remahl
+  type: paper
+  relationship: formalizes
+  location: docs/papers/finite.pdf
+  note: The author's affiliation is Thinking Spheres. The exponential rate in Theorem 1, the inequality in §1.1 and the exact-rank rate. The leading
+    multiplicities and Corollary 6 on prescribed counts remain paper arguments.
+- title: Rank deficiency of random matrices
+  authors:
+  - Vishesh Jain
+  - Ashwin Sah
+  - Mehtaab Sawhney
+  id: https://doi.org/10.1214/22-ECP455
+  type: paper
+  location: https://arxiv.org/pdf/2103.02467v1#page=2
+  relationship: adapts
+  note: The finite-law bound extends the Bernoulli estimate of Theorem 1.1 and proves the numbered inequality
+    of Conjecture 1.2. Its subsequent discussion of finer asymptotics exceeds the formal claim.
+- title: On random matrices with large corank
+  authors:
+  - Zach Hunter
+  - Matthew Kwan
+  - Lisa Sauermann
+  - Mehtaab Sawhney
+  id: https://doi.org/10.1093/imrn/rnag126
+  type: paper
+  location: https://research-explorer.ista.ac.at/download/22147/22151/2026_IMRN_Hunter.pdf#page=2
+  relationship: background
+  note: Theorem 1.1 gives a bound with an unspecified exponent for fair signs, uniform in the deficiency.
+    Here the law can vary between applications but is fixed in each limit.
+- title: Sharp singularity asymptotics for discrete random matrices
+  authors:
+  - Xuanang Hu
+  - Zeyan Song
+  - Xinglong Wu
+  id: arXiv:2609.39463v2
+  type: paper
+  location: https://arxiv.org/pdf/2609.39463v2#page=2
+  relationship: background
+  note: Corollary 1.2 gives finer estimates in the square singularity case.
+- id: https://doi.org/10.4007/annals.2020.191.2.6
+  title: Singularity of random Bernoulli matrices
+  type: paper
+  relationship: background
+  location: https://annals.math.princeton.edu/wp-content/uploads/annals-v191-n2-p06-s.pdf#page=1
+  note: Theorem A and the corollaries on pages 593–594 settle the singularity exponent for fair signs
+    and for Bernoulli bits of bias at most one half.
+  authors:
+  - Konstantin Tikhomirov
+- title: Rank deficiency of Bernoulli random matrices for growing corank
+  authors:
+  - Zeyan Song
+  - Hanchao Wang
+  id: arXiv:2607.00495v2
+  type: paper
+  location: https://arxiv.org/pdf/2607.00495v2#page=3
+  relationship: background
+  note: Theorem 1.1 gives the sharp exponential upper rate for Bernoulli bits with fixed probability of
+    one at most one half over a growing range depending on the tolerance. The fair case transfers to signs
+    by the border identity.
+- title: Exponential Rank Bounds for Random Matrices
+  authors:
+  - Achintya Raya Polavarapu
+  id: arXiv:2606.25204v3
+  type: paper
+  location: https://arxiv.org/pdf/2606.25204v3#page=2
+  relationship: background
+  note: Theorem 1.1 gives exponential bounds for independent real entries with a common upper bound below
+    one on their atom masses.
+- title: Singularity of discrete random matrices
+  authors:
+  - Vishesh Jain
+  - Ashwin Sah
+  - Mehtaab Sawhney
+  id: https://doi.org/10.1007/s00039-021-00580-6
+  type: paper
+  location: https://arxiv.org/pdf/2010.06554v2#page=2
+  relationship: background
+  note: Theorem 1.2 and Corollary 1.3 already give finer estimates at deficiency one for a fixed nonuniform
+    finitely supported real law.
+- title: An embedding theorem for fields
+  authors:
+  - J. W. S. Cassels
+  id: https://doi.org/10.1017/S000497270002503X
+  type: paper
+  relationship: background
+  note: Theorem I is a precedent for specialization into a p-adic field.
+- title: Mapping incidences
+  authors:
+  - V. H. Vu
+  - M. M. Wood
+  - P. M. Wood
+  id: arXiv:0711.4407
+  type: paper
+  relationship: background
+  note: Theorem 1.1 provides context for finite-field specialization.
+- title: On the singularity probability of discrete random matrices
+  authors:
+  - J. Bourgain
+  - V. H. Vu
+  - P. M. Wood
+  id: arXiv:0905.0461
+  type: paper
+  relationship: background
+  note: Prior application of specialization to discrete random matrices.
+- title: Rank of Sparse Bernoulli Matrices
+  authors:
+  - H. Huang
+  id: arXiv:2009.13726v3
+  type: paper
+  relationship: background
+  note: Theorem 1.3 treats the zero events in a sparse Bernoulli regime.
+- title: Boolean threshold functions, neuron capacity, and memory retrieval
+  authors:
+  - Xinyuan Xie
+  id: arXiv:2609.29756v2
+  type: paper
+  location: https://arxiv.org/pdf/2609.29756v2#page=5
+  relationship: background
+  note: Theorem 7 concerns dependence of m independent sign vectors in dimension n when m < n. The present
+    statements treat square matrices and any fixed finitely supported real law.
+related_formalizations:
+- id: https://github.com/leanprover/lean-eval/blob/7699436464052268e6c04b41554bfbc2c6908ec5/LeanEval/LinearAlgebra/RandomBernoulliMatrices.lean#L65-L89
+  relationship: independent
+  note: The Lean Eval problem includes Tikhomirov’s rate for k = 1, including fair signs. Nine accepted
+    submissions were listed on 16 December 2026.
+- id: https://github.com/google-deepmind/formal-papers-2025/tree/6ef2753ce1aa0af97ab518e696ca3cd9f6a75421/arxiv/2510.12933
+  relationship: independent
+  note: Earlier formal proof of the unspecified exponential bound for fair signs in Theorem 1.1 of Hunter
+    and coauthors. No module from that project is imported.
+- id: https://github.com/facebookresearch/atlas-lean/blob/5e031888715dfc050bf887a87c6e2f435d3545dd/MathlibExt/Probability/RandomBernoulliMatrices/Main.lean#L332-L340
+  relationship: other
+  note: A separate formal proof proposal for Tikhomirov’s singularity theorem and its corollaries, covering
+    the special case k = 1.
+- id: PALOMAR-2026-11-20-000020
+  relationship: independent
+  note: Xinyuan Xie, BooleanThreshold.theorem7, version 1. This gives finer asymptotics for linear dependence
+    when m < n and k = 1.
+status:
+  scope: Six statements in a single Comparator configuration, covering the fixed-law conjecture, its exponential
+    rate and the comparison with exact corank.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: FiniteMath.Review.FiniteLaw.conjecture_1_2
+    file: Review/FiniteLaw/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/FiniteLaw/comparator.json
+  - declaration: FiniteMath.Review.FiniteLaw.real_rate
+    file: Review/FiniteLaw/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/FiniteLaw/comparator.json
+  - declaration: FiniteMath.Review.FiniteLaw.log_rate
+    file: Review/FiniteLaw/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/FiniteLaw/comparator.json
+  - declaration: FiniteMath.Review.FiniteLaw.weighted_rate
+    file: Review/FiniteLaw/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/FiniteLaw/comparator.json
+  - declaration: FiniteMath.Review.FiniteLaw.relative_gap
+    file: Review/FiniteLaw/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/FiniteLaw/comparator.json
+  - declaration: FiniteMath.Review.FiniteLaw.exact_rate
+    file: Review/FiniteLaw/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/FiniteLaw/comparator.json
+automation:
+  methods:
+  - method: agent
+    models:
+    - Astra 6.3
+    framework: OpenAI Codex
+    tool_setup: Primary model for developing arguments, constructing Lean proofs, drafting and revising
+      the paper. Codex agents also checked special cases, sought counterexamples, reviewed statements,
+      compared prior work and ran local verification with Lean 4.37.0 and Mathlib.
+    prompting_notes: The human directed the research questions, transfers across disciplines, independent
+      challenges to each result and preparation for review. Separate agents checked hypotheses, publication
+      comparisons and proof steps.
+  - method: agent
+    models:
+    - Claude Fable 5.2
+    framework: Claude Code
+    tool_setup: Reviewed an earlier version of both mathematical manuscripts in one text-only pass, without
+      access to the proof files or other reviews.
+    prompting_notes: Asked to challenge the arguments and identify errors, gaps and risks of overstatement.
+  notes: David Remahl directed the research. Astra 6.3 was the primary model for mathematical development,
+    Lean formalization and drafting. Claude Fable 5.2 reviewed earlier drafts of both papers.
+fidelity:
+  divergences: The law and k are fixed. Real variables may have finite essential range of size one. The
+    weighted formulation uses a field with a rational algebra structure and distinct letters of strictly
+    positive mass. The relative and exact conclusions require at least two atoms. Only the relative bound
+    also includes k = 0. The leading multiplicities for nonuniform laws and the prescribed-count results
+    in the manuscript are outside these Lean statements.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Astra 6.3
+  - Claude Fable 5.2
+  notes: Separate AI reviews covered the mathematical text. Codex agents also reviewed the Lean statements.
+    Local Comparator runs matched the target statements and checked axioms. Lean, NanoDa and con-ron replayed
+    the proofs without a nested sandbox. These are preprints with no claim of journal peer review, registry
+    approval or established priority.
+alignment:
+  namespace: FiniteMath.Review
+  topics:
+  - topic: FiniteLaw
+    scope: The law and the positive deficiency are fixed as the side grows. The real random variable is
+      measurable and has finite essential range. Product weights on distinct letters work in fields equipped
+      with a rational algebra structure.
+    limitations: The law and k are fixed. Real variables may have finite essential range of size one.
+      The weighted formulation uses a field with a rational algebra structure and distinct letters of
+      strictly positive mass. The relative and exact conclusions require at least two atoms. Only the
+      relative bound also includes k = 0. The leading multiplicities for nonuniform laws and the prescribed-count
+      results in the manuscript are outside these Lean statements.
+    guide: Review/FiniteLaw/README.md
+    comparator_config: Review/FiniteLaw/comparator.json
+  statements:
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Review.FiniteLaw.conjecture_1_2
+    module: Review.FiniteLaw.Solution
+    status: proved
+    note: Jain, Sah and Sawhney, Conjecture 1.2. The matrix event uses the real kernel dimension and each
+      entry samples its own independent outcome.
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Review.FiniteLaw.real_rate
+    module: Review.FiniteLaw.Solution
+    status: proved
+    note: The limiting nth root is the maximum of the k-fold zero probability and the probability of k+1
+      equal draws.
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Review.FiniteLaw.log_rate
+    module: Review.FiniteLaw.Solution
+    status: proved
+    note: Natural logarithm of the real tail, divided by side length, converges to the logarithm of that
+      base.
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Review.FiniteLaw.weighted_rate
+    module: Review.FiniteLaw.Solution
+    status: proved
+    note: Product sums on distinct letters with positive normalized weights. The original field may be
+      any field with a rational algebra structure.
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Review.FiniteLaw.relative_gap
+    module: Review.FiniteLaw.Solution
+    status: proved
+    note: With at least two atoms the relative difference between exact corank and the tail decays exponentially,
+      including at deficiency zero.
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Review.FiniteLaw.exact_rate
+    module: Review.FiniteLaw.Solution
+    status: proved
+    note: The exact-corank probability for at least two atoms has the same limiting root for each fixed
+      positive deficiency.
+acknowledgements: The proofs use Lean and Mathlib. Bibliographic credit implies no authorship of this
+  formalization or endorsement.

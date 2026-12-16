@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Review.FiniteLaw.Challenge",
+  "solution_module": "Review.FiniteLaw.Solution",
+  "theorem_names": [
+    "FiniteMath.Review.FiniteLaw.conjecture_1_2",
+    "FiniteMath.Review.FiniteLaw.real_rate",
+    "FiniteMath.Review.FiniteLaw.log_rate",
+    "FiniteMath.Review.FiniteLaw.weighted_rate",
+    "FiniteMath.Review.FiniteLaw.relative_gap",
+    "FiniteMath.Review.FiniteLaw.exact_rate"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
