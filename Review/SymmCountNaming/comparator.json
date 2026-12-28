@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.SymmCountNaming.Challenge",
+  "solution_module": "Review.SymmCountNaming.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmCountNaming.naming"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

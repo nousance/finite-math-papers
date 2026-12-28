@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.ProductEnvelope.Challenge",
+  "solution_module": "Review.ProductEnvelope.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductEnvelope.bound",
+    "FiniteMath.Verification.ProductEnvelope.sharp",
+    "FiniteMath.Verification.ProductEnvelope.binary"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

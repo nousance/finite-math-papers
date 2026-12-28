@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.LostTypicalGeneral.Challenge",
+  "solution_module": "Review.LostTypicalGeneral.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LostTypicalGeneral.at_most"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

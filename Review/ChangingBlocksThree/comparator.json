@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.ChangingBlocksThree.Challenge",
+  "solution_module": "Review.ChangingBlocksThree.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ChangingBlocksThree.sharp_lost",
+    "FiniteMath.Verification.ChangingBlocksThree.sharp_pooled"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

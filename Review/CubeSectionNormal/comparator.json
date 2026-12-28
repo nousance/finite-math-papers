@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.CubeSectionNormal.Challenge",
+  "solution_module": "Review.CubeSectionNormal.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.CubeSectionNormal.normal_form"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

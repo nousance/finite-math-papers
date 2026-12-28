@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.ProductPopulation.Challenge",
+  "solution_module": "Review.ProductPopulation.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductPopulation.optimum",
+    "FiniteMath.Verification.ProductPopulation.counts",
+    "FiniteMath.Verification.ProductPopulation.tail",
+    "FiniteMath.Verification.ProductPopulation.six"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

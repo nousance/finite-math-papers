@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.SymmCountMixing.Challenge",
+  "solution_module": "Review.SymmCountMixing.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmCountMixing.mixing"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

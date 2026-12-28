@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.ExpansionTransferCorrection.Challenge",
+  "solution_module": "Review.ExpansionTransferCorrection.Solution",
+  "theorem_names": [
+    "FiniteMath.Boundary.Verification.transfer_correction_coefficient",
+    "FiniteMath.Boundary.Verification.transfer_correction_interior",
+    "FiniteMath.Boundary.Verification.transfer_correction_polynomial",
+    "FiniteMath.Boundary.Verification.transfer_correction_limit"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

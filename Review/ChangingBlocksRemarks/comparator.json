@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Review.ChangingBlocksRemarks.Challenge",
+  "solution_module": "Review.ChangingBlocksRemarks.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ChangingBlocksRemarks.bound_two",
+    "FiniteMath.Verification.ChangingBlocksRemarks.table",
+    "FiniteMath.Verification.ChangingBlocksRemarks.through",
+    "FiniteMath.Verification.ChangingBlocksRemarks.comparison_through",
+    "FiniteMath.Verification.ChangingBlocksRemarks.one_trial",
+    "FiniteMath.Verification.ChangingBlocksRemarks.covered",
+    "FiniteMath.Verification.ChangingBlocksRemarks.pair",
+    "FiniteMath.Verification.ChangingBlocksRemarks.some_pair"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

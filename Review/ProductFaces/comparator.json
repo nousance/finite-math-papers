@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.ProductFaces.Challenge",
+  "solution_module": "Review.ProductFaces.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductFaces.losses",
+    "FiniteMath.Verification.ProductFaces.facets",
+    "FiniteMath.Verification.ProductFaces.shape"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

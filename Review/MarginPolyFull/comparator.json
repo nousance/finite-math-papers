@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Review.MarginPolyFull.Challenge",
+  "solution_module": "Review.MarginPolyFull.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.MarginPolyFull.slice_integral",
+    "FiniteMath.Verification.MarginPolyFull.admission",
+    "FiniteMath.Verification.MarginPolyFull.fixed_phase_tail",
+    "FiniteMath.Verification.MarginPolyFull.sharp_bounds",
+    "FiniteMath.Verification.MarginPolyFull.moments",
+    "FiniteMath.Verification.MarginPolyFull.poly_rate",
+    "FiniteMath.Verification.MarginPolyFull.transfer",
+    "FiniteMath.Verification.MarginPolyFull.digraphs"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

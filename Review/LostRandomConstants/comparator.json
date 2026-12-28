@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.LostRandomConstants.Challenge",
+  "solution_module": "Review.LostRandomConstants.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LostRandomConstants.lower_sure",
+    "FiniteMath.Verification.LostRandomConstants.upper_sure",
+    "FiniteMath.Verification.LostRandomConstants.lower_near",
+    "FiniteMath.Verification.LostRandomConstants.upper_near"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

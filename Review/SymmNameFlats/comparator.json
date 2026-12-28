@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Review.SymmNameFlats.Challenge",
+  "solution_module": "Review.SymmNameFlats.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmNameFlats.transfer",
+    "FiniteMath.Verification.SymmNameFlats.spread",
+    "FiniteMath.Verification.SymmNameFlats.spread_naming",
+    "FiniteMath.Verification.SymmNameFlats.fibre",
+    "FiniteMath.Verification.SymmNameFlats.two_flat"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.LostRandomTargets.Challenge",
+  "solution_module": "Review.LostRandomTargets.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LostRandomTargets.monotone",
+    "FiniteMath.Verification.LostRandomTargets.weights",
+    "FiniteMath.Verification.LostRandomTargets.more_than",
+    "FiniteMath.Verification.LostRandomTargets.at_most"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

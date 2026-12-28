@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Review.CliqueWriting.Challenge",
+  "solution_module": "Review.CliqueWriting.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.CliqueWriting.block_value",
+    "FiniteMath.Verification.CliqueWriting.address_value",
+    "FiniteMath.Verification.CliqueWriting.group_index",
+    "FiniteMath.Verification.CliqueWriting.candidates",
+    "FiniteMath.Verification.CliqueWriting.Plan.current_early",
+    "FiniteMath.Verification.CliqueWriting.Plan.can_follow",
+    "FiniteMath.Verification.CliqueWriting.Plan.follow_count",
+    "FiniteMath.Verification.CliqueWriting.recount"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

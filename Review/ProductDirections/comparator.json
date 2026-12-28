@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Review.ProductDirections.Challenge",
+  "solution_module": "Review.ProductDirections.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductDirections.bound",
+    "FiniteMath.Verification.ProductDirections.equality",
+    "FiniteMath.Verification.ProductDirections.models",
+    "FiniteMath.Verification.ProductDirections.facets_through",
+    "FiniteMath.Verification.ProductDirections.strict"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

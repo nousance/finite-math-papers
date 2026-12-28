@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.SymmNameSeam.Challenge",
+  "solution_module": "Review.SymmNameSeam.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmNameSeam.winding_iff",
+    "FiniteMath.Verification.SymmNameSeam.fibre_eq_seam",
+    "FiniteMath.Verification.SymmNameSeam.union_of_seams",
+    "FiniteMath.Verification.SymmNameSeam.seam_name"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

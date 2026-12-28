@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.ExpansionCorrection.Challenge",
+  "solution_module": "Review.ExpansionCorrection.Solution",
+  "theorem_names": [
+    "FiniteMath.Boundary.Verification.correction_direction_counts",
+    "FiniteMath.Boundary.Verification.correction_at_cutoff",
+    "FiniteMath.Boundary.Verification.correction_fair_polynomial",
+    "FiniteMath.Boundary.Verification.correction_leading_limit"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

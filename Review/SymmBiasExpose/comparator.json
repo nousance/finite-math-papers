@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.SymmBiasExpose.Challenge",
+  "solution_module": "Review.SymmBiasExpose.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmBiasExpose.available_rank",
+    "FiniteMath.Verification.SymmBiasExpose.free_nonsingular",
+    "FiniteMath.Verification.SymmBiasExpose.hollow_nonsingular"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

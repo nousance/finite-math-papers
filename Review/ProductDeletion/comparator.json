@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.ProductDeletion.Challenge",
+  "solution_module": "Review.ProductDeletion.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductDeletion.common",
+    "FiniteMath.Verification.ProductDeletion.feasible",
+    "FiniteMath.Verification.ProductDeletion.sharp",
+    "FiniteMath.Verification.ProductDeletion.crossover"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

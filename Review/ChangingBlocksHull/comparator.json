@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.ChangingBlocksHull.Challenge",
+  "solution_module": "Review.ChangingBlocksHull.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ChangingBlocksHull.hull"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

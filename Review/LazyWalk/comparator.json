@@ -1,0 +1,28 @@
+{
+  "challenge_module": "Review.LazyWalk.Challenge",
+  "solution_module": "Review.LazyWalk.Solution",
+  "theorem_names": [
+    "FiniteMath.Review.LazyWalk.exact_comparison",
+    "FiniteMath.Review.LazyWalk.sharp_base",
+    "FiniteMath.Review.LazyWalk.equality_iff",
+    "FiniteMath.Review.LazyWalk.forced_pair",
+    "FiniteMath.Review.LazyWalk.relative_concentration",
+    "FiniteMath.Review.LazyWalk.optimal_isLeast",
+    "FiniteMath.Review.LazyWalk.optimal_bounds",
+    "FiniteMath.Review.LazyWalk.optimal_error",
+    "FiniteMath.Review.LazyWalk.optimal_slope",
+    "FiniteMath.Review.LazyWalk.vector_comparison",
+    "FiniteMath.Review.LazyWalk.vector_equality_iff",
+    "FiniteMath.Review.LazyWalk.field_comparison",
+    "FiniteMath.Review.LazyWalk.field_equality_iff",
+    "FiniteMath.Review.LazyWalk.real_comparison",
+    "FiniteMath.Review.LazyWalk.real_equality_iff",
+    "FiniteMath.Review.LazyWalk.strict_of_rank_drop",
+    "FiniteMath.Review.LazyWalk.two_copies_gap"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

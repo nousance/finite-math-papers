@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.SymmTextFail.Challenge",
+  "solution_module": "Review.SymmTextFail.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmTextFail.twins_fail",
+    "FiniteMath.Verification.SymmTextFail.blocks_fail"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

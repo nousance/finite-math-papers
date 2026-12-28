@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.LostDihedral.Challenge",
+  "solution_module": "Review.LostDihedral.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LostDihedral.generated"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

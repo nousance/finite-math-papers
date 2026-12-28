@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Review.SymmNameImplications.Challenge",
+  "solution_module": "Review.SymmNameImplications.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmNameImplications.orderFree_inner_at",
+    "FiniteMath.Verification.SymmNameImplications.orderFree_inner",
+    "FiniteMath.Verification.SymmNameImplications.inner_trade_at",
+    "FiniteMath.Verification.SymmNameImplications.inner_trade",
+    "FiniteMath.Verification.SymmNameImplications.trade_single"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.LostStable.Challenge",
+  "solution_module": "Review.LostStable.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LostStable.roots",
+    "FiniteMath.Verification.LostStable.stable_bounded",
+    "FiniteMath.Verification.LostStable.stable_any"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

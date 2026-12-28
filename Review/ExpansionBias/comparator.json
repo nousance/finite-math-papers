@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Review.ExpansionBias.Challenge",
+  "solution_module": "Review.ExpansionBias.Solution",
+  "theorem_names": [
+    "FiniteMath.Boundary.Verification.Bias.taylor",
+    "FiniteMath.Boundary.Verification.Bias.logarithmic_window",
+    "FiniteMath.Boundary.Verification.Bias.early",
+    "FiniteMath.Boundary.Verification.Bias.late",
+    "FiniteMath.Boundary.Verification.Bias.adjacent",
+    "FiniteMath.Boundary.Verification.Bias.centered",
+    "FiniteMath.Boundary.Verification.Bias.family_average",
+    "FiniteMath.Boundary.Verification.Bias.copy_average",
+    "FiniteMath.Boundary.Verification.Bias.marked_average"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

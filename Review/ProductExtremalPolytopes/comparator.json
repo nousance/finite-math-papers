@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Review.ProductExtremalPolytopes.Challenge",
+  "solution_module": "Review.ProductExtremalPolytopes.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductExtremalPolytopes.forms",
+    "FiniteMath.Verification.ProductExtremalPolytopes.steps",
+    "FiniteMath.Verification.ProductExtremalPolytopes.hanner",
+    "FiniteMath.Verification.ProductExtremalPolytopes.attained",
+    "FiniteMath.Verification.ProductExtremalPolytopes.extremal"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

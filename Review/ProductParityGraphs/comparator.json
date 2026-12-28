@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Review.ProductParityGraphs.Challenge",
+  "solution_module": "Review.ProductParityGraphs.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductParityGraphs.two_graphs",
+    "FiniteMath.Verification.ProductParityGraphs.determined",
+    "FiniteMath.Verification.ProductParityGraphs.same_types",
+    "FiniteMath.Verification.ProductParityGraphs.column_labels",
+    "FiniteMath.Verification.ProductParityGraphs.isolated_vertex",
+    "FiniteMath.Verification.ProductParityGraphs.two_halves"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

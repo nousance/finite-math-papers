@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.SymmCountPivot.Challenge",
+  "solution_module": "Review.SymmCountPivot.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmCountPivot.rank_factorisation",
+    "FiniteMath.Verification.SymmCountPivot.pivot_sum",
+    "FiniteMath.Verification.SymmCountPivot.one_le_heavyMax",
+    "FiniteMath.Verification.SymmCountPivot.greedy"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

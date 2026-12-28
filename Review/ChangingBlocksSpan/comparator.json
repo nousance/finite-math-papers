@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Review.ChangingBlocksSpan.Challenge",
+  "solution_module": "Review.ChangingBlocksSpan.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ChangingBlocksSpan.kept_span",
+    "FiniteMath.Verification.ChangingBlocksSpan.lost_span",
+    "FiniteMath.Verification.ChangingBlocksSpan.pooled_span",
+    "FiniteMath.Verification.ChangingBlocksSpan.same_reports_iff",
+    "FiniteMath.Verification.ChangingBlocksSpan.sums_all",
+    "FiniteMath.Verification.ChangingBlocksSpan.values"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

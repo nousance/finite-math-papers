@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Review.ProductGraphs.Challenge",
+  "solution_module": "Review.ProductGraphs.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductGraphs.numbers",
+    "FiniteMath.Verification.ProductGraphs.bound",
+    "FiniteMath.Verification.ProductGraphs.equality",
+    "FiniteMath.Verification.ProductGraphs.attained",
+    "FiniteMath.Verification.ProductGraphs.first_steps",
+    "FiniteMath.Verification.ProductGraphs.determines",
+    "FiniteMath.Verification.ProductGraphs.word_origin",
+    "FiniteMath.Verification.ProductGraphs.unit_origin",
+    "FiniteMath.Verification.ProductGraphs.word_rectangles",
+    "FiniteMath.Verification.ProductGraphs.unit_rectangles"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

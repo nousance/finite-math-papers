@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.ProductThresholdTable.Challenge",
+  "solution_module": "Review.ProductThresholdTable.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductThresholdTable.threshold_table"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

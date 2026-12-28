@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Review.MarginHalf.Challenge",
+  "solution_module": "Review.MarginHalf.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.MarginHalf.signs",
+    "FiniteMath.Verification.MarginHalf.counts",
+    "FiniteMath.Verification.MarginHalf.fewer",
+    "FiniteMath.Verification.MarginHalf.fair_cost",
+    "FiniteMath.Verification.MarginHalf.half_tail",
+    "FiniteMath.Verification.MarginHalf.half_rate"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.ExpansionExclusions.Challenge",
+  "solution_module": "Review.ExpansionExclusions.Solution",
+  "theorem_names": [
+    "FiniteMath.Boundary.Verification.unbordered_deficit_gap",
+    "FiniteMath.Boundary.Verification.prescribed_border_limsup"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.SymmNameCore.Challenge",
+  "solution_module": "Review.SymmNameCore.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmNameCore.core_flat",
+    "FiniteMath.Verification.SymmNameCore.core_spread",
+    "FiniteMath.Verification.SymmNameCore.core",
+    "FiniteMath.Verification.SymmNameCore.spread_core"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

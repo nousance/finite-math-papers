@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.SymmTextFew.Challenge",
+  "solution_module": "Review.SymmTextFew.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmTextFew.few_generators"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

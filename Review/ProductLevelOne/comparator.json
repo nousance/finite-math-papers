@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Review.ProductLevelOne.Challenge",
+  "solution_module": "Review.ProductLevelOne.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductLevelOne.bound",
+    "FiniteMath.Verification.ProductLevelOne.equality",
+    "FiniteMath.Verification.ProductLevelOne.automatic",
+    "FiniteMath.Verification.ProductLevelOne.small",
+    "FiniteMath.Verification.ProductLevelOne.different"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

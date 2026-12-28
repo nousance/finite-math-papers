@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.SymmNameForms.Challenge",
+  "solution_module": "Review.SymmNameForms.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmNameForms.binary_forms",
+    "FiniteMath.Verification.SymmNameForms.finite_forms"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Review.CliqueOrderSteps.Challenge",
+  "solution_module": "Review.CliqueOrderSteps.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.CliqueOrderSteps.frame_count",
+    "FiniteMath.Verification.CliqueOrderSteps.corrections",
+    "FiniteMath.Verification.CliqueOrderSteps.small_orders",
+    "FiniteMath.Verification.CliqueOrderSteps.order_addresses",
+    "FiniteMath.Verification.CliqueOrderSteps.block_numbers",
+    "FiniteMath.Verification.CliqueOrderSteps.order_switch",
+    "FiniteMath.Verification.CliqueOrderSteps.block_size",
+    "FiniteMath.Verification.CliqueOrderSteps.Plan.plan_frame",
+    "FiniteMath.Verification.CliqueOrderSteps.Plan.plan_to_order",
+    "FiniteMath.Verification.CliqueOrderSteps.Plan.certified",
+    "FiniteMath.Verification.CliqueOrderSteps.Plan.order_plan"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

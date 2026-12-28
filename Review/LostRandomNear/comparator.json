@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.LostRandomNear.Challenge",
+  "solution_module": "Review.LostRandomNear.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LostRandomNear.near"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

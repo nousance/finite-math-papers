@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Review.ExpansionWindows.Challenge",
+  "solution_module": "Review.ExpansionWindows.Solution",
+  "theorem_names": [
+    "FiniteMath.Boundary.Verification.Windows.relative",
+    "FiniteMath.Boundary.Verification.Windows.sharpness",
+    "FiniteMath.Boundary.Verification.Windows.marked_polynomial",
+    "FiniteMath.Boundary.Verification.Windows.central_equivalent",
+    "FiniteMath.Boundary.Verification.Windows.first",
+    "FiniteMath.Boundary.Verification.Windows.second",
+    "FiniteMath.Boundary.Verification.Windows.last",
+    "FiniteMath.Boundary.Verification.Windows.last_two"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

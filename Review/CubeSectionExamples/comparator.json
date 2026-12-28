@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.CubeSectionExamples.Challenge",
+  "solution_module": "Review.CubeSectionExamples.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.CubeSectionExamples.arity_three",
+    "FiniteMath.Verification.CubeSectionExamples.clone_bounded",
+    "FiniteMath.Verification.CubeSectionExamples.modular_counts"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

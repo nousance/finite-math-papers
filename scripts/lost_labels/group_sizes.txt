@@ -1,0 +1,11 @@
+equal groups 88 trials 4576 of 4608
+  equal      88 groups of 52
+several groups 170 trials 4608 of 4608
+  pilot      64 groups of 9
+  fit        64 groups of 9
+  pilot      16 groups of 36
+  fit        16 groups of 36
+  pilot      4 groups of 144
+  fit        4 groups of 144
+  pilot      1 groups of 576
+  fit        1 groups of 576

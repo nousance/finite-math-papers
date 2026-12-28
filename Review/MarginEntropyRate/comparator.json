@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.MarginEntropyRate.Challenge",
+  "solution_module": "Review.MarginEntropyRate.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.MarginEntropyRate.rate_large"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Review.CubeSectionCoclones.Challenge",
+  "solution_module": "Review.CubeSectionCoclones.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.CubeSectionCoclones.post_case",
+    "FiniteMath.Verification.CubeSectionCoclones.xor_case",
+    "FiniteMath.Verification.CubeSectionCoclones.maj_case",
+    "FiniteMath.Verification.CubeSectionCoclones.five_case",
+    "FiniteMath.Verification.CubeSectionCoclones.other_case",
+    "FiniteMath.Verification.CubeSectionCoclones.coclones_of_mem",
+    "FiniteMath.Verification.CubeSectionCoclones.coclones"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

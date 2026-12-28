@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.SymmCountSampling.Challenge",
+  "solution_module": "Review.SymmCountSampling.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmCountSampling.linear_sample",
+    "FiniteMath.Verification.SymmCountSampling.group_sample"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

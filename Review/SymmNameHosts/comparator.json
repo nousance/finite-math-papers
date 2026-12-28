@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.SymmNameHosts.Challenge",
+  "solution_module": "Review.SymmNameHosts.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmNameHosts.catalogues"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

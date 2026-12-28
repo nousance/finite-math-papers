@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.RegularSwitch.Challenge",
+  "solution_module": "Review.RegularSwitch.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.RegularSwitch.move_bound",
+    "FiniteMath.Verification.RegularSwitch.raise_one",
+    "FiniteMath.Verification.RegularSwitch.shortest",
+    "FiniteMath.Verification.RegularSwitch.four_exception"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

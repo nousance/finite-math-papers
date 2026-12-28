@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Review.ChangingBlocks.Challenge",
+  "solution_module": "Review.ChangingBlocks.Solution",
+  "theorem_names": [
+    "FiniteMath.Review.ChangingBlocks.bound_parts",
+    "FiniteMath.Review.ChangingBlocks.bound_compare",
+    "FiniteMath.Review.ChangingBlocks.paired_card",
+    "FiniteMath.Review.ChangingBlocks.paired_card_through",
+    "FiniteMath.Review.ChangingBlocks.lost_threshold",
+    "FiniteMath.Review.ChangingBlocks.pooled_threshold",
+    "FiniteMath.Review.ChangingBlocks.lost_threshold_through",
+    "FiniteMath.Review.ChangingBlocks.pooled_threshold_through",
+    "FiniteMath.Review.ChangingBlocks.invisible_pair",
+    "FiniteMath.Review.ChangingBlocks.invisible_pair_through"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.LostMoves.Challenge",
+  "solution_module": "Review.LostMoves.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LostMoves.separated",
+    "FiniteMath.Verification.LostMoves.moves"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

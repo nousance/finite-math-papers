@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.LostTypicalBounds.Challenge",
+  "solution_module": "Review.LostTypicalBounds.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LostTypicalBounds.at_most",
+    "FiniteMath.Verification.LostTypicalBounds.at_least",
+    "FiniteMath.Verification.LostTypicalBounds.more_than",
+    "FiniteMath.Verification.LostTypicalBounds.more_than_if"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

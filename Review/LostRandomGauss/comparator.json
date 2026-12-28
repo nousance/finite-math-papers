@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.LostRandomGauss.Challenge",
+  "solution_module": "Review.LostRandomGauss.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LostRandomGauss.gauss"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

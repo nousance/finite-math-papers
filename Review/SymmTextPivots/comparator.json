@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.SymmTextPivots.Challenge",
+  "solution_module": "Review.SymmTextPivots.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmTextPivots.typical_high",
+    "FiniteMath.Verification.SymmTextPivots.typical_low"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

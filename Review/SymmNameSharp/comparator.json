@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.SymmNameSharp.Challenge",
+  "solution_module": "Review.SymmNameSharp.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmNameSharp.naming",
+    "FiniteMath.Verification.SymmNameSharp.sharp",
+    "FiniteMath.Verification.SymmNameSharp.sharp_cost",
+    "FiniteMath.Verification.SymmNameSharp.no_smaller"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

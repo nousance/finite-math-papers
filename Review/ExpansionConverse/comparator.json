@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.ExpansionConverse.Challenge",
+  "solution_module": "Review.ExpansionConverse.Solution",
+  "theorem_names": [
+    "FiniteMath.Boundary.Verification.transfer",
+    "FiniteMath.Boundary.Verification.six_transfer",
+    "FiniteMath.Boundary.Verification.polynomial_errors",
+    "FiniteMath.Boundary.Verification.polynomial_six"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

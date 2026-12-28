@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.LostBudget.Challenge",
+  "solution_module": "Review.LostBudget.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LostBudget.equal_sizes",
+    "FiniteMath.Verification.LostBudget.any_sizes"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

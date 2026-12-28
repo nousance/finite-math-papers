@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.MarginSingle.Challenge",
+  "solution_module": "Review.MarginSingle.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.MarginSingle.single_count"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

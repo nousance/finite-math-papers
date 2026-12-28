@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.MarginEntropyBlocks.Challenge",
+  "solution_module": "Review.MarginEntropyBlocks.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.MarginEntropyBlocks.joint_projection",
+    "FiniteMath.Verification.MarginEntropyBlocks.block_count"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

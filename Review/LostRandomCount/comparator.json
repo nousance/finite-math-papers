@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.LostRandomCount.Challenge",
+  "solution_module": "Review.LostRandomCount.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LostRandomCount.count"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

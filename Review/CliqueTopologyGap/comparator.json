@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.CliqueTopologyGap.Challenge",
+  "solution_module": "Review.CliqueTopologyGap.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.CliqueTopologyGap.by_hand",
+    "FiniteMath.Verification.CliqueTopologyGap.from_1066",
+    "FiniteMath.Verification.CliqueTopologyGap.many_missing"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

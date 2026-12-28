@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.LostReports.Challenge",
+  "solution_module": "Review.LostReports.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LostReports.same_reports_iff"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

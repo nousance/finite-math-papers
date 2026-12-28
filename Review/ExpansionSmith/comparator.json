@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.ExpansionSmith.Challenge",
+  "solution_module": "Review.ExpansionSmith.Solution",
+  "theorem_names": [
+    "FiniteMath.Boundary.Verification.smith_exponent_tail"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

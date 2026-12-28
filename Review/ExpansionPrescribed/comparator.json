@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.ExpansionPrescribed.Challenge",
+  "solution_module": "Review.ExpansionPrescribed.Solution",
+  "theorem_names": [
+    "FiniteMath.Boundary.Verification.prescribed_border_tail"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

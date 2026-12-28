@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Review.WalkDensity.Challenge",
+  "solution_module": "Review.WalkDensity.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.WalkDensity.fair_law",
+    "FiniteMath.Verification.WalkDensity.lazy_law",
+    "FiniteMath.Verification.WalkDensity.density_ratio",
+    "FiniteMath.Verification.WalkDensity.masses",
+    "FiniteMath.Verification.WalkDensity.density_sign",
+    "FiniteMath.Verification.WalkDensity.moment_gap",
+    "FiniteMath.Verification.WalkDensity.moment_ratio"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

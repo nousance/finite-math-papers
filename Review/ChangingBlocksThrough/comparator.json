@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.ChangingBlocksThrough.Challenge",
+  "solution_module": "Review.ChangingBlocksThrough.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ChangingBlocksThrough.random_through",
+    "FiniteMath.Verification.ChangingBlocksThrough.pairs_threshold"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

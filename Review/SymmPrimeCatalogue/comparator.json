@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.SymmPrimeCatalogue.Challenge",
+  "solution_module": "Review.SymmPrimeCatalogue.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmPrimeCatalogue.adaptive_catalogue",
+    "FiniteMath.Verification.SymmPrimeCatalogue.adaptive_naming",
+    "FiniteMath.Verification.SymmPrimeCatalogue.adaptive_trade"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

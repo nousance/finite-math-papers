@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.ExpansionCompress.Challenge",
+  "solution_module": "Review.ExpansionCompress.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionCompress.one_vector"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

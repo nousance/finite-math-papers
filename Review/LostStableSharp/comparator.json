@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.LostStableSharp.Challenge",
+  "solution_module": "Review.LostStableSharp.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LostStableSharp.stable_sharp"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

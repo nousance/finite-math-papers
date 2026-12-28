@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Review.CubeSections.Challenge",
+  "solution_module": "Review.CubeSections.Solution",
+  "theorem_names": [
+    "FiniteMath.Review.CubeSections.finite",
+    "FiniteMath.Review.CubeSections.graph_sections",
+    "FiniteMath.Review.CubeSections.any_window",
+    "FiniteMath.Review.CubeSections.conjecture_C",
+    "FiniteMath.Review.CubeSections.growth",
+    "FiniteMath.Review.CubeSections.missed",
+    "FiniteMath.Review.CubeSections.three_sixteenths",
+    "FiniteMath.Review.CubeSections.nine",
+    "FiniteMath.Review.CubeSections.initial_sizes"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

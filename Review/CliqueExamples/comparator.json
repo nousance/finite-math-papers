@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Review.CliqueExamples.Challenge",
+  "solution_module": "Review.CliqueExamples.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.CliqueExamples.three_switches",
+    "FiniteMath.Verification.CliqueExamples.thirteen",
+    "FiniteMath.Verification.CliqueExamples.replacement",
+    "FiniteMath.Verification.CliqueExamples.example_2026",
+    "FiniteMath.Verification.CliqueExamples.finite_inequality",
+    "FiniteMath.Verification.CliqueExamples.small_construction",
+    "FiniteMath.Verification.CliqueExamples.table",
+    "FiniteMath.Verification.CliqueExamples.graph_section",
+    "FiniteMath.Verification.CliqueExamples.large_section",
+    "FiniteMath.Verification.CliqueExamples.main_form",
+    "FiniteMath.Verification.CliqueExamples.expansion"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

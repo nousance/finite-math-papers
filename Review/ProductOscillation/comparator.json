@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Review.ProductOscillation.Challenge",
+  "solution_module": "Review.ProductOscillation.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductOscillation.greatest",
+    "FiniteMath.Verification.ProductOscillation.two_runs",
+    "FiniteMath.Verification.ProductOscillation.oscillation",
+    "FiniteMath.Verification.ProductOscillation.limits",
+    "FiniteMath.Verification.ProductOscillation.polytopes",
+    "FiniteMath.Verification.ProductOscillation.polytope_limits"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Review.ExpansionTransferKnown.Challenge",
+  "solution_module": "Review.ExpansionTransferKnown.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionTransferKnown.xie_span",
+    "FiniteMath.Verification.ExpansionTransferKnown.polynomial_errors",
+    "FiniteMath.Verification.ExpansionTransferKnown.polynomial_six",
+    "FiniteMath.Verification.ExpansionTransferKnown.unconditional_errors",
+    "FiniteMath.Verification.ExpansionTransferKnown.unconditional_six"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

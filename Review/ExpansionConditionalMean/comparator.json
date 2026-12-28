@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.ExpansionConditionalMean.Challenge",
+  "solution_module": "Review.ExpansionConditionalMean.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionConditionalMean.kernel_score",
+    "FiniteMath.Verification.ExpansionConditionalMean.event_possible",
+    "FiniteMath.Verification.ExpansionConditionalMean.conditional_mean"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

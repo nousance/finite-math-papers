@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.MarginMatchRate.Challenge",
+  "solution_module": "Review.MarginMatchRate.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.MarginMatchRate.rectangle",
+    "FiniteMath.Verification.MarginMatchRate.square",
+    "FiniteMath.Verification.MarginMatchRate.square_minor",
+    "FiniteMath.Verification.MarginMatchRate.square_sparse"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

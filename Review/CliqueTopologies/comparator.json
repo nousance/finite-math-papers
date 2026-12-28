@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Review.CliqueTopologies.Challenge",
+  "solution_module": "Review.CliqueTopologies.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.CliqueTopologies.inclusions",
+    "FiniteMath.Verification.CliqueTopologies.readings",
+    "FiniteMath.Verification.CliqueTopologies.topologies",
+    "FiniteMath.Verification.CliqueTopologies.order_interval",
+    "FiniteMath.Verification.CliqueTopologies.first_size"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

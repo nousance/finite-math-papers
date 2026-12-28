@@ -1,0 +1,8 @@
+h=1 n= 1   groups needed, compared with labels kept:   changing block  median  1.960  95 % quantile   2.455   fixed block  median  1.904  95 % quantile 158.053
+h=1 n= 2   groups needed, compared with labels kept:   changing block  median  1.716  95 % quantile   1.998   fixed block  median  1.537  95 % quantile  16.855
+h=1 n= 5   groups needed, compared with labels kept:   changing block  median  1.451  95 % quantile   1.819   fixed block  median  1.228  95 % quantile   9.512
+h=1 n=10   groups needed, compared with labels kept:   changing block  median  1.294  95 % quantile   1.663   fixed block  median  1.087  95 % quantile   6.609
+h=2 n= 3   groups needed, compared with labels kept:   changing block  median  1.687  95 % quantile   1.997   fixed block  median  1.495  95 % quantile  10.119
+h=2 n= 6   groups needed, compared with labels kept:   changing block  median  1.524  95 % quantile   1.895   fixed block  median  1.348  95 % quantile   6.214
+h=2 n=10   groups needed, compared with labels kept:   changing block  median  1.410  95 % quantile   1.799   fixed block  median  1.262  95 % quantile   4.520
+h=2 n=20   groups needed, compared with labels kept:   changing block  median  1.271  95 % quantile   1.633   fixed block  median  1.150  95 % quantile   3.153

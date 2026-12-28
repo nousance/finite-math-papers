@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.CliqueWindowRanges.Challenge",
+  "solution_module": "Review.CliqueWindowRanges.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.CliqueWindowRanges.window_ranges",
+    "FiniteMath.Verification.CliqueWindowRanges.window_table"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

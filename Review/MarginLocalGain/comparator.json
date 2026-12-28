@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.MarginLocalGain.Challenge",
+  "solution_module": "Review.MarginLocalGain.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.MarginLocalGain.rectangle",
+    "FiniteMath.Verification.MarginLocalGain.square"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

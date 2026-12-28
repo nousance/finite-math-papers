@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.LostTypicalFour.Challenge",
+  "solution_module": "Review.LostTypicalFour.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LostTypicalFour.ten_or_twelve",
+    "FiniteMath.Verification.LostTypicalFour.ten_occurs",
+    "FiniteMath.Verification.LostTypicalFour.twelve_occurs"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

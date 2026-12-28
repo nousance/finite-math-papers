@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Review.ProductTightPairs.Challenge",
+  "solution_module": "Review.ProductTightPairs.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductTightPairs.first_cut",
+    "FiniteMath.Verification.ProductTightPairs.cut",
+    "FiniteMath.Verification.ProductTightPairs.tight_cut",
+    "FiniteMath.Verification.ProductTightPairs.complete",
+    "FiniteMath.Verification.ProductTightPairs.chain_iff",
+    "FiniteMath.Verification.ProductTightPairs.fully_tight",
+    "FiniteMath.Verification.ProductTightPairs.fully_tight_cut",
+    "FiniteMath.Verification.ProductTightPairs.clique_numbers",
+    "FiniteMath.Verification.ProductTightPairs.isolated_or_universal",
+    "FiniteMath.Verification.ProductTightPairs.without_apex",
+    "FiniteMath.Verification.ProductTightPairs.apex"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

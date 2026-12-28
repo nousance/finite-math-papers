@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Review.ProductZero.Challenge",
+  "solution_module": "Review.ProductZero.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductZero.bound",
+    "FiniteMath.Verification.ProductZero.equality",
+    "FiniteMath.Verification.ProductZero.sizes",
+    "FiniteMath.Verification.ProductZero.sets",
+    "FiniteMath.Verification.ProductZero.converse"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.SymmCountMain.Challenge",
+  "solution_module": "Review.SymmCountMain.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmCountMain.binary_count",
+    "FiniteMath.Verification.SymmCountMain.branches_meet"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "challenge_module": "Review.PairEnergy.Challenge",
+  "solution_module": "Review.PairEnergy.Solution",
+  "theorem_names": [
+    "FiniteMath.Review.PairEnergy.approximate_balance",
+    "FiniteMath.Review.PairEnergy.projection_bound",
+    "FiniteMath.Review.PairEnergy.pair_energy_bound",
+    "FiniteMath.Review.PairEnergy.two_column_equality"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

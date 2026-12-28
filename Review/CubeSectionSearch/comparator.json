@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.CubeSectionSearch.Challenge",
+  "solution_module": "Review.CubeSectionSearch.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.CubeSectionSearch.sections_decidable",
+    "FiniteMath.Verification.CubeSectionSearch.graphs_decidable",
+    "FiniteMath.Verification.CubeSectionSearch.word_injective",
+    "FiniteMath.Verification.CubeSectionSearch.circuits_computable"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.SymmTextAttain.Challenge",
+  "solution_module": "Review.SymmTextAttain.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmTextAttain.attained",
+    "FiniteMath.Verification.SymmTextAttain.ternary",
+    "FiniteMath.Verification.SymmTextAttain.shifted",
+    "FiniteMath.Verification.SymmTextAttain.signs_rank"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

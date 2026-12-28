@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.MarginMinRank.Challenge",
+  "solution_module": "Review.MarginMinRank.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.MarginMinRank.minRank_bounds"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

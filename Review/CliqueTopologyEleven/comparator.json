@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.CliqueTopologyEleven.Challenge",
+  "solution_module": "Review.CliqueTopologyEleven.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.CliqueTopologyEleven.up_to_11"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

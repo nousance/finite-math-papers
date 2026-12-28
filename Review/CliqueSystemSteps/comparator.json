@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Review.CliqueSystemSteps.Challenge",
+  "solution_module": "Review.CliqueSystemSteps.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.CliqueSystemSteps.largest_antichain",
+    "FiniteMath.Verification.CliqueSystemSteps.system_order",
+    "FiniteMath.Verification.CliqueSystemSteps.powers",
+    "FiniteMath.Verification.CliqueSystemSteps.cut",
+    "FiniteMath.Verification.CliqueSystemSteps.scales",
+    "FiniteMath.Verification.CliqueSystemSteps.finite_search",
+    "FiniteMath.Verification.CliqueSystemSteps.rest_bounds"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

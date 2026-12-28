@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.ExpansionFinite.Challenge",
+  "solution_module": "Review.ExpansionFinite.Solution",
+  "theorem_names": [
+    "FiniteMath.Boundary.Verification.finite_expansion",
+    "FiniteMath.Boundary.Verification.finite_support"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

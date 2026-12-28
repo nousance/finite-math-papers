@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.LostReflection.Challenge",
+  "solution_module": "Review.LostReflection.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LostReflection.reflection_group",
+    "FiniteMath.Verification.LostReflection.orthogonal_maps"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

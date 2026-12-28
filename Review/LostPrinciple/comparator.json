@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Review.LostPrinciple.Challenge",
+  "solution_module": "Review.LostPrinciple.Solution",
+  "theorem_names": [
+    "FiniteMath.Review.LostPrinciple.enough",
+    "FiniteMath.Review.LostPrinciple.bounded_sharp_iff",
+    "FiniteMath.Review.LostPrinciple.any_sharp",
+    "FiniteMath.Review.LostPrinciple.free_segment",
+    "FiniteMath.Review.LostPrinciple.free_interior"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

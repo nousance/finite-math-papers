@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.SymmCountEncoding.Challenge",
+  "solution_module": "Review.SymmCountEncoding.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmCountEncoding.encoding",
+    "FiniteMath.Verification.SymmCountEncoding.bordered_count"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Review.CubeSectionLeading.Challenge",
+  "solution_module": "Review.CubeSectionLeading.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.CubeSectionLeading.above_35_64",
+    "FiniteMath.Verification.CubeSectionLeading.above_1_2",
+    "FiniteMath.Verification.CubeSectionLeading.above_3_8",
+    "FiniteMath.Verification.CubeSectionLeading.above_5_16",
+    "FiniteMath.Verification.CubeSectionLeading.above_1_4",
+    "FiniteMath.Verification.CubeSectionLeading.above_3_16",
+    "FiniteMath.Verification.CubeSectionLeading.above_5_32",
+    "FiniteMath.Verification.CubeSectionLeading.above_1_8",
+    "FiniteMath.Verification.CubeSectionLeading.free_case",
+    "FiniteMath.Verification.CubeSectionLeading.words"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

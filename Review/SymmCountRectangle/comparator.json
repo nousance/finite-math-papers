@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.SymmCountRectangle.Challenge",
+  "solution_module": "Review.SymmCountRectangle.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmCountRectangle.rectangle"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

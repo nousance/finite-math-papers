@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.SymmCountCollision.Challenge",
+  "solution_module": "Review.SymmCountCollision.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmCountCollision.bsg",
+    "FiniteMath.Verification.SymmCountCollision.slow",
+    "FiniteMath.Verification.SymmCountCollision.collision_growth"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.ChangingBlocksAlgebra.Challenge",
+  "solution_module": "Review.ChangingBlocksAlgebra.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ChangingBlocksAlgebra.dimension",
+    "FiniteMath.Verification.ChangingBlocksAlgebra.codimension"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

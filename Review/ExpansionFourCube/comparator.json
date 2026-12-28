@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.ExpansionFourCube.Challenge",
+  "solution_module": "Review.ExpansionFourCube.Solution",
+  "theorem_names": [
+    "FiniteMath.Boundary.Verification.four_cube_core_iff",
+    "FiniteMath.Boundary.Verification.four_cube_row_span_iff"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

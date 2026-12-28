@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Review.BinaryProducts.Challenge",
+  "solution_module": "Review.BinaryProducts.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BinaryProducts.finite",
+    "FiniteMath.Verification.BinaryProducts.hierarchy",
+    "FiniteMath.Verification.BinaryProducts.construction",
+    "FiniteMath.Verification.BinaryProducts.unconditional",
+    "FiniteMath.Verification.BinaryProducts.signs"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

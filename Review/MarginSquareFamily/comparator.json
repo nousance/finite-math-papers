@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.MarginSquareFamily.Challenge",
+  "solution_module": "Review.MarginSquareFamily.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.MarginSquareFamily.square_family"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

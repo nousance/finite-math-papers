@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.ProductBasicSharp.Challenge",
+  "solution_module": "Review.ProductBasicSharp.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductBasicSharp.seven",
+    "FiniteMath.Verification.ProductBasicSharp.attains_six",
+    "FiniteMath.Verification.ProductBasicSharp.attains_seven"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

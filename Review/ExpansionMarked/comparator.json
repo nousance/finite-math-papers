@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.ExpansionMarked.Challenge",
+  "solution_module": "Review.ExpansionMarked.Solution",
+  "theorem_names": [
+    "FiniteMath.Boundary.Verification.MarkedPolynomial.marked_coefficients",
+    "FiniteMath.Boundary.Verification.MarkedPolynomial.marked_placements",
+    "FiniteMath.Boundary.Verification.MarkedPolynomial.marked_degrees",
+    "FiniteMath.Boundary.Verification.MarkedPolynomial.marked_examples"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

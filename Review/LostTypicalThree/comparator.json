@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.LostTypicalThree.Challenge",
+  "solution_module": "Review.LostTypicalThree.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LostTypicalThree.one_type",
+    "FiniteMath.Verification.LostTypicalThree.two_types",
+    "FiniteMath.Verification.LostTypicalThree.three_types"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

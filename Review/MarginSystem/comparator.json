@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.MarginSystem.Challenge",
+  "solution_module": "Review.MarginSystem.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.MarginSystem.system",
+    "FiniteMath.Verification.MarginSystem.initial"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

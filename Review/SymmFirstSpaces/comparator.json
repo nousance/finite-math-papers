@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.SymmFirstSpaces.Challenge",
+  "solution_module": "Review.SymmFirstSpaces.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmFirstSpaces.bounded_rank_spaces",
+    "FiniteMath.Verification.SymmFirstSpaces.linear_containers"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

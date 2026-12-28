@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Review.ProductClasses.Challenge",
+  "solution_module": "Review.ProductClasses.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductClasses.basic_rank_five",
+    "FiniteMath.Verification.ProductClasses.catalogue_classes",
+    "FiniteMath.Verification.ProductClasses.different",
+    "FiniteMath.Verification.ProductClasses.property_148",
+    "FiniteMath.Verification.ProductClasses.property_149",
+    "FiniteMath.Verification.ProductClasses.marked_cells"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

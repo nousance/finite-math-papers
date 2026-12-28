@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.MarginRelations.Challenge",
+  "solution_module": "Review.MarginRelations.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.MarginRelations.relations"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

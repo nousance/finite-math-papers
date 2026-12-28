@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.SymmFirstBound.Challenge",
+  "solution_module": "Review.SymmFirstBound.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmFirstBound.two_sets",
+    "FiniteMath.Verification.SymmFirstBound.first_upper_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

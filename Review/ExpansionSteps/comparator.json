@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.ExpansionSteps.Challenge",
+  "solution_module": "Review.ExpansionSteps.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionSteps.net",
+    "FiniteMath.Verification.ExpansionSteps.prescribed",
+    "FiniteMath.Verification.ExpansionSteps.long_relations"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

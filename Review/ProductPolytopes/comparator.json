@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Review.ProductPolytopes.Challenge",
+  "solution_module": "Review.ProductPolytopes.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductPolytopes.loss",
+    "FiniteMath.Verification.ProductPolytopes.product",
+    "FiniteMath.Verification.ProductPolytopes.equality",
+    "FiniteMath.Verification.ProductPolytopes.models",
+    "FiniteMath.Verification.ProductPolytopes.strict"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

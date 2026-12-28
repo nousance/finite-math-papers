@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.LostEmpirical.Challenge",
+  "solution_module": "Review.LostEmpirical.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LostEmpirical.empirical"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

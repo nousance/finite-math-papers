@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.ChangingBlocksNear.Challenge",
+  "solution_module": "Review.ChangingBlocksNear.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ChangingBlocksNear.linear_near"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

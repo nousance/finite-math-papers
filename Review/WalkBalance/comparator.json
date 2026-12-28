@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.WalkBalance.Challenge",
+  "solution_module": "Review.WalkBalance.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.WalkBalance.balancing"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

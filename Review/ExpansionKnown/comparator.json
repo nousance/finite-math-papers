@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.ExpansionKnown.Challenge",
+  "solution_module": "Review.ExpansionKnown.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionKnown.span_exact",
+    "FiniteMath.Verification.ExpansionKnown.span_inverse_power",
+    "FiniteMath.Verification.ExpansionKnown.linear_dependence"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

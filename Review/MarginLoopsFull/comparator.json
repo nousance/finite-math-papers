@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.MarginLoopsFull.Challenge",
+  "solution_module": "Review.MarginLoopsFull.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.MarginLoopsFull.matching_bounds",
+    "FiniteMath.Verification.MarginLoopsFull.loopless"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

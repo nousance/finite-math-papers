@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Review.ProductMaximalPairs.Challenge",
+  "solution_module": "Review.ProductMaximalPairs.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductMaximalPairs.bound",
+    "FiniteMath.Verification.ProductMaximalPairs.attained",
+    "FiniteMath.Verification.ProductMaximalPairs.maximal",
+    "FiniteMath.Verification.ProductMaximalPairs.lists",
+    "FiniteMath.Verification.ProductMaximalPairs.explicit",
+    "FiniteMath.Verification.ProductMaximalPairs.explicit_sharp"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

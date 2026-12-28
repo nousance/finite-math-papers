@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Review.ProductSizes.Challenge",
+  "solution_module": "Review.ProductSizes.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductSizes.sizes",
+    "FiniteMath.Verification.ProductSizes.basic",
+    "FiniteMath.Verification.ProductSizes.signs",
+    "FiniteMath.Verification.ProductSizes.rank_loss",
+    "FiniteMath.Verification.ProductSizes.at_maximum",
+    "FiniteMath.Verification.ProductSizes.sets"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

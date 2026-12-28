@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.WalkDisplacement.Challenge",
+  "solution_module": "Review.WalkDisplacement.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.WalkDisplacement.fair_scalar",
+    "FiniteMath.Verification.WalkDisplacement.biased_scalar",
+    "FiniteMath.Verification.WalkDisplacement.biased_scalar_lift"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

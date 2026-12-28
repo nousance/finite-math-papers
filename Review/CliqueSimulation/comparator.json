@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.CliqueSimulation.Challenge",
+  "solution_module": "Review.CliqueSimulation.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.CliqueConstruction.simulation"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

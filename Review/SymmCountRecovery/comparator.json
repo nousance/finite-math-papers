@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.SymmCountRecovery.Challenge",
+  "solution_module": "Review.SymmCountRecovery.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmCountRecovery.recovery"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

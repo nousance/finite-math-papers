@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Review.CliqueSteps.Challenge",
+  "solution_module": "Review.CliqueSteps.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.CliqueSteps.core_count",
+    "FiniteMath.Verification.CliqueSteps.blocks_add",
+    "FiniteMath.Verification.CliqueSteps.enlarge",
+    "FiniteMath.Verification.CliqueSteps.lone_vertices",
+    "FiniteMath.Verification.CliqueSteps.incomparable",
+    "FiniteMath.Verification.CliqueSteps.missing_weight",
+    "FiniteMath.Verification.CliqueSteps.address_table",
+    "FiniteMath.Verification.CliqueSteps.group_sizes",
+    "FiniteMath.Verification.CliqueSteps.selectors",
+    "FiniteMath.Verification.CliqueSteps.selector_count",
+    "FiniteMath.Verification.CliqueSteps.switch",
+    "FiniteMath.Verification.CliqueSteps.places_fill",
+    "FiniteMath.Verification.CliqueSteps.residues",
+    "FiniteMath.Verification.CliqueSteps.one_step",
+    "FiniteMath.Verification.CliqueSteps.schedule"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

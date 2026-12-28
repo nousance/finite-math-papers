@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.SymmFirstCount.Challenge",
+  "solution_module": "Review.SymmFirstCount.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmFirstCount.labelled_two_sets",
+    "FiniteMath.Verification.SymmFirstCount.labelled_tuples",
+    "FiniteMath.Verification.SymmFirstCount.counting",
+    "FiniteMath.Verification.SymmFirstCount.rational_form"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

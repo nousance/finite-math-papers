@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Review.ExpansionLeaders.Challenge",
+  "solution_module": "Review.ExpansionLeaders.Solution",
+  "theorem_names": [
+    "FiniteMath.Boundary.Verification.LeadingFamilies.support_gain",
+    "FiniteMath.Boundary.Verification.LeadingFamilies.positive_gain",
+    "FiniteMath.Boundary.Verification.LeadingFamilies.defect_one",
+    "FiniteMath.Boundary.Verification.LeadingFamilies.largest_support",
+    "FiniteMath.Boundary.Verification.LeadingFamilies.largest_positive",
+    "FiniteMath.Boundary.Verification.LeadingFamilies.sharp_support",
+    "FiniteMath.Boundary.Verification.LeadingFamilies.family_counts",
+    "FiniteMath.Boundary.Verification.LeadingFamilies.placement",
+    "FiniteMath.Boundary.Verification.LeadingFamilies.copies_gain"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

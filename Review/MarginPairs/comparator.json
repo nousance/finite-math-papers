@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.MarginPairs.Challenge",
+  "solution_module": "Review.MarginPairs.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.MarginPairs.few_rows",
+    "FiniteMath.Verification.MarginPairs.equal_rows",
+    "FiniteMath.Verification.MarginPairs.complementary_rows",
+    "FiniteMath.Verification.MarginPairs.singular_lower"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

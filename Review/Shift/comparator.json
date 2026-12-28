@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.Shift.Challenge",
+  "solution_module": "Review.Shift.Solution",
+  "theorem_names": [
+    "FiniteMath.Review.Shift.quarter",
+    "FiniteMath.Review.Shift.powers_of_two",
+    "FiniteMath.Review.Shift.threshold",
+    "FiniteMath.Review.Shift.strict_origin"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

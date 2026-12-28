@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.SymmPrimeSampling.Challenge",
+  "solution_module": "Review.SymmPrimeSampling.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmPrimeSampling.heavy_few",
+    "FiniteMath.Verification.SymmPrimeSampling.sampling"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

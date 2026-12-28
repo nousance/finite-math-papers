@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Review.WalkCrossing.Challenge",
+  "solution_module": "Review.WalkCrossing.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.WalkCrossing.supremum",
+    "FiniteMath.Verification.WalkCrossing.pair_value",
+    "FiniteMath.Verification.WalkCrossing.even_limit",
+    "FiniteMath.Verification.WalkCrossing.strict_beyond_two",
+    "FiniteMath.Verification.WalkCrossing.crossing",
+    "FiniteMath.Verification.WalkCrossing.shape",
+    "FiniteMath.Verification.WalkCrossing.failure",
+    "FiniteMath.Verification.WalkCrossing.failure_in_rank",
+    "FiniteMath.Verification.WalkCrossing.exact_range",
+    "FiniteMath.Verification.WalkCrossing.long_example",
+    "FiniteMath.Verification.WalkCrossing.first_even"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

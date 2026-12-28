@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.ChangingBlocksRates.Challenge",
+  "solution_module": "Review.ChangingBlocksRates.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ChangingBlocksRates.rates_two",
+    "FiniteMath.Verification.ChangingBlocksRates.rates_any",
+    "FiniteMath.Verification.ChangingBlocksRates.rates_sharp"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

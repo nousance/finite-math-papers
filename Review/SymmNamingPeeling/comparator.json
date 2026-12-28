@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.SymmNamingPeeling.Challenge",
+  "solution_module": "Review.SymmNamingPeeling.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmNamingPeeling.peeling"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

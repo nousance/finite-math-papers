@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Review.CubeSectionLanguages.Challenge",
+  "solution_module": "Review.CubeSectionLanguages.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.CubeSectionLanguages.as_formulas",
+    "FiniteMath.Verification.CubeSectionLanguages.graph_formula",
+    "FiniteMath.Verification.CubeSectionLanguages.language_densities",
+    "FiniteMath.Verification.CubeSectionLanguages.ratio",
+    "FiniteMath.Verification.CubeSectionLanguages.power_sums",
+    "FiniteMath.Verification.CubeSectionLanguages.power_sums_counts",
+    "FiniteMath.Verification.CubeSectionLanguages.three_points",
+    "FiniteMath.Verification.CubeSectionLanguages.necessary",
+    "FiniteMath.Verification.CubeSectionLanguages.sorting_one",
+    "FiniteMath.Verification.CubeSectionLanguages.sorting_two",
+    "FiniteMath.Verification.CubeSectionLanguages.sorting_three"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

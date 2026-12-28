@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.LostStableSteps.Challenge",
+  "solution_module": "Review.LostStableSteps.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LostStableSteps.integrals",
+    "FiniteMath.Verification.LostStableSteps.interpolation"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

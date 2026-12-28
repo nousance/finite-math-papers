@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Review.CliqueCounts.Challenge",
+  "solution_module": "Review.CliqueCounts.Solution",
+  "theorem_names": [
+    "FiniteMath.Review.CliqueCounts.first_gap",
+    "FiniteMath.Review.CliqueCounts.full_width",
+    "FiniteMath.Review.CliqueCounts.second_order",
+    "FiniteMath.Review.CliqueCounts.leading",
+    "FiniteMath.Review.CliqueCounts.few_counts",
+    "FiniteMath.Review.CliqueCounts.interval"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

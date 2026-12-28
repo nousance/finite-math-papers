@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Review.SymmTextBlocks.Challenge",
+  "solution_module": "Review.SymmTextBlocks.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmTextBlocks.conditional_failure",
+    "FiniteMath.Verification.SymmTextBlocks.likely_block",
+    "FiniteMath.Verification.SymmTextBlocks.fixed_tolerance",
+    "FiniteMath.Verification.SymmTextBlocks.container_space",
+    "FiniteMath.Verification.SymmTextBlocks.container_choices",
+    "FiniteMath.Verification.SymmTextBlocks.containers_cover",
+    "FiniteMath.Verification.SymmTextBlocks.almost_all_containers"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

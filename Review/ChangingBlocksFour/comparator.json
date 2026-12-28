@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.ChangingBlocksFour.Challenge",
+  "solution_module": "Review.ChangingBlocksFour.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ChangingBlocksFour.ten"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

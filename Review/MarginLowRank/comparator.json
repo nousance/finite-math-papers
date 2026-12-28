@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Review.MarginLowRank.Challenge",
+  "solution_module": "Review.MarginLowRank.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.MarginLowRank.buffer",
+    "FiniteMath.Verification.MarginLowRank.buffer_near",
+    "FiniteMath.Verification.MarginLowRank.minRank_period",
+    "FiniteMath.Verification.MarginLowRank.minRank_log",
+    "FiniteMath.Verification.MarginLowRank.finite_lower",
+    "FiniteMath.Verification.MarginLowRank.exact_from_tail"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

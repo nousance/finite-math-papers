@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.ExpansionSingularity.Challenge",
+  "solution_module": "Review.ExpansionSingularity.Solution",
+  "theorem_names": [
+    "FiniteMath.Boundary.Verification.sign_singularity",
+    "FiniteMath.Boundary.Verification.ternary_singularity"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

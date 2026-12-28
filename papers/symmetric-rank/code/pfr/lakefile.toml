@@ -1,0 +1,15 @@
+name = "Paper11PFR"
+version = "0.1.0"
+defaultTargets = ["Paper11"]
+
+[[require]]
+name = "FiniteMath"
+path = "../../../.."
+
+[[require]]
+name = "PFR"
+git = "https://github.com/teorth/pfr.git"
+rev = "9a7368ad4550d2c5c2b7a0d4ee256571c24aa553"
+
+[[lean_lib]]
+name = "Paper11"

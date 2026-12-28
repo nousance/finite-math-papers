@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.CliqueOrderRanges.Challenge",
+  "solution_module": "Review.CliqueOrderRanges.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.CliqueOrderRanges.explicit_ranges",
+    "FiniteMath.Verification.CliqueOrderRanges.table"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

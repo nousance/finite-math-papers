@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Review.WalkMatrix.Challenge",
+  "solution_module": "Review.WalkMatrix.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.WalkMatrix.signed_copies",
+    "FiniteMath.Verification.WalkMatrix.partition",
+    "FiniteMath.Verification.WalkMatrix.block_counts",
+    "FiniteMath.Verification.WalkMatrix.active_labels",
+    "FiniteMath.Verification.WalkMatrix.active_columns",
+    "FiniteMath.Verification.WalkMatrix.rational_matrix",
+    "FiniteMath.Verification.WalkMatrix.block_mass",
+    "FiniteMath.Verification.WalkMatrix.triple_and_pairs"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

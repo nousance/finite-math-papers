@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.SymmBiasTemplates.Challenge",
+  "solution_module": "Review.SymmBiasTemplates.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmBiasTemplates.rank_forced",
+    "FiniteMath.Verification.SymmBiasTemplates.optimised_costs",
+    "FiniteMath.Verification.SymmBiasTemplates.displacement",
+    "FiniteMath.Verification.SymmBiasTemplates.one_crossing"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

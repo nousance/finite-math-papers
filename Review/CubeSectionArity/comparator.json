@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.CubeSectionArity.Challenge",
+  "solution_module": "Review.CubeSectionArity.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.CubeSectionArity.unbounded_sums",
+    "FiniteMath.Verification.CubeSectionArity.increasing_densities"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

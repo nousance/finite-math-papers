@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.LostRandomZeros.Challenge",
+  "solution_module": "Review.LostRandomZeros.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LostRandomZeros.many_zeros"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.SymmDiagonal.Challenge",
+  "solution_module": "Review.SymmDiagonal.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmDiagonal.rank_add_single",
+    "FiniteMath.Verification.SymmDiagonal.choose_diagonal",
+    "FiniteMath.Verification.SymmDiagonal.cumulative_to_exact",
+    "FiniteMath.Verification.SymmDiagonal.bernoulli_diagonal"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

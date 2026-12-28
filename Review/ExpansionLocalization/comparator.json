@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.ExpansionLocalization.Challenge",
+  "solution_module": "Review.ExpansionLocalization.Solution",
+  "theorem_names": [
+    "FiniteMath.Boundary.Verification.localization_gap",
+    "FiniteMath.Boundary.Verification.localization_relaxed",
+    "FiniteMath.Boundary.Verification.localization_pivot"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

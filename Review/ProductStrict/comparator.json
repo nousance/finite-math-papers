@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.ProductStrict.Challenge",
+  "solution_module": "Review.ProductStrict.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductStrict.sets",
+    "FiniteMath.Verification.ProductStrict.polytopes",
+    "FiniteMath.Verification.ProductStrict.facet_excess"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

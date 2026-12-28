@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Review.ExpansionExplicit.Challenge",
+  "solution_module": "Review.ExpansionExplicit.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionExplicit.modular_choices",
+    "FiniteMath.Verification.ExpansionExplicit.metric_choices",
+    "FiniteMath.Verification.ExpansionExplicit.modular_exponent",
+    "FiniteMath.Verification.ExpansionExplicit.rational_rank",
+    "FiniteMath.Verification.ExpansionExplicit.separation_constants",
+    "FiniteMath.Verification.ExpansionExplicit.exponent_tail",
+    "FiniteMath.Verification.ExpansionExplicit.pair_free",
+    "FiniteMath.Verification.ExpansionExplicit.two_sides",
+    "FiniteMath.Verification.ExpansionExplicit.localization",
+    "FiniteMath.Verification.ExpansionExplicit.singularity",
+    "FiniteMath.Verification.ExpansionExplicit.law_singularity",
+    "FiniteMath.Verification.ExpansionExplicit.corank_two",
+    "FiniteMath.Verification.ExpansionExplicit.mass_gap",
+    "FiniteMath.Verification.ExpansionExplicit.sixteen_labels",
+    "FiniteMath.Verification.ExpansionExplicit.expansion"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

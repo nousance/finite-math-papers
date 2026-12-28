@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.SymmPrimeShort.Challenge",
+  "solution_module": "Review.SymmPrimeShort.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmPrimeShort.fejer",
+    "FiniteMath.Verification.SymmPrimeShort.close_dimensions"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

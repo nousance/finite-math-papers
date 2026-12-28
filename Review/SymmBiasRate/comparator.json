@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.SymmBiasRate.Challenge",
+  "solution_module": "Review.SymmBiasRate.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmBiasRate.biased_rate",
+    "FiniteMath.Verification.SymmBiasRate.branches_meet"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

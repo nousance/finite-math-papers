@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Review.CubeSectionStrict.Challenge",
+  "solution_module": "Review.CubeSectionStrict.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.CubeSectionStrict.fresh_inputs",
+    "FiniteMath.Verification.CubeSectionStrict.selected_tests",
+    "FiniteMath.Verification.CubeSectionStrict.carries",
+    "FiniteMath.Verification.CubeSectionStrict.same_comparison",
+    "FiniteMath.Verification.CubeSectionStrict.few_inputs",
+    "FiniteMath.Verification.CubeSectionStrict.one_dimension",
+    "FiniteMath.Verification.CubeSectionStrict.stop_rational",
+    "FiniteMath.Verification.CubeSectionStrict.dyadic_bound",
+    "FiniteMath.Verification.CubeSectionStrict.stars",
+    "FiniteMath.Verification.CubeSectionStrict.chain",
+    "FiniteMath.Verification.CubeSectionStrict.comparison_circuits"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

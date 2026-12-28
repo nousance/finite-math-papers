@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.ProductSpectrum.Challenge",
+  "solution_module": "Review.ProductSpectrum.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductSpectrum.extremes",
+    "FiniteMath.Verification.ProductSpectrum.dimensions",
+    "FiniteMath.Verification.ProductSpectrum.witness"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

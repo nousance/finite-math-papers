@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.ExpansionModular.Challenge",
+  "solution_module": "Review.ExpansionModular.Solution",
+  "theorem_names": [
+    "FiniteMath.Boundary.Verification.simultaneous_modular_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

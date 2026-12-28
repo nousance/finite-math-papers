@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Review.MarginCost.Challenge",
+  "solution_module": "Review.MarginCost.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.MarginCost.cost_upper",
+    "FiniteMath.Verification.MarginCost.cost_lower",
+    "FiniteMath.Verification.MarginCost.regular_cost",
+    "FiniteMath.Verification.MarginCost.phase_integral",
+    "FiniteMath.Verification.MarginCost.exact_lower"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

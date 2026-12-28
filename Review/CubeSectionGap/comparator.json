@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Review.CubeSectionGap.Challenge",
+  "solution_module": "Review.CubeSectionGap.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.CubeSectionGap.affine",
+    "FiniteMath.Verification.CubeSectionGap.complement",
+    "FiniteMath.Verification.CubeSectionGap.core",
+    "FiniteMath.Verification.CubeSectionGap.above_half",
+    "FiniteMath.Verification.CubeSectionGap.thirty_five",
+    "FiniteMath.Verification.CubeSectionGap.five",
+    "FiniteMath.Verification.CubeSectionGap.five_count",
+    "FiniteMath.Verification.CubeSectionGap.gap",
+    "FiniteMath.Verification.CubeSectionGap.small",
+    "FiniteMath.Verification.CubeSectionGap.initial"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

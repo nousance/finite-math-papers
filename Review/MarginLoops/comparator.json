@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.MarginLoops.Challenge",
+  "solution_module": "Review.MarginLoops.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.MarginLoops.loopless"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

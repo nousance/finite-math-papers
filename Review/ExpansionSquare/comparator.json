@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.ExpansionSquare.Challenge",
+  "solution_module": "Review.ExpansionSquare.Solution",
+  "theorem_names": [
+    "FiniteMath.Boundary.Verification.fair_sign_gap",
+    "FiniteMath.Boundary.Verification.rare_zero_gap"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.MarginMasks.Challenge",
+  "solution_module": "Review.MarginMasks.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.MarginMasks.masks"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

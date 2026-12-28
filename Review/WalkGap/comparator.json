@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Review.WalkGap.Challenge",
+  "solution_module": "Review.WalkGap.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.WalkGap.score_order",
+    "FiniteMath.Verification.WalkGap.next_values",
+    "FiniteMath.Verification.WalkGap.pairs_score",
+    "FiniteMath.Verification.WalkGap.triple_score",
+    "FiniteMath.Verification.WalkGap.pin_score",
+    "FiniteMath.Verification.WalkGap.strong_pair"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

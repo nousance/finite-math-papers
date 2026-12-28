@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.SymmDeduction.Challenge",
+  "solution_module": "Review.SymmDeduction.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmDeduction.catalogue_exists",
+    "FiniteMath.Verification.SymmDeduction.heavy_witness",
+    "FiniteMath.Verification.SymmDeduction.chord_bound",
+    "FiniteMath.Verification.SymmDeduction.summed_levels"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

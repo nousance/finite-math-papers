@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.SymmNameAtlas.Challenge",
+  "solution_module": "Review.SymmNameAtlas.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmNameAtlas.atlas",
+    "FiniteMath.Verification.SymmNameAtlas.atlas_sparse"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.ProductBasic.Challenge",
+  "solution_module": "Review.ProductBasic.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductBasic.basic_matrix",
+    "FiniteMath.Verification.ProductBasic.six",
+    "FiniteMath.Verification.ProductBasic.seven"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

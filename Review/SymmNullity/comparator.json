@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.SymmNullity.Challenge",
+  "solution_module": "Review.SymmNullity.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmNullity.unique_off_cover",
+    "FiniteMath.Verification.SymmNullity.simultaneous_nullity"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

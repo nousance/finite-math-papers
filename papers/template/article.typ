@@ -204,8 +204,11 @@
 }
 // Link to a file in the public release that this paper belongs to. The tag must
 // never move. scripts/layout.py checks that each file is in the release.
-#let release = "corank-v2"
-#let release-file(path, body) = link("https://github.com/nousance/finite-math-papers/blob/" + release + "/" + path, body)
+#let release = "finite-math-v3"
+// Keep the original links in editions already published at corank-v2. New
+// papers bind the two helpers to their own tag immediately after importing.
+#let original-release = "corank-v2"
+#let release-file(path, body, tag: original-release) = link("https://github.com/nousance/finite-math-papers/blob/" + tag + "/" + path, body)
 // Permanent link to a file in the public repository. `rev` must be a full commit hash.
 #let repo-file(rev, path, body) = {
   assert(rev.len() == 40, message: "repo-file needs a full 40-character commit hash")
@@ -218,10 +221,10 @@
 // in Solution.lean and comparator.json. #comparison("LawPairs") prints its name. With
 // public: true, for those that layout.toml lists for the release, the name links to the
 // statements. Say once in the paper what a comparison is: #lean-intro does.
-#let comparison(name, public: false, shown: auto) = {
+#let comparison(name, public: false, shown: auto, tag: original-release) = {
   let label = if shown == auto { raw(name) } else { shown }
   [#metadata(public)<article-comparison>]
-  if public { release-file((if name != "Signs" { "Review/" + name + "/" }) + "Challenge.lean", label) } else { label }
+  if public { release-file((if name != "Signs" { "Review/" + name + "/" }) + "Challenge.lean", label, tag: tag) } else { label }
 }
 #let lean-intro = [Each Lean comparison named here is a folder in `Review`. Its file `Challenge.lean` states the results and imports only Mathlib, `Solution.lean` proves them, and `comparator.json` lists the statements to compare.#context {
   let public = query(<article-comparison>).map(m => m.value)
@@ -257,10 +260,16 @@
   link(label("ref-" + key))[\[#key#if where.pos().len() > 0 [, #where.pos().first()]\]]
 }
 // Lists the works cited in this paper, sorted by key.
-#let references() = {
+// Only editions that opt in cite other articles as posted in the same release.
+#let references(tag: none) = {
   back-heading[References]
   context for key in query(<article-cite>).map(m => m.value).dedup().sorted() {
     let e = library.at(key)
+    if tag != none and "preprint" in e {
+      let p = e.preprint
+      e.url = "https://github.com/nousance/finite-math-papers/blob/" + tag + "/papers/" + p.slug + "/paper.pdf"
+      e.source = [Companion paper, version #p.version (2026).]
+    }
     let work = if e.url == none { emph(e.title) } else { link(e.url, emph(e.title)) }
     let stop = if type(e.title) == str and e.title.ends-with("?") [] else [.]
     block(above: .6em, below: .55em, breakable: false)[

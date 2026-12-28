@@ -1,0 +1,20 @@
+Part 1, exact
+  one block of 3, h=2: first difference at n = 9 (claimed 9)
+  blocks of 2 and 1, h=2: first difference at n = 6 (claimed 6)
+  one block of 3, 2 against 3 atoms: first difference at n = 12 (claimed 12)
+  one block of 4, 1 against 1 atoms: first difference at n = 4 (claimed 4)
+  one block of 4, 2 against 1 atoms: first difference at n = 8 (claimed 8)
+  one block of 4, 2 against 2 atoms: first difference at n = 12 (claimed 12)
+  one block of 4, 3 against 2 atoms: first difference at n = 16 (claimed 16)
+Part 2, 80 digits
+  b=2, 2 against 2 atoms: largest difference below n=6: 1.6e-81, at n=6: 0.025
+  b=2, 2 against 3 atoms: largest difference below n=8: 4.7e-81, at n=8: 0.0052
+  b=3, 2 against 2 atoms: largest difference below n=9: 8.4e-81, at n=9: 0.0023
+  b=3, 2 against 3 atoms: largest difference below n=12: 9.7e-80, at n=12: 0.00021
+  b=4, 2 against 2 atoms: largest difference below n=12: 1.0e-79, at n=12: 0.00021
+  b=4, 2 against 3 atoms: largest difference below n=16: 1.4e-78, at n=16: 8.7e-6
+  b=5, 2 against 2 atoms: largest difference below n=15: 3.3e-78, at n=15: 1.9e-5
+  b=5, 2 against 3 atoms: largest difference below n=20: 1.6e-77, at n=20: 3.6e-7
+  b=6, 2 against 2 atoms: largest difference below n=18: 9.7e-78, at n=18: 1.8e-6
+  b=6, 2 against 3 atoms: largest difference below n=24: 2.8e-77, at n=24: 1.5e-8
+  30 cases, 0 failures

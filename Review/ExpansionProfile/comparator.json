@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Review.ExpansionProfile.Challenge",
+  "solution_module": "Review.ExpansionProfile.Solution",
+  "theorem_names": [
+    "FiniteMath.Boundary.Verification.Profile.supports",
+    "FiniteMath.Boundary.Verification.Profile.weighted_powers",
+    "FiniteMath.Boundary.Verification.Profile.amplitudes",
+    "FiniteMath.Boundary.Verification.Profile.rank_equivalent",
+    "FiniteMath.Boundary.Verification.Profile.locations",
+    "FiniteMath.Boundary.Verification.Profile.outside",
+    "FiniteMath.Boundary.Verification.Profile.inside",
+    "FiniteMath.Boundary.Verification.Profile.ratios",
+    "FiniteMath.Boundary.Verification.Profile.center_two",
+    "FiniteMath.Boundary.Verification.Profile.weighted_limit",
+    "FiniteMath.Boundary.Verification.Profile.first_profile",
+    "FiniteMath.Boundary.Verification.Profile.second_profile",
+    "FiniteMath.Boundary.Verification.Profile.last_profile"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

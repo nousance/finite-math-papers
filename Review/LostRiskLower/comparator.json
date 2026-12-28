@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.LostRiskLower.Challenge",
+  "solution_module": "Review.LostRiskLower.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LostRiskLower.lower",
+    "FiniteMath.Verification.LostRiskLower.below"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

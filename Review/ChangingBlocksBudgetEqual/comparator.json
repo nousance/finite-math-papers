@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.ChangingBlocksBudgetEqual.Challenge",
+  "solution_module": "Review.ChangingBlocksBudgetEqual.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ChangingBlocksBudgetEqual.equal_balanced",
+    "FiniteMath.Verification.ChangingBlocksBudgetEqual.equal_drawn"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

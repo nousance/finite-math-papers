@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.MarginMost.Challenge",
+  "solution_module": "Review.MarginMost.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.MarginMost.most"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Review.ProductQuotas.Challenge",
+  "solution_module": "Review.ProductQuotas.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductQuotas.words",
+    "FiniteMath.Verification.ProductQuotas.program",
+    "FiniteMath.Verification.ProductQuotas.missing",
+    "FiniteMath.Verification.ProductQuotas.built",
+    "FiniteMath.Verification.ProductQuotas.polytopes"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

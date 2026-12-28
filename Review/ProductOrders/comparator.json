@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Review.ProductOrders.Challenge",
+  "solution_module": "Review.ProductOrders.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductOrders.test",
+    "FiniteMath.Verification.ProductOrders.maximum",
+    "FiniteMath.Verification.ProductOrders.first_twelve",
+    "FiniteMath.Verification.ProductOrders.partition",
+    "FiniteMath.Verification.ProductOrders.small_partitions",
+    "FiniteMath.Verification.ProductOrders.triple_example"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

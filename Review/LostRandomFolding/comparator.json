@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.LostRandomFolding.Challenge",
+  "solution_module": "Review.LostRandomFolding.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LostRandomFolding.folding"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

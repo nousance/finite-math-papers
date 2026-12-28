@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.CliqueTopologySmall.Challenge",
+  "solution_module": "Review.CliqueTopologySmall.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.CliqueTopologySmall.up_to_15",
+    "FiniteMath.Verification.CliqueTopologySmall.equal_then_different"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

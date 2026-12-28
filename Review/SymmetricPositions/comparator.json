@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.SymmetricPositions.Challenge",
+  "solution_module": "Review.SymmetricPositions.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmetricPositions.complete",
+    "FiniteMath.Verification.SymmetricPositions.criterion",
+    "FiniteMath.Verification.SymmetricPositions.zero_test",
+    "FiniteMath.Verification.SymmetricPositions.readout"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.ExpansionEndpoint.Challenge",
+  "solution_module": "Review.ExpansionEndpoint.Solution",
+  "theorem_names": [
+    "FiniteMath.Boundary.Verification.corank_two_six_terms",
+    "FiniteMath.Boundary.Verification.corank_two_after_five"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

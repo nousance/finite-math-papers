@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Review.WalkVariable.Challenge",
+  "solution_module": "Review.WalkVariable.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.WalkVariable.least_attained",
+    "FiniteMath.Verification.WalkVariable.variable_bound",
+    "FiniteMath.Verification.WalkVariable.variable_sharp",
+    "FiniteMath.Verification.WalkVariable.variable_equality",
+    "FiniteMath.Verification.WalkVariable.full_rank_equality",
+    "FiniteMath.Verification.WalkVariable.equal_probabilities",
+    "FiniteMath.Verification.WalkVariable.long_length",
+    "FiniteMath.Verification.WalkVariable.short_length",
+    "FiniteMath.Verification.WalkVariable.maximal_fair_of_equality",
+    "FiniteMath.Verification.WalkVariable.variable_equality_nonneg",
+    "FiniteMath.Verification.WalkVariable.equal_probabilities_of_lt_third",
+    "FiniteMath.Verification.WalkVariable.long_length_of_lt_third",
+    "FiniteMath.Verification.WalkVariable.short_length_of_lt_third"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

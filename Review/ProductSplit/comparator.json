@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.ProductSplit.Challenge",
+  "solution_module": "Review.ProductSplit.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductSplit.completion",
+    "FiniteMath.Verification.ProductSplit.maximal",
+    "FiniteMath.Verification.ProductSplit.binary"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

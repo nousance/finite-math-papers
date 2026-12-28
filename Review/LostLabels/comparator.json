@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.LostLabels.Challenge",
+  "solution_module": "Review.LostLabels.Solution",
+  "theorem_names": [
+    "FiniteMath.Review.LostLabels.bounded_threshold",
+    "FiniteMath.Review.LostLabels.any_competitor_threshold",
+    "FiniteMath.Review.LostLabels.collision"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

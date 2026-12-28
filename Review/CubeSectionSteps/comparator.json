@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Review.CubeSectionSteps.Challenge",
+  "solution_module": "Review.CubeSectionSteps.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.CubeSectionSteps.section_signs",
+    "FiniteMath.Verification.CubeSectionSteps.core",
+    "FiniteMath.Verification.CubeSectionSteps.fibres",
+    "FiniteMath.Verification.CubeSectionSteps.fibre_size_free",
+    "FiniteMath.Verification.CubeSectionSteps.fibre_size_balanced",
+    "FiniteMath.Verification.CubeSectionSteps.one_direction",
+    "FiniteMath.Verification.CubeSectionSteps.linear_list",
+    "FiniteMath.Verification.CubeSectionSteps.linear_sizes",
+    "FiniteMath.Verification.CubeSectionSteps.star_count",
+    "FiniteMath.Verification.CubeSectionSteps.balanced_forms",
+    "FiniteMath.Verification.CubeSectionSteps.edge_count",
+    "FiniteMath.Verification.CubeSectionSteps.list_counts",
+    "FiniteMath.Verification.CubeSectionSteps.three",
+    "FiniteMath.Verification.CubeSectionSteps.triangle",
+    "FiniteMath.Verification.CubeSectionSteps.cubic_list"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

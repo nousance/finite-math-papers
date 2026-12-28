@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.MarginRate.Challenge",
+  "solution_module": "Review.MarginRate.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.MarginRate.rate",
+    "FiniteMath.Verification.MarginRate.minRank_log",
+    "FiniteMath.Verification.MarginRate.minRank_half"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

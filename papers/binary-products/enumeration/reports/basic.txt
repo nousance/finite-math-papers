@@ -1,0 +1,9 @@
+rank 7 spanning forms 841899 shapes 90
+total 164781 support orbits, 52777 large orbits
+52777 candidates, 174 signed representatives
+174 representatives, 41701 pivots, budget 12
+Rectangles used and frequency 6=2619 7=9297 8=11184 9=9929 10=5798 11=2224 12=650
+Verified 52777 signed equivalences, 174 maximal representatives, 41701 pivot partitions, maximum cost 12.
+Size example: a basic 17 by 19 board of real rank 6
+Lower example: real rank 6, 126 ones, partition into 12 rectangles
+Area-12 packings of sizes 8, 9, 10: 498, 16, 0. No partition into 11.

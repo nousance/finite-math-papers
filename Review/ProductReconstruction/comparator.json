@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Review.ProductReconstruction.Challenge",
+  "solution_module": "Review.ProductReconstruction.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductReconstruction.recognize",
+    "FiniteMath.Verification.ProductReconstruction.exceptional",
+    "FiniteMath.Verification.ProductReconstruction.any_choice",
+    "FiniteMath.Verification.ProductReconstruction.some_choice",
+    "FiniteMath.Verification.ProductReconstruction.reconstruct",
+    "FiniteMath.Verification.ProductReconstruction.reconstruct_extremal",
+    "FiniteMath.Verification.ProductReconstruction.any_cut",
+    "FiniteMath.Verification.ProductReconstruction.some_cut",
+    "FiniteMath.Verification.ProductReconstruction.basis"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

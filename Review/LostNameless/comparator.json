@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.LostNameless.Challenge",
+  "solution_module": "Review.LostNameless.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LostNameless.nameless_blocks",
+    "FiniteMath.Verification.LostNameless.undirected_cycle"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

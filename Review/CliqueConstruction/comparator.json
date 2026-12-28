@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.CliqueConstruction.Challenge",
+  "solution_module": "Review.CliqueConstruction.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.CliqueConstruction.construction",
+    "FiniteMath.Verification.CliqueConstruction.construction_range"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

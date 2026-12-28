@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.CubeSectionQuasi.Challenge",
+  "solution_module": "Review.CubeSectionQuasi.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.CubeSectionQuasi.sections",
+    "FiniteMath.Verification.CubeSectionQuasi.independent_sets"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

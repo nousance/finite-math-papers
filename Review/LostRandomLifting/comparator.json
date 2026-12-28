@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.LostRandomLifting.Challenge",
+  "solution_module": "Review.LostRandomLifting.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LostRandomLifting.lifting"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

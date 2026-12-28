@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.CubeSectionOrderType.Challenge",
+  "solution_module": "Review.CubeSectionOrderType.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.CubeSectionOrderType.weight_type",
+    "FiniteMath.Verification.CubeSectionOrderType.order_type"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

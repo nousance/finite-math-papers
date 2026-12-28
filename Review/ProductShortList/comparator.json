@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.ProductShortList.Challenge",
+  "solution_module": "Review.ProductShortList.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductShortList.words",
+    "FiniteMath.Verification.ProductShortList.listed",
+    "FiniteMath.Verification.ProductShortList.short_list",
+    "FiniteMath.Verification.ProductShortList.program"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.MarginLower.Challenge",
+  "solution_module": "Review.MarginLower.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.MarginLower.tail_lower",
+    "FiniteMath.Verification.MarginLower.exact_lower"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

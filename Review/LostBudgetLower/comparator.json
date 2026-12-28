@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.LostBudgetLower.Challenge",
+  "solution_module": "Review.LostBudgetLower.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LostBudgetLower.lower_one",
+    "FiniteMath.Verification.LostBudgetLower.upper_one",
+    "FiniteMath.Verification.LostBudgetLower.lower_log"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

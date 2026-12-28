@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Review.CubeSectionThresholds.Challenge",
+  "solution_module": "Review.CubeSectionThresholds.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.CubeSectionThresholds.width",
+    "FiniteMath.Verification.CubeSectionThresholds.locality",
+    "FiniteMath.Verification.CubeSectionThresholds.test_locality",
+    "FiniteMath.Verification.CubeSectionThresholds.integer_tests",
+    "FiniteMath.Verification.CubeSectionThresholds.circuits"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

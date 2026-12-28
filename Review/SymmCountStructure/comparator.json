@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.SymmCountStructure.Challenge",
+  "solution_module": "Review.SymmCountStructure.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmCountStructure.structure_lemma",
+    "FiniteMath.Verification.SymmCountStructure.basis_card",
+    "FiniteMath.Verification.SymmCountStructure.scalar"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.ChangingBlocksTransfer.Challenge",
+  "solution_module": "Review.ChangingBlocksTransfer.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ChangingBlocksTransfer.finite_transfer"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

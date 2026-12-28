@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Review.CubeSectionRate.Challenge",
+  "solution_module": "Review.CubeSectionRate.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.CubeSectionRate.rate",
+    "FiniteMath.Verification.CubeSectionRate.density",
+    "FiniteMath.Verification.CubeSectionRate.few_sums",
+    "FiniteMath.Verification.CubeSectionRate.pay_twice",
+    "FiniteMath.Verification.CubeSectionRate.coefficient_cost"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

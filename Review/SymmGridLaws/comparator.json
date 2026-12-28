@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.SymmGridLaws.Challenge",
+  "solution_module": "Review.SymmGridLaws.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmGridLaws.independent_entries"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

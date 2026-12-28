@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.ChangingBlocksSampling.Challenge",
+  "solution_module": "Review.ChangingBlocksSampling.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ChangingBlocksSampling.known_number",
+    "FiniteMath.Verification.ChangingBlocksSampling.unknown_number"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

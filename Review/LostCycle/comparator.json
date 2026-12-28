@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Review.LostCycle.Challenge",
+  "solution_module": "Review.LostCycle.Solution",
+  "theorem_names": [
+    "FiniteMath.Review.LostCycle.bounded_threshold",
+    "FiniteMath.Review.LostCycle.any_competitor_threshold",
+    "FiniteMath.Review.LostCycle.any_competitor_enough",
+    "FiniteMath.Review.LostCycle.size_needed",
+    "FiniteMath.Review.LostCycle.collision"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

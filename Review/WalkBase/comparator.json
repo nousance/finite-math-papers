@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Review.WalkBase.Challenge",
+  "solution_module": "Review.WalkBase.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.WalkBase.zero_values",
+    "FiniteMath.Verification.WalkBase.zero_bound",
+    "FiniteMath.Verification.WalkBase.column_basis",
+    "FiniteMath.Verification.WalkBase.zero_equality",
+    "FiniteMath.Verification.WalkBase.zero_sections",
+    "FiniteMath.Verification.WalkBase.pair_values",
+    "FiniteMath.Verification.WalkBase.optimal_value",
+    "FiniteMath.Verification.WalkBase.zero_target",
+    "FiniteMath.Verification.WalkBase.subspaces",
+    "FiniteMath.Verification.WalkBase.expansion_error",
+    "FiniteMath.Verification.WalkBase.expansion"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

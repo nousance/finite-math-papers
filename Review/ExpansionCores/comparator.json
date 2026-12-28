@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.ExpansionCores.Challenge",
+  "solution_module": "Review.ExpansionCores.Solution",
+  "theorem_names": [
+    "FiniteMath.Boundary.Verification.six_core_counts",
+    "FiniteMath.Boundary.Verification.signed_lift_count",
+    "FiniteMath.Boundary.Verification.five_label_core",
+    "FiniteMath.Boundary.Verification.five_label_doubled"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

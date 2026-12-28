@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.SymmPrimeSpread.Challenge",
+  "solution_module": "Review.SymmPrimeSpread.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmPrimeSpread.peeling",
+    "FiniteMath.Verification.SymmPrimeSpread.biased_pairing",
+    "FiniteMath.Verification.SymmPrimeSpread.residue_sums",
+    "FiniteMath.Verification.SymmPrimeSpread.radix_lifting"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

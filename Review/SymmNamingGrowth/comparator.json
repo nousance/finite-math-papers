@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.SymmNamingGrowth.Challenge",
+  "solution_module": "Review.SymmNamingGrowth.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmNamingGrowth.growth"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

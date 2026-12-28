@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.ChangingBlocksReflections.Challenge",
+  "solution_module": "Review.ChangingBlocksReflections.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ChangingBlocksReflections.sizes",
+    "FiniteMath.Verification.ChangingBlocksReflections.invisible"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

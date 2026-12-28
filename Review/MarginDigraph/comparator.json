@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.MarginDigraph.Challenge",
+  "solution_module": "Review.MarginDigraph.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.MarginDigraph.loops_allowed",
+    "FiniteMath.Verification.MarginDigraph.loops_forbidden"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

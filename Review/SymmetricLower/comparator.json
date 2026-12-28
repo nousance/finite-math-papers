@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Review.SymmetricLower.Challenge",
+  "solution_module": "Review.SymmetricLower.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmetricLower.reserve",
+    "FiniteMath.Verification.SymmetricLower.prescribe",
+    "FiniteMath.Verification.SymmetricLower.cumulative",
+    "FiniteMath.Verification.SymmetricLower.exact_family",
+    "FiniteMath.Verification.SymmetricLower.lower",
+    "FiniteMath.Verification.SymmetricLower.zero",
+    "FiniteMath.Verification.SymmetricLower.one_hollow",
+    "FiniteMath.Verification.SymmetricLower.one_free"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

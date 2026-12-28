@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Review.ExpansionCharts.Challenge",
+  "solution_module": "Review.ExpansionCharts.Solution",
+  "theorem_names": [
+    "FiniteMath.Boundary.Verification.SignCharts.core_dimensions",
+    "FiniteMath.Boundary.Verification.SignCharts.chart_coefficients",
+    "FiniteMath.Boundary.Verification.SignCharts.triple_forms",
+    "FiniteMath.Boundary.Verification.SignCharts.five_term_forms",
+    "FiniteMath.Boundary.Verification.SignCharts.five_input_core",
+    "FiniteMath.Boundary.Verification.SignCharts.six_input_core"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

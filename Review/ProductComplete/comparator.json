@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.ProductComplete.Challenge",
+  "solution_module": "Review.ProductComplete.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductComplete.relations",
+    "FiniteMath.Verification.ProductComplete.complete_tables",
+    "FiniteMath.Verification.ProductComplete.logarithms",
+    "FiniteMath.Verification.ProductComplete.all_ranks"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

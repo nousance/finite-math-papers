@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Review.ProductFurther.Challenge",
+  "solution_module": "Review.ProductFurther.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductFurther.count",
+    "FiniteMath.Verification.ProductFurther.weaker",
+    "FiniteMath.Verification.ProductFurther.deletion",
+    "FiniteMath.Verification.ProductFurther.crossover",
+    "FiniteMath.Verification.ProductFurther.table"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

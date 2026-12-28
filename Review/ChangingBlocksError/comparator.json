@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.ChangingBlocksError.Challenge",
+  "solution_module": "Review.ChangingBlocksError.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ChangingBlocksError.comparison",
+    "FiniteMath.Verification.ChangingBlocksError.explicit_mixtures",
+    "FiniteMath.Verification.ChangingBlocksError.explicit_laws",
+    "FiniteMath.Verification.ChangingBlocksError.fractional"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

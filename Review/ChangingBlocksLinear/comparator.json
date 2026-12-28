@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.ChangingBlocksLinear.Challenge",
+  "solution_module": "Review.ChangingBlocksLinear.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ChangingBlocksLinear.linear_threshold",
+    "FiniteMath.Verification.ChangingBlocksLinear.linear_inverse",
+    "FiniteMath.Verification.ChangingBlocksLinear.lost_constant",
+    "FiniteMath.Verification.ChangingBlocksLinear.few_trials_constant"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

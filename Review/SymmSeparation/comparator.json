@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Review.SymmSeparation.Challenge",
+  "solution_module": "Review.SymmSeparation.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmSeparation.principalRank_mono",
+    "FiniteMath.Verification.SymmSeparation.inter_nullity_lower_bound",
+    "FiniteMath.Verification.SymmSeparation.card_le_of_principal_nullity",
+    "FiniteMath.Verification.SymmSeparation.one_end_per_matrix",
+    "FiniteMath.Verification.SymmSeparation.crossingEventOne_of_block",
+    "FiniteMath.Verification.SymmSeparation.not_crossingEventOne_of_principal_nullity"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

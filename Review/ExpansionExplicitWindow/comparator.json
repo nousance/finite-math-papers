@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Review.ExpansionExplicitWindow.Challenge",
+  "solution_module": "Review.ExpansionExplicitWindow.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionExplicitWindow.one_zero_ratio",
+    "FiniteMath.Verification.ExpansionExplicitWindow.ordinary_blocks",
+    "FiniteMath.Verification.ExpansionExplicitWindow.marked_factor",
+    "FiniteMath.Verification.ExpansionExplicitWindow.crossings",
+    "FiniteMath.Verification.ExpansionExplicitWindow.optimal_rates",
+    "FiniteMath.Verification.ExpansionExplicitWindow.sharp_terms",
+    "FiniteMath.Verification.ExpansionExplicitWindow.oscillation"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

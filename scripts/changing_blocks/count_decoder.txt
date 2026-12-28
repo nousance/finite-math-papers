@@ -1,0 +1,9 @@
+m b n   d   cells   inverse bounds (lost labels, pooled)
+3 2 2   3   6   3 9
+4 2 3   6   20   6 10
+4 2 5   6   56   6 58
+5 3 3   4   35   10 40
+6 3 4   6   126   20 50
+First pair pooled, total 2 with outside (1,0): 1
+Recovered probability of (1,1,1,0): 2/3
+At n=4 with h=2 against h=2: 650

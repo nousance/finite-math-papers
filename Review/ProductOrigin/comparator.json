@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Review.ProductOrigin.Challenge",
+  "solution_module": "Review.ProductOrigin.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductOrigin.bound",
+    "FiniteMath.Verification.ProductOrigin.list",
+    "FiniteMath.Verification.ProductOrigin.list_zero",
+    "FiniteMath.Verification.ProductOrigin.attain",
+    "FiniteMath.Verification.ProductOrigin.attained",
+    "FiniteMath.Verification.ProductOrigin.count"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

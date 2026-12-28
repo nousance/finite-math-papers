@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Review.ProductSizeEquality.Challenge",
+  "solution_module": "Review.ProductSizeEquality.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductSizeEquality.triangle",
+    "FiniteMath.Verification.ProductSizeEquality.integer_basis",
+    "FiniteMath.Verification.ProductSizeEquality.every_domain",
+    "FiniteMath.Verification.ProductSizeEquality.binary",
+    "FiniteMath.Verification.ProductSizeEquality.signs",
+    "FiniteMath.Verification.ProductSizeEquality.canonical"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

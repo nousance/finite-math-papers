@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Review.ExpansionDirections.Challenge",
+  "solution_module": "Review.ExpansionDirections.Solution",
+  "theorem_names": [
+    "FiniteMath.Boundary.Verification.strict_direction_count",
+    "FiniteMath.Boundary.Verification.nonbinary_direction_count",
+    "FiniteMath.Boundary.Verification.quotient_direction_codes",
+    "FiniteMath.Boundary.Verification.one_zero_gain",
+    "FiniteMath.Boundary.Verification.gain_two_direction_count",
+    "FiniteMath.Boundary.Verification.copy_sigma_formula",
+    "FiniteMath.Boundary.Verification.copy_orientation_average"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

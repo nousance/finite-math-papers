@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.SymmFixedNaming.Challenge",
+  "solution_module": "Review.SymmFixedNaming.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmFixedNaming.many_names",
+    "FiniteMath.Verification.SymmFixedNaming.inner_obstruction",
+    "FiniteMath.Verification.SymmFixedNaming.trade_obstruction"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

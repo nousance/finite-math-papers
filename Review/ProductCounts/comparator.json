@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.ProductCounts.Challenge",
+  "solution_module": "Review.ProductCounts.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductCounts.classify",
+    "FiniteMath.Verification.ProductCounts.count",
+    "FiniteMath.Verification.ProductCounts.rank_nine"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.ChangingBlocksRisk.Challenge",
+  "solution_module": "Review.ChangingBlocksRisk.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ChangingBlocksRisk.order_balanced",
+    "FiniteMath.Verification.ChangingBlocksRisk.one_balanced",
+    "FiniteMath.Verification.ChangingBlocksRisk.order_drawn",
+    "FiniteMath.Verification.ChangingBlocksRisk.one_drawn"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Review.ExpansionObjections.Challenge",
+  "solution_module": "Review.ExpansionObjections.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionObjections.fold_average",
+    "FiniteMath.Verification.ExpansionObjections.fold_prefix",
+    "FiniteMath.Verification.ExpansionObjections.fold_obstruction",
+    "FiniteMath.Verification.ExpansionObjections.first_inequality_fails",
+    "FiniteMath.Verification.ExpansionObjections.fold_four",
+    "FiniteMath.Verification.ExpansionObjections.three_vertices",
+    "FiniteMath.Verification.ExpansionObjections.extra_lower",
+    "FiniteMath.Verification.ExpansionObjections.extra_exceeds"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

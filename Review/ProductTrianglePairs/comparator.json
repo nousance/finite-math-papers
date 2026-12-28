@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Review.ProductTrianglePairs.Challenge",
+  "solution_module": "Review.ProductTrianglePairs.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductTrianglePairs.front_order",
+    "FiniteMath.Verification.ProductTrianglePairs.graphs",
+    "FiniteMath.Verification.ProductTrianglePairs.graphs_attained",
+    "FiniteMath.Verification.ProductTrianglePairs.triangle",
+    "FiniteMath.Verification.ProductTrianglePairs.large",
+    "FiniteMath.Verification.ProductTrianglePairs.spanning",
+    "FiniteMath.Verification.ProductTrianglePairs.small"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

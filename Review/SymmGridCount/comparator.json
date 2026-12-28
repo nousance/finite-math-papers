@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.SymmGridCount.Challenge",
+  "solution_module": "Review.SymmGridCount.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmGridCount.weighted_grids",
+    "FiniteMath.Verification.SymmGridCount.choices_upper",
+    "FiniteMath.Verification.SymmGridCount.choices_exact",
+    "FiniteMath.Verification.SymmGridCount.ternary_count"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

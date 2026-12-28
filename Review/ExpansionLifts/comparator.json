@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.ExpansionLifts.Challenge",
+  "solution_module": "Review.ExpansionLifts.Solution",
+  "theorem_names": [
+    "FiniteMath.Boundary.Verification.signed_lift_equivalence"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Review.CliqueMachine.Challenge",
+  "solution_module": "Review.CliqueMachine.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.CliqueMachine.encodings",
+    "FiniteMath.Verification.CliqueMachine.machine",
+    "FiniteMath.Verification.CliqueMachine.machine_binary",
+    "FiniteMath.Verification.CliqueMachine.binary_length",
+    "FiniteMath.Verification.CliqueMachine.range"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

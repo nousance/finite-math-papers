@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.CliqueWindows.Challenge",
+  "solution_module": "Review.CliqueWindows.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.CliqueWindows.window_lemma",
+    "FiniteMath.Verification.CliqueWindows.only_507",
+    "FiniteMath.Verification.CliqueWindows.budget_without_plan",
+    "FiniteMath.Verification.CliqueWindows.Plan.budget_with_plan"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

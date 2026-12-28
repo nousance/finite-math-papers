@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Paper11.SharpRate.Challenge",
+  "solution_module": "Paper11.SharpRate.Solution",
+  "theorem_names": [
+    "Paper11.binary_count_unconditional",
+    "Paper11.biased_rate_unconditional"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.SymmSharpRate.Challenge",
+  "solution_module": "Review.SymmSharpRate.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmSharpRate.binary_count",
+    "FiniteMath.Verification.SymmSharpRate.biased_rate"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

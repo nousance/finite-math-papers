@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.SymmBiasLog.Challenge",
+  "solution_module": "Review.SymmBiasLog.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmBiasLog.log_concavity_fails"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

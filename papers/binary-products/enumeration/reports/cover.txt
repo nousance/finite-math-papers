@@ -1,0 +1,11 @@
+Census file: 52777 distinct orbits, all column families verified.
+F37: 480700 coefficient shapes, 90 spanning shapes of size >= 14, 841899 projective forms.
+Distinct domains: 805395
+Intersections checked before orbit reduction: 5790416
+Spanning support orbits: 164781
+Smaller side 14: 32728 candidate orbits
+Smaller side 15: 17937 candidate orbits
+Smaller side 16: 1976 candidate orbits
+Smaller side 17: 109 candidate orbits
+Smaller side 18: 27 candidate orbits
+Verified 52777 signed equivalences, 174 maximal representatives, 41701 pivot partitions, maximum cost 12.

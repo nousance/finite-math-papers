@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.SymmFixedSpace.Challenge",
+  "solution_module": "Review.SymmFixedSpace.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmFixedSpace.card_lowRankOn_mul_le",
+    "FiniteMath.Verification.SymmFixedSpace.exists_pow_le_card_mul_of_cover",
+    "FiniteMath.Verification.SymmFixedSpace.pow_le_card_of_cover"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

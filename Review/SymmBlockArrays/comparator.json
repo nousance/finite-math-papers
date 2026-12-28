@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.SymmBlockArrays.Challenge",
+  "solution_module": "Review.SymmBlockArrays.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmBlockArrays.two_cubes",
+    "FiniteMath.Verification.SymmBlockArrays.affine_map",
+    "FiniteMath.Verification.SymmBlockArrays.two_arrays_sharp",
+    "FiniteMath.Verification.SymmBlockArrays.two_arrays"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

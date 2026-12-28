@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.SymmPrimeRectangle.Challenge",
+  "solution_module": "Review.SymmPrimeRectangle.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmPrimeRectangle.one_digit",
+    "FiniteMath.Verification.SymmPrimeRectangle.truncation",
+    "FiniteMath.Verification.SymmPrimeRectangle.common_rectangle",
+    "FiniteMath.Verification.SymmPrimeRectangle.bordered_rank"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

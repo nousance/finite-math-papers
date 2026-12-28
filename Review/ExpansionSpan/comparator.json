@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.ExpansionSpan.Challenge",
+  "solution_module": "Review.ExpansionSpan.Solution",
+  "theorem_names": [
+    "FiniteMath.Boundary.Verification.ternary_cube_section",
+    "FiniteMath.Boundary.Verification.fair_cube_section",
+    "FiniteMath.Boundary.Verification.cube_section_transition"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
