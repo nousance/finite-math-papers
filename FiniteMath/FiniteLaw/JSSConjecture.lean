@@ -13,9 +13,9 @@ specified rows equal. All probabilities below are finite sums of products of
 the letter weights. Both the positive integer k and the law are fixed before
 the eventual quantifier over the size n.
 
-The final real theorem is the upper bound of Jain, Sah and Sawhney, Rank
-deficiency of random matrices, Conjecture 1.2. It concerns the numbered
-inequality only. No multiplicative asymptotic is asserted here.
+The final real theorem proves Conjecture 1.3 of Jain, Sah and Sawhney, Rank
+deficiency of random matrices (Conjecture 1.2 in arXiv v1). It concerns the
+numbered inequality only. No multiplicative asymptotic is asserted here.
 -/
 
 namespace JSS
@@ -135,7 +135,7 @@ theorem product_upper {F : Type*} [Field F] [Algebra ℚ F]
     · exact (Sparse.weight_pos hpos X).le
     · exact le_rfl
 
-/-- Jain–Sah–Sawhney, Rank deficiency of random matrices, Conjecture 1.2.
+/-- Jain–Sah–Sawhney, Rank deficiency of random matrices, Conjecture 1.3 (1.2 in arXiv v1).
 The rank is the real matrix rank. Each index is an independent choice
 with mass w, and distinct indices encode distinct real letters. -/
 theorem jain_sah_sawhney

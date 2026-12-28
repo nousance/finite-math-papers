@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.LawLemmas.Challenge",
+  "solution_module": "Review.LawLemmas.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LawLemmas.specialization",
+    "FiniteMath.Verification.LawLemmas.subspace_mass",
+    "FiniteMath.Verification.LawLemmas.near_multipliers"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

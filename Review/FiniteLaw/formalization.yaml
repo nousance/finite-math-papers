@@ -2,12 +2,19 @@ version: v0.4
 project:
   name: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
     by Jain, Sah and Sawhney'
-  description: For independent entries with a fixed finitely supported real law μ, we prove the inequality
-    in Jain, Sah and Sawhney’s Conjecture 1.2. For each fixed positive k, the nth root of the probability
-    that an n × n matrix has rank at most n−k tends to the larger of μ(0)^k and the probability that k+1
-    independent draws agree. We also prove the logarithmic limit. The weighted formulation extends the
-    rate to fields with a rational algebra structure. With at least two atoms, exact corank k has the
-    same rate and differs from the tail by an exponentially small relative error.
+  description: For an n × n matrix of independent entries from a fixed finitely supported complex law μ
+    and each fixed positive k, we prove that the nth root of the probability of rank at most n−k tends to
+    the larger of μ(0)^k and the probability that k+1 independent draws agree. This proves Conjecture 1.3
+    of Jain, Sah and Sawhney (1.2 in arXiv v1) and extends it to complex entries. If μ is nonuniform
+    on its support, we give the leading terms with an exponentially small relative error
+    for rank at most n−k and for rank exactly n−k. For a fixed law on at least two atoms the relative
+    error in the logarithmic rate tends to zero uniformly for 1 ≤ k < n. The Lean proof of this
+    uniform result lies outside this release. For fair bits at fixed k ≥ 2, the events
+    proposed after Conjecture 1.2 in arXiv v1 account for a vanishing share of the tail. We also
+    count patterns on unrestricted squares as the weights vary on a fixed alphabet with largest
+    atom bounded away from one.
+    The full sum has exponentially small relative error. The public proofs cover this estimate
+    and the conditional sampler for fixed k ≥ 2. The paper also proves both at k = 1.
   authors:
   - David Remahl
   responsible_maintainers:
@@ -28,9 +35,23 @@ sources:
   - David Remahl
   type: paper
   relationship: formalizes
-  location: docs/papers/finite.pdf
-  note: The author's affiliation is Thinking Spheres. The exponential rate in Theorem 1, the inequality in §1.1 and the exact-rank rate. The leading
-    multiplicities and Corollary 6 on prescribed counts remain paper arguments.
+  location: papers/finite-laws/paper.pdf
+  note: The author's affiliation is Nousance. The rate in Theorem 1.1 and the inequality of §1.1 for real
+    entries are in Review/FiniteLaw, and the leading terms (3) in Review/Multiplicative. Theorem 14.1 is
+    in Review/MovingRate and Review/MovingPatterns, Corollary 12.1 in Review/LawHistogram and Proposition
+    13.1 in Review/LawPairs. The examples of §13 are in Review/LawExamples and the limit of §15.1 is in
+    Review/LawSupport. Lemmas 3.1 and 24.6 and the bound (8) of Lemma 4.1 are in Review/LawLemmas.
+    Lemma 5.1 and the strict gap of Lemma 4.1 are in Review/Multiplicative. Review/LawSquare gives Theorem 22.1
+    and its sampling consequence for fixed k ≥ 2. The paper proves both for all fixed k ≥ 1.
+    The following comparisons lie outside this release. Review/LawEveryCorank covers Theorem 1.2,
+    Review/LawEverySteps and Review/LawEveryError the results of §16, and Review/LawSmoothing
+    further steps of Theorem 1.1. Review/LawScalar covers Lemma 17.1, Review/LawConstants covers
+    §18.1 and Lemmas 19.2–19.4, and Review/LawCounts covers (47) and the local multinomial
+    estimate in the proof of Corollary 12.1. Review/LawProper, Review/LawBlocks and
+    Review/LawSampling concern §21. Review/LawSplitting treats the proper rectangles in §23.
+    Review/LawIntro covers the complex inequality of §1.1 and the nonuniformity example in §1.2.
+    Review/LawOne gives two auxiliary estimates and reduces the unrestricted k = 1 conclusions
+    to the hypothesis DenominatorEstimate.
 - title: Rank deficiency of random matrices
   authors:
   - Vishesh Jain
@@ -40,8 +61,12 @@ sources:
   type: paper
   location: https://arxiv.org/pdf/2103.02467v1#page=2
   relationship: adapts
-  note: The finite-law bound extends the Bernoulli estimate of Theorem 1.1 and proves the numbered inequality
-    of Conjecture 1.2. Its subsequent discussion of finer asymptotics exceeds the formal claim.
+  note: The finite-law bound extends the Bernoulli upper bound in the proof of Theorem 1.1
+    (§2.2) and proves Conjecture 1.3 in ECP (Conjecture 1.2 in arXiv v1), p. 2 in both editions.
+    Multiplicative gives the leading terms for nonuniform laws. For fair bits at fixed k ≥ 2,
+    LawPairs rules out dominance by one group and zeros as proposed after Conjecture 1.2 in v1.
+    The journal allows several groups of coincident rows or columns, including disjoint equal
+    pairs, and omits “up to sign”.
 - title: On random matrices with large corank
   authors:
   - Zach Hunter
@@ -53,7 +78,8 @@ sources:
   location: https://research-explorer.ista.ac.at/download/22147/22151/2026_IMRN_Hunter.pdf#page=2
   relationship: background
   note: Theorem 1.1 gives a bound with an unspecified exponent for fair signs, uniform in the deficiency.
-    Here the law can vary between applications but is fixed in each limit.
+    Our Theorem 1.2 has the sharp base for every law on finitely many values. It is checked in
+    Review/LawEveryCorank, which is not in this repository.
 - title: Sharp singularity asymptotics for discrete random matrices
   authors:
   - Xuanang Hu
@@ -144,7 +170,7 @@ sources:
   location: https://arxiv.org/pdf/2609.29756v2#page=5
   relationship: background
   note: Theorem 7 concerns dependence of m independent sign vectors in dimension n when m < n. The present
-    statements treat square matrices and any fixed finitely supported real law.
+    statements treat square matrices and laws on finitely many values.
 related_formalizations:
 - id: https://github.com/leanprover/lean-eval/blob/7699436464052268e6c04b41554bfbc2c6908ec5/LeanEval/LinearAlgebra/RandomBernoulliMatrices.lean#L65-L89
   relationship: independent
@@ -163,8 +189,14 @@ related_formalizations:
   note: Xinyuan Xie, BooleanThreshold.theorem7, version 1. This gives finer asymptotics for linear dependence
     when m < n and k = 1.
 status:
-  scope: Six statements in a single Comparator configuration, covering the fixed-law conjecture, its exponential
-    rate and the comparison with exact corank.
+  scope: This release contains 43 statements in 10 Comparator configurations.
+    The paper names 104 statements in 23 comparisons, of which 61 statements lie outside this release.
+    LawSquare covers both unrestricted rank probabilities and conditional sampling in §22 for
+    fixed k ≥ 2. At k = 1 the unconditional proof of the general unrestricted case is on paper.
+    LawLemmas includes the common invariant set of Lemma 24.6. Theorems 24.1–24.3, Proposition 24.4 and
+    the probabilities in Corollary 24.5 have written proofs only. These include the fixed-law
+    range through c n and the range of order n/√log n for varying weights.
+    Counts of proof placeholders refer to the solutions. Challenge files state the problems.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -196,44 +228,240 @@ status:
     file: Review/FiniteLaw/Solution.lean
     sorry_count: 0
     comparator_config: Review/FiniteLaw/comparator.json
+  - declaration: FiniteMath.Review.Multiplicative.dense_entropy
+    file: Review/Multiplicative/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/Multiplicative/comparator.json
+  - declaration: FiniteMath.Review.Multiplicative.subspace_gap
+    file: Review/Multiplicative/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/Multiplicative/comparator.json
+  - declaration: FiniteMath.Review.Multiplicative.off_dominant
+    file: Review/Multiplicative/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/Multiplicative/comparator.json
+  - declaration: FiniteMath.Review.Multiplicative.multiplicative_asymptotics
+    file: Review/Multiplicative/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/Multiplicative/comparator.json
+  - declaration: FiniteMath.Review.MovingRate.uniform_tail_rate
+    file: Review/MovingRate/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/MovingRate/comparator.json
+  - declaration: FiniteMath.Review.MovingPatterns.uniform_patterns
+    file: Review/MovingPatterns/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/MovingPatterns/comparator.json
+  - declaration: FiniteMath.Verification.LawHistogram.allowed_exists
+    file: Review/LawHistogram/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/LawHistogram/comparator.json
+  - declaration: FiniteMath.Verification.LawHistogram.prescribed_rate
+    file: Review/LawHistogram/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/LawHistogram/comparator.json
+  - declaration: FiniteMath.Verification.LawHistogram.prescribed_asymptotics
+    file: Review/LawHistogram/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/LawHistogram/comparator.json
+  - declaration: FiniteMath.Verification.LawPairs.corank_of_event
+    file: Review/LawPairs/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/LawPairs/comparator.json
+  - declaration: FiniteMath.Verification.LawPairs.equal_pairs_probability
+    file: Review/LawPairs/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/LawPairs/comparator.json
+  - declaration: FiniteMath.Verification.LawPairs.proposed_share
+    file: Review/LawPairs/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/LawPairs/comparator.json
+  - declaration: FiniteMath.Verification.LawPairs.suggestion_fails
+    file: Review/LawPairs/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/LawPairs/comparator.json
+  - declaration: FiniteMath.Verification.LawSupport.two_ways
+    file: Review/LawSupport/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/LawSupport/comparator.json
+  - declaration: FiniteMath.Verification.LawLemmas.specialization
+    file: Review/LawLemmas/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/LawLemmas/comparator.json
+  - declaration: FiniteMath.Verification.LawLemmas.subspace_mass
+    file: Review/LawLemmas/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/LawLemmas/comparator.json
+  - declaration: FiniteMath.Verification.LawLemmas.near_multipliers
+    file: Review/LawLemmas/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/LawLemmas/comparator.json
+  - declaration: FiniteMath.Verification.LawExamples.sign_symmetries
+    file: Review/LawExamples/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/LawExamples/comparator.json
+  - declaration: FiniteMath.Verification.LawExamples.sign_asymptotics
+    file: Review/LawExamples/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/LawExamples/comparator.json
+  - declaration: FiniteMath.Verification.LawExamples.prescribed_ratio
+    file: Review/LawExamples/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/LawExamples/comparator.json
+  - declaration: FiniteMath.Verification.LawExamples.prescribed_rate
+    file: Review/LawExamples/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/LawExamples/comparator.json
+  - declaration: FiniteMath.Verification.LawExamples.factor_range
+    file: Review/LawExamples/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/LawExamples/comparator.json
+  - declaration: FiniteMath.Verification.LawExamples.factor_example
+    file: Review/LawExamples/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/LawExamples/comparator.json
+  - declaration: FiniteMath.Verification.LawExamples.bit_bases
+    file: Review/LawExamples/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/LawExamples/comparator.json
+  - declaration: FiniteMath.Verification.LawExamples.bit_rate
+    file: Review/LawExamples/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/LawExamples/comparator.json
+  - declaration: FiniteMath.Verification.LawExamples.bit_leading
+    file: Review/LawExamples/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/LawExamples/comparator.json
+  - declaration: FiniteMath.Verification.LawExamples.bit_zero_share
+    file: Review/LawExamples/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/LawExamples/comparator.json
+  - declaration: FiniteMath.Verification.LawExamples.bit_copy_share
+    file: Review/LawExamples/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/LawExamples/comparator.json
+  - declaration: FiniteMath.Verification.LawExamples.base_eq
+    file: Review/LawExamples/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/LawExamples/comparator.json
+  - declaration: FiniteMath.Verification.LawExamples.trit_bases
+    file: Review/LawExamples/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/LawExamples/comparator.json
+  - declaration: FiniteMath.Verification.LawExamples.sign_patterns
+    file: Review/LawExamples/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/LawExamples/comparator.json
+  - declaration: FiniteMath.Verification.LawExamples.trit_rate
+    file: Review/LawExamples/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/LawExamples/comparator.json
+  - declaration: FiniteMath.Verification.LawExamples.trit_leading
+    file: Review/LawExamples/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/LawExamples/comparator.json
+  - declaration: FiniteMath.Verification.LawExamples.trit_zero_share
+    file: Review/LawExamples/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/LawExamples/comparator.json
+  - declaration: FiniteMath.Verification.LawExamples.trit_copy_share
+    file: Review/LawExamples/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/LawExamples/comparator.json
+  - declaration: FiniteMath.Verification.LawSquare.leading_squares
+    file: Review/LawSquare/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/LawSquare/comparator.json
+  - declaration: FiniteMath.Verification.LawSquare.sampling_squares
+    file: Review/LawSquare/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/LawSquare/comparator.json
 automation:
   methods:
   - method: agent
     models:
-    - Astra 6.3
+    - gpt-6.3-astra
     framework: OpenAI Codex
     tool_setup: Primary model for developing arguments, constructing Lean proofs, drafting and revising
-      the paper. Codex agents also checked special cases, sought counterexamples, reviewed statements,
-      compared prior work and ran local verification with Lean 4.37.0 and Mathlib.
+      the earlier manuscript. Codex agents also checked special cases, sought counterexamples, reviewed
+      statements, compared prior work and ran local verification with Lean 4.37.0 and Mathlib.
+      On 27 December this work included the LawSquare statements, proofs and reading aid,
+      the private LawOne reductions and separate checks of the public statements against the manuscript.
     prompting_notes: The human directed the research questions, transfers across disciplines, independent
       challenges to each result and preparation for review. Separate agents checked hypotheses, publication
       comparisons and proof steps.
   - method: agent
     models:
     - Claude Fable 5.2
+    - Claude Opus 5.5
     framework: Claude Code
-    tool_setup: Reviewed an earlier version of both mathematical manuscripts in one text-only pass, without
-      access to the proof files or other reviews.
-    prompting_notes: Asked to challenge the arguments and identify errors, gaps and risks of overstatement.
-  notes: David Remahl directed the research. Astra 6.3 was the primary model for mathematical development,
-    Lean formalization and drafting. Claude Fable 5.2 reviewed earlier drafts of both papers.
+    tool_setup: Reviewed the work throughout and more recently contributed to discovery as well. Claude
+      Fable 5.2 also wrote five Lean modules that six of the comparisons of this paper use, five of them
+      in this repository. Claude Opus 5.5 also wrote part of the Lean proofs of LawEveryCorank and
+      LawEverySteps, which are not in this repository.
+    prompting_notes: The author's own review was cursory, and the author is not an expert in Lean.
+  - method: agent
+    models:
+    - Claude Opus 5.6
+    framework: Claude Code
+    tool_setup: Prepared an earlier revision of this paper, including the opening of
+      the introduction and the note on what the result does not say. Wrote the Lean statements and proofs
+      of the nine Law comparisons then in the paper, except for the part by Claude Opus 5.5. Five of
+      the nine are in this repository. Also prepared the reading aids for the Lean statements and
+      searched for earlier work. Before the proofs of LawEveryCorank, LawEverySteps and LawEveryError
+      began, one session read the nine statements that there were then without seeing the paper, and
+      another compared them with the paper. After that lower_bound and base_bounds were added, and
+      upper_iff_error and affine_mass were changed. A third session checked these changes and compared all
+      eleven statements with the paper.
+  notes: David Remahl directed the research. Astra 6.3 did most of the early research. Claude Fable 5.2
+    and Claude Opus 5.5 reviewed the work throughout and have more recently contributed to discovery as
+    well. Claude Fable 5.2 also wrote five Lean modules for this paper. Claude Opus 5.6 worked on
+    the earlier manuscript, the nine Law comparisons described above, the reading aids and the
+    literature search. Two of those comparisons include work by Claude Opus 5.5.
+    Astra 6.3 sessions revised and checked the proofs, including the denominator argument for
+    unrestricted squares, and carried out additional literature and finite checks.
+    On 28 December 2026 Codex and Astra 6.3 sessions developed the quantitative comparison
+    in §24.11, extended the range of the count, formalized Lemma 24.6 and checked both editions of Rank deficiency of random matrices.
 fidelity:
-  divergences: The law and k are fixed. Real variables may have finite essential range of size one. The
-    weighted formulation uses a field with a rational algebra structure and distinct letters of strictly
-    positive mass. The relative and exact conclusions require at least two atoms. Only the relative bound
-    also includes k = 0. The leading multiplicities for nonuniform laws and the prescribed-count results
-    in the manuscript are outside these Lean statements.
+  divergences: Theorem 1.2, the rate uniformly in k, and the numbered statements of Section 16 are not
+    in the comparisons of this repository, but in three others of the project. In FiniteLaw the law and
+    k are fixed. Its first three statements concern a real random
+    variable with finitely many values, and a single value is allowed. Its other statements, and those on
+    (3), Theorem 14.1 and Corollary 12.1, take distinct letters from any field that contains ℚ, such as ℂ.
+    For such letters FiniteLaw states the rate as the limit of the nth root of the probability, which is
+    equivalent to (2). The relative and exact conclusions require at least two atoms. Only the relative
+    bound also includes k = 0. The extension of Conjecture 1.3 (1.2 in arXiv v1)
+    to complex entries and the nonuniformity example for (3) have separate Lean statements
+    outside this export. In Multiplicative the
+    exceptions in Lemma 4.1 use the symmetries of the reduced law. The argument following
+    Lemma 3.1 identifies these with the original group for the chosen prime.
+    Theorem 22.1 and the sampling claim below it start at k = 1 on a finite complex alphabet.
+    LawSquare starts at k = 2 and permits distinct letters in any field equipped with a
+    ℚ-algebra structure. Neither square statement requires a vanishing minor. The uniform-law
+    histogram equivalent in §22 and the square limits in §23 have written proofs only.
+    The comparison for Lemma 24.6 also allows unnormalized weights and the one-entry
+    label at j = 0. The estimates for growing k in §24 are proved in the text.
 review:
   status: agent-reviewed
   reviewers:
-  - Astra 6.3
+  - gpt-6.3-astra
   - Claude Fable 5.2
-  notes: Separate AI reviews covered the mathematical text. Codex agents also reviewed the Lean statements.
-    Local Comparator runs matched the target statements and checked axioms. Lean, NanoDa and con-ron replayed
-    the proofs without a nested sandbox. These are preprints with no claim of journal peer review, registry
-    approval or established priority.
+  notes: Earlier Claude sessions read statements without the paper and compared them with the text.
+    That review covered 35 of the original 40 public statements. On 27 December 2026 a Codex
+    agent compared all 40 with the revised paper. For the two new LawSquare statements one
+    agent read the Lean definitions and claims without the paper. A second compared the claims
+    with the §22 excerpt and identified the k ≥ 2 restriction and wider field. That excerpt
+    omitted the definitions of the pattern sum, rate base and sampler. A further comparison
+    checked these against §§1, 21 and 21.3. These readings concern statement fidelity.
+    In separate local runs on 27 December, Comparator matched the first 40 targets at 07:01 UTC
+    and the two LawSquare targets at 07:08 UTC. Lean, NanoDa and con-ron accepted the proofs
+    on an existing build without the nested sandbox. On 28 December a fresh session read
+    the three anonymized LawLemmas statements. A second compared them with the text and
+    flagged the wider weight and index ranges for Lemma 24.6. The same kernels accepted
+    the revised LawLemmas comparison without a nested sandbox. Independent human review is pending.
+    The preprint makes no claim of journal peer review, registry approval or established priority.
 alignment:
-  namespace: FiniteMath.Review
+  namespace: FiniteMath
   topics:
   - topic: FiniteLaw
     scope: The law and the positive deficiency are fixed as the side grows. The real random variable is
@@ -243,17 +471,76 @@ alignment:
       The weighted formulation uses a field with a rational algebra structure and distinct letters of
       strictly positive mass. The relative and exact conclusions require at least two atoms. Only the
       relative bound also includes k = 0. The leading multiplicities for nonuniform laws and the prescribed-count
-      results in the manuscript are outside these Lean statements.
-    guide: Review/FiniteLaw/README.md
+      results are in separate comparisons, Multiplicative and LawHistogram.
+    guide: papers/finite-laws/paper.pdf
     comparator_config: Review/FiniteLaw/comparator.json
+  - topic: Multiplicative
+    scope: 'The two leading terms for a fixed nonuniform law on distinct letters of a field that contains ℚ, for the tail and for exact corank, with three steps of the proof.'
+    limitations: The expansion and the bound outside the dominant events require positive nonuniform weights. The entropy estimate
+      permits equal weights. The subspace gap allows zero masses off the support and requires
+      two unequal positive masses. The saving and the cutoff are existential.
+    guide: papers/finite-laws/paper.pdf
+    comparator_config: Review/Multiplicative/comparator.json
+  - topic: MovingRate
+    scope: 'All weights on a fixed list of distinct letters at once, with zero weights allowed. The starting size depends only on the letters, k and the tolerance.'
+    limitations: The conclusion concerns the tail. It also gives a lower bound and positivity.
+    guide: papers/finite-laws/paper.pdf
+    comparator_config: Review/MovingRate/comparator.json
+  - topic: MovingPatterns
+    scope: 'A compact set of weights on fixed letters, with two unequal positive weights at every point. The tail and exact corank.'
+    limitations: 'The saving depends on the letters, k and the compact set, and is not given.'
+    guide: papers/finite-laws/paper.pdf
+    comparator_config: Review/MovingPatterns/comparator.json
+  - topic: LawHistogram
+    scope: Each letter count Nₓ is prescribed with bounded normalized deviation (Nₓ−n²μ(x))/n.
+      Both rank probabilities are estimated uniformly over admissible counts for each fixed bound.
+    limitations: The rate requires at least two positive masses. The leading terms require
+      a nonuniform law. The count existence statement also permits a single letter.
+    guide: papers/finite-laws/paper.pdf
+    comparator_config: Review/LawHistogram/comparator.json
+  - topic: LawPairs
+    scope: Fair bits and complex rank. The event from the paragraph after Conjecture 1.2 in
+      arXiv v1 uses t zero rows and k−t+1 further equal rows for some 0 ≤ t ≤ k, or the same
+      for columns.
+    limitations: The share bound concerns this event at fixed k ≥ 2. The journal allows several groups.
+    guide: papers/finite-laws/paper.pdf
+    comparator_config: Review/LawPairs/comparator.json
+  - topic: LawSupport
+    scope: The letter 2 has mass u while 1 and −1 have masses a+v and a−v, with a = (1−b−u)/2 and mass b at zero.
+    limitations: One family of laws, as an example of nonuniformity.
+    guide: papers/finite-laws/paper.pdf
+    comparator_config: Review/LawSupport/comparator.json
+  - topic: LawLemmas
+    scope: Lemmas 3.1 and 24.6 and the bound (8) of Lemma 4.1.
+    limitations: These are deterministic lemmas. The comparison for Lemma 24.6 permits arbitrary
+      nonnegative weights supported on a finite alphabet and includes j = 0.
+    guide: papers/finite-laws/paper.pdf
+    comparator_config: Review/LawLemmas/comparator.json
+  - topic: LawExamples
+    scope: 'Square matrices with entries 1 and −1, with entries 0 and 1, or with entries −1, 0 and 1. The two nonzero letters have equal weights in the last case.'
+    limitations: For bits and trits the leading terms and copy shares exclude the tie.
+      The rate and the zero-block share include it. The prescribed sign count differs from
+      n²p by a bounded amount.
+    guide: papers/finite-laws/paper.pdf
+    comparator_config: Review/LawExamples/comparator.json
+  - topic: LawSquare
+    scope: For fixed k ≥ 2, the full labelled pattern sum on unrestricted n × n matrices
+      and the sampler for rank at most or exactly n−k. The finite alphabet consists of
+      distinct letters in a field equipped with a ℚ-algebra structure.
+    limitations: For fixed η > 0 the estimates are uniform over nonnegative normalized weights
+      with largest mass at most 1−η. Zero weights are allowed. Each theorem chooses its constants
+      and cutoff before the law and n. The unconditional proof at k = 1 is on paper.
+    guide: papers/finite-laws/paper.pdf
+    comparator_config: Review/LawSquare/comparator.json
   statements:
   - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
       by Jain, Sah and Sawhney'
     lean: FiniteMath.Review.FiniteLaw.conjecture_1_2
     module: Review.FiniteLaw.Solution
     status: proved
-    note: Jain, Sah and Sawhney, Conjecture 1.2. The matrix event uses the real kernel dimension and each
-      entry samples its own independent outcome.
+    note: Jain, Sah and Sawhney, Conjecture 1.3 in ECP. The declaration retains the arXiv v1
+      number 1.2. The matrix event uses the real kernel dimension and each entry samples its own
+      independent outcome.
   - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
       by Jain, Sah and Sawhney'
     lean: FiniteMath.Review.FiniteLaw.real_rate
@@ -289,5 +576,232 @@ alignment:
     status: proved
     note: The exact-corank probability for at least two atoms has the same limiting root for each fixed
       positive deficiency.
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Review.Multiplicative.dense_entropy
+    module: Review.Multiplicative.Solution
+    status: proved
+    note: Lemma 5.1, the entropy bound for matrices without short relations on either side.
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Review.Multiplicative.subspace_gap
+    module: Review.Multiplicative.Solution
+    status: proved
+    note: The strict gap of Lemma 4.1 outside the zero subspaces and the copy subspaces.
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Review.Multiplicative.off_dominant
+    module: Review.Multiplicative.Solution
+    status: proved
+    note: Corank at least k without zero or proportional rows or columns of the dominant kind has a strictly smaller exponential base.
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Review.Multiplicative.multiplicative_asymptotics
+    module: Review.Multiplicative.Solution
+    status: proved
+    note: Formula (3) of Theorem 1.1 for the tail and for exact corank, with one exponential saving.
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Review.MovingRate.uniform_tail_rate
+    module: Review.MovingRate.Solution
+    status: proved
+    note: The first part of Theorem 14.1, uniformly over the closed simplex.
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Review.MovingPatterns.uniform_patterns
+    module: Review.MovingPatterns.Solution
+    status: proved
+    note: The second part of Theorem 14.1, with one exponential saving for the whole compact set.
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Verification.LawHistogram.allowed_exists
+    module: Review.LawHistogram.Solution
+    status: proved
+    note: For large n there are counts totaling n² with |Nₓ−n²μ(x)| ≤ n for every letter.
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Verification.LawHistogram.prescribed_rate
+    module: Review.LawHistogram.Solution
+    status: proved
+    note: Corollary 12.1 gives the independent-entry rate for the tail and exact mass uniformly for bounded normalized deviations.
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Verification.LawHistogram.prescribed_asymptotics
+    module: Review.LawHistogram.Solution
+    status: proved
+    note: The two leading terms (35), for a nonuniform law.
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Verification.LawPairs.corank_of_event
+    module: Review.LawPairs.Solution
+    status: proved
+    note: The arXiv v1 event and k disjoint pairs of equal rows each force a rank loss of at least k.
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Verification.LawPairs.equal_pairs_probability
+    module: Review.LawPairs.Solution
+    status: proved
+    note: Formula (39) for the probability of some k disjoint pairs of equal rows, including k = 0.
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Verification.LawPairs.proposed_share
+    module: Review.LawPairs.Solution
+    status: proved
+    note: Proposition 13.1 bounds the share of the arXiv v1 event by O(n^(1−k)) for fair bits at fixed k ≥ 2.
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Verification.LawPairs.suggestion_fails
+    module: Review.LawPairs.Solution
+    status: proved
+    note: For fair bits at fixed k ≥ 2, the probability of the arXiv v1 event divided by the full tail tends to zero.
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Verification.LawSupport.two_ways
+    module: Review.LawSupport.Solution
+    status: proved
+    note: The limit in §15.1 for both probabilities divided by the equal-row and equal-column
+      term at the current law, for fixed 0 < b < 1/3 with nv² and nu^(k+1) tending to finite limits.
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Verification.LawLemmas.specialization
+    module: Review.LawLemmas.Solution
+    status: proved
+    note: Lemma 3.1. A prime and a homomorphism to the q-adic integers that keep finitely many nonzero numbers units.
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Verification.LawLemmas.subspace_mass
+    module: Review.LawLemmas.Solution
+    status: proved
+    note: The bound (8) of Lemma 4.1 for the mass of a subspace of codimension d under a product law.
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Verification.LawLemmas.near_multipliers
+    module: Review.LawLemmas.Solution
+    status: proved
+    note: Lemma 24.6 gives one nonempty subset of the nonzero letters preserved by every
+      multiplier of every label meeting the moment bound.
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Verification.LawExamples.sign_symmetries
+    module: Review.LawExamples.Solution
+    status: proved
+    note: 'Unequal signs have only the multiplier one.'
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Verification.LawExamples.sign_asymptotics
+    module: Review.LawExamples.Solution
+    status: proved
+    note: 'Both probabilities are asymptotic to twice the number of choices of k+1 rows times the nth power of the base.'
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Verification.LawExamples.prescribed_ratio
+    module: Review.LawExamples.Solution
+    status: proved
+    note: For unequal signs the ratios to both product probabilities tend to (38) uniformly for |N−n²p| ≤ B with B fixed.
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Verification.LawExamples.prescribed_rate
+    module: Review.LawExamples.Solution
+    status: proved
+    note: With |N−n²p| ≤ B for fixed B, both rates are unchanged, including p = 1/2.
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Verification.LawExamples.factor_range
+    module: Review.LawExamples.Solution
+    status: proved
+    note: 'The factor lies strictly between zero and one.'
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Verification.LawExamples.factor_example
+    module: Review.LawExamples.Solution
+    status: proved
+    note: 'At p = 1/4 and k = 1 the factor is exp(−0.24).'
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Verification.LawExamples.bit_bases
+    module: Review.LawExamples.Solution
+    status: proved
+    note: 'For entries 0 and 1 the two bases change order at a = 1/2.'
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Verification.LawExamples.bit_rate
+    module: Review.LawExamples.Solution
+    status: proved
+    note: 'The exponential rate for entries 0 and 1.'
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Verification.LawExamples.bit_leading
+    module: Review.LawExamples.Solution
+    status: proved
+    note: 'The leading terms on both sides of a = 1/2. Nothing is stated at a = 1/2.'
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Verification.LawExamples.bit_zero_share
+    module: Review.LawExamples.Solution
+    status: proved
+    note: 'Given corank at least k, k zero rows or columns are typical for a > 1/2 and rare for a ≤ 1/2.'
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Verification.LawExamples.bit_copy_share
+    module: Review.LawExamples.Solution
+    status: proved
+    note: 'Given corank at least k, k+1 equal rows or columns are typical for a < 1/2 and rare for a > 1/2.'
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Verification.LawExamples.base_eq
+    module: Review.LawExamples.Solution
+    status: proved
+    note: 'The second base for the entries −1, 0 and 1 is the sum of the powers of the three weights.'
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Verification.LawExamples.trit_bases
+    module: Review.LawExamples.Solution
+    status: proved
+    note: 'For entries −1, 0 and 1 the two bases change order at a = 1/3.'
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Verification.LawExamples.sign_patterns
+    module: Review.LawExamples.Solution
+    status: proved
+    note: 'The multipliers are 1 and −1, so a block has 2^k sign patterns.'
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Verification.LawExamples.trit_rate
+    module: Review.LawExamples.Solution
+    status: proved
+    note: 'The exponential rate for entries −1, 0 and 1.'
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Verification.LawExamples.trit_leading
+    module: Review.LawExamples.Solution
+    status: proved
+    note: 'The leading terms on both sides of a = 1/3. Nothing is stated at a = 1/3.'
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Verification.LawExamples.trit_zero_share
+    module: Review.LawExamples.Solution
+    status: proved
+    note: 'Given corank at least k, k zero rows or columns are typical for a > 1/3 and rare for a ≤ 1/3.'
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Verification.LawExamples.trit_copy_share
+    module: Review.LawExamples.Solution
+    status: proved
+    note: 'Given corank at least k, k+1 rows or columns equal up to sign are typical for a < 1/3 and rare for a > 1/3.'
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Verification.LawSquare.leading_squares
+    module: Review.LawSquare.Solution
+    status: proved
+    note: Theorem 22.1 for fixed k ≥ 2. The two rank probabilities differ from 2Bₖ(n,n)
+      by at most C Mₖⁿ exp(−γn) with the same constants and cutoff for both events and all allowed laws.
+  - source: 'Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured
+      by Jain, Sah and Sawhney'
+    lean: FiniteMath.Verification.LawSquare.sampling_squares
+    module: Review.LawSquare.Solution
+    status: proved
+    note: Sampling consequence after Theorem 22.1 for fixed k ≥ 2. The fair mixture of the
+      §21.3 row and column experiments has total variation distance at most C exp(−γn)
+      from either unrestricted conditional law, uniformly over the allowed weights.
 acknowledgements: The proofs use Lean and Mathlib. Bibliographic credit implies no authorship of this
   formalization or endorsement.

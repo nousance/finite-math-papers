@@ -1,84 +1,79 @@
-# Corank of random matrices
+# Finite mathematics
 
-**David Remahl**, Thinking Spheres · Two preprints · 16 December 2026 · [BibTeX](papers.bib)
+**EXPERIMENTAL AI PRODUCTION** · Not peer reviewed. Check the arguments before relying on them.
 
-How likely is a random matrix to lose at least $k$ dimensions? The first paper fixes the entry distribution and allows $k$ to grow. The second fixes $k$ and allows any finitely supported real distribution. Each paper has its own proof comparison in the same Lean project.
+David Remahl, Nousance · [david@remahl.se](mailto:david@remahl.se) · [BibTeX](papers.bib)
 
-| Paper and guide | Statements and proofs | Review files |
-| --- | --- | --- |
-| [Beyond singularity](docs/papers/corank.pdf) · [Guide](docs/Signs.md) · [Typst](docs/papers/corank.typ) | [Challenge](Challenge.lean) · [Solution](Solution.lean) | [Comparator](comparator.json) · [Metadata](formalization.yaml) |
-| [Fixed corank of random matrices with finitely supported entries](docs/papers/finite.pdf) · [Guide](Review/FiniteLaw/README.md) · [Typst](docs/papers/finite.typ) | [Challenge](Review/FiniteLaw/Challenge.lean) · [Solution](Review/FiniteLaw/Solution.lean) | [Comparator](Review/FiniteLaw/comparator.json) · [Metadata](Review/FiniteLaw/formalization.yaml) |
+## Beyond singularity: the uniform exponential rate for corank tails of random sign matrices
 
-## Fair signs and growing deficiency
+Version 2 · [pdfLaTeX PDF](papers/corank/paper.pdf) · [Typst PDF](papers/corank/paper-typst.pdf) · [TeX source](papers/corank/paper.tex) · [Typst source](papers/corank/paper.typ) · [Formalization record](formalization.yaml)
 
-For an $m\times n$ matrix $A$ of independent fair signs, put $D=m-\operatorname{rank}_{\mathbb R} A$. For each $\varepsilon>0$ there is a single cutoff $N$ such that for every $n\ge N$ and all $1\le k<m\le n$,
+How likely is a random sign matrix to lose at least k dimensions? The Lean files give the uniform exponential rate with relative error O(1/log n) in the exponent for both signs and bits, on rectangles as well as squares. The leading counts and corrections for wide matrices and for proportional rank and deficiency at every width have written proofs only.
 
-$$
-2^{-nk}\le \Pr(D=k)\le \Pr(D\ge k)\le 2^{-(1-\varepsilon)nk}.
-$$
+## Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured by Jain, Sah and Sawhney
 
-* `uniform_square` gives the tail estimate for $m=n$. [Linh and Vu](https://math.ac.vn/uploads/files/Bai1_LinhVan.pdf#page=7) proposed this rate for fixed $k$. [Hunter, Kwan, Sauermann and Sawhney](https://arxiv.org/pdf/2510.12933v1#page=1) proposed it for all $k$. Their theorem gives an unspecified exponential constant.
-* `rectangular_exact_and_tail` gives the full display and the logarithmic estimates for both probabilities. Their negative base-two logarithms divided by $nk$ differ from one by at most $\varepsilon$. The longer side controls the exponent even if the number of rows stays fixed.
+Version 2 · [pdfLaTeX PDF](papers/finite-laws/paper.pdf) · [Typst PDF](papers/finite-laws/paper-typst.pdf) · [TeX source](papers/finite-laws/paper.tex) · [Typst source](papers/finite-laws/paper.typ) · [Formalization record](Review/FiniteLaw/formalization.yaml)
 
-A nonempty sign matrix has positive rank. The estimates exclude $k=m$ and say nothing about a sharp multiplicative factor. Earlier work covers singularity and restricted ranges of $k$. The [guide](docs/Signs.md) and [source record](formalization.yaml) distinguish these results and prior Lean developments.
+What changes when the entries can take more than two values or have unequal weights? The Lean files here cover the fixed-deficiency rate, nonuniform leading terms and selected varying-weight and counting results. For the full pattern sum on unrestricted squares, the Lean proofs here cover fixed deficiencies at least two. Section 22 also treats deficiency one.
 
-## Finite laws and fixed deficiency
+## Which statements have proofs here?
 
-Let $P_{n,k}$ be the probability that an $n\times n$ matrix of independent samples from one fixed law $\mu$ has rank at most $n-k$. Write $p_0=\mu(\{0\})$, $c_k=\sum_x\mu(\{x\})^{k+1}$ and $M_k=\max(p_0^k,c_k)$. The two terms correspond to $k$ zero rows and $k+1$ equal rows. Unless specified otherwise, $k$ is a fixed positive integer.
+Each row links the precise Lean statements, their proofs and the configuration that compares them. The verification section of each paper explains differences and results outside this release.
 
-* `conjecture_1_2` establishes [Jain, Sah and Sawhney’s inequality](https://arxiv.org/pdf/2103.02467v1#page=2). For each $\varepsilon>0$, eventually $P_{n,k}\le(p_0+\varepsilon)^{kn}+(c_k+\varepsilon)^n$. Entries are independent copies of a measurable real variable with finite essential range. The size cutoff may depend on the law, $k$ and $\varepsilon$.
-* `real_rate` proves $P_{n,k}^{1/n}\to M_k$ and `log_rate` proves $\log(P_{n,k})/n\to\log M_k$ with natural logarithms. The real statements include one-point laws.
-* `weighted_rate` gives the root limit for a finite alphabet of distinct elements in a field with a rational algebra structure, including the complex numbers. Weights are positive and sum to one. Rank is over the chosen field.
-* `relative_gap` and `exact_rate` use the same weighted model with at least two atoms. The probability of rank exactly $n-k$ lies between $(1-c^n)P_{n,k}$ and $P_{n,k}$ for some $0<c<1$ and all large $n$. This comparison includes $k=0$. For $k>0$ the exact probability has limiting nth root $M_k$.
+| Paper | Statement file | Solution | Comparator |
+| --- | --- | --- | --- |
+| corank | [`Challenge`](Challenge.lean) | [Proof](Solution.lean) | [2 targets](comparator.json) |
+| corank | [`Review.CorankBits.Challenge`](Review/CorankBits/Challenge.lean) | [Proof](Review/CorankBits/Solution.lean) | [7 targets](Review/CorankBits/comparator.json) |
+| corank | [`Review.CorankExplicit.Challenge`](Review/CorankExplicit/Challenge.lean) | [Proof](Review/CorankExplicit/Solution.lean) | [3 targets](Review/CorankExplicit/comparator.json) |
+| corank | [`Review.CorankLog.Challenge`](Review/CorankLog/Challenge.lean) | [Proof](Review/CorankLog/Solution.lean) | [3 targets](Review/CorankLog/comparator.json) |
+| finite-laws | [`Review.FiniteLaw.Challenge`](Review/FiniteLaw/Challenge.lean) | [Proof](Review/FiniteLaw/Solution.lean) | [6 targets](Review/FiniteLaw/comparator.json) |
+| finite-laws | [`Review.Multiplicative.Challenge`](Review/Multiplicative/Challenge.lean) | [Proof](Review/Multiplicative/Solution.lean) | [4 targets](Review/Multiplicative/comparator.json) |
+| finite-laws | [`Review.MovingRate.Challenge`](Review/MovingRate/Challenge.lean) | [Proof](Review/MovingRate/Solution.lean) | [1 target](Review/MovingRate/comparator.json) |
+| finite-laws | [`Review.MovingPatterns.Challenge`](Review/MovingPatterns/Challenge.lean) | [Proof](Review/MovingPatterns/Solution.lean) | [1 target](Review/MovingPatterns/comparator.json) |
+| finite-laws | [`Review.LawHistogram.Challenge`](Review/LawHistogram/Challenge.lean) | [Proof](Review/LawHistogram/Solution.lean) | [3 targets](Review/LawHistogram/comparator.json) |
+| finite-laws | [`Review.LawPairs.Challenge`](Review/LawPairs/Challenge.lean) | [Proof](Review/LawPairs/Solution.lean) | [4 targets](Review/LawPairs/comparator.json) |
+| finite-laws | [`Review.LawSupport.Challenge`](Review/LawSupport/Challenge.lean) | [Proof](Review/LawSupport/Solution.lean) | [1 target](Review/LawSupport/comparator.json) |
+| finite-laws | [`Review.LawLemmas.Challenge`](Review/LawLemmas/Challenge.lean) | [Proof](Review/LawLemmas/Solution.lean) | [3 targets](Review/LawLemmas/comparator.json) |
+| finite-laws | [`Review.LawExamples.Challenge`](Review/LawExamples/Challenge.lean) | [Proof](Review/LawExamples/Solution.lean) | [18 targets](Review/LawExamples/comparator.json) |
+| finite-laws | [`Review.LawSquare.Challenge`](Review/LawSquare/Challenge.lean) | [Proof](Review/LawSquare/Solution.lean) | [2 targets](Review/LawSquare/comparator.json) |
 
-The most distinctive real case has $k\ge 2$ and a nonuniform law with $p_0<\max_x\mu(\{x\})$. For example, for bits with probability $3/4$ of one and $k=2$, the answer is $7/16$. An estimate using the heaviest atom alone gives $9/16$.
+## Reproduce the papers and proofs
 
-The paper’s leading multiplicities for nonuniform laws and its results for prescribed counts are outside the Lean comparison. The [guide](Review/FiniteLaw/README.md) explains what follows already from earlier bounds. The [source record](Review/FiniteLaw/formalization.yaml) lists related formalizations.
+Each main paper comes in two editions made from one Typst manuscript. The primary PDF is set in pdfLaTeX. The Typst source of record imports the shared template and bibliography in [papers/template](papers/template). Companion documents keep their original filenames.
 
-## Authorship and review
-
-David Remahl directed the research. Astra 6.3 was the primary model for mathematical development, Lean formalization and drafting. Claude Fable 5.2 reviewed earlier drafts of both papers.
-
-The research used OpenAI Codex and parallel agents to test hypotheses, challenge arguments, and compare proofs with prior literature. Anthropic’s Claude Fable 5.2 received only the two manuscripts for a separate review. It did not inspect the Lean sources. The two metadata files describe the methods and related formalizations. These preprints have not been peer reviewed by a journal. No priority certification is claimed.
-
-## Checking the Lean proofs
-
-Use [Lean 4.37.0](lean-toolchain), Git and the [locked dependencies](lake-manifest.json). The project contains all 129 Lean source files used in the release. Fetching the public toolchain and dependencies needs network access. To compile the project, run the following from its root. The cache step is optional.
+For the primary edition use TeX Live 2026, including Latin Modern, AMS, mathtools, booktabs, enumitem, microtype, xcolor and hyperref. In the paper's directory run both passes with any `diagram-*.pdf` files beside `paper.tex`.
 
 ```sh
-export LEAN_NUM_THREADS=1
+export SOURCE_DATE_EPOCH=1798416000
+pdflatex -no-shell-escape -halt-on-error paper.tex
+pdflatex -no-shell-escape -halt-on-error paper.tex
+```
+
+For the alternative PDF use the Python package `typst==0.15.2`, which reports Typst 0.15.1 in the PDFs. Compile `papers/<topic>/paper.typ` with this repository as the project root. Write the result to `paper-typst.pdf`.
+
+Use the [pinned Lean version](lean-toolchain). The first command fetches the compiled Mathlib. The default build includes the statement and proof modules. Run all commands from this directory.
+
+```sh
 lake exe cache get
 lake build
-lake build Challenge Review
-```
-
-Read the two Challenge files independently of their solutions. They import only Mathlib and contain eight deliberate proof placeholders. Each paired Solution supplies the proofs. The two sides declare the same names, so import them separately.
-
-For a sandboxed comparison use Linux with Bubblewrap and unprivileged user namespaces. Start each comparison at the root of a fresh copy with no existing `.lake` directory. The first command checks the sign paper and the second checks the finite-law paper.
-
-```sh
 lake comparator --config comparator.json
+lake comparator --config Review/CorankBits/comparator.json
+lake comparator --config Review/CorankExplicit/comparator.json
+lake comparator --config Review/CorankLog/comparator.json
 lake comparator --config Review/FiniteLaw/comparator.json
+lake comparator --config Review/Multiplicative/comparator.json
+lake comparator --config Review/MovingRate/comparator.json
+lake comparator --config Review/MovingPatterns/comparator.json
+lake comparator --config Review/LawHistogram/comparator.json
+lake comparator --config Review/LawPairs/comparator.json
+lake comparator --config Review/LawSupport/comparator.json
+lake comparator --config Review/LawLemmas/comparator.json
+lake comparator --config Review/LawExamples/comparator.json
+lake comparator --config Review/LawSquare/comparator.json
 ```
 
-Each comparison permits only `propext`, `Quot.sound` and `Classical.choice`. The configurations leave external kernel selection to the verifier. To include the same two extra kernels as the local checks, use a fresh copy with `jq` and the pinned Lean toolchain. Set `cfg` to the desired configuration.
+The statement files contain `sorry` where a proof belongs. The solution files supply the proofs. Comparator checks that the two agree and lists the axioms used. Comparing each formal statement with the claim in the paper requires a separate reading.
 
-```sh
-cfg=Review/FiniteLaw/comparator.json
-bin="$(lean --print-prefix)/bin"
-jq --arg bin "$bin" '.external_kernels={"nanoda":[($bin+"/nanoda_bin")],"con-ron":[($bin+"/con-ron")]}' "$cfg" > replay.json
-lake comparator --config replay.json --json
-```
+## Authorship and licence
 
-Local checks rebuilt the project with cached public dependencies. Comparator matched the eight statements and checked the permitted axioms. Lean, NanoDa and con-ron accepted both sets of proofs. The local environment could not create a nested sandbox, so the checks ran without sandboxing. Comparator checks the listed declarations and their proof dependencies. Interpreting the formal statements, checking the additional paper arguments and assessing priority require separate review.
-
-## Rebuilding the papers
-
-The PDFs were built with the `typst` Python package 0.15.2, which reports Typst 0.15.1 in the PDF metadata. The fonts are Libertinus Serif and Liberation Sans. From the project root, the following commands compile both manuscripts with the same creation timestamp.
-
-```sh
-typst compile --creation-timestamp 1797379200 docs/papers/corank.typ corank.pdf
-typst compile --creation-timestamp 1797379200 docs/papers/finite.typ finite.pdf
-```
-
-The [MIT license](LICENSE) applies to the original work in this repository.
+AI systems contributed to the research, proofs, programs and writing. Each article describes the scope of the formal checks. Errors may remain in the mathematics or its formalization. The papers are [CC0 1.0](papers/LICENSE.md). The code is [MIT](LICENSE).

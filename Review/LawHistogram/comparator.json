@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.LawHistogram.Challenge",
+  "solution_module": "Review.LawHistogram.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LawHistogram.allowed_exists",
+    "FiniteMath.Verification.LawHistogram.prescribed_rate",
+    "FiniteMath.Verification.LawHistogram.prescribed_asymptotics"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

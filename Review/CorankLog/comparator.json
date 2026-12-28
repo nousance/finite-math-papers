@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.CorankLog.Challenge",
+  "solution_module": "Review.CorankLog.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.CorankLog.linear_cutoff",
+    "FiniteMath.Verification.CorankLog.log_rate",
+    "FiniteMath.Verification.CorankLog.uniform_order"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

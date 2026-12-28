@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.LawPairs.Challenge",
+  "solution_module": "Review.LawPairs.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LawPairs.corank_of_event",
+    "FiniteMath.Verification.LawPairs.equal_pairs_probability",
+    "FiniteMath.Verification.LawPairs.proposed_share",
+    "FiniteMath.Verification.LawPairs.suggestion_fails"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

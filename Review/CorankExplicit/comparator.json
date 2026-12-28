@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.CorankExplicit.Challenge",
+  "solution_module": "Review.CorankExplicit.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.CorankExplicit.explicit_signs",
+    "FiniteMath.Verification.CorankExplicit.explicit_bits",
+    "FiniteMath.Verification.CorankExplicit.order_of_error"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

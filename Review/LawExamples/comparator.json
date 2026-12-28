@@ -1,0 +1,29 @@
+{
+  "challenge_module": "Review.LawExamples.Challenge",
+  "solution_module": "Review.LawExamples.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LawExamples.sign_symmetries",
+    "FiniteMath.Verification.LawExamples.sign_asymptotics",
+    "FiniteMath.Verification.LawExamples.prescribed_ratio",
+    "FiniteMath.Verification.LawExamples.prescribed_rate",
+    "FiniteMath.Verification.LawExamples.factor_range",
+    "FiniteMath.Verification.LawExamples.factor_example",
+    "FiniteMath.Verification.LawExamples.bit_bases",
+    "FiniteMath.Verification.LawExamples.bit_rate",
+    "FiniteMath.Verification.LawExamples.bit_leading",
+    "FiniteMath.Verification.LawExamples.bit_zero_share",
+    "FiniteMath.Verification.LawExamples.bit_copy_share",
+    "FiniteMath.Verification.LawExamples.base_eq",
+    "FiniteMath.Verification.LawExamples.trit_bases",
+    "FiniteMath.Verification.LawExamples.sign_patterns",
+    "FiniteMath.Verification.LawExamples.trit_rate",
+    "FiniteMath.Verification.LawExamples.trit_leading",
+    "FiniteMath.Verification.LawExamples.trit_zero_share",
+    "FiniteMath.Verification.LawExamples.trit_copy_share"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

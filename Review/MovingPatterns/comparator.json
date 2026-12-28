@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.MovingPatterns.Challenge",
+  "solution_module": "Review.MovingPatterns.Solution",
+  "theorem_names": [
+    "FiniteMath.Review.MovingPatterns.uniform_patterns"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

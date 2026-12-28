@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.LawSupport.Challenge",
+  "solution_module": "Review.LawSupport.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LawSupport.two_ways"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

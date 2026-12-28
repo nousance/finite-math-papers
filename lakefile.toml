@@ -1,6 +1,6 @@
 name = "FiniteMath"
 version = "0.1.0"
-defaultTargets = ["FiniteMath", "Solution"]
+defaultTargets = ["FiniteMath", "Challenge", "Solution", "Review"]
 
 [[require]]
 name = "mathlib"

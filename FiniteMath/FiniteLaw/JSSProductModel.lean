@@ -45,8 +45,8 @@ def WeightedClaim : Prop :=
         if (M.map a).rank + k ≤ n then ∏ i, ∏ j, w (M i j) else 0) ≤
       ((∑ i, if a i = 0 then w i else 0) + ε) ^ (k*n) + ((∑ i, w i ^ (k+1)) + ε) ^ n
 
-/-- Conjecture 1.2 in the product model. The threshold can depend on
-the real-valued law, the integer corank threshold and the tolerance. -/
+/-- Conjecture 1.3 of Jain, Sah and Sawhney (1.2 in arXiv v1) in the product model.
+The cutoff can depend on the real-valued law, the corank threshold and the tolerance. -/
 def ProductClaim : Prop :=
   ∀ (μ : Measure ℝ) [IsProbabilityMeasure μ], FiniteLaw μ →
     ∀ k : ℕ, 1 ≤ k → ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n →

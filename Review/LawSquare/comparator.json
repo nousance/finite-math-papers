@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.LawSquare.Challenge",
+  "solution_module": "Review.LawSquare.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LawSquare.leading_squares",
+    "FiniteMath.Verification.LawSquare.sampling_squares"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

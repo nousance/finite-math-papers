@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.MovingRate.Challenge",
+  "solution_module": "Review.MovingRate.Solution",
+  "theorem_names": [
+    "FiniteMath.Review.MovingRate.uniform_tail_rate"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

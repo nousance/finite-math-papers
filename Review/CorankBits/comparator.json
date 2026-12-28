@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Review.CorankBits.Challenge",
+  "solution_module": "Review.CorankBits.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.CorankBits.sizes",
+    "FiniteMath.Verification.CorankBits.border_rank",
+    "FiniteMath.Verification.CorankBits.border_count",
+    "FiniteMath.Verification.CorankBits.border",
+    "FiniteMath.Verification.CorankBits.uniform_square",
+    "FiniteMath.Verification.CorankBits.rectangular_exact_and_tail",
+    "FiniteMath.Verification.CorankBits.base_form"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

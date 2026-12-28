@@ -1,11 +1,11 @@
 version: v0.4
 project:
   name: 'Beyond singularity: the uniform exponential rate for corank tails of random sign matrices'
-  description: For an m × n matrix of independent fair signs, let D be m minus its rank over the reals.
-    We prove that the negative base-two logarithms of both Pr(D = k) and Pr(D ≥ k) are asymptotic to nk,
-    uniformly over 1 ≤ k < m ≤ n as n grows. One cutoff for each error tolerance suffices for every such
-    row count and deficiency. Linh and Vu proposed the square rate for fixed k. Hunter, Kwan, Sauermann
-    and Sawhney proposed it for all k.
+  description: For an m × n matrix of independent fair signs, let D be m minus its real rank.
+    Both −log₂ Pr(D = k) and −log₂ Pr(D ≥ k) are asymptotic to nk, uniformly for 1 ≤ k < m ≤ n
+    as n grows. The relative error in the exponent is O(1/log n), with an explicit bound.
+    The same results hold for independent fair bits, including k = m. Tran and Vu proposed the
+    square sign rate for fixed k. Hunter, Kwan, Sauermann and Sawhney proposed it for all 1 ≤ k < n.
   authors:
   - David Remahl
   responsible_maintainers:
@@ -25,8 +25,10 @@ sources:
   - David Remahl
   type: paper
   relationship: formalizes
-  location: docs/papers/corank.pdf
-  note: The author's affiliation is Thinking Spheres. Theorem 1 and the rectangular extension in §10. Both statements concern logarithmic rates.
+  location: papers/corank/paper.pdf
+  note: The author's affiliation is Nousance. The public proofs cover the bounds of Theorem 1.1,
+    the border identity in §1.2, Corollaries 10.1 and 11.1, Theorem B.4 and the sharper cutoff
+    immediately following it. The alignment notes identify the exact versions and consequences.
 - title: On random matrices with large corank
   authors:
   - Zach Hunter
@@ -46,10 +48,10 @@ sources:
   - Mehtaab Sawhney
   id: https://doi.org/10.1214/22-ECP455
   type: paper
-  location: https://arxiv.org/pdf/2103.02467v1#page=2
+  location: https://arxiv.org/pdf/2103.02467v1#page=3
   relationship: background
-  note: Theorem 1.1 supplies the earlier fixed-deficiency Bernoulli estimate. The sign and bit models
-    are linked by border normalization.
+  note: Section 2.2 of the preprint argues for the upper bound at fixed deficiency for Bernoulli
+    bits. Border normalization transfers the fair case to signs.
 - title: Sharp singularity asymptotics for discrete random matrices
   authors:
   - Xuanang Hu
@@ -124,8 +126,8 @@ sources:
   relationship: background
   id: https://doi.org/10.1007/978-3-0348-8438-9_1
   location: https://page.mi.fu-berlin.de/gmziegler/ftp/archiv/067zeroone.pdf#page=18
-  note: Proposition 11, attributed to Williamson, gives the border correspondence. Section 1 of the paper
-    tracks rank through the row operations.
+  note: Proposition 11, attributed to Williamson, gives the border correspondence. Section 1.2 of the
+    paper tracks rank through the row operations.
 - title: Comment on MathOverflow question 143488
   authors:
   - K. P. Costello
@@ -143,7 +145,8 @@ sources:
   id: arXiv:2112.09352
   type: paper
   relationship: background
-  note: Proposition 21 and Remark 22 are precedents for the tensorization step in the restriction estimate.
+  note: Lemma 18 gives the tensorization step in the restriction estimate, and is credited there to
+    earlier work. See also Proposition 21 and Remark 22.
 related_formalizations:
 - id: PALOMAR-2026-11-20-000020
   relationship: independent
@@ -162,8 +165,9 @@ related_formalizations:
   note: A separate formal proof proposal for Tikhomirov’s singularity theorem and its corollaries, covering
     the special case k = 1.
 status:
-  scope: Two statements about rank probabilities for real fair-sign matrices, one square and one rectangular,
-    in a single Comparator configuration.
+  scope: Fifteen statements in four public Comparator configurations cover the uniform rate,
+    the sign and bit border identity, and explicit bounds through the O(1/log n) error.
+    The counts of missing proofs below apply to the solutions and their dependencies.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -179,6 +183,58 @@ status:
     file: Solution.lean
     sorry_count: 0
     comparator_config: comparator.json
+  - declaration: FiniteMath.Verification.CorankBits.sizes
+    file: Review/CorankBits/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/CorankBits/comparator.json
+  - declaration: FiniteMath.Verification.CorankBits.border_rank
+    file: Review/CorankBits/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/CorankBits/comparator.json
+  - declaration: FiniteMath.Verification.CorankBits.border_count
+    file: Review/CorankBits/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/CorankBits/comparator.json
+  - declaration: FiniteMath.Verification.CorankBits.border
+    file: Review/CorankBits/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/CorankBits/comparator.json
+  - declaration: FiniteMath.Verification.CorankBits.uniform_square
+    file: Review/CorankBits/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/CorankBits/comparator.json
+  - declaration: FiniteMath.Verification.CorankBits.rectangular_exact_and_tail
+    file: Review/CorankBits/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/CorankBits/comparator.json
+  - declaration: FiniteMath.Verification.CorankBits.base_form
+    file: Review/CorankBits/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/CorankBits/comparator.json
+  - declaration: FiniteMath.Verification.CorankExplicit.explicit_signs
+    file: Review/CorankExplicit/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/CorankExplicit/comparator.json
+  - declaration: FiniteMath.Verification.CorankExplicit.explicit_bits
+    file: Review/CorankExplicit/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/CorankExplicit/comparator.json
+  - declaration: FiniteMath.Verification.CorankExplicit.order_of_error
+    file: Review/CorankExplicit/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/CorankExplicit/comparator.json
+  - declaration: FiniteMath.Verification.CorankLog.linear_cutoff
+    file: Review/CorankLog/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/CorankLog/comparator.json
+  - declaration: FiniteMath.Verification.CorankLog.log_rate
+    file: Review/CorankLog/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/CorankLog/comparator.json
+  - declaration: FiniteMath.Verification.CorankLog.uniform_order
+    file: Review/CorankLog/Solution.lean
+    sorry_count: 0
+    comparator_config: Review/CorankLog/comparator.json
 automation:
   methods:
   - method: agent
@@ -186,58 +242,200 @@ automation:
     - Astra 6.3
     framework: OpenAI Codex
     tool_setup: Primary model for developing arguments, constructing Lean proofs, drafting and revising
-      the paper. Codex agents also checked special cases, sought counterexamples, reviewed statements,
-      compared prior work and ran local verification with Lean 4.37.0 and Mathlib.
+      the earlier manuscript. Codex agents also checked special cases, sought counterexamples, reviewed
+      statements, compared prior work and ran local verification with Lean 4.37.0 and Mathlib.
     prompting_notes: The human directed the research questions, transfers across disciplines, independent
       challenges to each result and preparation for review. Separate agents checked hypotheses, publication
       comparisons and proof steps.
   - method: agent
     models:
     - Claude Fable 5.2
+    - Claude Opus 5.5
     framework: Claude Code
-    tool_setup: Reviewed an earlier version of both mathematical manuscripts in one text-only pass, without
-      access to the proof files or other reviews.
-    prompting_notes: Asked to challenge the arguments and identify errors, gaps and risks of overstatement.
-  notes: David Remahl directed the research. Astra 6.3 was the primary model for mathematical development,
-    Lean formalization and drafting. Claude Fable 5.2 reviewed earlier drafts of both papers.
+    tool_setup: Reviewed the work throughout and more recently contributed to discovery as well.
+    prompting_notes: The author's own review was cursory, and the author is not an expert in Lean.
+  - method: agent
+    models:
+    - Claude Opus 5.6
+    framework: Claude Code
+    tool_setup: Prepared an earlier revision of the paper, including the opening of
+      the introduction and the note on what the result does not say. Wrote the Lean statements and proofs
+      of CorankBits and CorankExplicit. Also prepared the reading aids for the Lean statements and
+      searched for earlier work.
+  - method: agent
+    models:
+    - gpt-6.3-astra
+    framework: OpenAI Codex
+    tool_setup: Worked on the logarithmic error proof, the CorankLog comparison and reading aid,
+      reviewed the public statements against the revised manuscript and ran verification.
+    prompting_notes: Separate agents read the new declarations without the paper and compared
+      them with excerpts. A further check used the complete paper and the definitions in Lean.
+  notes: David Remahl directed the research. Astra 6.3 did most of the early research. Later
+    sessions developed and reviewed the real-pivot bound and the estimates for copies, revised
+    the text and checked finite examples. The earlier manuscript and its reading aids predate
+    the addition of CorankLog.
 fidelity:
-  divergences: The square result proves the rate proposed by Linh and Vu for fixed k and by Hunter, Kwan,
-    Sauermann and Sawhney for all k. Theorem 1.1 itself has an unspecified exponential constant. The second
-    statement adds rectangular matrices and exact rank. Both use real rank and count uniform sign assignments.
-    The exponent involves the longer side. The zero-rank event is empty for nonempty sign matrices. No
-    sharp prefactor or typical dependence pattern is asserted.
+  divergences: The rate concerns the longer dimension n and the deficiency from the row count m.
+    The probability statements use fractions of real matrices in the two finite sample spaces.
+    These agree with the law of independent fair entries since every assignment has mass 2^(−mn).
+    In FiniteMath/Corank, FairSigns.lean and Client.lean connect the square sign counts to the
+    product law, and RectCoins.lean and RectClient.lean do so for rectangles. Theorem 1.1 gives
+    the coefficient proposed in the introduction of Hunter, Kwan, Sauermann and Sawhney. Their
+    own Theorem 1.1 gives an unspecified exponential constant. For the logarithmic error, Lean
+    chooses a real pivot containing a maximal minor modulo a fixed prime. This proves Theorem B.4
+    without the prescribed-pivot count in Appendix B.4.2. The public comparisons omit the leading
+    counts and span moments in §12, the low-rank results in Appendix C, the square restriction in
+    Theorem E.1, the counts in Appendices F–H and the biased sampling law in Theorem I.1.
+    Corollary 12.5 gives a uniform probability equivalent for fair signs on paper. The Lean comparison concerns the exponent.
 review:
   status: agent-reviewed
   reviewers:
   - Astra 6.3
   - Claude Fable 5.2
-  notes: Separate AI reviews covered the mathematical text. Codex agents also reviewed the Lean statements.
-    Local Comparator runs matched the target statements and checked axioms. Lean, NanoDa and con-ron replayed
-    the proofs without a nested sandbox. These are preprints with no claim of journal peer review, registry
+  - gpt-6.3-astra
+  notes: Earlier AI reviews covered the mathematical text and the original twelve statements.
+    Separate Claude sessions described those statements without the paper and compared them with
+    its claims. Codex agents rechecked their ranges, labels, definitions and finite cases. For the
+    three CorankLog statements, one agent read anonymized Lean declarations and another compared
+    them with excerpts. The excerpts lacked the conventions in Corollary 10.1. A subsequent check
+    against the full source confirmed the events and endpoints. The alignment notes below record
+    explicit positivity, nonnegative loss and the bound for every n ≥ 2 in uniform_order. On 27 December
+    2026, Comparator matched the fifteen public statements and checked their axioms. Lean, NanoDa
+    and con-ron accepted the proofs on existing builds without Comparator's inner sandbox.
+    Independent human review is pending. There is no claim of journal peer review, registry
     approval or established priority.
 alignment:
-  namespace: FiniteMath.Review
+  namespace: FiniteMath
   topics:
   - topic: Signs
-    scope: A single long-side cutoff works simultaneously for 1 ≤ k < m ≤ n. Real matrix entries are independent
-      and uniform on {−1,+1}. The rectangular deficiency is the dimension of the left kernel. Rank zero
-      is impossible for nonempty sign matrices.
-    limitations: The comparison determines the logarithmic rate of both the tail and the exact probability.
-      It makes no assertion about higher-order factors or a typical dependence mechanism.
-    guide: docs/Signs.md
+    scope: For each ε > 0, one cutoff on n applies to all 1 ≤ k < m ≤ n. The deficiency
+      m − rank is the left kernel dimension. A nonempty sign matrix has positive rank.
+    limitations: The rate determines the leading exponent. It leaves the prefactor and typical
+      dependence mechanism undetermined.
+    guide: papers/corank/paper.pdf
     comparator_config: comparator.json
+  - topic: CorankBits
+    scope: Fair bits have the same rate for 1 ≤ k ≤ m ≤ n. At k = m both events contain only
+      the zero matrix. The square border identity also compares exact counts and probabilities.
+    limitations: The rate statements concern fair bits. The border statements compare squares
+      of consecutive orders.
+    guide: papers/corank/paper.pdf
+    comparator_config: Review/CorankBits/comparator.json
+  - topic: CorankExplicit
+    scope: For each exact and tail probability p in Corollary 10.1, the loss
+      1 + log₂ p/(nk) is nonnegative and at most 7/u when u ≥ 16 is an integer and
+      log₂ log₂ n ≥ 211u. The order bound gives an explicit constant.
+    limitations: This first cutoff is doubly exponential in u. CorankLog improves it.
+    guide: papers/corank/paper.pdf
+    comparator_config: Review/CorankExplicit/comparator.json
+  - topic: CorankLog
+    scope: All three targets assert p > 0 and bound 1 + log₂ p/(nk) between zero and a
+      specified upper bound for each exact and tail probability. They apply to fair bits
+      for 1 ≤ k ≤ m ≤ n and to fair signs for 1 ≤ k < m ≤ n.
+    limitations: The numerical cutoff remains large. Below it the bound for all n ≥ 2 can be
+      weaker than the elementary upper bound p ≤ 1.
+    guide: papers/corank/paper.pdf
+    comparator_config: Review/CorankLog/comparator.json
   statements:
   - source: 'Beyond singularity: the uniform exponential rate for corank tails of random sign matrices'
     lean: FiniteMath.Review.Signs.uniform_square
     module: Solution
     status: proved
-    note: Sharp logarithmic rate in the introduction of Hunter, Kwan, Sauermann and Sawhney throughout
-      all nonempty square tails. The threshold precedes the choice of deficiency.
+    note: For the square sign tail, the target gives Theorem 1.1’s bounds 2^(−nk) ≤ p
+      ≤ 2^(−(1−ε)nk) and the error |−log₂ p/(nk) − 1| ≤ ε. For each ε > 0 one cutoff works
+      for all 1 ≤ k < n. Client.lean proves the supremum limit separately. The equivalence
+      itself is outside the target.
   - source: 'Beyond singularity: the uniform exponential rate for corank tails of random sign matrices'
     lean: FiniteMath.Review.Signs.rectangular_exact_and_tail
     module: Solution
     status: proved
-    note: The same long-side exponent for rank exactly m−k and rank at most m−k. All aspect ratios with
-      m ≤ n are included.
+    note: For signs, Corollary 10.1 gives 2^(−nk) ≤ Pr(rank = m−k) ≤ Pr(rank ≤ m−k)
+      ≤ 2^(−(1−ε)nk) for all 1 ≤ k < m ≤ n beyond N(ε), including fixed m. Lean also states
+      both relative error bounds.
+  - source: 'Beyond singularity: the uniform exponential rate for corank tails of random sign matrices'
+    lean: FiniteMath.Verification.CorankBits.sizes
+    module: Review.CorankBits.Solution
+    status: proved
+    note: The counting conventions of §1 and §1.2 use 2^(mn) matrices of each kind.
+      This auxiliary result in Verification includes empty shapes.
+  - source: 'Beyond singularity: the uniform exponential rate for corank tails of random sign matrices'
+    lean: FiniteMath.Verification.CorankBits.border_rank
+    module: Review.CorankBits.Solution
+    status: proved
+    note: In §1.2 normalize the first row and column of a sign square of order n+1 to +1.
+      Replacing each normalized interior entry s by (1−s)/2 gives a bit square of rank one less.
+  - source: 'Beyond singularity: the uniform exponential rate for corank tails of random sign matrices'
+    lean: FiniteMath.Verification.CorankBits.border_count
+    module: Review.CorankBits.Solution
+    status: proved
+    note: The §1.2 construction gives 2^(2n+1) times as many sign squares of order n+1
+      and rank r+1 as bit squares of order n and rank r, for all natural n and r.
+  - source: 'Beyond singularity: the uniform exponential rate for corank tails of random sign matrices'
+    lean: FiniteMath.Verification.CorankBits.border
+    module: Review.CorankBits.Solution
+    status: proved
+    note: Section 1.2 gives equality of the tails at deficiency k for sign squares of
+      order n+1 and bit squares of order n. The target also gives equality of the exact
+      probabilities, for every natural n and k.
+  - source: 'Beyond singularity: the uniform exponential rate for corank tails of random sign matrices'
+    lean: FiniteMath.Verification.CorankBits.uniform_square
+    module: Review.CorankBits.Solution
+    status: proved
+    note: Corollary 10.1 with m = n gives the two exponential bounds and the normalized
+      log error bound for the square bit tail, uniformly for 1 ≤ k ≤ n.
+  - source: 'Beyond singularity: the uniform exponential rate for corank tails of random sign matrices'
+    lean: FiniteMath.Verification.CorankBits.rectangular_exact_and_tail
+    module: Review.CorankBits.Solution
+    status: proved
+    note: Corollary 10.1 for bits gives the same bounds as for signs, with exact and tail
+      probabilities both equal to 2^(−mn) at the additional endpoint k = m. For each ε > 0
+      one cutoff works for all 1 ≤ k ≤ m ≤ n.
+  - source: 'Beyond singularity: the uniform exponential rate for corank tails of random sign matrices'
+    lean: FiniteMath.Verification.CorankBits.base_form
+    module: Review.CorankBits.Solution
+    status: proved
+    note: The upper bound in §1.1 has the form (1/2 + ε)^(nk) for fair bits. This
+      consequence of Corollary 10.1 covers the square tail for every 1 ≤ k ≤ n beyond N(ε).
+      Song and Wang also treat biased bits in a smaller range of k.
+  - source: 'Beyond singularity: the uniform exponential rate for corank tails of random sign matrices'
+    lean: FiniteMath.Verification.CorankExplicit.explicit_signs
+    module: Review.CorankExplicit.Solution
+    status: proved
+    note: Corollary 11.1 gives 0 ≤ 1 + log₂ p/(nk) ≤ 7/u for both sign probabilities
+      at 1 ≤ k < m ≤ n, u an integer ≥ 16 and log₂ log₂ n ≥ 211u. Lean makes p > 0 explicit.
+  - source: 'Beyond singularity: the uniform exponential rate for corank tails of random sign matrices'
+    lean: FiniteMath.Verification.CorankExplicit.explicit_bits
+    module: Review.CorankExplicit.Solution
+    status: proved
+    note: Corollary 11.1 gives the same two-sided loss bound and positivity for both
+      bit probabilities at 1 ≤ k ≤ m ≤ n, u an integer ≥ 16 and log₂ log₂ n ≥ 211u.
+  - source: 'Beyond singularity: the uniform exponential rate for corank tails of random sign matrices'
+    lean: FiniteMath.Verification.CorankExplicit.order_of_error
+    module: Review.CorankExplicit.Solution
+    status: proved
+    note: For x = log₂ log₂ n ≥ 3376 the loss is at most 1570/x for signs if k < m
+      and bits if k ≤ m, for both events in Corollary 10.1. These constants quantify the
+      final O(1/log log n) assertion of Corollary 11.1.
+  - source: 'Beyond singularity: the uniform exponential rate for corank tails of random sign matrices'
+    lean: FiniteMath.Verification.CorankLog.linear_cutoff
+    module: Review.CorankLog.Solution
+    status: proved
+    note: The paragraph following Theorem B.4 gives loss at most 7/w for every integer
+      w ≥ 16 with log₂ n ≥ 2^61 w. Lean includes positivity and the lower bound zero on loss,
+      which follow from the exact-rank lower bound in §10.
+  - source: 'Beyond singularity: the uniform exponential rate for corank tails of random sign matrices'
+    lean: FiniteMath.Verification.CorankLog.log_rate
+    module: Review.CorankLog.Solution
+    status: proved
+    note: Theorem B.4 bounds the loss by 2^65/log₂ n once log₂ n ≥ 2^66. The cutoff
+      is inclusive. Both events have positive probability in the ranges of Corollary 10.1.
+  - source: 'Beyond singularity: the uniform exponential rate for corank tails of random sign matrices'
+    lean: FiniteMath.Verification.CorankLog.uniform_order
+    module: Review.CorankLog.Solution
+    status: proved
+    note: Theorem B.4 concludes O(1/log n) uniformly. The target gives a single real C
+      before m, n and k, with loss at most C/log₂ n for all n ≥ 2 and all events and dimensions
+      of Corollary 10.1. The proof uses C = 2^66 and the elementary bound of one on loss
+      below the numerical cutoff.
 acknowledgements: The proofs use Lean and Mathlib. Bibliographic credit implies no authorship of this
   formalization or endorsement.

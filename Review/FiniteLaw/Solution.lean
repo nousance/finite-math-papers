@@ -12,8 +12,8 @@ public import FiniteMath.FiniteLaw.JSSExact
 /-!
 # Fixed corank for independent entries with a finite law
 
-The first theorem is the bound in Jain, Sah and Sawhney, *Rank deficiency of
-random matrices*, Conjecture 1.2. The second and third give the exponential
+The first theorem proves Conjecture 1.3 of Jain, Sah and Sawhney, *Rank deficiency of
+random matrices* (Conjecture 1.2 in arXiv v1). The next two give the exponential
 base and its logarithm. Each matrix entry is an independent copy of a
 measurable real variable ξ, with arbitrary finite essential range. The law
 and the positive integer k are fixed while the side length n grows.

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.Multiplicative.Challenge",
+  "solution_module": "Review.Multiplicative.Solution",
+  "theorem_names": [
+    "FiniteMath.Review.Multiplicative.dense_entropy",
+    "FiniteMath.Review.Multiplicative.subspace_gap",
+    "FiniteMath.Review.Multiplicative.off_dominant",
+    "FiniteMath.Review.Multiplicative.multiplicative_asymptotics"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
