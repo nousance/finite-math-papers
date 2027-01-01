@@ -27,7 +27,7 @@ sources:
   relationship: formalizes
   location: papers/corank/paper.pdf
   note: The author's affiliation is Nousance. The public proofs cover the bounds of Theorem 1.1,
-    the border identity in §1.2, Corollaries 10.1 and 11.1, Theorem B.4 and the sharper cutoff
+    the border identity in §1.2, Corollaries 10.1 and B.5, Theorem B.4 and the sharper cutoff
     immediately following it. The alignment notes identify the exact versions and consequences.
 - title: On random matrices with large corank
   authors:
@@ -401,13 +401,13 @@ alignment:
     lean: FiniteMath.Verification.CorankExplicit.explicit_signs
     module: Review.CorankExplicit.Solution
     status: proved
-    note: Corollary 11.1 gives 0 ≤ 1 + log₂ p/(nk) ≤ 7/u for both sign probabilities
+    note: Corollary B.5 gives 0 ≤ 1 + log₂ p/(nk) ≤ 7/u for both sign probabilities
       at 1 ≤ k < m ≤ n, u an integer ≥ 16 and log₂ log₂ n ≥ 211u. Lean makes p > 0 explicit.
   - source: 'Beyond singularity: the uniform exponential rate for corank tails of random sign matrices'
     lean: FiniteMath.Verification.CorankExplicit.explicit_bits
     module: Review.CorankExplicit.Solution
     status: proved
-    note: Corollary 11.1 gives the same two-sided loss bound and positivity for both
+    note: Corollary B.5 gives the same two-sided loss bound and positivity for both
       bit probabilities at 1 ≤ k ≤ m ≤ n, u an integer ≥ 16 and log₂ log₂ n ≥ 211u.
   - source: 'Beyond singularity: the uniform exponential rate for corank tails of random sign matrices'
     lean: FiniteMath.Verification.CorankExplicit.order_of_error
@@ -415,7 +415,7 @@ alignment:
     status: proved
     note: For x = log₂ log₂ n ≥ 3376 the loss is at most 1570/x for signs if k < m
       and bits if k ≤ m, for both events in Corollary 10.1. These constants quantify the
-      final O(1/log log n) assertion of Corollary 11.1.
+      final O(1/log log n) assertion of Corollary B.5.
   - source: 'Beyond singularity: the uniform exponential rate for corank tails of random sign matrices'
     lean: FiniteMath.Verification.CorankLog.linear_cutoff
     module: Review.CorankLog.Solution

@@ -94,7 +94,7 @@ def exponent_loss(n: int, k: int) -> Fraction:
 
 
 def uniform_cutoffs(e: int) -> tuple[int | None, int | None]:
-    """Largest u in Corollary 11.1 and in the all-k part of Theorem B.1."""
+    """Largest u in Corollary B.5 and in the all-k part of Theorem B.1."""
     if e < 0:
         raise ValueError("floor(log_2 n) must be nonnegative")
     old = (e.bit_length() - 1) // 211
@@ -156,7 +156,7 @@ def main():
             print("Section 11, relative exponent loss <=", exponent_loss(args.n, args.k))
         elif args.mode == "uniform":
             old, new = uniform_cutoffs(args.e)
-            _show("Corollary 11.1", old)
+            _show("Corollary B.5", old)
             _show("Theorem B.1", new)
             _show("Bound after Theorem B.4", linear_cutoff(args.e), "w")
         else:

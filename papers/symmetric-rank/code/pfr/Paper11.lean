@@ -1,1 +1,3 @@
-import Paper11.Inputs
+module
+
+public import Paper11.Inputs

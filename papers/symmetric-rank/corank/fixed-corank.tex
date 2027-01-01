@@ -1,0 +1,2299 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,microtype}
+\usepackage[a4paper,textwidth=155mm,top=25mm,bottom=26mm,headheight=23pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{booktabs,xcolor,tikz,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{162837}
+\definecolor{ocean}{HTML}{164A77}
+\definecolor{amber}{HTML}{9B371C}
+\definecolor{wash}{HTML}{EBF3FA}
+\definecolor{cool}{HTML}{ADCFEF}
+\definecolor{warm}{HTML}{F3C6AC}
+\definecolor{light}{HTML}{C1CFD7}
+\hypersetup{colorlinks=true,urlcolor=ocean,linkcolor=ocean,citecolor=ocean,
+    pdftitle={Fixed corank of random symmetric matrices with a finite entry law},
+    pdfauthor={},pdfsubject={Experimental research in random matrix theory}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{ocean}RESEARCH PREPRINT \quad\textcolor{ink}{/}\quad 1 JAN 2027}
+\fancyhead[R]{\small\sffamily\bfseries\color{amber}EXPERIMENTAL AI PRODUCTION}
+\fancyfoot[L]{\small\sffamily\color{ink}Fixed corank of random symmetric matrices}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{light}\leaders\hrule height .65pt\hfill}}
+\setlength\parskip{.28em plus .08em minus .06em}
+\setlength\parindent{1.25em}
+\setlength\emergencystretch{1.2em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\corank}{\operatorname{corank}}
+\newcommand{\dimK}{\dim_K}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\vol}{\operatorname{covol}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\GG}{\widehat G}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\entry}[1]{\par\smallskip\noindent{\bfseries\color{ocean}#1.}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{10pt}\noindent
+  \colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep}\color{ink}#1\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\oaipath}{https://github.com/openai/math/tree/main/preprints}
+\newcommand{\AAK}{\mathbb A}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\ev}{\mathcal E}
+\newcommand{\er}{\mathcal R}
+\newcommand{\amb}{\mathcal S}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\xx}{\mathcal X}
+\newcommand{\fcol}[1]{{\color{ocean}\bfseries #1}}
+\newcommand{\Lang}{\langle}
+\newcommand{\Rang}{\rangle}
+
+\begin{document}
+\color{ink}
+\phantomsection\pdfbookmark[1]{Main result}{main}
+\noindent{\sffamily\bfseries\fontsize{23}{27}\selectfont
+Fixed corank of random symmetric\\matrices with a finite entry law\par}
+\vspace{.9em}
+\noindent To lose two dimensions, a symmetric matrix can have two
+zero rows or three identical rows. These events touch different
+numbers of independent entries. Three identical rows may still
+be much likelier. For a nonuniform law we determine the leading
+probability, including the number of placements and the effect of
+symmetry inside the small corner where the rows meet.
+
+Let $\mu$ be a probability law with finite support $S\subset\C$,
+$|S|\ge2$. Write $p_x=\mu(\{x\})$, with $p_x=0$ off $S$. Set
+\[
+ M_j=\sum_{x\in S}p_x^j,\qquad
+ L_d=\max\{p_0^d,M_{d+1}\},\qquad
+ G_\mu=\{u\in\C^\times:p_{ux}=p_x\text{ for all }x\}.
+\]
+The last group is finite since it permutes $S$ and $S$ contains a
+nonzero element. Corank means nullity over $\C$.
+
+\panel{\begin{theorem}\label{thm:main}
+Let $A=A^\top$ have order $n$, with independent entries on and
+above the diagonal, all of law $\mu$. Fix $d\ge1$. For either
+$\diamond\in\{=,\ge\}$,
+\[
+ \lim_{n\to\infty}\Pr(\corank A\ \diamond\ d)^{1/n}=L_d.
+\]
+If $\mu$ is nonuniform on $S$, put $r=d+1$. For some $c>0$,
+\begin{align*}
+ \Pr(\corank A\ \diamond\ d)
+  ={}& \binom nd p_0^{dn-\binom d2}\\
+     &+\binom nr |G_\mu|^d M_r^{n-r} M_{\binom{r+1}2}
+       + O(L_d^n e^{-cn}).
+\end{align*}
+\end{theorem}}
+
+The first contribution specifies $d$ zero rows. The second
+specifies $d+1$ rows that agree after scaling by elements of
+$G_\mu$. For these rows all entries in the principal corner follow
+from one value. In the uniform case we obtain the exponential rate
+only. Other patterns can then have the same rate. The error for a
+nonuniform law is relative to the larger exponential scale and
+can absorb the smaller term.
+
+The proof counts completions of a principal minor. Outside a
+superexponentially rare event, a list of missing columns can
+be described by one unrestricted column and subexponentially
+many choices for each of the others. Even the unrestricted
+column is needed only on exceptional minors, whose probability
+we control by two rare column extensions.
+
+\entry{Why allow scaling}
+Put masses $2/5,2/5,1/10,1/10$ on $1,-1,2,-2$.
+Here $G_\mu=\{1,-1\}$. For a loss of two, there are four
+possible relative sign patterns on a specified triple. The
+probability for each is $M_3^{n-3}M_6$.
+
+\vfill
+\noindent{\small\textbf{\color{amber}EXPERIMENTAL AI PRODUCTION.}
+No claim of human authorship,
+endorsement, independent verification or priority. The proof is a
+written argument.\par}
+\newpage
+
+\section{Examples and scope}\label{s:scope}
+\entry{Biased signs}
+If $\Pr(A_{ij}=1)=p$ and $\Pr(A_{ij}=-1)=q=1-p$, with
+$0<p<1$ and $p\ne q$, then $G_\mu=\{1\}$. In particular,
+\[
+ \Pr(\det A=0)
+   =\binom n2(p^2+q^2)^{n-2}(p^3+q^3)(1+O(e^{-cn})).
+\]
+Two equal rows have $n-2$ independent external comparisons.
+Their two diagonal entries and the edge between them also have
+to agree. This explains the power sum of order three.
+
+\entry{Random graphs}
+For the adjacency matrix of the random graph with independent
+edge probability $p$ and zero diagonal, write $q=1-p$ again.
+For $p\ne q$ and $0<p<1$ we obtain, with $r=d+1$,
+\begin{equation}
+ \Pr(\corank A\ \diamond\ d)
+   =\binom nd q^{dn-\binom{d+1}2}
+       +\binom nr q^{\binom r2}(p^r+q^r)^{n-r}
+       +O(L_d^n e^{-cn}).
+       \label{eq:graph}
+\end{equation}
+The two mechanisms are isolated vertices and an independent
+set with identical neighbours outside it. When $q>p$ isolation
+wins since $p^r<pq^{r-1}$. When $p>q$ the second mechanism wins.
+At $p=q$ the rate is $2^{-d}$.
+
+\begin{center}
+\begin{tikzpicture}[x=.37cm,y=-.37cm,font=\small]
+\foreach \x/\s in {0/2,19/3} {
+ \begin{scope}[xshift={\x*.37cm}]
+ \fill[wash] (0,0) rectangle (9,9);
+ \fill[cool] (0,0) rectangle (\s,9);
+ \fill[cool] (0,0) rectangle (9,\s);
+ \fill[warm] (0,0) rectangle (\s,\s);
+ \foreach \t in {1,...,8} {
+   \draw[light,thin] (0,\t)--(9,\t) (\t,0)--(\t,9);
+ }
+ \draw[ocean] (0,0) rectangle (9,9) (0,\s)--(9,\s) (\s,0)--(\s,9);
+ \foreach \i in {0,...,8} \node[text=ink] at (\i+.5,\i+.5) {$\cdot$};
+ \foreach \i in {1,...,\s} {
+   \foreach \j in {1,...,\s} {
+     \ifnum\i=\j\else\node at (\i-.5,\j-.5) {\scriptsize $0$};\fi
+   }
+ }
+ \end{scope}
+}
+\foreach \i in {1,2} \foreach \j in {3,...,9} {
+ \node at (\i-.5,\j-.5) {\scriptsize $0$};
+ \node at (\j-.5,\i-.5) {\scriptsize $0$};
+}
+\foreach \i in {1,2,3} \foreach \j/\lab in {4/a,5/b,6/c,7/d,8/e,9/f} {
+ \node at (19+\i-.5,\j-.5) {\scriptsize $\lab$};
+ \node at (19+\j-.5,\i-.5) {\scriptsize $\lab$};
+}
+\node[align=left,anchor=west] at (9.4,2.4) {two isolated\\vertices};
+\node[align=left,anchor=west] at (9.4,6.7) {$q^{15}$};
+\node[align=left,anchor=west] at (28.4,2.4) {three identical\\neighbourhoods};
+\node[align=left,anchor=west] at (28.4,6.7) {$q^3(p^3+q^3)^6$};
+\end{tikzpicture}
+
+{\small One placement for $n=9$, $d=2$. Dots denote the prescribed
+diagonal. Each letter is a separate bit repeated by the row
+constraint and by symmetry. The factors on the right sum over
+all six bits, including mixtures of zeros and ones.}
+\end{center}
+
+\begin{theorem}[Diagonal and atom bounds]\label{thm:diag}
+Prescribe the diagonal in a fixed finite pool $D\subset\C$, or
+draw it jointly in $D^n$, independently of the strict upper triangle.
+For independent entries above it of law $\mu$ the upper bound is
+\[
+     \Pr(\corank A\ge d)\le
+         L_d^n\exp\big(O(n/(\ln n)^{1/25})\big).
+\]
+For nonuniform $\mu$ the expansion in Theorem~\ref{thm:main}
+holds with its two main terms replaced by the sums of the
+probabilities of the individual zero-row and scaled-row events
+under this diagonal law. These sums can both vanish.
+
+More generally, for independent entries above the diagonal with
+possibly different laws on a fixed finite pool, all atoms at most
+$\rho<1$, the same upper bound holds with $\rho^d$ replacing $L_d$.
+\end{theorem}
+
+The constants in the common-law estimates may depend on $d,\mu,D$.
+The varying-law bound uses only $d$, the two pools and $\rho$.
+All logarithms are natural unless a base is indicated.
+
+\subsection{What the proof uses}\label{s:credit}
+For independent, nonsymmetric matrices, Jain, Sah and Sawhney
+\cite{JSS} obtain the full singularity asymptotic for nonuniform
+finitely supported real entries. Their use of the strict entropy
+gap in \cite[\S6]{JSS} matters here. The corresponding independent
+entry literature includes the uniform finite real case of Hu,
+Song and Wu \cite{HSW} and higher-corank bounds for fair signs
+by Hunter, Kwan, Sauermann and Sawhney \cite{HKSS}.
+For independent entries Paper~2 of this project gives the fixed
+rate and multiplicities in \cite[Theorem 1]{FiniteFirst}.
+Its second version \cite{Finite}
+counts the leading patterns for nonuniform laws through a small
+linear fraction of the size. In a
+symmetric matrix a row relation is also a column relation.
+One must count their common corner just once and control
+completion of a symmetric pivot.
+
+Costello and Williams \cite[Question 1 and the discussion following it]{CW}
+ask for the probability of losing at least $d$ dimensions for fair
+symmetric bits and suggest the scale $2^{-(1+o(1))nd}$ for $d$
+small compared with $n$. For the adjacency matrix the graph
+calculation above gives this scale for fixed $d$.
+
+For independent signs on and above the diagonal, each positive
+with fixed probability $p\in(0,1)$,
+OpenAI obtains the singularity rate $Q=p^2+(1-p)^2$ in
+\cite[Theorem 1.1]{OAI} for $p=1/2$ and
+\cite[Theorem 1.1]{Bias} otherwise. The same rate for loss
+\emph{exactly} one follows already. Indeed the fair sign
+normalisation in \cite[Lemma 2.1]{OAI} preserves nullity and
+gives fair bits of order one less. The diagonal changes in
+\cite[Lemma 2.4]{OAI} and \cite[Lemma 2.1]{Bias} bound singularity
+by $\exp(o(n))$ times the exact-one probability plus
+$\exp(-\Omega(n^{6/5}))$. These arguments use a random diagonal.
+
+For fair signs Fang \cite[Theorems 1 and 4]{Fang} gives the lower
+bound $(1-o(1))n^2 2^{-n}$ and reduces a matching upper bound in
+order of magnitude to an expectation for weighted singular
+completions. We leave that upper bound open. The recurrence for
+fair bits in \cite[eq.~(16)]{Fang} bounds loss at least two.
+One term is $n2^{-\sqrt{n\log_2 n}/2000}$ times the singularity
+probability at order $n-1$. With the known singularity rate this
+term still has base $1/2$, whereas the fixed-loss theorem gives
+base $1/4$ for loss two.
+
+For biased signs the argument of
+\cite[pp.~7--8]{Bias} already computes one equal-pair probability
+and uses entropy to obtain a gap on the nonsparse part of its
+reduction. Here we sum the pair probabilities and bound the error
+exponentially relative to their sum. We count the sparse part at
+every fixed codimension. For exponential upper bounds with an
+unspecified coefficient of $nd$ see Han \cite{Han} and, for all
+losses under an atom bound on independent real strict upper
+entries and a separate independent diagonal vector,
+Liang, Yu and Yu \cite[Theorem 1.1]{LYY}.
+
+\entry{Two ranges of loss}
+In the common-law model of Theorem~\ref{thm:main}, write
+$\rho=\max_x p_x$ and $P_d=\Pr(\corank A\ge d)$. The two
+arguments give the following comparisons, also for exact loss.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Loss & $\ln P_d/(nd)$ & What is counted\\
+\midrule
+Fixed $d$ & $d^{-1}\ln L_d+o(1)$ & Zero and scaled rows (nonuniform)\\
+$d\to\infty$, $d=o(n)$ & $\ln\rho+o(1)$ & Compatible lists of columns \cite{Growing}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The rates agree in the limit $d\to\infty$ since
+$\rho^{d+1}\le M_{d+1}\le L_d\le\rho^d$.
+For fixed $d$ the second line can miss an exponential factor.
+The companion \cite{Loss} extends the nonuniform calculation to
+a small linear fraction of the order. Its theorem on the leading
+events recovers our fixed nonuniform formula. For growing $d$ it
+includes scalings that preserve the set of most likely letters
+when zero is less likely. The argument here also handles uniform
+laws and the varying-law upper bound.
+
+Our starting point is the particularly strong conclusion of
+\cite[Theorem 4.1]{Bias} about \emph{all} large-index lattices
+containing a random bit matrix. We use its separated sums, dual
+Gaussian sampling and Fourier tests. The arguments below also use
+the volume bounds, local quotients and singular-value estimates
+developed in the parallel growing-corank calculation \cite{Growing}.
+We give the ingredients needed here, including the proofs of the
+estimates used from that calculation.
+
+\entry{Where a fixed loss changes the argument}
+An error of order $n$ in a logarithmic estimate is affordable for
+a growing loss and can obscure the entire answer for a fixed one.
+We use the same Gaussian test for a large finite quotient and
+for a very thin complex slab. This gives a useful alternative for
+a missing column. Either it has few choices, or knowing it leaves
+few choices for \emph{every} column compatible with it. The cost
+of a long list is then concentrated in one place. To use the
+result with a nonuniform law we reserve a small set of coordinates
+for sparse dependencies and keep their probability cost throughout
+the principal-minor argument.
+
+\panel{\textbf{Reading order.}
+Section~\ref{s:completion} states the completion estimate.
+Section~\ref{s:prob} deduces both theorems from it.
+Section~\ref{s:layers} describes the local statistics on a pivot.
+Sections~\ref{s:use} and~\ref{s:path} assemble the completion
+estimate from a geometric bound and a tail bound.
+Sections~\ref{s:vol}--\ref{s:test} prove the geometric bound.
+Section~\ref{s:tails} proves the tail bound.}
+
+\section{The completion estimate}\label{s:completion}
+Work for now with a fixed finite set $\Gamma$ of algebraic integers
+in a number field $K$. An order-$N$ pivot $C$ is a nonsingular
+symmetric matrix with entries in $\Gamma$. Define
+\[
+ \xx(C)=\{x\in\Gamma^N:x^\top C^{-1}x\in\Gamma\}.
+\]
+A list in $\xx(C)$ is \emph{compatible} if
+$x^\top C^{-1}y\in\Gamma$ for each pair of distinct positions.
+Repeated columns are permitted. The transpose is ordinary even
+for complex letters. For a matrix of rank $N$ with principal
+pivot $C$ and remaining columns $X$ above the last corner, the
+Schur complement says precisely that the corner is $X^\top C^{-1}X$.
+Thus these are the tests for a completion if the only constraint
+on the corner is its alphabet.
+
+Let $C$ now be random, without conditioning on nonsingularity.
+Take any independent entries above the diagonal on $\Gamma$, of
+maximum atom at most $\rho<1$, and any fixed diagonal in $\Gamma$.
+Write
+\[
+             T=\ln N,\qquad b_N=N/T^{1/25}.
+\]
+Throughout the paper \emph{typically} means outside probability
+$\exp(-\omega(N))$, uniformly for these data. An assertion for
+pivots is required only on the nonsingular outcomes.
+
+\begin{proposition}[One unrestricted column]\label{prop:pivot}
+For a constant $C_0$ put $B_N=\exp(C_0 b_N)$.
+Typically, on a pivot $C$, there is a set $\bb(C)\subseteq\xx(C)$
+of size at most $B_N$ such that, for each $x\in\xx(C)\setminus\bb(C)$,
+\[
+       |\{y\in\xx(C):x^\top C^{-1}y\in\Gamma\}|\le B_N.
+       \tag{A}\label{eq:single}
+\]
+In addition, for any fixed set $H$ of at most $N^{1/3}$ positions
+and event $\ev$ determined by entries meeting $H$,
+\[
+ \Pr\{\ev,\ \det C\ne0,\ |\xx(C)|>B_N\}
+     \le \Pr(\ev)\,\rho^{2N} B_N + \exp(-\omega(N)).
+       \tag{B}\label{eq:many}
+\]
+Both bounds hold for one sufficiently large $C_0$.
+\end{proposition}
+
+The set in \eqref{eq:single} lets us use a list of length $l$
+without raising the cost of the exceptional event to a moment
+of order $l$. Split at the first term outside $\bb(C)$.
+There are at most $B_N$ choices for each earlier term, and
+\eqref{eq:single} gives the same bound for every later term
+after the exceptional term is given. When applying a product
+law we can sum over that one term at cost one in probability.
+The list lying wholly in $\bb(C)$ needs no exceptional term.
+
+In \eqref{eq:many} the factor $\Pr(\ev)$ will pay for all the
+sparse dependencies already found. The additive error is
+unconditional. This distinction permits $\ev$ to be quite rare.
+
+\section{Which dependencies contribute?}\label{s:prob}
+In this section we assume Proposition~\ref{prop:pivot}. We
+first work on the algebraic alphabet, with the diagonal fixed.
+Take $\Gamma$ large enough to contain the strict upper alphabet,
+the diagonal pool $D$ and $D+1=\{z+1:z\in D\}$. This is a single
+finite pool throughout the argument. The enlarged diagonal choices
+do not change the off-diagonal laws.
+For the common-law argument put $\rho=\max_x p_x$,
+$L_0=1$ and
+\[
+          h=-\sum_{x\in S} p_x\ln p_x.
+\]
+The sequence $L_j$ is log-convex by H\"older and the maximum
+in its definition. In particular
+\begin{equation}\label{eq:rate}
+ L_i L_j\le L_{i+j},\qquad
+ L_{j+1}\le \rho L_j,\qquad
+ \max\{e^{-h},\rho^2\}\le M_2\le L_1.
+\end{equation}
+The last inequalities follow from Jensen's inequality for
+$\ln p_X$ with $X\sim\mu$, and the single largest squared mass.
+Both $e^{-h}$ and $\rho^2$ are strictly below $M_2$ when
+$\mu$ is nonuniform.
+
+\subsection{A tensor bound at fixed codimension}
+We give the complex version of the subspace lemma of
+\cite[\S4]{Finite}. There the proof uses a finite residue
+field. Here the cardinality of a sumset gives the strict step.
+\begin{lemma}\label{lem:tensor}
+Let a vector have independent coordinates with common law $\mu$.
+The probability of membership in any linear space of codimension
+$k\ge1$ is at most $L_k$. For nonuniform $\mu$ there is a
+constant $\delta_k>0$ independent of the ambient dimension
+such that the bound improves to $L_k-\delta_k$ except in
+the following two families.
+\begin{enumerate}
+\item $k$ designated coordinates are zero.
+\item $k+1$ designated coordinates are proportional, with the
+proportions to a chosen one in $G_\mu$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $k$ dependent coordinates as linear forms on the remaining
+independent coordinates $Z$. If $s$ forms $f_i$ are nonzero,
+the probability is
+\[
+          p_0^{k-s}\E\prod_{i=1}^s p_{f_i(Z)} .
+\]
+An empty product or a zeroth power means one. For $s\ge1$
+each moment $\E p_{f_i(Z)}^s$ is at most $M_{s+1}$. Indeed
+condition on all but one input having nonzero coefficient.
+For the resulting injective affine map $u$,
+\[
+ \sum_{x\in S} p_x p_{u(x)}^s
+ \le M_{s+1}^{1/(s+1)}
+       \left(\sum_{x\in S}p_{u(x)}^{s+1}\right)^{s/(s+1)}
+ \le M_{s+1}.
+\]
+H\"older on the product gives $p_0^{k-s}M_{s+1}\le L_k$
+by \eqref{eq:rate}.
+
+Assume now $\mu$ is nonuniform. The norm
+$M_{s+1}^{1/s}=\norm{p_X}_{L^s}$ increases strictly for
+$s\ge1$, so the mixed cases $0<s<k$ have a fixed gap.
+Consider $s=k$. If a form involves two or more inputs,
+freeze all except two involved inputs. Their image has at least
+$2|S|-1$ elements. Indeed, order the two summand sets by a
+generic real linear functional and increase first one summand
+and then the other from minimum to maximum. Some pair therefore
+maps outside $S$. For at least one value of the second input
+the last inequality in the display is strict. This yields a
+uniform gap since the table on $S^2$ marking outputs in
+$S\cup\{\text{outside}\}$ has only finitely many possibilities.
+
+For a one-variable form $u(x)=\lambda x$, equality requires
+$\lambda S=S$ and equality of the mass vectors by H\"older
+and normalisation. The finite-table argument again gives a
+uniform gap otherwise. With all $\lambda$ in $G_\mu$, the
+factors are just $p_{Z_j}$. Equality in the product bound
+requires them to be identical almost surely. Since $p_X$ is
+nonconstant, they must use the same input. There are only
+finitely many partitions of the $k$ forms by their input,
+so this last gap too is uniform.
+\end{proof}
+
+\subsection{Rows with atypical likelihood}
+Call a column typical in likelihood if the log probability
+of its off-diagonal word is at most
+\[
+           -(n-1)(h-(\ln n)^{-1/20}).
+\]
+This terminology concerns the word, separately from the
+high-probability matrix events above. Except on an event of
+probability $\exp(-\omega(n))$, at most $n^{1/4}$ columns
+fail this test. Indeed take a fixed set of $\lceil n^{1/4}\rceil$
+columns and use only entries crossing to its complement.
+Deleting the other positions changes a sum of log masses by
+$O(n^{1/4})$. Hoeffding's inequality for the bounded summands
+gives a cost $\exp(-\Omega(n/(\ln n)^{1/10}))$ per failing
+column on the crossing. These tests are independent.
+The union over the chosen sets preserves the assertion.
+
+Fix a candidate set $J$ of failed columns of size at most $n^{1/4}$.
+Work on the event of exact corank $d$. Put
+\[
+   V=\{v\in\ker A:\operatorname{supp}v\subseteq J\},
+                 \qquad k=\dim V\le d .
+\]
+For each $J$ we need at most $|\Gamma|^{|J|^2}(|J|+1)$
+candidate spaces, by taking an independent spanning list of
+rows of $A[:,J]$ and the common kernel on $J$.
+Choose $I\subseteq J$ of size $k$ on which restriction is an
+isomorphism from $V$. All these choices together cost
+$\exp(O(n^{1/2}+n^{1/4}\ln n))$.
+
+For fixed data, the event that $A$ kills $V$ requires each
+row outside $J$ to meet $k$ independent linear conditions on
+$J$. Let $\ev$ denote just these crossing requirements. The
+rows on this rectangle are independent, so
+\begin{equation}\label{eq:cost-sparse}
+          \Pr(\ev)\le L_k^{\,n-|J|}
+\end{equation}
+by Lemma~\ref{lem:tensor}, including $k=0$ by convention.
+We will impose the remaining requirements by indicators.
+In particular we do not condition on $J$ being the actual set
+of atypical columns.
+
+Delete $I$ from both sides of $A$. The resulting matrix
+has unchanged rank, since the deleted columns are linear
+combinations of the columns on $J\setminus I$, and likewise
+for rows. Those remaining columns on $J$ are independent after
+deletion. A dependence there would extend by zeros to a vector
+in $V$ vanishing on $I$, using the same row relations.
+Consequently there is a principal pivot $C$ of order $N=n-d$
+containing $H=J\setminus I$. Indeed extend these independent
+columns to a basis of the column space. The corresponding
+coordinate vectors give a basis modulo the radical of the
+symmetric form, so the principal restriction is nonsingular.
+The other $l=d-k$ indices outside $I$ and this pivot lie
+outside $J$. Sum over their positions at polynomial cost.
+
+\subsection{Charging the remaining columns}
+Expose all entries meeting $J$. This determines $\ev$.
+Then expose the rest of the fixed pivot. The $l$ remaining
+columns on the pivot still have independent entries off $H$.
+Allow every fresh word that \emph{could} extend to a column
+typical in likelihood. This is a test on the word alone.
+At most $|J|+d$ omitted positions change its log mass by
+$O((|J|+d)|\ln\min_{x\in S}p_x|)$. Thus each eligible word
+costs at most
+\[
+                 \exp(-hn+O(b_N)).
+\]
+All entries in $H$ of a proposed column have already been fixed.
+
+For $l\ge1$ use \eqref{eq:single}. Outside the case
+$|\xx(C)|>B_N$ all $l$ words can be charged.
+Inside that case, charge $l-1$ of them by the list argument
+following Proposition~\ref{prop:pivot}. This uses only the
+compatibility requirements, which are necessary even when
+the omitted corner is partly prescribed. In the second case
+we also have \eqref{eq:many} with the factor $\Pr(\ev)$.
+More explicitly, one may condition on the entries meeting
+$I$ and on the edges from $H$ to the $l$ omitted indices
+\emph{outside} the pivot. These are independent of $C$.
+For each exposure $\ev$ depends on $C$ only through entries
+meeting $H$. Apply \eqref{eq:many} and average. This explains
+why the factor in \eqref{eq:cost-sparse} survives, even though
+$\ev$ can bias the entries in the protected rows of $C$.
+
+The resulting upper bound for each choice of the data is
+\begin{equation}\label{eq:joint}
+  \exp(O(b_N))L_k^n
+   \left(e^{-lhn}+\rho^{2n} e^{-(l-1)hn}\right)
+       +\exp(-\omega(n)).
+\end{equation}
+By \eqref{eq:rate} this is at most $L_d^n\exp(O(b_N))$.
+For nonuniform $\mu$ it is $O(L_d^n e^{-cn})$ for some $c>0$.
+All costs of choosing the data fit the first error, and can
+be absorbed by decreasing $c$ in the second estimate.
+
+When $k=d$ there is no remaining column to charge.
+Equation~\eqref{eq:cost-sparse} gives the desired upper bound.
+For nonuniform $\mu$, Lemma~\ref{lem:tensor} gives an exponential
+gap unless the equations for the bilinear annihilator of $V$ on $J$ are of one
+of its two specified kinds. Since $A$ kills $V$, these
+conditions hold on \emph{every} row, and symmetry turns them
+into the asserted zero or scaled rows of $A$.
+
+\entry{Different laws}
+For the last assertion of Theorem~\ref{thm:diag}, take any
+order-$N$ principal pivot and put $J=\varnothing$. Use the
+maximum atom bound $\rho^N$ on each proposed column.
+The two terms for $d$ columns are at most
+$\rho^{Nd}$ and $\rho^{2N}\rho^{N(d-1)}$ times $\exp(O(b_N))$,
+apart from the negligible exception. Sum over pivots.
+
+\subsection{Larger losses and complex letters}
+We have bounded the probability of exact loss. For loss
+$j>n^{3/5}$, choosing a nonsingular principal submatrix of
+order $n-j$ and exposing all entries meeting it forces the
+remaining corner. The resulting bound
+$2^n\rho^{\binom j2}$ is summable here with total
+$\exp(-\omega(n))$.
+
+For $d\le j\le n^{3/5}$ choose $j-d$ independent coordinate
+functionals on the kernel and add one to the corresponding
+diagonal entries. This gives exact loss $d$, as in the
+one-dimensional reduction of \cite[Lemma 2.4]{OAI}.
+Indeed if $(A+D')v=0$ for that diagonal increment, pairing
+with $\ker A$ forces all the selected coordinates of $v$ to
+vanish. The new kernel is exactly their common kernel inside
+$\ker A$. A union over $\exp(O(n^{3/5}\ln n))$ possible
+increments is allowed since the exact bound is uniform over
+this enlarged diagonal pool. For each fixed increment the changed
+matrix still has the original strict upper distribution. We use
+this union only for an upper bound on the whole event, since an
+increment could create a row pattern. This gives the cumulative upper
+bounds. In particular the probability of loss at least $d+1$
+has an exponential gap at scale $L_d^n$ by \eqref{eq:rate}.
+
+For a finite complex alphabet include the diagonal pool and
+zero. Specialise the finitely generated $\Q$-algebra of
+these elements to algebraic numbers, keeping all distinct
+letters and all distinct pair products distinct. To do so
+adjoin inverses of the finitely many nonzero differences to
+be preserved, take a maximal ideal and use Zariski's lemma
+on the residue field. Multiply all images by one nonzero
+integer to make them algebraic integers. Vanishing minors
+are preserved, so the cumulative upper bounds carry over.
+Use the enlarged pool of algebraic integers \emph{after} this
+scaling, adding one to each possible new diagonal letter as above.
+The event of having none of the indicated row patterns also
+carries over. A scalar in $G_\mu$ is determined by the ratio
+of two nonzero letters of $S$. Tests of how that ratio acts
+on entries, including diagonal entries, are equalities of
+pair products. This also shows that the symmetries of the
+image law correspond exactly to $G_\mu$.
+
+It follows for nonuniform $\mu$ that the probability of
+loss at least $d$ without one of the indicated patterns
+is $O(L_d^n e^{-cn})$. On the specialised side this uses
+the complementary-event estimate at exact loss $d$ and
+the cumulative bound at $d+1$.
+
+\subsection{Counting patterns}
+For $d$ zero rows take any $d$-set of indices.
+For a set of $r=d+1$ indices anchor at the least one and
+prescribe $\lambda_i\in G_\mu$ with the anchor's multiplier
+one. Require row $i$ to be $\lambda_i$ times the anchor row.
+These events each force a specific $d$-dimensional subspace
+of the kernel. Distinct specifications force distinct
+subspaces, by their support and the ratios within a support.
+Hence all pairwise intersections, even summed over the
+polynomially many choices, have an exponential gap by the
+bound for $d+1$. This proves the assertion for any diagonal law independent
+of the edges by inclusion and exclusion to second order and
+averaging over the diagonal. Subtracting
+the probability of loss at least $d+1$ gives the same
+expansion for exact loss.
+
+For clarity, if the prescribed diagonal is $(a_i)$, a specified
+$d$-set $Z$ has zero rows with probability
+$\ind_{\{a_i=0\ (i\in Z)\}}p_0^{dn-\binom{d+1}2}$.
+For a specified scaled family on $I$, $|I|=r$, its probability is
+\[
+        M_r^{n-r}\sum_{z\in S}
+          \ind_{\{a_i=\lambda_i^2 z\ (i\in I)\}}\,p_z^{\binom r2}.
+\]
+Indeed the corner off the diagonal forces $z\in S$ since
+$r\ge2$ and the scalars preserve the support. These are
+absolute contributions. For example, if $S=\{1,2\}$ and
+all diagonal entries are zero, neither family is possible.
+
+In the model of Theorem~\ref{thm:main}, specified zero rows
+use $dn-\binom d2$ independent entries. Each index outside
+the scaled rows gives a factor $M_r$. By symmetry the
+corner has entries $\lambda_i\lambda_j z$ for one $z\in S$.
+Their contribution after summing over $z$ is
+$M_{r(r+1)/2}$. These computations yield the displayed
+formula there. With a zero diagonal in the graph model
+the corner is forced to zero, giving \eqref{eq:graph}.
+Even for uniform $\mu$, one feasible event attaining $L_d$
+in the independent-diagonal model has probability at least
+a constant times $L_d^n$. This also works in the fair graph
+by using isolates. Subtract the larger-loss bound again.
+This finishes both theorems given Proposition~\ref{prop:pivot}.
+
+\section{Measuring a pivot}\label{s:layers}
+The remainder proves Proposition~\ref{prop:pivot} over the number
+field. All matrices in local comparisons have entries in $\Gamma$.
+Write $\ell=[K:\Q]$, $\OO$ for the ring of integers, and
+$\sigma$ for any of its $\ell$ complex embeddings, counting both
+members of a conjugate pair. At a prime ideal $\pp$ use the
+local discrete valuation ring with uniformiser $\pi$, valuation
+$v_\pp$ and residue cardinality $Q_\pp$. We use the usual
+elementary divisor theory over these rings and the norm formula
+for a principal ideal \cite{Milne}.
+
+\entry{Two scales of smallness}
+A large exponent in an elementary divisor and a very small
+singular value at an embedding both restrict which columns can
+be added. We use the following notation from \cite{Growing},
+keeping \emph{all} finite layers, including at primes where letters
+coincide. The reference order $N$ and $T=\ln N$ stay fixed when
+taking minors.
+
+For a pivot $C$ of order $m\le N$ put
+$G_C=\OO^m/C\OO^m$. Its $\pp$-part is a direct sum of cyclic
+modules of lengths $b_1\ge b_2\ge\cdots$, with zeros appended.
+At $\sigma$, use the same symbols for
+$b_i=(-\ln s_i)_+$, where $s_1\le s_2\le\cdots$ are the
+singular values of $\sigma C$ in \emph{increasing} order.
+We use finite heights also for quotients and embedding heights
+for rectangular matrices of full row rank. Define
+\[
+\begin{array}{lll}
+  k_\pp(e)=\#\{i:b_i\ge e\},& e=1,2,\ldots,
+   &F_\pp(t)=\sum_{e\le t} k_\pp(e),\\
+  k_\sigma(x)=\#\{i:b_i>x\},& x\ge0,
+   &F_\sigma(t)=\int_0^t k_\sigma(x)\dd x .
+\end{array}
+\]
+Call each position a layer. Prefix lengths at finite places
+are integers. Write $\int f\dd\nu$ for
+\[
+ \frac1{\ell NT}
+  \left(\sum_{\pp}\ln Q_\pp \sum_{e\ge1} f_\pp(e)
+              +\sum_\sigma\int_0^\infty f_\sigma(x)\dd x\right).
+\]
+We use $\nu_f,\nu_\infty$ for the two parts. Our two main statistics are
+\[
+       w=W_0,\qquad W_j=\int (k-j)_+\dd\nu \quad(j\ge0).
+\]
+Thus $W_2$ ignores the two longest factors at each place.
+The normalisation has an exact explanation. For a nonsingular
+square the determinant norm gives
+\begin{equation}\label{eq:mass}
+ \ell NTw
+    =\ln|G_C|+\sum_{\sigma,i}(-\ln s_i)_+
+    =\sum_{\sigma,i}\ln\max(1,s_i)
+    \le \tfrac12\ell NT+O(N).
+\end{equation}
+The last bound uses the sum of squares $O(N^2)$ and the
+arithmetic-geometric mean inequality on $1+s_i^2$.
+
+\entry{Local duality}
+The $\OO$-bilinear form on $G_C$ given by
+$x^\top C^{-1}y\bmod\OO$ is perfect. Pairing with all coordinate
+vectors tests whether $C^{-1}x$ is integral. Locally the dual of a
+cyclic length-$b$ module into the fraction field modulo the
+valuation ring has the same length $b$, which gives surjectivity.
+In particular the index of the annihilator of $x$ is
+$|\OO x|$. At each prime the image of the one functional is
+cyclic, of length the exponent of its annihilator ideal, the
+same as that of $x$ by injectivity.
+
+\subsection{Three estimates used below}
+Set
+\[
+ \tau=T^{-1/20},\qquad R=\lceil T^{1/40}\rceil,\qquad
+ \zeta=T^{-1/60},\qquad g=\frac{\sqrt{\ln T}}{T^{1/4}} .
+\]
+We have $R\tau=o(\zeta)$ and $R\zeta\to\infty$.
+From here on, the pivot distribution at order $m$ has
+independent strict upper entries on $\Gamma$, all atoms at most
+$\rho$, and any fixed diagonal on $\Gamma$.
+
+\begin{lemma}[Size and tails]\label{lem:tail}
+Typically a pivot of order $N-10R\le m\le N$ satisfies
+\[
+                   w\ge 2/5,\qquad W_R\le\zeta/4 .
+\]
+\end{lemma}
+
+\begin{lemma}[Small intersections]\label{lem:thin}
+Typically for such a pivot $C$, each of the following sets has
+cardinality at most $\exp(\tau N)$, simultaneously in all the
+auxiliary data.
+\begin{enumerate}
+\item The words in $\Gamma^m$ belonging to any $\OO$-submodule
+$L$ with $C\OO^m\subseteq L\subseteq\OO^m$ and
+$\ln[\OO^m:L]\ge2\tau NT$.
+\item The words $x\in\Gamma^m$ satisfying
+$|y^\top\sigma(x)|\le N^2$, for any embedding and any complex
+vector $y$ with
+$\norm y\ge\exp(\tau NT)$ and $\norm{\sigma(C)y}\le N^2$.
+\end{enumerate}
+\end{lemma}
+
+The thin set in the second part can have a normal vector very
+close in direction to one annihilating the matrix. Nonsingularity
+is essential. With two equal rows, one may scale the difference
+of the corresponding coordinate vectors arbitrarily while keeping
+many words in the hyperplane.
+
+\entry{Borders}
+For the third estimate consider nonsingular symmetric matrices
+\begin{equation}\label{eq:border}
+      C\longrightarrow B=
+       \begin{pmatrix}C&V\\ V^\top&D\end{pmatrix},
+  \qquad V=[v_1,\ldots,v_h],\qquad 1\le h\le2 .
+\end{equation}
+At finite places start at $G_C$ and successively quotient by
+the images of $v_i$. At each embedding start at $\sigma C$ and
+adjoin the columns in order, before adding any rows.
+For column $i$, $k_{i-1}$ denotes the heights just before
+the operation and $E_i$ the positive layers where the height
+is retained. One column can reduce a height by at most one.
+For $s\ge h$ put
+\[
+       V_i(s)=\int_{E_i}\ind_{\{k_{i-1}\ge s+1-h\}}\dd\nu ,
+              \qquad V_i^*=\nu(E_i).
+\]
+
+\begin{lemma}[Border inequality]\label{lem:border}
+For every integer $s\ge h$,
+\begin{equation}\label{eq:step}
+       W_s(B)\le W_{s+h}(C)+2\sum_{i=1}^h V_i(s)+O(1/N).
+\end{equation}
+Also $W_s(B)\le W_{s-h}(C)$ for $s\ge h$.
+\end{lemma}
+
+We give the local comparisons now. The proofs of
+Lemmas~\ref{lem:thin} and~\ref{lem:tail} occupy the last part of
+the paper. A reader interested first in the roles of the
+three estimates can continue at \S\ref{s:use}.
+
+\subsection{Finite places}
+The following quotient calculations are those of
+\cite[\S7]{OAI}. Fix $\pp$ and write $Q=Q_\pp$. On a module
+$G$ the prefix $F_G(t)$ is the length of $G/\pi^tG$.
+If $x$ has cyclic coordinates of valuations $r_j$, capped at
+their respective lengths $b_j$, then
+\begin{equation}\label{eq:cyclic}
+ F_G(t)-F_{G/\OO x}(t)
+       =u(t)=\max_j(\min(b_j,t)-r_j)_+ .
+\end{equation}
+Indeed this is the length of the cyclic submodule generated by
+the image of $x$ modulo $\pi^t$. Take zero for an empty maximum.
+The successive differences of $u$ are zero or one. In each
+constant run of the old heights the retentions form an initial
+segment, since the new heights are nonincreasing.
+
+If a prescribed set $E$ of positive layers is retained,
+then $r_j\ge b_j-u(b_j)\ge\#\{e\in E:e\le b_j\}$.
+These divisibilities define a necessary submodule of index
+$Q^{\sum_{e\in E} k(e)}$. Taking all primes and pulling back
+through the specified quotient map from $\OO^m$, the index is
+\begin{equation}\label{eq:index}
+                  \exp\left(\ell NT\int_E k\dd\nu_f\right).
+\end{equation}
+We will use this both for arbitrary selected retentions and for
+the whole pattern.
+
+In \eqref{eq:border} the final quotient $G'$ by all the $v_i$
+is also the quotient of $G_B$ by the last $h$ coordinate classes,
+by projecting away the new coordinates in its presentation.
+In particular $k_C\ge k_{G'}\ge k_B-h$. Let
+$u(t)=F_C(t)-F_{G'}(t)$ at this prime. We claim
+\begin{equation}\label{eq:prefix}
+                 F_B(t)\le F_C(t)+ht-2u(t).
+\end{equation}
+Work over the local ring modulo $\pi^t$. In a kernel vector
+$(x,y)$ of $B$, the first equation $Cx=-Vy$ leaves
+$Q^{ht-u(t)}$ choices for $y$. For each, $x$ lies in a
+translate of $\ker C$. The image $V^\top\ker C$ has size
+$Q^{u(t)}$, since its annihilator consists of the $y$ with
+$Vy\in\im C$. Here $(\ker C)^\perp=\im C$ by symmetry, and the
+annihilator sizes follow by diagonalising the relevant submodule
+in the free module. Thus $V^\top x=-Dy$ leaves at most
+$Q^{F_C(t)-u(t)}$ choices of $x$. Kernel and cokernel of each
+square map have the same size, giving \eqref{eq:prefix}.
+
+\subsection{At an embedding}
+Use Hermitian lengths and suppress $\sigma$. Let $A_0$ be a
+full row rank matrix just before adjoining one column $v$.
+Interlacing for $A_0 A_0^*+vv^*$ shows that the height drop is
+zero or one almost everywhere. For a unit left singular vector
+$z_j$ with $0<s_j<1$, write $r(b_j)$ for the length of the
+retentions in $[0,b_j]$. We need
+\begin{equation}\label{eq:proj}
+        |z_j^*v|\le C_1\sqrt{1+\norm v^2}\,e^{-r(b_j)} .
+\end{equation}
+For the whole border put $X=[C,V]$ and
+$u(t)=F_C(t)-F_X(t)$. Adding the last $h$ rows gives
+$k_C\ge k_X\ge k_B-h$ by interlacing. We will prove
+\begin{equation}\label{eq:prefixarch}
+            F_B(t)\le F_C(t)+ht-2u(t)+O(T)
+\end{equation}
+uniformly in the prefix length, using the determinant argument
+of \cite{Growing}.
+
+For a full row rank matrix $M$ write
+$D_M(a)=\prod_i(s_i(M)^2+a^2)^{1/2}$.
+If $M'$ adds at most $h$ columns or rows, with both matrices
+of full row rank, take $a=e^{-t}$. Then
+\begin{equation}\label{eq:smooth}
+ F_M(t)-F_{M'}(t)=
+ \ln\frac{D_{M'}(a)}{D_M(a)}
+ -\ln\frac{D_{M'}(1)}{D_M(1)}+O(h).
+\end{equation}
+With $\max(s_i,a)$ as factors this is exact.
+At each scale separately the log discrepancy as a function of $s_i$ has total
+variation $\ln 2$ on the positive line, so interlacing bounds
+the error at both scales. By the matrix determinant lemma,
+\[
+ \frac{D_{[A_0,v]}(a)^2}{D_{A_0}(a)^2}
+             =1+v^*(A_0 A_0^*+a^2 I)^{-1}v.
+\]
+At $a=1$ this is at most $1+\norm v^2$ and at $a=s_j$ it
+is at least $|z_j^*v|^2/(2s_j^2)$. The prefix difference
+at $b_j$ is $b_j-r(b_j)$. This proves \eqref{eq:proj}.
+
+To prove \eqref{eq:prefixarch} let
+\[
+ M_C=\begin{pmatrix}aI&C\\-C^*&aI\end{pmatrix},
+ \qquad J=I+V^*(CC^*+a^2I)^{-1}V .
+\]
+We have $\det M_C=D_C(a)^2$ and $\det J=D_X(a)^2/D_C(a)^2$.
+In the corresponding $M_B$, grouping old coordinates first
+gives off-diagonal blocks $L$ and $-L^*$ with
+$L=\left(\begin{smallmatrix}0&V\\-\overline V&0\end{smallmatrix}\right)$.
+The Schur complement is
+\[
+ M_D+L^*M_C^{-1}L=
+        \begin{pmatrix}a\overline J&Z\\-Z^*&aJ\end{pmatrix}.
+\]
+Indeed the diagonal blocks of $M_C^{-1}$ are $a$ times the
+inverses of $CC^*+a^2I$ and $C^*C+a^2I$, which are conjugates
+by symmetry. Taking one more Schur complement and using
+positivity gives determinant at least $a^{2h}(\det J)^2$.
+Hence
+\[
+         \frac{D_B(a)}{D_C(a)}
+              \ge a^h\left(\frac{D_X(a)}{D_C(a)}\right)^2.
+\]
+At scale one the two ratios are between one and a fixed
+power of $N$, by interlacing and the displayed Schur complement
+of order $2h$ with $\norm{M_C^{-1}}_{\op}\le1$ there.
+Apply \eqref{eq:smooth} across the column and row additions to
+get \eqref{eq:prefixarch}.
+
+\begin{proof}[Proof of Lemma~\ref{lem:border}]
+At each place take the prefix of length $t$ where $k_B>s$.
+Its contribution to $W_s(B)$ before weighting is $F_B(t)-st$.
+By \eqref{eq:prefix} or \eqref{eq:prefixarch} this is at most
+\[
+           F_C(t)-(s+h)t+2(ht-u(t))
+\]
+with a possible additive $O(T)$ at an embedding.
+The first two terms are bounded by the old local tail at $s+h$.
+The expression $ht-u(t)$ counts the retentions in the $h$
+column operations on this prefix. Their starting heights
+are at least $k_B-h\ge s+1-h\ge1$. Sum with the indicated
+weights to get \eqref{eq:step}. The last assertion follows
+directly from $k_B\le k_C+h$.
+\end{proof}
+
+\section{Consequences of small intersections}\label{s:use}
+Use a pivot $C$ of order $m$ in the range of
+Lemma~\ref{lem:tail} satisfying both that lemma and
+Lemma~\ref{lem:thin}. Define
+\[
+                   b'_N=N\tau\ln(1/\tau)=o(b_N).
+\]
+We allow a constant factor in front of $b'_N$ in log counts.
+
+\subsection{When a column retains many layers}
+Fix any surjection $G_C\to G$. For a word $x$ let $E$ be the
+finite layers retained when dividing $G$ by the image of $x$.
+Then
+\begin{equation}\label{eq:retain}
+     |\{x\in\Gamma^m:\nu_f(E)\ge2\tau\}|\le \exp(O(b'_N)).
+\end{equation}
+For this, specify only enough of $E$ to certify measure $2\tau$,
+as in \cite[Lemma 6.3]{Bias}. At primes with $Q_\pp\le\sqrt N$
+specify the prefix length on each constant run of positive
+heights. If there are $a_\pp$ runs, their distinct heights
+give $a_\pp^2\le2\sum_e k_\pp(e)$. By \eqref{eq:mass} the
+unweighted sum of heights is $O(NT)$, and there are at most
+$\ell\sqrt N$ such primes. Cauchy--Schwarz bounds the number of
+runs by $O(N^{3/4}\sqrt T)$. Recording their prefixes uses
+$O(N^{3/4}T^{3/2})$ bits. If needed, add retained layers
+at larger primes until the threshold is reached. There are
+$O(N)$ available and at most $4\ell \tau N+1$ additions, since
+each weighs at least $1/(2\ell N)$. The binomial bound gives
+$\exp(O(b'_N))$ descriptions. Each imposes a submodule condition
+of log index at least $2\tau\ell NT$ by \eqref{eq:index}.
+Apply Lemma~\ref{lem:thin}.
+
+As a result, with the preceding cross columns in a border fixed,
+\begin{equation}\label{eq:retainall}
+      |\{v_i\in\Gamma^m:V_i^*\ge4\tau\}|\le\exp(O(b'_N)).
+\end{equation}
+If the finite part does not suffice, at some embedding
+$r(b_1)\ge2\tau NT$ for the matrix before this column.
+Then $b_1\ge2\tau NT$. Take $y=e^{\tau NT}\overline{z_1}$
+in Lemma~\ref{lem:thin}, where $z_1$ is the corresponding
+left singular vector. The projection bound \eqref{eq:proj}
+controls $|y^\top\sigma(v_i)|$, and
+$\norm{\sigma(C)y}\le e^{\tau NT}s_1$ by symmetry since the
+old columns include those of $C$. There are only $\ell$ choices
+of embedding.
+
+\subsection{One column constrains every later column}
+At least one of $\int k\dd\nu_f$ and $\int k\dd\nu_\infty$
+is at least $1/5$. Suppose first it is the finite part. Then
+\[
+       R\,\nu_f\{k\ge1\}\ge 1/5-W_R\ge 1/6.
+\]
+For $x\in\xx(C)$ put $D_x=\ln|\OO[x]|$, the log size of
+the submodule generated by its class in $G_C$.
+Take for $\bb(C)$ the columns with $D_x<2\tau NT$.
+The total measure of their finite drops is
+$D_x/(\ell NT)$ by \eqref{eq:cyclic} at the ends of the
+prefixes. Their retentions therefore have measure at least
+$1/(6R)-2\tau\ge2\tau$. Equation~\eqref{eq:retain}
+bounds the size of $\bb(C)$. For $x$ outside it, every
+compatible $y$ belongs to the preimage of the annihilator
+of $[x]$. Its log index is $D_x$, so
+Lemma~\ref{lem:thin} gives \eqref{eq:single}.
+
+In the second case some embedding has
+$b_1\ge NT/(6R)$ by the same tail calculation. Suppress
+this embedding on entries. Use the columns with
+$\norm{C^{-1}x}<e^{\tau NT}$ for $\bb(C)$. Then
+\[
+      |z_1^*x|\le s_1 e^{\tau NT},
+                 \qquad s_1\le e^{-NT/(6R)} .
+\]
+Apply the second bound of Lemma~\ref{lem:thin} to the
+normal $e^{\tau NT}\overline{z_1}$ to count them.
+For every other $x$ the normal $C^{-1}x$ itself works for
+the compatible $y$, since $x^\top C^{-1}y$ is bounded.
+This proves \eqref{eq:single} in both cases.
+
+\panel{\textbf{Why mutual tests matter.}
+For the first column the quadratic equation may permit many
+directions. Once its class has large order, orthogonality to
+that \emph{one} class is a linear condition of large index.
+At an embedding a large inverse image supplies a thin slab
+instead. This argument works simultaneously for every number
+of subsequent columns.}
+
+\subsection{If only two factors can be long}
+\begin{lemma}\label{lem:two}
+For the pivot under consideration, if $W_2\le\zeta$, then
+$|\xx(C)|\le\exp(O(b'_N))$.
+\end{lemma}
+
+\begin{proof}
+First suppose the finite mass is at least $1/5$. We give a
+two-factor argument using local factorisation. It plays the role
+of the colouring in \cite[\S6]{OAI} and \cite[\S5]{Bias}.
+The bound on $W_2$ gives
+\[
+ \sum_\pp (b_1-b_3)\ln Q_\pp
+        \ge \tfrac12(1/5-3\zeta)\ell NT .
+\]
+Indeed the contribution above the first two factors includes
+$b_3$, and $b_1+b_2\le 2(b_1-b_3)+2b_3$.
+
+At one prime write $j=b_1$, $i=b_2$, $h=b_3$, $v=v_\pp$.
+We claim that the words with integral self-pairing at this
+prime are contained in a union of at most two submodules,
+each containing $C\OO^m$ after pullback, of local index at least
+\begin{equation}\label{eq:localline}
+                 Q_\pp^{\,\lceil(j-h-v(2))_+/2\rceil}.
+\end{equation}
+If $j-h\le v(2)$ take the whole space. Otherwise split $C$
+over the local ring by integral congruences. At each stage
+take an entry of smallest valuation. After factoring off that
+power of $\pi$, a unit on the diagonal gives a one-dimensional
+pivot. If the diagonal is all nonunits, an off-diagonal unit
+gives a two-dimensional invertible pivot. Eliminate its
+contacts by an integral triangular change of basis, possible
+since they are divisible by the removed power. The resulting
+blocks are powers of $\pi$ times symmetric unimodular matrices,
+so the powers give exactly the elementary divisors with their
+multiplicities.
+
+Use the corresponding dual coordinates on $x$.
+Only the at most two exponents strictly above $h$ survive
+in $\pi^j x^\top C^{-1}x$ modulo $\pi^{j-h}$.
+If there is just one, its coordinate must be divisible by
+$\pi^{\lceil(j-h)/2\rceil}$. If there are two, the form on
+them is
+\[
+            aX^2+2bXY+cY^2=a(X-uY)(X-v'Y)
+\]
+over a splitting field, with the valuation extended from the
+base field. For $i<j$ the blocks are diagonal, $a$ is a unit,
+$b=0$ and $v(c)=j-i$. For $i=j$ the coefficient matrix
+is unimodular. Choose an integral basis with $v(a)\le v(2)$,
+using a coordinate vector or their sum, since the cross term
+is twice the off-diagonal entry. In this case $v(a)$ may be
+positive.
+
+One linear factor must have valuation at least
+$(j-h-v(a))/2$. This condition defines a submodule.
+Intersecting with the $X$-axis alone proves the lower bound
+\eqref{eq:localline} for its index. The condition passes to
+classes modulo $(\pi^j,\pi^i)$. For $i<j$ each root has
+valuation $(j-i)/2$. For $i=j$ each has valuation at least
+$-v(a)$ by the integral quadratic, and
+$j-v(a)\ge(j-h-v(a))/2$. This proves the claim, including
+the case of a prime above two.
+
+The sum of the guaranteed log indices in \eqref{eq:localline}
+is at least a fixed positive multiple of $NT$, since
+$\sum_\pp v_\pp(2)\ln Q_\pp=\ell\ln 2$. Take contributing
+primes until this sum first reaches $2\tau NT$. Each costs one
+binary choice. There are $O(\sqrt N)$ small primes and at most
+$4\tau N+1$ chosen larger ones, counting the last one separately.
+Indices multiply by primary decomposition. Apply
+Lemma~\ref{lem:thin} to each resulting submodule.
+
+Finally suppose the embedding mass is at least $1/5$.
+Some embedding has $b_1\ge c_0 NT$ for a constant $c_0>0$,
+whereas $b_3\le\ell\zeta NT$. Use the Takagi factorisation
+$C=U\operatorname{diag}(s_i)U^\top$ with $U$ unitary, writing
+$z=U^*x$. Bounded self-pairing gives
+\[
+ \left|\left(z_1+\mathrm i\sqrt{s_1/s_2}\,z_2\right)
+        \left(z_1-\mathrm i\sqrt{s_1/s_2}\,z_2\right)\right|
+        \le O(N)s_1/\min(1,s_3).
+\]
+One factor has modulus at most the square root of this bound.
+Its normal is a combination of the first two columns of
+$\overline U$, of norm at least one, whose image under $C$
+has norm at most $s_1+\sqrt{s_1s_2}$. Multiplying this normal
+by $e^{\tau NT}$ puts it in the second case of
+Lemma~\ref{lem:thin}, since $s_2=O(N)$.
+Either sign is allowed even at a real embedding.
+\end{proof}
+
+\section{Two rare steps on a path of minors}\label{s:path}
+We prove \eqref{eq:many}. The descent is the argument of
+\cite[Lemma 6.7]{Bias}, allowing protected coordinates, all
+embeddings and the error in \eqref{eq:step}.
+
+Starting at a nonsingular matrix, delete indices outside the
+fixed set $H$ for $5R$ steps. If the inverse has a nonzero
+diagonal entry there, delete that index. Otherwise take two
+indices outside $H$ with a nonzero inverse entry between them.
+Such a pair exists since a zero block on the complement of
+$H$ would contradict invertibility when $m>2|H|$. In either
+case the principal complement $C$ is nonsingular by the
+complementary minor identity. In the second case the inverse
+block on the two deleted indices is invertible with zero
+diagonal. Its inverse has zero diagonal too, and is
+$D-V^\top C^{-1}V$ in \eqref{eq:border}. Thus that deletion
+has the additional requirement
+\[
+                     v_1,v_2\in\xx(C).
+\]
+We call this the gate. No bound on inverse coefficients is
+needed in either deletion.
+
+Require all nonsingular nodes on all such index paths to
+satisfy Lemmas~\ref{lem:tail} and~\ref{lem:thin}. Their failure
+anywhere costs $\exp(-\omega(N))$ by a union over at most
+$(2N^2)^{5R+1}$ possibilities. We discard the failure
+\emph{before} conditioning on any entries.
+
+Consider a fixed path read forwards. Call a step costly if some
+$V_i^*\ge4\tau$, or if it has width two and its starting
+$W_2\le\zeta$. For the probability estimate first expose all
+entries meeting $H$. In the forward construction, conditional
+on the previous pivot, the cross columns have fresh independent
+coordinates except on $H$. Enforce the estimates only when
+the starting pivot has the required properties and keep the
+gate on a pair. Equation~\eqref{eq:retainall} bounds the
+conditional probability of a costly first alternative by
+\[
+                  p_N=\rho^N\exp(O(b'_N)).
+\]
+This holds also for the second column after exposing the first.
+The missing $O(R+|H|)$ coordinates cost only $O(R+|H|)$ in
+the exponent. In the width-two alternative, Lemma~\ref{lem:two}
+and independence of the two fresh parts give a bound $p_N^2$.
+Increase the constant in $p_N$ to accommodate the unions.
+
+\entry{Why one cost cannot suffice}
+Suppose the terminal $W_2>\zeta$. If a width-two gate starts
+at $W_2\le\zeta$ we already have the double cost. Otherwise
+we claim there must be two distinct costly steps.
+At a step of width $h$ with no cost, \eqref{eq:step} gives
+\[
+                  W_s(B)\le W_{s+h}(C)+e_N,\qquad
+         e_N=16\tau+O(1/N),\quad s\ge h.
+\]
+After $R$ consecutive such steps we have
+$W_2\le\zeta/4+R e_N$ by running the estimate backwards,
+increasing the threshold at least once per step.
+If there were just one costly step it would lie in the last
+$R$ steps. Both its start and the preceding node end runs
+of at least $R$ steps without cost. They therefore have
+$W_2\le\zeta/4+R e_N<\zeta$. The two steps from these nodes
+must have width one by the exclusion of a double cost.
+Apply the preceding display at $s=1$ to the earlier step.
+It bounds $W_1$ at the start of the costly step by
+$\zeta/4+(R+1)e_N$. Across that step $W_2(B)\le W_1(C)$
+by interlacing. Fewer than $R$ steps remain, each increasing
+$W_2$ by at most $e_N$. This contradicts the terminal value
+because $R\tau=o(\zeta)$. The same run estimate excludes
+zero costly steps.
+
+For clarity, let $\mathcal F_0$ record the entries meeting $H$
+and the smallest pivot on the fixed path. In forward order add
+the fresh border, including its corner, to form $\mathcal F_j$
+at step $j$. Let $A_j$ require a nonsingular starting pivot with
+the stated properties and a column with $V_i^*\ge4\tau$.
+Let $D_j$ require the same starting properties, width two,
+$W_2\le\zeta$ at the start and both columns passing the gate.
+These tests belong to $\mathcal F_j$. The column tests are
+defined even if the new pivot is singular, since only the old
+pivot and cross columns enter them. We have
+\[
+ \Pr(A_j\mid\mathcal F_{j-1})\le p_N,\qquad
+ \Pr(D_j\mid\mathcal F_{j-1})\le p_N^2.
+\]
+For $i<j$, multiply the first inequality by $\ind_{A_i}$ and
+average back to $\mathcal F_0$, giving
+$\Pr(A_i\cap A_j\mid\mathcal F_0)\le p_N^2$.
+Outside the discarded exception, a terminal violation therefore
+belongs, for some path, to
+$\bigcup_j D_j\cup\bigcup_{i<j}(A_i\cap A_j)$.
+No forward estimate conditions on that choice or on a future gate. Summing over positions
+and paths costs $\exp(O(R\ln N))$. This bound holds after
+every initial exposure at $H$ for the event with the required
+node properties retained. Multiply by $\Pr(\ev)$ and restore
+the unconditional exception. By Lemma~\ref{lem:two}, a
+terminal column set larger than $B_N$ requires $W_2>\zeta$.
+This proves \eqref{eq:many} and completes the deduction of
+Proposition~\ref{prop:pivot} from the two remaining lemmas.
+
+\section{Large sets of words and the volume of their differences}\label{s:vol}
+We will need one subset of a class of words that works in several
+Euclidean metrics. The metrics will depend on the realised matrix.
+We will also need to approximate the span of that subset by one of
+a small number of spaces fixed \emph{before} seeing the matrix.
+
+\entry{Lattices}
+The covolume of a lattice is always measured in its real span, with
+value one in dimension zero. We use the following consequence of the
+reverse Minkowski theorem of Regev and Stephens-Davidowitz \cite{RSD}.
+If every rank $j$ sublattice of a lattice $\Lambda$ of rank $O(N)$
+has covolume at least $s^j$, then
+\begin{equation}\label{eq:rsd}
+    \ln|\Lambda\cap B(0,r)|
+       \le O(1+T^2 r^2/s^2).
+\end{equation}
+Apply their Gaussian mass bound to $s^{-1}\Lambda$ and use the least
+summand on the ball. This is the main external geometric input.
+
+We view $K^m$ in its realification, the tuples of embedded vectors
+with conjugate coordinates matched, with squared norm
+$\sum_\sigma\norm{x_\sigma}^2$. An $r$-space over $K$ gives real
+dimension $\ell r$. The image of $\OO^m$ is a lattice of covolume
+$\exp(O(m))$ with log absolute value $O(m)$. In fact an integral
+basis of $\OO$ gives one fixed invertible real change of coordinates
+in each of $m$ copies. Every sublattice of rank $j$ therefore has
+covolume at least $c^j$ for some fixed $c>0$, by an integral minor
+before that change of coordinates.
+
+Write $\AAK=K\otimes_\Q\R$ for the realification of $K$.
+Use the product Euclidean inner product on $\AAK^m$ just described.
+The realification of a $K$-subspace is a product of linear spaces
+at the real and complex places. It and its perpendicular space
+are $\AAK$-modules. Orthogonal projections onto them commute
+with scalar multiplication, as do projections onto intersections
+of such spaces. Fix an integral basis $\omega_1,\ldots,\omega_\ell$
+of $\OO$.
+
+\subsection{Choosing the subset}
+The next two proofs are the volume and covering arguments of
+\cite{Growing}, specialised to cardinalities. Here one can use
+the integral basis directly without enlarging the alphabet.
+
+\begin{lemma}[Simultaneous volume bound]\label{lem:robust}
+For $\varnothing\ne X\subseteq\Gamma^m$ choose a nonempty
+$Y\subseteq X$ as below. Put $V=\Span_K(Y-Y)$, $r=\dimK V$ and
+$\Lambda=\Span_\OO(Y-Y)$. Then
+\[
+                  \ln |X|\le r\ln|\Gamma|+O(N/T^2).
+\]
+For every injective real-linear map $\Phi$ from the realification
+of $V$ to a Euclidean space with
+\[
+    \norm{\Phi(\omega_j(y-y'))}\le C\sqrt N
+       \quad (y,y'\in Y,\ 1\le j\le\ell),
+\]
+we have $\ln\vol(\Phi\Lambda)\le O_C(N\ln T)$.
+\end{lemma}
+\begin{proof}
+Maximise $|Y|\,2^{-\dimK\Span_K(Y-Y)/T^2}$. This loses at
+most $O(N/T^2)$ in log size. Project the affine span injectively
+onto $r$ coordinates. This gives the first bound. Every subset
+of $Y$ whose affine span over $K$ has relative codimension
+$j$ has fraction at most $2^{-j/T^2}$ by the choice of $Y$.
+
+Here is a volume argument for the last assertion. Set $L=\Phi\Lambda$,
+a lattice of rank $\ell r$ since its generators include all the integral
+basis multiples and $\Lambda$ is contained in $\OO^m$. Choose a sublattice
+$L_0$ minimising
+\[
+                  \vol(L_0)\,T^{-4\rank L_0}.
+\]
+The minimum exists by discreteness in each exterior power. It is at
+most one and the minimiser is primitive, by saturation. Project $L$
+orthogonally off $\Span_\R L_0$ to a quotient lattice of rank $j$.
+Every rank $i$ sublattice of the quotient has covolume at least
+$T^{4i}$, by lifting a basis and adjoining a basis of $L_0$.
+
+Fix $y_0\in Y$. For each basis multiplier, the projected images of
+$\omega_b(y-y_0)$ under $\Phi$ take at most $\exp(O(1+N/T^6))$
+values by \eqref{eq:rsd}. A common fibre has fraction at least
+$\exp(-O(1+N/T^6))$. All basis multiples of its differences have
+image in $\Span_\R L_0$. Thus its $K$-codimension is at least $j/\ell$.
+The fraction bound above forces $j=O(N/T^4)$. Complete a basis of
+$L_0$ by $j$ independent projected generators, each of norm
+$O(\sqrt N)$. Using the resulting full-rank sublattice gives
+\[
+             \vol(L)\le T^{4\ell r}(C\sqrt N)^j ,
+\]
+as required. This argument works for each allowed $\Phi$ with the
+same original $Y$.
+\end{proof}
+
+\subsection{A short list of nearby spaces}\label{ss:cover}
+For subspaces let $\operatorname{dist}(V,Z)$ be the sum of their
+codimensions over their intersection. We prove a cover in this
+distance. It uses the low-height method of \cite[\S4]{OAI}.
+A deterministic minimisation after each chosen normal lets us count
+just the normals.
+
+\begin{lemma}[Cover]\label{lem:cover}
+For $M=O(N)$ and fixed $C$ the rational spaces $Z\subseteq\Q^M$ satisfying
+$\ln\vol(Z\cap\Z^M)\le CN\ln T$ admit a list of at most
+$\exp(O(g^2N^2))$ rational spaces with one within distance $O(gN)$
+of each $Z$. Consequently the same list bound holds for the
+$K$-spaces $V$ of Lemma~\ref{lem:robust}, with the same distance
+bound over $K$.
+\end{lemma}
+\begin{proof}
+Write $h(A)=\log_N\vol(A\cap\Z^M)$, always using the real span
+for Euclidean operations. This function is nonnegative and
+submodular,
+\[
+          h(A\cap B)+h(A+B)\le h(A)+h(B).
+\]
+Extend a primitive basis of the intersection lattice to bases in
+the two spaces. The combined list spans a sublattice of the sum,
+and the volume of its projections off the intersection is bounded
+by the product of the two projected volumes. This proves the claim.
+
+We also use the dual lattice of $A\cap\Z^M$ in $A$. Its vectors
+vanishing on $B\subseteq A$ form a lattice of rank $\dim A-\dim B$
+and covolume $N^{h(B)-h(A)}$. Indeed they are dual to the projection
+of $A\cap\Z^M$ off $B$, whose volume is the reciprocal by extending
+a primitive basis. All spaces here are rational.
+
+Set $\delta=\sqrt{\ln T}/T^{3/4}$. In any current ambient space $A$
+one may make a deterministic cut by choosing $U\subseteq A$ minimising
+\[
+                 h(U)+\delta\codim_A U .
+\]
+A minimum exists by discreteness, with ties fixed in advance. Call
+a space $U$ balanced if
+$h(B)-h(U)\ge-\delta\codim_U B$ for every $B\subseteq U$.
+Every such cut yields a balanced space. Every saturated rank-$i$ sublattice of the dual of
+$U\cap\Z^M$ consists of the vectors vanishing on some
+codimension-$i$ rational subspace of $U$, by the rational
+Gram matrix in an integral basis. The dual identity
+and saturation therefore give covolume at least $N^{-\delta i}$
+for every rank-$i$ sublattice in this dual.
+
+Start with the balanced space $A=\Q^M$ and keep $Z_A=Z\cap A$.
+Stop and output $A$ once $c=\codim_A Z_A\le gN$. Otherwise choose
+a shortest nonzero vector $v$ in the dual lattice of $A$ vanishing
+on $Z_A$. Pass to $A_1=A\cap v^\perp$, then make the deterministic
+cut in $A_1$ to obtain the new $U$. Only $v$ has to be specified.
+Put $B=Z_A+U\subseteq A_1$ and $t=\codim_A B$. Submodularity and
+minimality give
+\begin{align}
+ h(Z\cap U)&\le h(Z_A)+h(U)-h(B) \notag\\
+            &\le h(Z_A)-\delta\big(\dim Z_A-\dim(Z\cap U)\big).
+             \label{eq:cut}
+\end{align}
+So the total lost target dimension is at most
+$h(Z)/\delta=O(gN)$. The stopping rule proves the distance bound.
+
+For the count, $t$ is the decrease of $c$, so $\sum t\le M$.
+The potential $h(Z_A)-h(A)$ decreases by at least $h(B)-h(A)$
+by the first line of \eqref{eq:cut}. These charges are each at
+least $-\delta t$ by balance. At the end the potential is at least
+$-\delta c$, hence the sum of positive charges is
+$O(h(Z)+\delta M)=O(\delta N)$.
+
+Minkowski's first theorem in the normal lattice gives
+\[
+     \norm v\le C_1\sqrt c\, N^{(h(Z_A)-h(A))/c}
+                    \le N^{1/2+C_2\delta}.
+\]
+Here $c>gN$, $h(Z_A)\le h(Z)$ and $\ln T/(gT)\le\delta$.
+Call a choice expensive when $\norm v>N^{1/2-2\delta}$.
+If $t\le\sqrt N$, the rank $t$ normal lattice of $B$ in $A$ has
+no shorter nonzero vector. Minkowski's bound there gives
+\[
+ h(B)-h(A)\ge t\left(\tfrac12-2\delta
+            -\tfrac12\log_N t-O(1/T)\right)\ge t/5 .
+\]
+Larger $t$ occurs at most $O(\sqrt N)$ times, so only $O(\delta N)$
+choices are expensive.
+
+By \eqref{eq:rsd} the log number of possible normals in a centred
+ball of radius $2N^{1/2-2\delta}$ in a balanced space is
+$O(1+T^2 N^{1-2\delta})=o(N/T^{10})$. To count the expensive
+choices cover the larger ball by balls of radius $N^{1/2-2\delta}$.
+A packing bound uses at most
+$(1+2N^{(C_2+2)\delta})^M$ balls. Within each, differences fit in
+the doubled small ball. The log cost per expensive choice is
+$O(N\delta T)$. Including the length of the sequence and the
+positions of the expensive choices, the total log count is
+\[
+        O(N+N^2\delta^2 T+N^2/T^{10})=O(g^2N^2).
+\]
+For the last assertion use $M=\ell m$ integral basis coordinates.
+The rational space corresponding to the realification of $V$
+has lattice height at most $\exp(O(N\ln T))$ by the volume
+bound with the identity map. Indeed passing to basis coordinates
+costs at most $\exp(O(N))$ and saturation decreases covolume.
+For each member of the rational list that approximates some
+such $K$-space, retain one such $K$-space, considering all word sets before
+observing the matrix. Two spaces within the
+given distance of the same list member are within twice that
+distance of one another by the dimension formula. Real distances
+here are $\ell$ times the distances over $K$.
+\end{proof}
+
+\section{A common test for modules and thin slabs}\label{s:test}
+We prove Lemma~\ref{lem:thin}. Theorem 4.1 of \cite{Bias}
+rules out a large intersection with a bit cube by producing
+many approximate integrality tests. For a slab we construct
+these tests on a graph. One component is discrete and the
+other continuous. This distinction lets the same argument
+detect both obstructions.
+
+Fix once and for all a positive integer $\kappa$ divisible in
+$\OO$ by every nonzero difference of letters. For example take the
+product of their absolute norms. Write $a_\pp=v_\pp(\kappa)$.
+We first record a property that is also used in the tail proof.
+
+\begin{lemma}[Precision at a prime]\label{lem:modrank}
+Typically every nonsingular principal minor of order at least
+$N/2$ satisfies $k_\pp(a_\pp+1)\le N^{3/5}$ for every $\pp$.
+\end{lemma}
+\begin{proof}
+Use only the deterministic local elimination described in
+Lemma~\ref{lem:two}, stopping when all remaining entries are
+divisible by $\pi^{a_\pp+1}$. The remaining order is the
+indicated height, since the pivot block valuations are
+nondecreasing. The remaining matrix is the Schur complement
+of the entire set of removed indices, also over the fraction
+field. Given the indices, reveal all entries meeting them.
+Divisibility therefore specifies every entry still unexposed
+modulo $\pi^{a_\pp+1}$. This distinguishes all letters.
+A remaining order $j$ costs at most $\rho^{\binom j2}$
+for the strict upper triangle. The diagonal can be ignored.
+There are at most $\exp(O(NT))$ possible primes by
+\eqref{eq:mass}, since any prime in question divides a
+nonzero determinant and has residue cardinality at most its
+absolute norm. There are at most $\ell$ primes over a given
+rational prime. The choices of principal and pivot subsets
+cost $\exp(O(N))$. This proves the bound.
+\end{proof}
+
+In the first case of Lemma~\ref{lem:thin}, enlarge $L$ to
+$\{x\in\OO^m:\kappa x\in L\}$. The log index decreases by
+at most $m\ell\ln\kappa$, since the image of multiplication
+by $\kappa$ has cokernel of size at most
+$|\OO/(\kappa)|^m$. The new quotient is a quotient of
+$\kappa G_C$. Its local components require at most
+$N^{3/5}$ generators by Lemma~\ref{lem:modrank}.
+The same number suffices globally, by combining primary
+generators with the Chinese remainder theorem. Retain the
+notation $L$ for the enlarged module.
+
+\subsection{The two constructions}
+Suppose one of the intersections in Lemma~\ref{lem:thin}
+contains a set $X$ with $|X|>e^{\tau N}$. Take
+$Y\subseteq X$ from Lemma~\ref{lem:robust}. Write $F$ for the
+realification of its $K$-direction and $\HH$ for the
+$\OO$-span of its differences. Thus
+\[
+  \dim_\R F\ge c_0\ell\tau N,\qquad
+  \ln\vol(\HH)\le O(N\ln T),
+  \qquad c_0=1/(2\ln|\Gamma|).
+\]
+Put $E=F^\perp$, $P=\pi_E$ and $\Pi=P\OO^m$.
+The latter is a lattice, since $\HH$ spans $F$ over $\R$
+and lies in $\OO^m$. Any sublattice of $\OO^j\oplus\Pi$,
+for $j\le m$, has
+\begin{equation}\label{eq:lift}
+                  \ln\vol\ge -O(N\ln T).
+\end{equation}
+Lift a basis to $\OO^{j+m}$ and adjoin a basis of $\HH$
+in the last $m$ coordinates. The resulting volume is the
+product of the two volumes, and is at least $\exp(-O(N))$
+by the integral basis bound in \S\ref{s:vol}.
+
+We associate a full lattice $\Lambda\subseteq\Pi$ and a
+real-linear map $W:E\to\C=\R^2$ to this putative intersection.
+Denote column $i$ of $C$ by $C_i$.
+
+\entry{Module}
+Put $\Lambda=P L$ and $W=0$. Passing to $\Pi/\Lambda$
+costs a factor at most $[F\cap\OO^m:\HH]$ in the order of
+the quotient, since $\HH\subseteq L$. By the same volume
+bounds,
+\begin{equation}\label{eq:largefinite}
+          \ln[\Pi:\Lambda]\ge\tau NT-O(N\ln T).
+\end{equation}
+The quotient still has at most $N^{3/5}$ generators.
+
+\entry{Slab}
+Use $\Lambda=\Pi$. Write the functional defining the slab as
+$f(x)=y^\top x_\sigma$ on $\AAK^m$. Its real operator norm is
+at least $\norm y/\sqrt2$, including at a real embedding.
+We claim that its restriction to $F$ has norm at most
+$\exp(O(N\ln T))$. Apply the volume bound to the graph map
+\[
+                        x\longmapsto(x,N^{-2}f(x)).
+\]
+The basis multiples of the differences of $Y$ have images
+of norm $O(\sqrt N)$ by the slab condition. Divide the
+resulting upper bound on volume by $\vol(\HH)\ge\exp(-O(N))$.
+The quotient is the product of $\sqrt{1+s_j^2}$ over the
+singular values of $N^{-2} f|_F$, proving the claim.
+Define
+\[
+                    W=e^{-C_2N\ln T} f|_E
+\]
+with a sufficiently large fixed $C_2$. Since $|f(C_i)|\le N^2$
+by symmetry, $\norm{C_i}=O(\sqrt N)$, and $\ln T=o(\tau T)$, this gives
+\begin{equation}\label{eq:largeslab}
+      \ln\norm W_{\op}\ge\tau NT-O(N\ln T),\qquad
+                  |W(P\omega_b C_i)|\le1 .
+\end{equation}
+Indeed the component subtracted in projecting $C_i$ to $E$
+is controlled by the bound on $f|_F$.
+
+\entry{Common properties}
+In either case
+\begin{equation}\label{eq:testcolumn}
+   P\omega_b C_i\in\Lambda,\qquad |W(P\omega_b C_i)|\le1
+                       \quad(1\le b\le\ell).
+\end{equation}
+Also $W(ax)=\sigma(a)W(x)$ for $a\in\OO$, taking any
+embedding if $W=0$.
+
+Use Lemma~\ref{lem:cover} to take a fixed-list space $U$,
+the perpendicular to an approximant of $F$, with
+\[
+    \dim_\R U\le\ell(1-c_0\tau/2)N,\qquad
+    r=\codim_E(E\cap U)=O(gN).
+\]
+In particular this is an assertion about an exact intersection,
+irrespective of the angles between the remaining directions.
+Choose
+\[
+ \gamma=c_0\tau/16,\quad B=\lceil 40/(c_0\tau)\rceil,\quad
+ B'=B+6,\quad
+ \Delta=(B-3)(1-2\gamma)-(B+4)(1-c_0\tau/2)>1
+\]
+for large $N$. Define a positive self-adjoint map $S_*$ on $E$
+by taking $N^2$ on $E\cap U$ and $N^{-B-5}$ on its orthogonal
+complement in $E$. Both spaces are preserved by multiplication
+by elements of $\OO$. Consider the graph lattice
+\[
+        \mathcal D=\{(S_*\lambda,N^{-B'}W\lambda):\lambda\in\Lambda\}
+                         \ \subseteq E\oplus\R^2 .
+\]
+The small scale in the directions missing from $U$ will allow
+a description of test vectors using almost only $U$.
+
+\subsection{Separated sums}
+For every nonzero $u=\sum_b h_b\omega_b$ with integer
+$|h_b|\le N^B$, there is a set $I_u$ of at least $c_1\tau N/B$
+coordinates with the following property. Pad a word
+$x\in\Gamma^{I_u}$ by zeros outside $I_u$. The points
+\[
+                       (S_*uPx,0)
+\]
+have mutual distance greater than $100\sqrt{\ell N}$ modulo
+$\mathcal D$. This means that the difference of two such points
+for distinct words has distance greater than that quantity
+from $\mathcal D$. The constant $c_1>0$ does not depend on $N$.
+
+To prove this, take a maximal separated set of coordinates
+of size $j$, say $i_1,\ldots,i_j$. Adding a new coordinate $i$
+causes a collision between two patterns differing there,
+with nonzero difference $\beta_i$. Multiply by
+$\kappa/\beta_i$ to obtain
+\begin{equation}\label{eq:collision}
+ \kappa uPe_i
+     =\sum_{a=1}^j d_{ai}uPe_{i_a}+\epsilon_i+\lambda_i,
+ \quad
+ \begin{cases}
+       \epsilon_i\in\Pi,\ \norm{S_*\epsilon_i}=O(\sqrt N),\\
+       \lambda_i\in\Lambda,\ |W\lambda_i|\le N^{B'+1}.
+ \end{cases}
+\end{equation}
+Here $e_i$ are coordinate vectors. The $d_{ai}\in\OO$ are
+bounded at every embedding. This uses the fixed finite set
+of differences, commutation with the two projections and
+scaling, and the scalar rule for $W$. For selected $i$ use
+the exact representation with coefficient $\kappa$ on its
+own position and zero errors.
+
+Let $t$ be the real dimension generated by all integral basis
+multiples of the $\epsilon_i$. Take $t$ independent such
+vectors. Their volume is at least $\exp(-O(N\ln T))$ by
+\eqref{eq:lift}, while after applying $S_*$ it is at most
+$(C_3\sqrt N)^t$. Scaling any $t$-plane increases volume by
+a factor at least $N^{2t-(B+7)r}$ since at most $r$ singular
+directions use the smaller scale. Hence
+\begin{equation}\label{eq:errrank}
+          t=O(BgN+N\ln T/T)=o(\tau N/B).
+\end{equation}
+
+Define maps over $\AAK$ by the following columns and formula,
+respectively,
+\[
+    M e_i=((d_{ai})_{a=1}^j,\epsilon_i),\qquad
+    Q(d,z)=\sum_{a=1}^j d_a uPe_{i_a}+z .
+\]
+The image of $M$ has real dimension $s\le\ell j+t$.
+Since $C$ is nonsingular, choose $s$ independent vectors
+from $M\omega_b C_i$ spanning it. Each has norm $N^{O(B)}$
+by \eqref{eq:collision} and the two scales of $S_*$. Their
+volume is at most $\exp(O(BTs))$ and at least
+$\exp(-O(N\ln T))$ by \eqref{eq:lift}. The vectors generate
+a sublattice of $M\OO^m\subseteq \OO^j\oplus\Pi$.
+
+\entry{Using a large index}
+Modulo $\Lambda$, $Q$ maps $M\OO^m$ onto
+$\kappa u(\Pi/\Lambda)$ by \eqref{eq:collision} and kills
+the chosen $s$ vectors by \eqref{eq:testcolumn}.
+Comparing covolumes gives an upper bound $O(BTs+N\ln T)$
+on the log size of this image. Multiplying by $\kappa u$
+loses at most $O(BTN^{3/5})$ in that logarithm. Indeed the
+cokernel is generated by at most $N^{3/5}$ elements over
+$\OO/(\kappa u)$, and the absolute norm of $\kappa u$ is
+$N^{O(B)}$. Apply \eqref{eq:largefinite}.
+
+\entry{Using a large functional}
+For each chosen vector, \eqref{eq:collision} and
+\eqref{eq:testcolumn} give $|WQ(M\omega_b C_i)|\le N^{O(B)}$
+by expanding in the coordinates of the column.
+Express $M e_i$ in this basis, with each coefficient bounded
+by $\exp(O(BTs+N\ln T))$ using the volume ratio with one
+vector replaced. Consequently
+\[
+      |\sigma(\kappa u) WPe_i|
+               \le \exp(O(BT(s+1)+N\ln T)).
+\]
+Division by $\sigma(\kappa u)$ costs at most $N^{O(B)}$ by
+the nonzero algebraic norm and the bounds at the other
+embeddings. Using integral basis multiples now gives the
+same exponential bound for $\norm{WP}_{\op}=\norm W_{\op}$.
+Apply \eqref{eq:largeslab}.
+
+Either comparison forces $s\ge c_4\tau N/B$ for large $N$.
+Equation~\eqref{eq:errrank} proves the claimed lower bound
+on $j$. The argument includes the rank-zero convention of an
+empty basis.
+
+Choose each coordinate independently with probability
+$\gamma/2$. There are only $\exp(O(BT))$ values of $u$.
+Binomial concentration and a union bound produce a single
+set $J$ with
+\begin{equation}\label{eq:select}
+          |J|\le\gamma N,\qquad |J\cap I_u|\ge c_5\tau^3 N
+                           \quad\text{for every such }u .
+\end{equation}
+
+\subsection{A discrete and a continuous Gaussian together}
+Use the Euclidean dual lattice $\Lambda^*$ in $E$.
+Sample $v\in\Lambda^*$ and $\theta\in\R^2$ from counting
+times Lebesgue measure with density proportional to
+$\exp(-\pi D)$, where
+\[
+           y_0=v+W^*\theta,\qquad
+           D=\norm{S_*^{-1}y_0}^2+N^{2B'}|\theta|^2.
+\]
+Here $W^*$ is the real adjoint. For a module constraint,
+$y_0$ is a dual lattice vector. For a slab the continuous
+correction lets the tests be nearly integral on each column.
+
+We use two consequences of Poisson summation. For a lattice
+of rank $j$, translating a Gaussian sum away from the origin
+cannot increase it. Project the translate onto the span and
+use positivity of the Fourier transform there. Also halving
+the positive quadratic form in a centred Gaussian sum increases
+it by a factor at most $2^{j/2}$, by the dual sum at the
+reciprocal scale. In the mixed density just defined the
+corresponding factor is at most $2^{(\dim_\R E+2)/2}$.
+Indeed completing the square in $\theta$ leaves a positive
+quadratic form in $v$ and a two-dimensional Gaussian integral.
+Thus $D\le C_6^2 N$ except with probability $e^{-\Omega(N)}$
+for a sufficiently large fixed $C_6$. On this event,
+\begin{align}
+ \norm{y_0}&\le C_6 N^{5/2},\qquad
+  \dist(y_0,U)\le C_6 N^{-B-5}\sqrt N , \label{eq:netnorm}\\
+ \dist(\Lang y_0,\omega_b C_i\Rang,\Z)
+     &\le C_6 N^{-B'}\sqrt N\qquad\text{for all }b,i .
+                                                     \label{eq:almost}
+\end{align}
+The second line uses \eqref{eq:testcolumn} and
+$v\in\Lambda^*$.
+
+Write $e(t)=\exp(2\pi\mathrm i t)$. For $z\in E$,
+\begin{equation}\label{eq:poisson}
+ \E\,e(\Lang y_0,z\Rang)=
+ \frac{\displaystyle\sum_{\lambda\in\Lambda}
+   e^{-\pi(\norm{S_*(\lambda-z)}^2+N^{-2B'}|W\lambda|^2)}}
+      {\displaystyle\sum_{\lambda\in\Lambda}
+   e^{-\pi(\norm{S_*\lambda}^2+N^{-2B'}|W\lambda|^2)}} .
+\end{equation}
+Apply Poisson summation on the translate
+$\Lambda^*+W^*\theta$ for fixed $\theta$. The phase from
+translation is $e(\Lang\theta,W\lambda\Rang)$ up to sign,
+and integration against the Gaussian in $\theta$ gives the
+second squared norm in each exponent. The transformed sum
+is absolutely integrable by the Gaussian in $\lambda-z$.
+The ratio is in $[0,1]$. If $(S_* z,0)$ is at distance at
+least $40\sqrt{\ell N}$ from $\mathcal D$, it is at most
+\[
+                 e^{-800\pi\ell N} 2^{\dim_\R E/2}.
+\]
+Keep half the exponent for the distance and apply the two
+Gaussian comparisons to the graph lattice for the rest.
+
+\subsection{Finding a tuple of tests}
+Take
+\[
+           k=\lfloor\eta\tau^4 N/T\rfloor
+\]
+independent copies $y_1,\ldots,y_k$ of $y_0$, with a sufficiently
+small fixed $\eta>0$. For $i\notin J$ take a fresh random word
+$X_i$ on $J$ with the prescribed laws of the entries $C_{ij}$,
+$j\in J$, padded by zeros. For a nonzero integer array
+$h=(h_{ab})_{a\le k,b\le\ell}$ with entries of magnitude at most
+$N^B$, consider
+\[
+ \Phi_i(h)=\E_{X_i}\,e\left(\sum_{a,b}
+                 h_{ab}\Lang y_a,\omega_b X_i\Rang\right).
+\]
+One row of the array has $u=\sum_b h_{ab}\omega_b\ne0$.
+Condition on all $y$'s except this $y_a$. Expand the square
+modulus with an independent copy $X_i'$. Averaging in $y_a$
+leaves \eqref{eq:poisson} at $z=uP(X_i-X_i')$ times a phase
+of modulus one. Bound by the nonnegative ratio alone.
+
+Condition now on $X_i'$ and the entries of $X_i$ outside
+$J\cap I_u$. At most one remaining pattern can put $(S_*z,0)$
+within $40\sqrt{\ell N}$ of the graph lattice, by the separation
+of the sums on $I_u$. Indeed pad the remaining positions of
+$I_u$ identically in comparing two patterns.
+By \eqref{eq:select} this costs at most $\rho^{c_5\tau^3 N}$.
+Including the other patterns yields
+\[
+          \E|\Phi_i(h)|^2\le\exp(-c_7\tau^3 N).
+\]
+The number of tests has logarithm at most
+$\ln N+\ell k(B+2)T$. Choose $c_8<c_7/4$ positive, then
+$\eta$ so small that $\ell k(B+2)T<c_8\tau^3N/2$.
+Markov's inequality and a union bound give a tuple satisfying
+\eqref{eq:netnorm}--\eqref{eq:almost} and
+\begin{equation}\label{eq:fourier}
+              |\Phi_i(h)|\le e^{-c_8\tau^3N}
+                            \quad\text{for all }i,h .
+\end{equation}
+
+\subsection{Fixing the tests before exposing the matrix}
+The Gaussian sampling proves existence for a putative violating
+matrix. We now return to the probability space of matrices.
+For each listed $U$ take the region in the full space $\AAK^m$
+defined just by \eqref{eq:netnorm}. Cover it by cells of diameter at most $4N^{-B}$. Project onto $U$,
+cover the ball there at scale $N^{-B}$, and use the thickness
+bound off $U$. A volume comparison gives at most
+$N^{(B+4)\dim_\R U}$ cells. For fixed $U,J$ and a list of
+$k$ cells, if there is a tuple in them satisfying
+\eqref{eq:fourier}, select one such tuple
+$\widehat y_1,\ldots,\widehat y_k$ in advance.
+Make this choice jointly for the tuple, since the tests mix
+its coordinates. In the definition of $\Phi_i$ use the ambient
+real inner product and the prescribed product law on $J$.
+Thus no choice of $E$, $W$, lattice or observed matrix is
+needed to select a representative. Empty candidate lists may
+be discarded. The representative need not satisfy
+\eqref{eq:almost}. Only proximity to a witness will be used
+to transfer that inequality.
+
+If the cells contain the witnesses above,
+\eqref{eq:almost} and the column lengths give
+\begin{equation}\label{eq:close}
+     \dist(\Lang\widehat y_a,\omega_b C_i\Rang,\Z)
+            \le C_9 N^{-B+1/2}\quad\text{for all }a,b,i .
+\end{equation}
+Thus every violation satisfying the generator bound belongs
+to a union of events \eqref{eq:close} for fixed representatives.
+To bound each such event, drop the generator and witness
+requirements and reveal the entries outside the cross rectangle
+$J\times J^c$ and its transpose. For $i\notin J$ the tests in
+\eqref{eq:close} now involve disjoint collections of independent
+entries at different $i$.
+
+Set $M_0=\lfloor N^{B-2}\rfloor$. On the required range
+around an integer the kernel
+\[
+          F(t)=\left|\frac1{M_0}\sum_{j=0}^{M_0-1} e(jt)\right|^2
+\]
+is at least $1/2$ for large $N$. Its Fourier coefficients
+are nonnegative, sum to one, have support $|j|<M_0$, and
+the constant coefficient is $1/M_0$. Use a product of $\ell k$
+such kernels at each $i$. By \eqref{eq:fourier} the absolute
+conditional expectation of each nonconstant character in the
+expansion is at most $e^{-c_8\tau^3 N}$, since fixed entries
+only add phases. Hence the probability for this $i$ is at most
+\[
+       2^{\ell k}(M_0^{-\ell k}+e^{-c_8\tau^3 N})
+                      \le N^{-(B-3)\ell k}.
+\]
+There are at least $(1-2\gamma)N$ tested indices. After
+including the cell lists, coordinate sets and spaces, the
+probability of any witness under the generator bound is at most
+\[
+ \exp\big(O(N+g^2N^2)-\Delta\ell kNT\big)
+                 \le \exp(-\Omega(\tau^4 N^2)).
+\]
+Here $\Delta=-7+(3B+19)c_0\tau/8\ge8$ and $g^2=o(\tau^4)$.
+Restoring the exception in
+Lemma~\ref{lem:modrank} proves Lemma~\ref{lem:thin}.
+
+\section{Total size and the tail of high layers}\label{s:tails}
+It remains to prove Lemma~\ref{lem:tail}. The lower bound on
+$w$ will follow from a bound on the number of small singular
+values. For the upper bound on $W_R$ we move one threshold
+backwards through the principal minors and increase the order
+of a moment as we go. This is a single-tail version of the
+moving interval argument in \cite{Growing}. We include the
+estimates since we need probabilities smaller than \emph{every}
+fixed exponential.
+
+\subsection{Small singular values}
+For a sufficiently large fixed $C_{10}$ put
+$J=\lceil C_{10}gN\rceil$. We show that typically every
+principal submatrix of order at least $N/2$ has at most $J$
+singular values below $g\sqrt N$ at each embedding.
+Fix a principal subset of order $m\ge N/2$ and an embedding. Write
+$M$ for its embedded matrix divided by $\sqrt N$, and let
+\[
+  L=\begin{pmatrix}0&M\\M^*&0\end{pmatrix},\quad
+  G=(L-\mathrm i\eta I)^{-1},\quad
+  H=\frac1{2N}\tr\Im G,\qquad \eta=2g .
+\]
+Here $\Im G=(G-G^*)/(2\mathrm i)$ is positive. It equals
+$\eta(L^2+\eta^2I)^{-1}$, which is block diagonal with equal
+block traces.
+
+Delete the two coordinates belonging to index $i$, one from each
+half. In the new resolvent let $D_i$ be the bottom block of its
+imaginary part. Let $v_i$ be the vector coupling the first deleted
+coordinate to the remaining bottom indices. It is independent of
+the minor, with independent entries, means bounded by $C/\sqrt N$
+and variances at least $c/N$. Put $Q_i=v_i^*D_iv_i$. Conditional
+on the minor,
+\begin{equation}\label{eq:variance}
+ \E_i Q_i\ge\frac cN\tr D_i,\qquad
+ \E_i|Q_i-\E_iQ_i|^2\le\frac{C}{N\eta^2}.
+\end{equation}
+Indeed the centred quadratic part has variance at most
+$C\norm{D_i}_F^2/N^2$ by independence, including the terms with
+reversed indices. The linear part has variance at most
+$C\norm{D_i\E_i v_i}^2/N$. Use $\norm{D_i}_{\op}\le1/\eta$ and
+$\norm{\E_i v_i}=O(1)$. Interlacing for the two deleted coordinates
+gives $N^{-1}\tr D_i=H+O(1/(N\eta))$ by the total variation of
+$\eta/(x^2+\eta^2)$ and equality of the two block traces.
+
+The two by two Schur complement for the deleted pair is of the form
+$A-\mathrm i B$ with $A$ Hermitian, $B$ positive diagonal and
+$B_{11}=\eta+Q_i$. This uses the block diagonal imaginary part of
+the minor resolvent and the disjoint halves supporting the two
+couplings. Factoring out $B^{1/2}$ gives
+$\Im(A-\mathrm i B)^{-1}\le B^{-1}$. In particular
+$0\le(\Im G)_{ii}\le1/(\eta+Q_i)$ in the first half. Multiply
+\[
+      cH\le Q_i+|Q_i-\E_iQ_i|+O(1/(N\eta))
+\]
+by $(\Im G)_{ii}$, sum over that half, divide by $N$ and take
+expectations. Equation \eqref{eq:variance} gives
+\[
+                \E H^2=O(1+1/(\sqrt N\,\eta^2))=O(1).
+\]
+It follows that the expected number of eigenvalues of $L$ with
+absolute value at most $2g$ is $O(Ng)$.
+
+\entry{Concentration}
+Write $\norm{\cdot}_*$ for the sum of singular values. Consider
+\[
+  Z=\norm{L-2gI}_*+\norm{L+2gI}_*-2\norm L_*
+       =2\sum_{\lambda\in\operatorname{spec}L}(2g-|\lambda|)_+ .
+\]
+We have $\E Z=O(Ng^2)$. Each of the three norms is convex and
+$O(1)$-Lipschitz in the independent unscaled complex entries, with
+the Euclidean metric. Indeed the trace norm is bounded by $\sqrt{2m}$
+times the Frobenius norm and each entry is repeated a bounded number
+of times after scaling by $N^{-1/2}$.
+
+We recall the finite-product version of Talagrand's convex distance
+inequality \cite[Theorem 4.1.1]{Tal}. For a nonempty event $A$ in
+the product of the supports let
+\[
+ f_A(x)=\min_{\mu\ \text{on }A}\sum_i\Pr_{y\sim\mu}(y_i\ne x_i)^2 .
+\]
+Then $\E\exp(f_A/4)\le1/\Pr(A)$. Here is the short induction. For
+a last coordinate $z$ write $A_z$ for the slice and $P$ for the
+projection, of probability $p$. Set $r=\Pr(A_z)/p$. Mix a minimiser
+on $A_z$ with weight $1-\alpha$ and a lift of a minimiser on $P$
+with weight $\alpha$. Convexity in the other coordinates and the
+last-coordinate cost at most $\alpha^2$ give, by H\"older and the
+induction hypothesis, the conditional bound
+\[
+     p^{-1} e^{\alpha^2/4} r^{\alpha-1}
+            \le p^{-1}(2-r),\qquad
+                \alpha=\min(1,-2\ln r).
+\]
+For $r=0$ use only the projection. The scalar inequality follows
+by differentiation on writing $r=e^{-x}$, first for $0\le x\le1/2$
+and then by monotonicity. Averaging and using
+$2-\E r\le1/\E r$ proves the induction from the empty product.
+
+For a convex $C$-Lipschitz function $F$ and $A=\{F\le b\}$,
+a subgradient at $x$ and Cauchy--Schwarz give
+$(F(x)-b)_+\le C D\sqrt{f_A(x)}$ for coordinate diameters at most $D$.
+Use $b$ equal to a median for the upper tail, and $b$ below the
+median, testing $x$ above the median, for the lower tail. This gives
+Gaussian tails about the median, hence also about the mean by
+integration, of size $C'\exp(-c't^2)$ at deviation $t$ for bounded
+$C,D$.
+
+Apply this separately to the three norms. Having more than $C_{10}gN$
+singular values of $M$ below $g$ forces a deviation of size
+$\Omega(C_{10}Ng^2)$ in at least one term for $C_{10}$ large. The probability
+is at most $C'\exp(-c'C_{10}^2g^4N^2)$. Since
+$g^4N^2\gg N$ with ratio tending to infinity, a union
+over all embeddings and principal subsets is allowed.
+In \eqref{eq:mass} the contribution at each embedding is then
+at least $(m-J)\ln(g\sqrt N)$ for $m\ge N-10R$.
+This proves the lower bound on $w$.
+
+\subsection{What one column retains at high layers}
+Fix a nonsingular starting pivot $C$ and a border as in
+\eqref{eq:border}. A fresh column $v_i$ is tested after
+any preceding columns, with no conditioning on the destination.
+Put $s\ge R$, and for that column write $V_f,V_\infty$ for
+the two parts of $V_i(s)$ in Lemma~\ref{lem:border}.
+Thus only retentions at heights at least $s+1-h$ count.
+We will use the following bound with a fixed sufficiently small
+$c_0'>0$ and $p=c_0's$,
+\begin{align}
+  \frac1p\ln \E\exp(2pN(V_f+V_\infty))
+    &\le B(s),\qquad \sum_{u=0}^{J-1}B(R+u)=o(N\zeta).
+                                   \label{eq:one}
+\end{align}
+All these expectations are conditional on the preceding data.
+Use Cauchy--Schwarz to separate the two parts at exponent $4pN$.
+
+At each position of $v=v_i$ fix two distinct letters
+$b_i',c_i'$ of probability at least
+$\delta=(1-\rho)/|\Gamma|$, reusing $i$ below for the
+position. Such a pair exists by removing a largest atom first.
+Put $\alpha_i=b_i'-c_i'$. We use that $\kappa/\alpha_i$ is
+integral and the pairs may depend on the position.
+
+\subsection{A finite quotient}
+\begin{lemma}\label{lem:crude}
+Let $L$ be an $\OO$-submodule between $C\OO^m$ and $\OO^m$, and put
+$G=\OO^m/L$. For a fixed $c_0>0$,
+\[
+       \Pr(v\in L)\le \exp(-c_0Nq),\qquad
+         q=\ln|\kappa G|/(\ell NT).
+\]
+\end{lemma}
+\begin{proof}
+Write $g_i$ for the images of the coordinate vectors in $G$.
+Choose a maximal set $I$ of $j$ indices on which the binary sums of
+the $\alpha_i g_i$ are all distinct. Reveal all other entries and,
+on $I$, whether each entry lies in its pair $\{b_i',c_i'\}$, exposing
+the value if it does not. At most
+one assignment of the unrevealed binary entries can give the required
+sum. Averaging gives a probability at most $(1-\delta)^j$,
+since at each selected position one loses at least the smaller mass
+of the pair.
+
+By maximality every $\alpha_i g_i$ is a sum of the selected elements with
+coefficients in $\{0,1,-1\}$, by subtracting two colliding sums after
+adjoining $i$. Multiply this representation by $\kappa/\alpha_i$
+to express $\kappa g_i$. Write the coefficients as columns of a
+$j$ by $m$ matrix $D$, using the diagonal entries $\kappa/\alpha_i$
+on $I$. The map $\OO^j\to G$ given by the selected elements has
+image containing $\kappa G$ and kills $DC$. This matrix
+has rank $j$, with entries $O(N)$ at every embedding. A nonzero
+$j$ by $j$ minor gives an upper bound for $|\kappa G|$ by the absolute
+norm of its determinant, at most $\exp(O(jT))$. The case $j=0$
+gives $\kappa G=0$. Comparing the two bounds proves the lemma.
+\end{proof}
+
+For the finite part, fix the counted retention pattern $E$
+at the current heights $k$. Take the necessary submodule
+from \eqref{eq:index}. At $\pp$ the cyclic lengths of its
+quotient are the numbers of members of $E$ up to each original
+length. Multiplication by $\kappa$ reduces each such length
+by $a_\pp$ down to zero. Thus the $q$ of Lemma~\ref{lem:crude}
+is exactly $\int_{E^*} k\dd\nu_f$, where $E^*$ omits the first
+$a_\pp$ \emph{selected} layers at each prime. In particular
+\[
+        q\ge(s-1)\nu_f(E^*),\qquad
+        NV_f\le N\nu_f(E^*)+\ln\kappa/T .
+\]
+The omitted weight follows from the norm of $\kappa$.
+Hence for $c_0'$ small, after allowing a common factor
+$\exp(O(p/T))$, each pattern contributes at most
+$\exp(-cNs\nu_f(E^*))$ to the moment at exponent $4pN$.
+
+At primes with $Q_\pp>\sqrt N$ there are $O(N)$ layers and
+none are omitted. Even allowing all subsets costs
+$\exp(O(Ne^{-cs}))$ after reducing $c$.
+For $s\le T^3$, the remaining primes can be handled by
+the constant-run count in \eqref{eq:retain}, since the height
+condition takes whole runs. For $s>T^3$, there are
+$A=O(NT)$ available layers in total, taking an integer upper
+bound. A selected layer in $E^*$ leaves at most $e^{-cs/T}$.
+At small primes away from $\kappa$ sum over all subsets.
+At each prime dividing $\kappa$ use
+\[
+                 1+A^{a_\pp}\big((1+e^{-cs/T})^A-1\big).
+\]
+When $E^*$ is empty at this prime we group all patterns with
+this empty remainder, regardless of how many original layers were
+selected there. Drop the local condition at that prime, charge
+the common omitted-weight bound once, and apply
+Lemma~\ref{lem:crude} to the remaining conditions together.
+The surviving lengths are unchanged. Otherwise the first
+$a_\pp$ selected layers and the nonempty remainder suffice.
+For $s>T^3$ the polynomial factor is absorbed on decreasing
+$c$. Altogether
+\begin{equation}\label{eq:finiteold}
+  \ln\E e^{4pNV_f}\le
+       O\left(p/T+N e^{-cs}+
+       \begin{cases}
+            N^{3/4}T^{3/2},&s\le T^3,\\
+            NT e^{-cs/T},&s>T^3 .
+       \end{cases}\right)
+\end{equation}
+
+\subsection{Retentions at an embedding}
+At one embedding let $R_\sigma$ be the length of the counted
+retentions and put $l=s+1-h\ge s-1$. We use the following
+bound from the elementary separation argument in \cite{Growing}.
+
+\begin{lemma}\label{lem:small}
+For fixed $C_{11},c_1'>0$ chosen sufficiently large and
+sufficiently small respectively, and $x\ge C_{11}T$,
+\[
+                   \Pr(R_\sigma\ge x)\le e^{-c_1' l x/T}.
+\]
+\end{lemma}
+\begin{proof}
+Let $A_0$ be the embedded matrix before adjoining $v$.
+If there are fewer than $l$ singular values below one the
+event is impossible. Otherwise let $P$ extract the left
+singular coordinates corresponding to the $l$ smallest
+singular values. Since every counted retention is at height
+at least $l$, on the event each of their $b_j$ and each
+$r(b_j)$ is at least $x$. Thus by \eqref{eq:proj},
+\begin{equation}\label{eq:tinyproj}
+        \norm{P\sigma(v)}_\infty\le C_{12}\sqrt N e^{-x}.
+\end{equation}
+Each column of $\sigma C$ has those coordinates bounded
+by $e^{-x}$, since it is a column of $A_0$. We can assume
+this deterministic requirement holds.
+
+Take a maximal set $I$ of $j$
+indices whose binary sums of $\sigma(\alpha_i)Pe_i$ are pairwise separated in sup
+norm by more than
+$2C_{12}\sqrt N\,e^{-x}$.
+As in Lemma \ref{lem:crude}, exposing membership of the selected
+letters in the pair gives probability at most $\exp(-c_2j)$ for
+\eqref{eq:tinyproj}. Two successful assignments would violate the
+separation by subtraction.
+
+For each $i\notin I$, maximality gives a vector over $K$
+\[
+      w_i=e_i+\sum_{b'\in I}\epsilon_{ib'}(\alpha_{b'}/\alpha_i)e_{b'},
+       \qquad \epsilon_{ib'}\in\{0,1,-1\},\qquad
+       \norm{P\sigma(w_i)}_\infty\le C_{13}\sqrt N\,e^{-x}.
+\]
+The two close sums must differ at $i$. Divide by $\sigma(\alpha_i)$,
+which is bounded away from zero. These $m-j$ vectors are
+independent. Complete them by $j$ columns of $C$ to an invertible
+matrix $D$ over $K$, using positions in $I$ for those columns.
+Multiplying the $j$ selected rows by $\kappa$ clears every
+denominator. Hence the absolute norm of $\det D$ is at least
+$\kappa^{-\ell j}$.
+
+At every embedding the difference from the identity has rank at
+most $2j$ because it is supported on the selected rows and columns.
+All entries are bounded, so the determinant has modulus at most
+$N^{O(j)}$ by the singular value minimax principle. At the chosen
+embedding expand the $l$ indicated left singular directions by
+$e^x$. The expanded matrix has polynomially bounded operator norm
+by the projection estimates on each column. Its difference from
+the identity has rank at most $2j+l$, hence
+$e^{lx}|\det\sigma D|\le N^{O(j+l)}$. Multiplying by the bounds at
+the other embeddings and using this norm lower bound gives
+\[
+                           lx\le C_{14}(j+l)T .
+\]
+For $x\ge2C_{14}T$ this implies $j\ge lx/(2C_{14}T)$, which proves the claim.
+\end{proof}
+
+We have $NV_\infty\le\max_\sigma R_\sigma/T$.
+Choose $c_0'$ in \eqref{eq:one} so small that $4p<c_1'l/2$.
+Integrating the last tail bound with a union over embeddings
+above $C_{11}T$, and using probability at most one below,
+gives $\ln\E e^{4pNV_\infty}=O(p)$.
+Together with \eqref{eq:finiteold} this proves
+\eqref{eq:one}. Indeed $J=O(gN)=o(\zeta N)$, and the
+remaining summed costs are at most
+\[
+       O(Ne^{-cR}+N^{3/4}T^{9/2}+NT^2e^{-cT^2})=o(N\zeta).
+\]
+
+\subsection{Increasing the moment order}
+Start from order $m\in[N-10R,N]$. For a principal set $I$
+of size $m-u$ put $p_u=c_0'(R+u)$, which is at least one
+for large $N$. Call $I$ good if all its nonsingular principal
+submatrices of order at least $N/2$ satisfy the prime bound
+of Lemma~\ref{lem:modrank} and the small singular value bound
+above. This condition passes to subsets and uses only entries
+on $I$. Define
+\[
+ Y_I=\ind_{\{I\ \mathrm{good},\ \det C[I]\ne0\}}\,
+             \exp\{N W_{R+u}(C[I])\},
+       \qquad M_u^*=\max_{|I|=m-u}\norm{Y_I}_{L^{p_u}} ,
+\]
+setting $Y_I=0$ on singular outcomes.
+For $u=J,J+1$, the only layers that could exceed height
+$R+u$ are among the first $a_\pp$ at primes dividing
+$\kappa$. Their total weighted height is at most
+$\ln\kappa/T$. Hence $\ln M_u^*\le O(N/T)$ at those two
+orders, with the convention $\ln 0=-\infty$.
+
+Any nonsingular symmetric matrix has a nonsingular principal
+complement to a deletion of one or two indices. Use its
+inverse as in \S\ref{s:path}, with no protected indices.
+For $0\le u<J$, raise $Y_I$ to $p_u$ and sum an upper bound
+over at most $N^2$ possible deletions to $I'$. For a fixed
+choice apply \eqref{eq:step} with $s=R+u$. We may keep just
+the indicator on the smaller set $I'$ on the right, since
+goodness passes to subsets. Keep $Y_{I'}^{p_u}$ inside the
+expectation while integrating the fresh cross columns in reverse
+order of exposure. The corner entries sum out. By \eqref{eq:one}
+each column adds at most $p_u B(R+u)$ to the log bound.
+Taking the root gives
+\[
+ M_u^*\le N^{2/p_u}\exp(O(1)+2B(R+u))
+                     \max(M_{u+1}^*,M_{u+2}^*).
+\]
+Here we used $p_{u+h}\ge p_u$ in taking the root.
+The log cost for choosing the successive deletions is at most
+$\sum_{u<J}2\ln N/p_u=O(T^2)$. Iteration gives
+$\ln M_0^*\le o(N\zeta)$. By Markov's inequality the probability
+of $W_R>\zeta/4$ on good nonsingular outcomes is at most
+$\exp(-\Omega(RN\zeta))=\exp(-\omega(N))$. Restoring the
+exceptions proves Lemma~\ref{lem:tail}, the last input to
+the completion estimate.
+
+\section{Checks and their limits}\label{s:checks}
+The Lean theorem \texttt{SparseRows.linear\_bound} gives an
+alternative proof of the upper bound in Lemma~\ref{lem:tensor}. It accepts any field,
+finite support and coefficient matrix. It uses the $k$th moment
+for every output, including zero forms, then pointwise AM--GM.
+This proves the bound on a graph of linear forms directly.
+Writing a codimension-$k$ space as such a graph, and the strict
+gap outside the two families, remain arguments in this text.
+The theorem \texttt{FiniteMath.LawSteps.strict\_gap}
+in \cite{Finite} already proves the gap for the reduced law.
+
+The Lean statement \texttt{FixedWindow.two\_costs} checks the
+deterministic implication of the final $5R$ steps in
+\S\ref{s:path}. Its assumptions include the local inequalities,
+tail bound and $(2R+1)e_N\le\zeta/2$. The estimates of the
+probabilities of the steps, the geometry, and the asymptotic
+theorems as a whole have not been formalised.
+
+\begin{thebibliography}{12}
+\bibitem{CW}
+K. Costello and P. Williams,
+\href{https://doi.org/10.1016/j.laa.2015.11.027}{On the number of integral graphs},
+\emph{Linear Algebra and its Applications} \textbf{493} (2016), 447--454.
+\href{https://math.ucr.edu/~costello/research/CostelloWilliamsIntegralGraphs.pdf\#page=6}{Author version, Question 1}.
+
+\bibitem{Loss}
+\emph{How a dense random graph loses rank}, companion article,
+theorems on dense graphs and the leading events.
+
+\bibitem{Han}
+Y. Han, \href{https://doi.org/10.1112/jlms.70581}
+{On the rank of a random symmetric matrix in the large-deviation
+regime}, \emph{Journal of the London Mathematical Society}.
+
+\bibitem{Fang}
+Y. Fang,
+\href{https://doi.org/10.5281/zenodo.25828733}{Short relations and
+singular completions of symmetric Bernoulli matrices},
+Zenodo, version 1, 31 December 2026.
+
+\bibitem{HSW}
+X. Hu, Z. Song and X. Wu, \href{https://arxiv.org/abs/2609.39463v2}
+{Sharp singularity asymptotics for discrete random matrices},
+arXiv:2609.39463v2.
+
+\bibitem{HKSS}
+Z. Hunter, M. Kwan, L. Sauermann and M. Sawhney,
+\href{https://doi.org/10.1093/imrn/rnag126}{On random matrices
+with large corank}, \emph{International Mathematics Research Notices}.
+
+\bibitem{JSS}
+V. Jain, A. Sah and M. Sawhney,
+\href{https://doi.org/10.1007/s00039-021-00580-6}
+{Singularity of discrete random matrices},
+\emph{Geometric and Functional Analysis} \textbf{31} (2021),
+1160--1218. \href{https://arxiv.org/abs/2010.06554v2}{Author version}.
+
+\bibitem{LYY}
+H. Liang, K. Yu and T. Yu, \href{https://arxiv.org/abs/2610.39424v1}{Exponential
+singularity and rank bounds for random symmetric matrices},
+arXiv:2610.39424v1.
+
+\bibitem{Milne}
+J. S. Milne, \href{https://www.jmilne.org/math/CourseNotes/ANT.pdf}
+{Algebraic Number Theory}, course notes.
+
+\bibitem{OAI}
+OpenAI, \href{\oaipath/The-sharp-exponential-rate-of-singularity-for-symmetric-Bernoulli-matrices-October-3-2026}
+{The sharp exponential rate of singularity for symmetric Bernoulli
+matrices}, preprint, 3 October 2026.
+
+\bibitem{Bias}
+OpenAI, \href{\oaipath/The-sharp-singularity-rate-for-biased-symmetric-sign-matrices-October-4-2026}
+{The sharp singularity rate for biased symmetric sign matrices},
+preprint, 4 October 2026.
+
+\bibitem{RSD}
+O. Regev and N. Stephens-Davidowitz,
+\href{https://annals.math.princeton.edu/2024/199-1/p01}
+{A reverse Minkowski theorem},
+\emph{Annals of Mathematics} \textbf{199} (2024), 1--49.
+
+\bibitem{Tal}
+M. Talagrand,
+\href{https://www.numdam.org/item/PMIHES_1995__81__73_0/}
+{Concentration of measure and isoperimetric inequalities in product
+spaces}, \emph{Publications Math\'ematiques de l'IH\'ES}
+\textbf{81} (1995), 73--205.
+
+\bibitem{FiniteFirst}
+\href{https://github.com/nousance/finite-math-papers/releases/tag/corank-v1}
+{Fixed corank of random matrices with finitely supported entries:
+the exponential rate conjectured by Jain, Sah and Sawhney},
+Paper~2, v1, 16 December 2026.
+
+\bibitem{Finite}
+\href{https://github.com/nousance/finite-math-papers/releases/tag/corank-v2}
+{Fixed corank of random matrices with finitely supported entries:
+the exponential rate conjectured by Jain, Sah and Sawhney},
+Paper~2, v2, 28 December 2026.
+
+\bibitem{Growing}
+\emph{Growing corank of random symmetric matrices on a finite alphabet},
+companion article. The arguments used here are given in full above.
+\end{thebibliography}
+\end{document}

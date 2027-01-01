@@ -4,6 +4,8 @@
 
 David Remahl, Nousance · [david@remahl.se](mailto:david@remahl.se) · [BibTeX](papers.bib)
 
+[**Four further papers on symmetric rank loss**](papers/symmetric-rank/corank/README.md) · 1 January 2027. Start with [fixed loss](papers/symmetric-rank/corank/fixed-corank.pdf) or [growing loss](papers/symmetric-rank/corank/growing-corank.pdf). For graphs, see [the first change in group size](papers/symmetric-rank/corank/rank-loss.pdf) and [the six-column example](papers/symmetric-rank/corank/weighted-kernels.pdf). These preprints have written proofs, with separate Lean checks for selected steps.
+
 [Browse the illustrated index](https://finite-mathematics.chmod007.chatgpt.site/#papers) or open a PDF below. The illustrations are informal. The articles state the claims, and the Lean files establish the precise statements they contain. Some statements have additional hypotheses. Each paper describes what remains outside Lean.
 
 | No. | Paper · pdfLaTeX | Interactive guide | Lean at this release |

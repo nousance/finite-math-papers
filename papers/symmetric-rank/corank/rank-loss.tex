@@ -1,0 +1,2473 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,microtype}
+\usepackage[a4paper,textwidth=155mm,top=25mm,bottom=26mm,headheight=23pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{booktabs,xcolor,tikz,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{162837}
+\definecolor{ocean}{HTML}{164A77}
+\definecolor{amber}{HTML}{9B371C}
+\definecolor{wash}{HTML}{EBF3FA}
+\definecolor{cool}{HTML}{ADCFEF}
+\definecolor{warm}{HTML}{F3C6AC}
+\definecolor{light}{HTML}{C1CFD7}
+\hypersetup{colorlinks=true,urlcolor=ocean,linkcolor=ocean,citecolor=ocean,
+    pdftitle={How a dense random graph loses rank},
+    pdfauthor={},pdfsubject={Experimental research in random matrix theory}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{ocean}RESEARCH PREPRINT \quad\textcolor{ink}{/}\quad 1 JAN 2027}
+\fancyhead[R]{\small\sffamily\bfseries\color{amber}EXPERIMENTAL AI PRODUCTION}
+\fancyfoot[L]{\small\sffamily\color{ink}How a dense random graph loses rank}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{light}\leaders\hrule height .65pt\hfill}}
+\setlength\parskip{.28em plus .08em minus .06em}
+\setlength\parindent{1.25em}
+\setlength\emergencystretch{1.2em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\corank}{\operatorname{corank}}
+\newcommand{\dimK}{\dim_K}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\vol}{\operatorname{covol}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\GG}{\widehat G}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\entry}[1]{\par\smallskip\noindent{\bfseries\color{ocean}#1.}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{10pt}\noindent
+  \colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep}\color{ink}#1\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\oaipath}{https://github.com/openai/math/tree/main/preprints}
+\newcommand{\AAK}{\mathbb A}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\ev}{\mathcal E}
+\newcommand{\er}{\mathcal R}
+\newcommand{\amb}{\mathcal S}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\xx}{\mathcal X}
+\newcommand{\fcol}[1]{{\color{ocean}\bfseries #1}}
+\newcommand{\Lang}{\langle}
+\newcommand{\Rang}{\rangle}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\nullity}{\operatorname{null}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ps}{\mathcal P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Rad}{\operatorname{rad}}
+\newcommand{\mass}{\mathcal M}
+\newcommand{\Ex}{\mathcal E}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\Wcal}{\mathcal W}
+\newcommand{\Gr}{\mathcal G}
+\newcommand{\card}{\operatorname{card}}
+\newcommand{\flaw}{\mathcal L}
+
+\begin{document}
+\color{ink}
+\phantomsection\pdfbookmark[1]{Main result}{main}
+\noindent{\sffamily\bfseries\fontsize{22}{26}\selectfont
+How a dense random graph loses rank\par}
+\vspace{.9em}
+
+\noindent Sample a graph on $n$ labelled vertices, taking each edge
+independently with fixed probability $p>1/2$. Suppose its adjacency
+matrix loses $d$ dimensions of rank. What does the graph look like?
+
+For fixed $d$, expect $d+1$ vertices with identical neighbourhoods.
+They must be pairwise nonadjacent. As $d$ grows, it becomes
+expensive to leave so many edges out. Near a constant times $\sqrt n$
+the group splits into two groups, with \emph{every} edge present
+between them. Further splits follow. We give the probability of
+each arrangement, locate the changes in group count and describe
+the fluctuations of the sizes.
+
+\begin{center}
+\begin{tikzpicture}[x=.342cm,y=-.342cm]
+\foreach \x/\size/\description in {0/7/one group,14/8/two groups,28/9/three groups}{
+\begin{scope}[xshift=\x*.342cm]
+ \fill[cool] (0,0) rectangle (\size,\size);
+ \ifnum\size=7 \fill[warm](0,0) rectangle (7,7);\fi
+ \ifnum\size=8
+  \foreach \i in {0,4} \fill[warm] (\i,\i) rectangle ++(4,4);
+ \fi
+ \ifnum\size=9
+  \foreach \i in {0,3,6} \fill[warm] (\i,\i) rectangle ++(3,3);
+ \fi
+ \foreach \i in {1,...,\size} {
+   \foreach \j in {1,...,\size} {
+     \ifnum\size=7\def\s{7}\else\ifnum\size=8\def\s{4}\else\def\s{3}\fi\fi
+     \pgfmathtruncatemacro{\bit}{floor((\i-1)/\s)==floor((\j-1)/\s)?0:1}
+     \ifnum\i=\j\node at (\i-.5,\j-.5) {$\cdot$};
+     \else\node at (\i-.5,\j-.5) {\scriptsize$\bit$};\fi
+   }
+ }
+ \draw[ink!65] (0,0) rectangle (\size,\size);
+ \node at (\size/2,10.05) {\small\description};
+\end{scope}
+}
+\end{tikzpicture}
+
+{\small Three ways to lose six dimensions. Each square shows only
+the chosen vertices.\\ Outside the square each group must still
+have a common neighbourhood.}
+\end{center}
+
+Write $q=1-p$. Let $\ps$ be an unordered collection of disjoint
+vertex sets of sizes $s_1,\ldots,s_m\ge2$ with
+$\sum_i(s_i-1)=d$. Put $u_s=p^s+q^s$ and define
+\begin{equation}\label{eq:Z}
+ Z(n,d)=\sum_{\ps} q^{\sum_i\binom{s_i}2}
+         p^{\sum_{i<j}s_i s_j}\prod_i u_{s_i}^{\,n-d-m}.
+\end{equation}
+
+\panel{\begin{theorem}[Dense graph]\label{thm:graph}
+For $1/2<p<1$ there are $c,\delta>0$ such that for $1\le d\le cn$
+and either $\diamond\in\{=,\ge\}$, the adjacency matrix $A$ of
+$G(n,p)$ satisfies
+\[
+       \Pr(\corank A\ \diamond\ d)
+          = \big(1+O(e^{-\delta n})\big)Z(n,d).
+\]
+Given either event, except with probability $O(e^{-\delta n})$
+the kernel has dimension $d$ and consists of vectors supported
+on the groups of a unique such collection, summing to zero in
+each group. All the edges between different groups are present.
+\end{theorem}}
+
+\entry{The first split}
+For $p=2/3$ the first change occurs at
+$d\sim 2\sqrt{n\ln(3/2)/\ln 2}$, about $1.53\sqrt n$.
+The precise location depends on the number of ways to choose
+and divide the vertices. At the change both group counts
+can matter, even though advancing $d$ by one can overwhelm
+one of the two contributions.
+
+\entry{Beyond graphs}
+For symmetric matrices sampled on and above the diagonal
+from a nonuniform finite law, the dominant groups can change
+their internal symmetries already near $\ln n$.
+Theorem~\ref{thm:finite} and Section~\ref{s:modes} give these
+probabilities. The proof of the common completion estimate
+starts in Section~\ref{s:engine}.
+
+\vfill
+\noindent{\small\textbf{\color{amber}EXPERIMENTAL AI PRODUCTION.}
+No claim of human authorship, endorsement,
+independent verification or priority. The proof is a written argument.\par}
+\newpage
+
+\section{The changes in group size}\label{s:intro}
+We use real rank for graphs and complex rank for general matrices.
+Throughout, $p$ is fixed, $n\to\infty$ and logarithms are natural.
+For a given collection $\ps$, require that vertices in each group
+have identical rows and that all edges between groups be present.
+The diagonal zeros force the rows to vanish within their own
+group. Each outside vertex makes one independent choice per group,
+either joining every member or joining none. This gives exactly
+the summand in \eqref{eq:Z}. We will show that the conditional
+law of the graph is within $O(e^{-\delta n})$ in total variation
+of the following experiment.
+\begin{enumerate}
+\item Choose $\ps$ with probabilities proportional to the summands.
+\item Draw the graph conditional just on its indicated edges and
+agreements. For example an outside vertex joins the whole of
+group $i$ with probability $p^{s_i}/u_{s_i}$. Edges on the
+remaining vertices have their original law.
+\end{enumerate}
+With the same precision this samples the graph jointly with its kernel.
+
+\entry{The two costs}
+For fixed $d$ the term with one group gives
+\[
+ \Pr(\corank A\ \diamond\ d)
+ = \big(1+O(e^{-\delta n})\big)
+      \binom n{d+1}q^{\binom{d+1}2} (p^{d+1}+q^{d+1})^{n-d-1}.
+\]
+In particular the leading probability of singularity is
+$\binom n2q(p^2+q^2)^{n-2}$. To see why the one-group answer
+breaks down, put
+\[
+ b=-\ln p,\qquad \lambda=\ln(p/q),\qquad N=n-d.
+\]
+Split the loss evenly among $m$ groups. Each extra group
+needs another vertex to agree with the others, at a cost
+of about $bn$ in negative log probability for large groups
+and $d=o(n)$. The cost of missing edges inside groups is
+approximately $\lambda d^2/(2m)$ relative to present edges.
+For the precise calculation we use
+\[
+    F_m=bNm+\lambda d^2/(2m).
+\]
+
+\begin{theorem}[Group counts and sizes]\label{thm:phase}
+Condition on either event of Theorem~\ref{thm:graph}, decreasing
+$c$ if necessary. Let $m$ count the groups,
+taking $m=0$ on the exceptional event. Write
+\[
+    c_0=0,\qquad c_i=\sqrt{2b\,i(i+1)/\lambda}\quad (i\ge1).
+\]
+\begin{enumerate}
+\item If $d/\sqrt n$ tends to a point of $(c_{i-1},c_i)$,
+then $m=i$ with probability tending to one. The same conclusion
+holds for $i=1$ if $d=o(\sqrt n)$. At $c_i$ the two possibilities
+are $i$ and $i+1$ up to probability $o(1)$. For each mixture
+there are integer pairs $(n_j,d_j)$ with $n_j\to\infty$ and
+$d_j/\sqrt{n_j}\to c_i$ realising that limit.
+\item If $d/\sqrt n\to\infty$, then
+$m=d\sqrt{\lambda/(2bN)}+O_{\Pr}(1)$. In the full range,
+two consecutive group counts suffice up to probability $o(1)$.
+\item Order the groups uniformly at random. At any count $m$
+of probability bounded below, the law of $(s_i-1)_{i=1}^m$
+is within $o(1)$ in total variation of the distribution
+\begin{equation}\label{eq:gaussian}
+  \frac{1}{\Theta_m(a)}
+     \exp\bigg(-\frac{\lambda}{2}\sum_{i=1}^m(x_i-a)^2\bigg),
+       \qquad x\in\Z^m,\quad\sum_i x_i=d,\quad a=d/m .
+\end{equation}
+Here $\Theta_m(a)$ normalises the sum. In particular for $m=1$
+the law is a point mass.
+\end{enumerate}
+\end{theorem}
+
+Section~\ref{s:phase} gives odds to relative precision at the changes.
+Section~\ref{ss:firstsplit} works through the first split at
+$p=2/3$ to order $d^{-3}$ in log odds.
+For $d$ of order $n$ an extra factor in the mass matters even
+though the same Gaussian still describes the sizes.
+
+\entry{Weighted graphs}
+Both theorems extend to a real symmetric matrix with zero diagonal
+and independent identically distributed entries above it. Take a
+fixed finite support $S\subset(-\infty,1]$ containing $0,1$.
+Require the mass $p$ at $1$ to be the unique maximum and the
+mass $q$ at $0$ to be the largest of the remaining masses,
+allowing ties for the latter. Also assume $q<\sum_x p_x^2$
+for the full range starting at $d=1$. Without this last
+assumption start at the least positive $d$ with
+$q^d<\sum_x p_x^{d+1}$, which exists since $q<p$.
+In \eqref{eq:Z} use
+$u_s=\sum_{x\in S}p_x^s$ where $p_x$ is the mass at $x$. A
+present edge prescribed between groups now means the value $1$.
+A common value $x$ at an outside vertex has probability $p_x^s/u_s$.
+Here $p$ need not exceed $1/2$. For example the weights
+$0.45,0.30,0.25$ on $1,0,-1$ qualify. The endpoint hypothesis
+will enter once, in the equality case of the clique argument.
+Section~\ref{s:weights} gives a sharp finite test for removing it.
+
+\entry{The bias in the other direction}
+For $0<p<1/2$, now back in $G(n,p)$, the answer is different
+throughout a small linear fraction. Write
+\[
+    D_0(n,d)=nd-\binom{d+1}2,\qquad
+    D(n,d)=nd-\binom d2.
+\]
+These count, respectively, the strict upper entries and the
+upper entries including the diagonal which meet a $d$-set.
+Then for either comparison,
+\begin{equation}\label{eq:isolates}
+ \Pr(\corank A\ \diamond\ d)
+       =\big(1+O(e^{-\delta n})\big)\binom nd(1-p)^{D_0(n,d)}.
+\end{equation}
+The loss now comes from isolated vertices.
+This will follow from a result on finite laws. We leave the
+leading factor at $p=1/2$ open.
+
+\subsection{What the proof has to distinguish}
+If $m$ is large there are many ways to name the groups, and
+a graph need not arrive with any groups named. We start with
+a set of columns that look unusually likely under the entry
+law. The kernel supported on this set determines a family of
+linear forms. Many of the forms may use the same few inputs.
+We select a subfamily whose mass can be estimated from many
+bases at once.
+
+The graph of entries equal to one on these columns has a clique
+of size $w$ selected by the greedy procedure of Erd\H os. Its
+size cannot exceed the dimension $g$ of their span when $g>0$.
+Each unit of $g-w$ will cost exponentially in $n$. With no
+deficit, a single possible string of all ones suffices to force
+identical rows. Away from equality, a small sample of rows
+encodes all the forms. Its cost is controlled by the number of
+missing edges beyond the balanced partition bound. This precision
+matters when the number of possible systems would otherwise
+swamp the gain from just one unit of deficit.
+
+The rest of the kernel has to use columns of ordinary likelihood.
+To charge for them we need a completion estimate with some entries
+already known. For a bounded number of columns one column can
+be left unrestricted, provided we prove that pivots needing this
+exception are very rare. For many columns we sum their tilted
+probabilities and compare two moments on different intervals.
+Both arguments allow the rows used by the earlier linear forms
+to have been exposed.
+
+\subsection{Context and reading order}\label{s:credit}
+Han \cite[Theorem 1.3]{Han} bounds the probability of large
+corank for adjacency matrices through a multiple of $\sqrt n$.
+Liang, Yu and Yu \cite[Theorem 1.1, Corollary 1.2]{LYY} give
+an upper bound $2\exp(-c_p nd)$ for every $d$ in $G(n,p)$.
+Their real symmetric theorem also covers shifted entries and
+will give a lower bound here, by ruling out extra dependencies
+after we collapse the groups. Determining the group count requires
+distinguishing probabilities much closer than the exponential
+scale $nd$. Paper~11 \cite{SR} studies the logarithmic
+count for symmetric binary matrices, including a different
+change in structure around \emph{rank} $4n/5$. The present
+small-corank estimates make no claim at that crossing.
+
+For a uniform simple regular graph of fixed degree at least
+three, Lei \cite[Theorems 1.1--1.4]{Lei} shows that twins
+give the leading singularity probability and expands that
+probability to every fixed order in $1/n$. Here edges are
+independent and the number of groups changes with the loss.
+
+We use the greedy partition of Erd\H os in the form of
+F\"uredi \cite[proof of Theorem 1]{Fur}. For the underlying
+rank condition on a clique see Akbari, Cameron and Khosrovshahi
+\cite[Proposition 7 and Corollary 8]{ACK}. We will combine the
+partition with the probability of a system of linear forms and
+a count of the possible systems, including those without large
+groups of identical columns.
+
+For independent, nonsymmetric entries, the entropy gap of
+Jain, Sah and Sawhney \cite[\S6]{JSS} is a key precedent.
+Paper~2 of this project \cite{Finite} has the subspace lemma,
+the two fixed-corank patterns, leading counts through a small
+linear fraction of the size and changes of pattern under varying
+weights. Here reflection changes both the completion problem and
+the cost of counting a pattern. In particular the changes in
+Theorem~\ref{thm:phase} occur with the law fixed.
+
+The October 3 argument \cite{OAI} for symmetric fair bits and
+signs supplies the discriminant groups, principal-minor paths,
+successive quotients and the small-height cover used later.
+The October 4 argument \cite{Bias} for biased signs identifies
+the rate $p^2+q^2$, computes the mass of one equal pair
+and separates ordinary columns by entropy. Its simultaneous
+estimate for large-index lattices, using separated sums and
+Fourier tests, is crucial here. We need both a module and a
+complex version of that estimate.
+For fair symmetric signs Fang \cite[Theorems 1 and 4]{Fang}
+gives the lower bound $(1-o(1))n^2 2^{-n}$ and reduces the
+upper bound of the same order to an expected weighted count
+of completions. Our leading-event formula in
+Theorem~\ref{thm:finite} assumes nonuniform masses.
+
+The analytic part combines and extends the fixed- and
+growing-corank arguments \cite{Fixed} and \cite{Growing}. We include the
+proofs to specify the uniformity required when conditioning on
+previously exposed rows. Those earlier arguments give the graph
+answer at fixed loss and the first logarithmic order for growing
+sublinear loss. Their errors do not locate the changes of group
+count.
+
+\panel{\textbf{Reading order.}
+Section~\ref{s:reduction} states the completion bounds and reduces
+rank loss to a system of linear forms. Sections~\ref{s:groups}
+and~\ref{s:phase} prove the graph results from these bounds.
+Sections~\ref{s:finite} and~\ref{s:modes} treat general finite laws.
+The proof of the completion bounds starts in
+Section~\ref{s:engine}.}
+
+\section{From rank loss to a small set of columns}\label{s:reduction}
+First take entries in a finite algebraic alphabet.
+We explain the passage to general real and complex
+letters at the ends of Sections~\ref{s:groups} and~\ref{s:finite}.
+Write $\mu$ for the common law with finite support
+$S=\{x:p_x>0\}$, $|S|\ge2$.
+Set
+\begin{equation}\label{eq:entropy}
+ \rho=\max_{x\in S}p_x,\quad H_\mu=-\sum_{x\in S}p_x\ln p_x,
+ \quad M_i=\sum_{x\in S}p_x^i,\quad
+ L_i=\max\{p_0^i,M_{i+1}\},\quad L_0=1 ,
+\end{equation}
+extending the masses by zero. Throughout this section $\mu$ is
+nonuniform on $S$. Thus
+\begin{equation}\label{eq:strict}
+ H_\mu>-\ln\rho,\qquad \max\{e^{-H_\mu},\rho^2\}<M_2
+         \le L_1\le\rho .
+\end{equation}
+Use strict Jensen on the random variable $p_X$ for $X\sim\mu$.
+The second lower bound uses at least two atoms. Choose a small
+constant $\epsilon>0$, in particular with $e^{-H_\mu+2\epsilon}<M_2$.
+
+\subsection{The cost of completing a pivot}
+Let $\Gamma$ be a fixed finite algebraic alphabet containing $S$
+and the possible diagonal values. A pivot $U$ is a nonsingular
+symmetric matrix. A list of columns $X$ on the pivot is
+\emph{compatible} if every entry of $X^\top U^{-1}X$ belongs to
+$\Gamma$. Indeed if the whole matrix
+$\left(\begin{smallmatrix}U&X\\X^\top&Y\end{smallmatrix}\right)$
+has the rank of $U$, its Schur complement vanishes and the
+corner $Y$ must equal this matrix. Transposes are ordinary even
+for complex entries.
+
+\begin{proposition}[Completion after exposure]\label{prop:dense}
+Let $U$ have order $N$, with arbitrary fixed diagonal on $\Gamma$
+and independent entries above it, on $\Gamma$ with maximum atom
+at most $\rho$. Take $X$ of size $N\times l$ with new independent
+entries of law $\mu$. Prescribe all entries of $U$ meeting some
+fixed $h_0$ indices and all entries of $X$ in those rows, arbitrarily
+on $\Gamma$. Inside the prescribed principal square we
+additionally allow integer linear combinations of a fixed
+finite set of algebraic numbers, with coefficients of
+magnitude at most $N^{A}$ for fixed $A$. All unprescribed
+entries retain their original laws. Suppose
+\[
+           1\le l=o(N),\qquad h_0\ln(N/l)=o(N).
+\]
+Require that $U$ be nonsingular, $X$ be compatible and each
+column have information
+\[
+             \sum_{\text{fresh }i} -\ln p_{X_{ij}}
+                         \ \ge\ (H_\mu-2\epsilon)N
+\]
+on its unprescribed part. For sufficiently small fixed
+$\epsilon>0$ the probability of these requirements is at most
+\begin{equation}\label{eq:dense}
+\begin{cases}
+ e^{o(N)}\left(e^{-l(H_\mu-2\epsilon)N}
+       +\rho^{2N}e^{-(l-1)(H_\mu-2\epsilon)N}\right),&
+                  l\ \text{bounded},\\
+ \rho^{Nl}e^{-cNl},& l\to\infty .
+\end{cases}
+\end{equation}
+Errors are uniform over the positions and prescriptions
+for any given rate in the little-$o$ bounds.
+\end{proposition}
+
+In the first case \eqref{eq:strict} gives a bound
+$L_1^{Nl}e^{-cNl}$, decreasing $c>0$ if necessary.
+For the graph argument $\rho^{Nl}e^{-cNl}$ suffices in both cases.
+This last bound holds uniformly over compact families of positive
+nonuniform laws on the fixed support, with sufficiently small
+common $\epsilon$ and $c$. We prove this after \eqref{eq:double}.
+For unbounded $l$ the proof tilts the $X$-weights while
+keeping the law of the pivot unchanged.
+
+\subsection{Which coordinates to expose}
+Take a symmetric $A$ of order $n$ with independent strict upper entries of
+law $\mu$ and prescribed diagonal. Consider sequences $1\le d=o(n)$
+and put $N=n-d$. Call an index atypical if the information of
+its off-diagonal column is below $(H_\mu-\epsilon)(n-1)$.
+Write $J$ for the set of these indices. For a fixed set of
+$t=o(n)$ indices to be atypical costs at most $e^{-c_1nt}$.
+Indeed on the crossing to its complement the same upper
+threshold is necessary by nonnegativity of information. Each
+column there has mean $(n-t)H_\mu$ for the sum, all summands
+are bounded, and the $t$ tests on the crossing are independent.
+Apply Hoeffding's inequality. This proof still works with any
+specified $o(n)$ further positions omitted.
+
+Thus for any fixed $A_0>0$ we may restrict to $|J|\le C(d+1)$
+with error at most $e^{-A_0 n(d+1)}$ by taking $C$ large.
+All the choices of a bounded number of sets of $O(d+1)$ indices
+together cost $\exp(o(n))$, by the binomial bound.
+We sum over possible sets and impose necessary conditions for
+each. We never condition the product law on the outcome of
+selecting these sets.
+
+At exact loss $d$, put
+\[
+ V_J=\{v\in\ker A:\operatorname{supp}v\subseteq J\},\qquad
+ k=\dim V_J,\qquad l=d-k .
+\]
+Take $I\subseteq J$ of size $k$ on which restriction from $V_J$
+is bijective onto the coordinate space. Write
+$P=J\setminus I$, $h=|P|$ and $\nu=|J|=k+h$. There is an
+$h\times\nu$ matrix $F$, with identity columns on $P$, such that
+\begin{equation}\label{eq:forced}
+       A[:,J]=A[:,P]F,\qquad A[J,J]=F^\top A[P,P]F .
+\end{equation}
+Indeed the $k$ relations solve for the columns on $I$. The
+columns on $P$ are independent since no relation supported on
+$J$ vanishes on $I$ except the zero relation.
+
+Choose $h$ rows $Q$ with $A[Q,P]$ invertible. For given index
+sets the letters in $A[Q,J]$ determine $F$ through
+\begin{equation}\label{eq:F}
+           F=A[Q,P]^{-1}A[Q,J] .
+\end{equation}
+We allow $Q$ to meet $J$ and use the empty convention for $h=0$.
+This gives a first count of at most $|\Gamma|^{h\nu}$
+possibilities per choice of sets. We use the count to enumerate
+fixed matrices $F$ in advance. Thus the constraints on the rows of
+$Q$ can still be charged in probability.
+
+Delete $I$ on both sides. The remaining matrix has rank $N$ and
+its columns on $P$ are still independent by the matching row
+relations in \eqref{eq:forced}. Extend them to a basis of its
+column space among its columns. The same indices give a
+nonsingular principal pivot $U$, since their coordinate vectors
+give a basis modulo the radical. This leaves $l$ indices outside
+the pivot and $I$, all outside $J$. Their columns on $U$ give
+a compatible list $X$.
+
+Expose all entries meeting $J$. The restrictions \eqref{eq:forced}
+are now completely decided. Inside $U$ exactly the rows and
+columns on $P$ have been exposed, apart from the prescribed
+diagonal. Within $X$ exactly its rows on $P$ have been exposed.
+The omitted $O(d+h+1)$ entries of any ordinary column can change
+its information by only $o(N)$ since the support is fixed.
+Thus Proposition~\ref{prop:dense} applies for each such exposure
+when $h=O(\sqrt N\ln N+l)$ and $l>0$, since
+$h\ln(N/l)=o(N)$. We will multiply its bound by
+the probability of the necessary conditions on the exposed entries.
+For $l=0$ use the factor one.
+
+\entry{Uniformity convention}
+Several proofs bound a relative error by $e^{-\Omega(n)}$
+along $d=o(n)$. To obtain constants on $1\le d\le cn$
+it suffices to get such a bound along a further subsequence
+of every such sequence. Otherwise for each $i$ there are
+$n_i\ge i$ and $1\le d_i\le n_i/i$ with error greater
+than $e^{-n_i/i}$. This contradicts the subsequence bound.
+The same argument applies after dividing an absolute error
+by a positive reference scale. When summing over $\exp(o(n))$
+choices, we can select a largest summand first. In particular
+$l$ can then be taken constant or tending to infinity.
+
+\section{Why the groups must appear}\label{s:groups}
+We prove Theorem~\ref{thm:graph}, including its weighted version.
+Thus $\rho=p$, $\eta=q/p<1$, $\lambda=-\ln\eta$ and
+$B=b(n-d)$. Throughout this section an edge means an entry
+equal to one. Other off-diagonal letters all have probability
+at most $q$.
+
+\subsection{Count the successes without overcounting}
+For each collection let $E_{\ps}$ denote its event in
+\eqref{eq:Z}. The kernel contains the $d$-space of vectors
+supported on the groups with zero sum on each. Distinct
+collections give distinct spaces, since a difference of two
+coordinate vectors belongs precisely for positions in the
+same group. It follows that the parts of $E_{\ps}$ at
+\emph{exact} loss $d$ are disjoint.
+
+For every fixed collection, uniformly for $d\le n/4$,
+\begin{equation}\label{eq:overlap}
+          \Pr(\corank A>d\mid E_{\ps})\le e^{-c_2 n}.
+\end{equation}
+Keep a single vertex per group. Rank is unchanged.
+Expose the entries joining these representatives to the remaining
+vertices. If $m\ge2$, the block on the representatives is
+$\one\one^\top-I_m$, with inverse
+$\one\one^\top/(m-1)-I_m$. Eliminate it.
+If $m=1$, the representative has an all-zero row with probability
+$(q^{s_1}/u_{s_1})^{n-s_1}\le2^{-(n-s_1)}$. Otherwise choose
+the first nonzero entry in that row and expose the row at
+the other endpoint as well. Eliminate the invertible two by
+two block on these endpoints. The choice uses only the
+representative row, so it places no restriction on the square
+left after this elimination.
+
+In either case write $D$ for the eliminated block, $R$ for its
+contacts and $C$ for the remaining square before elimination.
+Conditional on the exposures, $C-R^\top D^{-1}R$ has fixed
+diagonal and independent strict upper entries, each a translate
+of the original real law. The shifts need not belong to the
+alphabet. Translation preserves the maximum atom $p$.
+The compressed matrix has order $n-d$, so further loss is
+equivalent to singularity of this complement. Its order $N'$
+is at least $n-2d-1$. By \cite[Theorem 1.1]{LYY} with
+$\beta=p$ and $k=1$ the conditional probability is at most
+$2e^{-c_p N'}$. Averaging and adding the possible zero row
+proves \eqref{eq:overlap}.
+
+Consequently the union at exact loss has probability
+$(1+O(e^{-c_2n}))Z(n,d)$. This also proves the sampling claim
+once the upper bound is known. In the proposed experiment the
+mass at exact loss $d$ is at least $1-e^{-c_2 n}$. On that part
+there is no multiplicity, so conditioning the original graph
+or the experiment on the successful part gives the same law.
+
+\subsection{The probability to beat}
+For bounded $d$ the upper bound follows already from
+Theorem~\ref{thm:finite} below, which is proved independently of
+the graph result. Indeed $q^d<M_{d+1}$ throughout the stated range since
+$M_{d+1}^{1/d}$ is an increasing norm of $p_X$ for
+$X\sim\mu$, tending to $p$.
+The only multiplicative symmetry of the most likely letters
+is the identity. Thus the single-group term of $Z$ already
+gives the upper estimate to exponential relative precision.
+For $p+q=1$ and $p>q$, $q<M_2$ automatically.
+At $q^d=M_{d+1}$ the omitted zero rows would contribute
+a fraction of order $1/n$, and below the stated range with
+$q^d>M_{d+1}$ they would dominate.
+For now take $d\to\infty$, $d=o(n)$ and put
+\begin{equation}\label{eq:baseline}
+ \Psi(x)=\min_{i\in\Z,\ i\ge1}
+      \left(Bi+\frac{\lambda x^2}{2i}\right),\qquad
+ U_d=p^{D_0(n,d)}\exp\{-\Psi(d)+d\ln M\},
+\end{equation}
+where $M$ is any minimiser at $d$. The argument of a minimum
+is an integer, so it is not enough to use the critical point
+over the reals when $d$ is near $\sqrt n$.
+Writing $L_*=1+d/\sqrt n$, we have $M\asymp L_*$ and
+$\Psi(d)=O(nL_*)$. Also $\Psi$ is increasing on $[0,\infty)$
+and Lipschitz with constant $O(\sqrt n)$. Indeed comparing
+an active index $i$ with $i+1$ gives
+$\lambda x^2\le2Bi(i+1)$, which bounds its slope.
+
+We have
+\begin{equation}\label{eq:floor}
+                    Z(n,d)\ge U_d\,e^{-o(n)} .
+\end{equation}
+On the first $d+M$ positions use $M$ groups as equal in size as
+possible and all edges to the outside present. The group sizes
+tend to infinity. The number of absent internal edges is
+$d^2/(2M)+d/2+O(M)$. For each partition the probability is
+$p^{D_0(n,d+M)}$ times $\eta$ to this power. There are at
+least $M^{d+M}/((d+M+1)^M M!)$ unordered partitions of these
+balanced sizes. Indeed the balanced multinomial is largest
+among at most $(d+M+1)^M$ size vectors. Since
+$D_0(n,d+M)=D_0(n,d)+NM-\binom{M+1}2$,
+this proves \eqref{eq:floor}.
+
+It suffices to bound exact loss $d$ without a listed
+collection by $U_de^{-\Omega(n)}$. Take $A_0$ in
+Section~\ref{s:reduction} sufficiently large throughout.
+We first reduce to
+\begin{equation}\label{eq:budgeth}
+               l=O(L_*),\qquad h=O(L_*) .
+\end{equation}
+For fixed $F$ and sets, the $I$ rows are forced given
+the remaining matrix. Their strict upper entries cost
+$p^{D_0(n,k)}$ as an upper bound. The $P$ columns must be
+atypical even when tested just against indices outside $J$.
+Those tests use no entries meeting $I$ and cost $e^{-c_1nh}$.
+As $\Psi(d)=O(nL_*)$ and
+$D_0(n,d)-D_0(n,k)\le nl$, the crude count
+$|\Gamma|^{h\nu}=\exp(o(n)h)$ is affordable and
+$h>C_3(l+L_*)$ is negligible for $C_3$ large.
+
+Now $h=O(l+L_*)$, so apply Proposition~\ref{prop:dense}
+after exposure. Using just the cost for $I$ above gives
+\[
+    p^{D_0(n,k)+Nl}\exp(-cNl+o(n)(l+L_*))
+\]
+after counting descriptions, for $l>0$. Since
+$D_0(n,d)=D_0(n,k)+Nl+\binom l2$ and $l=o(n)$, any
+$l>C_4 L_*$ is negligible for $C_4$ large, giving
+\eqref{eq:budgeth}. In particular $h^2+l^2=o(n)$.
+We still have to improve the crude count when $h$ grows.
+
+\subsection{Select a subspace with many bases}
+Write $v_i$ for column $i$ of $F$. Put
+$t=\lceil C_5\ln(d+1)\rceil$ with $C_5$ large enough
+that $d\eta^{t/2}=o(1)$. Among linear subspaces $V$ of
+the $h$-dimensional coefficient space maximise
+\[
+         s-tg,\qquad C=\{i\in J:v_i\in V\},\quad
+               s=|C|,\quad g=\dim V .
+\]
+A maximiser is spanned by the vectors it contains. Comparing
+with the whole space and with each $V'\le V$ gives, for
+$j=h-g$,
+\begin{equation}\label{eq:multiplicity}
+    \nu-s\le tj,\qquad
+    |\{i\in C:v_i\notin V'\}|\ge t(g-\dim V').
+\end{equation}
+The second inequality permits a bound on many simultaneous
+conditions even if the forms are highly dependent.
+
+\begin{lemma}\label{lem:core}
+Choose a basis among the $v_i$ in $C$ and let $y$ range over
+linear functionals on $V$ whose values on this basis belong to $S$.
+Set $w(x)=p_x/p$ and put $f=0$ if one functional takes value
+one at \emph{every} $v_i$ in $C$, $f=1$ otherwise. Then
+\[
+        \sum_y\prod_{i\in C}w(y(v_i))
+              \le \eta^{f/2}(1+|S|\eta^{t/2})^g .
+\]
+\end{lemma}
+
+\begin{proof}
+There is a distribution $\alpha$ on bases within $C$ with each
+index used with probability at most $1/t$. Indeed the vector
+with every coordinate $1/t$ belongs to the convex hull of
+basis indicators plus the nonnegative orthant. Otherwise
+separation gives nonnegative costs $c_i$ for which every
+basis costs more than $\sum c_i/t$. Greedily take a basis
+in order of increasing cost. At threshold $u\ge0$ the
+number of chosen vectors of cost $>u$ equals $g$ minus the
+dimension spanned by the cheaper vectors of cost $\le u$.
+By \eqref{eq:multiplicity} this is at most
+$\#\{i:c_i>u\}/t$. Integrate in $u$ to contradict separation.
+
+Reserve half the power of each weight to get the factor
+$\eta^{f/2}$. Since $0\le w\le1$, the remaining product is
+bounded by the weighted geometric mean over bases $B'$ of positive
+$\alpha$-weight of
+$\prod_{i\in B'} w(y(v_i))^{t/2}$, with weights
+$\alpha(B')$. Apply H\"older to the sum over $y$.
+On any basis the values determine $y$ and only words on $S$
+can contribute. Thus every resulting sum is at most
+$(\sum_{x\in S}w(x)^{t/2})^g$. This gives the assertion,
+including the empty basis.
+\end{proof}
+
+\entry{The exterior entries}
+Extend the chosen basis by $j$ columns outside $C$ to a basis
+of all $h$ coordinates. On each row outside $J$ assign values
+to these $h$ vectors. This specifies the whole row on $J$.
+In the sum of product probabilities keep the $j$ new factors
+at their actual probabilities, since we need to test their
+atypicality on this crossing. For the other $\nu-j=k+g$
+entries extract $p$ per entry, discard the normalised factors
+outside $C$ and apply Lemma~\ref{lem:core} to those inside.
+The values on $C$ are independent of the choices for the
+$j$ new vectors in this parametrisation. Summing over
+the latter with their tests, as in Section~\ref{s:reduction},
+gives on all crossings the upper bound
+\begin{equation}\label{eq:external}
+       p^{(k+g)(n-\nu)}
+          \exp\{-c_6n(j+f)+o(n)\}.
+\end{equation}
+Here $g\eta^{t/2}=o(1)$, and every prescribed word is charged
+at most once by the spanning property. The $j$ columns selected
+for the tests can depend on the fixed description of $F$.
+
+\entry{The internal entries}
+Suppose there are $z$ missing edges between distinct vertices in
+$C$. Given $F$ we can list the possibilities for $A[P,P]$ in
+$\exp(O(h^2))=\exp(o(n))$ ways. Each one determines the whole
+corner on $J$, which costs at most $p^{\binom\nu2}\eta^z$.
+This corner and the crossing are independent before imposing
+the constraints. Use
+\[
+  (k+g)(n-\nu)+\binom\nu2
+             =D_0(n,k+g)+\binom j2 .
+\]
+Adding the remaining $l$ columns by \eqref{eq:dense} gives,
+per $F$ with the indicated parameters,
+\begin{equation}\label{eq:coreprice}
+   p^{D_0(n,d)}
+     \exp\{-Bg-\lambda z-c_7n(l+j+f)+o(n)\}.
+\end{equation}
+Indeed $D_0(n,k+g)-D_0(n,k)\ge Ng-\binom{g+1}2$ and all
+the quadratic corrections in $h,l$ are $o(n)$.
+
+If $l+j\ge d/(3t)$, then $n(l+j)\gg nL_*$ with ratio tending
+to infinity, since $t=O(\ln(d+1))$. Even the crude count
+$\exp(O(dL_*))$ is harmless. Otherwise
+$s\ge d-l-tj\ge d/2$. If $g=0$, every column in $C$ is the zero
+form. In \eqref{eq:external} we then have the stronger penalty
+$\eta^{s(n-\nu)}$ in place of the one for $f$, enough with
+the crude count again. Hence take $g\ge1$ and $s\ge d/2$.
+
+\subsection{A clique measures the loss}\label{s:clique}
+Consider the graph of ones in the square on $C$. In the
+remaining graph choose a vertex with the fewest nonneighbours,
+counting itself. Remove all its nonneighbours including itself as
+one group and repeat. The chosen vertices form a clique, say of
+size $w$. For $w\ge2$ its invertible adjacency block shows
+$w\le g$ by \eqref{eq:forced}. For $w=1$ this holds since $g\ge1$.
+
+Write $a_i$ for the group sizes, $D'$ for the number of edges
+inside these groups and $E$ for the number of nonedges across
+them. The greedy inequality of \cite[(4)]{Fur} gives $E\ge2D'$.
+Indeed a member with $r$ neighbours in its own group has
+$a_i-r$ nonneighbours there. At its removal it must have at
+least $r$ nonneighbours in later groups by minimality of $a_i$.
+Summing gives the inequality. With $L=s/w$, therefore,
+\begin{equation}\label{eq:Tur}
+ R=z-\frac{s^2}{2w}+\frac{s}{2}
+   = E-D'+\frac12\sum_i(a_i-L)^2
+   \ \ge\ \frac12\left(E+\sum_i(a_i-L)^2\right).
+\end{equation}
+
+As $(d-s)_+\le l+tj$, the slope bound for $\Psi$ gives
+\begin{align}
+ Bg+\lambda z
+   &\ge \Psi(s)+B(g-w)+\lambda R-\lambda s/2 \notag\\
+   &\ge \Psi(d)+B(g-w)+\lambda R-o(n)(1+l+j).
+      \label{eq:turcost}
+\end{align}
+Here $\sqrt n\,t=o(n)$. We now use the fact that a missing
+unit in the clique size costs $B$.
+
+\begin{lemma}[Rigidity]\label{lem:rigid}
+If $l+j+f+g-w=0$, the graph satisfies one of the listed events.
+\end{lemma}
+\begin{proof}
+All the summands are nonnegative. We have $C=J$, $g=h=w$,
+and there is a functional taking value one on every $v_i$.
+The columns on the clique give a basis by the invertible
+block argument, also for $w=1$ by this functional.
+If $v_i$ has coefficient vector $x$ in that basis, then
+$\sum x_j=1$. The entries of column $i$ on the clique
+are $(\one\one^\top-I_w)x=\one-x$. In the binary case
+$x$ is itself binary, hence a coordinate vector. For weighted
+graphs the entries are real and at most one, so $x_j\ge0$.
+The zero diagonal gives
+$0=x^\top(\one\one^\top-I_w)x=1-\sum x_j^2$
+by \eqref{eq:forced}. Thus $x$ is again a coordinate vector.
+
+It follows that equal vectors give identical columns in
+the whole matrix. Between the different classes all entries
+are one. Removing any basis direction and applying
+\eqref{eq:multiplicity} shows that the corresponding class has
+at least $t$ members. Together the classes have
+$\nu-w=d$ repeated columns. For the underlying binary
+rank and clique equality see \cite[Corollary 8]{ACK}.
+\end{proof}
+
+\subsection{Recording the exceptional columns}
+The following count is needed even when $g-w=1$. Recording
+all $h$ rows on $J$ without using their structure would
+cost order $hd$, which can exceed $n$.
+
+\begin{lemma}\label{lem:encoding}
+Fix the labelled sets $J,P,C$ and the integer parameters
+including $w,z$ under \eqref{eq:budgeth}, with $s\ge d/2$.
+The number of possible $F$ has logarithm at most
+\begin{equation}\label{eq:countF}
+     d\ln M + o(n)(1+j+g-w)+o(1)R .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Record the ordered group assignment of the greedy partition
+in at most $w^s$ ways. Its vertices of choice need not be
+recorded. By \eqref{eq:Tur} there are at most $8R/L^2$
+groups smaller than $L/2$. For each of the others select a
+uniform representative independently. Write $T'$ for the
+number of nonedges among the representatives and $X'$ for
+the number of missing incidences from representatives to
+vertices of $C$ outside their own group. Then
+\[
+          \E (L^2 T'+L X')\le 8E\le16R .
+\]
+Indeed each cross nonedge has probability at most $4/L^2$
+of being selected at both ends and at most $2/L$ at each
+given end. Keep a choice at most this bound. Discard an
+endpoint of each selected nonedge. The remaining $a$
+representatives form a clique. Discard a lone survivor too,
+so $w-a\le1+24R/L^2$.
+
+Their rows restricted to $P$ are independent, since multiplying
+by their own columns of $F$ gives the invertible clique block
+when $a\ge2$. Extend to $h$ rows $Q$ invertible on $P$ and
+record their indices with the representatives first.
+
+For the representative rows on $C$, write the entries in their
+own group in full, at most $s$ entries altogether. In the
+other groups all entries are one except at most $16R/L$
+exceptions. List their positions and values. Use at most
+$htj$ further entries for those rows outside $C$ in $J$.
+Finally write the $h-a$ other rows on $J$ in full.
+The decoder now knows $A[Q,J]$, hence $F$ by \eqref{eq:F}.
+The description need only exist for each realisation.
+The probability bound \eqref{eq:coreprice} still includes
+every entry used to describe the rows.
+
+In natural logarithms the total cost is at most
+\[
+  s\ln w+O\big(h\ln n+\nu(1+h-w)+htj\big)
+      +O\left(R\Big(\frac{\nu}{L^2}+\frac{\ln(2\nu)}{L}\Big)\right).
+\]
+We have $L\gtrsim\min(d,\sqrt n)$ by $s\ge d/2$
+and $w\le h=O(1+d/\sqrt n)$. Thus $\nu/L^2=o(1)$
+and $\ln(2\nu)/L=o(1)$. Also $ht=O(\nu)$, $h\ln n=o(n)$,
+$h-w=j+g-w$, and $w=O(M)$ gives
+$s\ln w\le d\ln M+O(d+h\ln n)$.
+These bounds prove \eqref{eq:countF}.
+\end{proof}
+
+By \eqref{eq:coreprice}, \eqref{eq:turcost} and
+\eqref{eq:countF}, the log probability relative to $U_d$
+for given parameters is at most
+\[
+  -B(g-w)-c_7 n(l+j+f)-(\lambda-o(1))R
+           +o(n)(1+l+j+g-w).
+\]
+The sets cost $\exp(o(n))$ and there are polynomially many
+integer parameters. This estimate is for a pivot with the
+specified data and does not use the endpoint condition.
+On unlisted outcomes in the endpoint case the integer
+$l+j+f+g-w$ is positive by Lemma~\ref{lem:rigid}.
+This proves the required exponential gap.
+
+\subsection{The upper tail and the alphabet}
+The uniformity convention gives an exact-loss estimate up
+to $c' n$ for some $c'<1/4$. For adjacent losses,
+\begin{equation}\label{eq:successive}
+         Z(n,d+1)\le n^3 p^{n-2d-2} Z(n,d).
+\end{equation}
+Release one vertex from a group of size at least three,
+or release an entire pair. Each old outside vertex gives
+a ratio $u_s/u_{s-1}\le p$ or $u_2\le p$. Entries from
+the released positions to each remaining group previously
+formed a particular allowed constant word, so the other
+ratios are at most one. There are at least $n-2d-2$
+old outside vertices. Choose any deterministic release
+and observe that it has at most $n^3$ preimages.
+
+Thus the higher losses through $c'n$ are exponentially smaller
+than $Z(n,d)$. Beyond $c'n$, a principal pivot of full rank
+forces the complementary square after revealing all entries
+meeting the pivot. A union over sets costs at most
+$2^n p^{\binom{\lfloor c'n\rfloor}2}$ in probability.
+This is negligible for $d\le cn$ with $c>0$ small since
+\[
+     Z(n,d)\ge p^{D_0(n,d+1)}\eta^{\binom{d+1}2}.
+\]
+For example take $c<c'$ with $bc+\lambda c^2/2<b(c')^2/2$.
+This gives the upper bound for either loss.
+
+The argument to this point covers ordinary graphs and
+algebraic weighted graphs. Specialise an arbitrary finite
+real support to algebraic real values, preserving order,
+zero, one and vanishing of minors. Here are details for
+this last reduction. Take a transcendence basis of the
+field generated by the letters. The extension over the
+resulting rational function field is finite separable.
+Take a primitive element and its monic minimal polynomial.
+Express each letter polynomially in the element with
+rational function coefficients. Invert the denominators of
+the coefficients and those of the minimal polynomial.
+The resulting algebra with that element adjoined has the
+single monic relation, by polynomial division. At the
+given real point the root is simple. Move the basis values
+to nearby rationals and take the nearby real root, which
+is algebraic. The denominators stay nonzero and all strict
+order comparisons persist. This gives the required ring
+map. In the absence of a transcendence basis of positive
+size no move is needed.
+
+The map can only reduce rank, giving the cumulative upper bound
+also on the original support. The events $E_{\ps}$ depend
+only on equality of letters and the symbols $0,1$. Their
+exact-loss lower estimate \eqref{eq:overlap} applies directly
+on the original real support. This proves both estimates and
+the conditional assertion of Theorem~\ref{thm:graph} given
+Proposition~\ref{prop:dense} and the bounded-loss result
+proved in Section~\ref{s:finite}.
+
+\section{The distribution of the groups}\label{s:phase}
+We now prove Theorem~\ref{thm:phase}. The exact sum also gives
+a way of deciding which of two adjacent counts is more likely
+when the leading exponents are almost equal.
+
+\subsection{Eliminating very small groups}
+Let $Z_m$ be the part of $Z(n,d)$ from $m$ groups. Write
+$(n)_k=n(n-1)\cdots(n-k+1)$, and set
+\[
+ x_i=s_i-1,\quad a=d/m,\quad y_i=x_i-a,\quad
+ Q=\sum_i y_i^2,\quad
+ t_s=\sum_{x\ne1,\ x\in S}(p_x/p)^s .
+\]
+For ordinary graphs $t_s=\eta^s$ with $\eta=q/p$.
+The quantity $\beta=b-\ln(1+t_2)$ is positive since
+$u_2<p$. Counting ordered groups and dividing by $m!$ gives
+\begin{align}
+ Z_m&=A_m\!\!\sum_{\substack{x_i\ge1\\\sum x_i=d}}\!
+      e^{-\lambda Q/2}
+      \prod_{i=1}^m\frac{(1+t_{x_i+1})^{N-m}}{(x_i+1)!},
+                 \label{eq:groupmass}\\
+ A_m&=\frac{(n)_{d+m}}{m!} p^{D_0(n,d+m)}
+                 \eta^{d^2/(2m)+d/2} .\notag
+\end{align}
+Indeed there are $(\sum x_i^2+d)/2$ internal missing edges
+and $N-m$ outside vertices.
+
+We claim there is a fixed $u>0$ such that for $d\le u\sqrt n$
+only $m=1$ is needed, to relative precision $e^{-\Omega(n)}$.
+For bounded $d$, merging losses $i,j\ge1$ increases the
+external factor strictly since
+$u_{i+1}u_{j+1}<u_{i+j+1}$. This is positive covariance
+of two increasing powers of the nonconstant random variable
+$p_X$, where $X\sim\mu$. For the rest we may take $d\to\infty$.
+Relative to $p^{D_0(n,d)}$ the negative log cost of any
+one placement is at least
+\begin{equation}\label{eq:placed}
+        \beta m(N-m)+b\binom m2+\frac{\lambda}{2}\sum_i x_i^2 .
+\end{equation}
+The cost for one group is at most $bn+\lambda(d^2+d)/2$.
+The log count of all placements is $O(d\ln n)=o(n)$ in the
+range under consideration. Thus we can first exclude all
+$m$ above a sufficiently large constant, taking $u\le1$.
+For fixed $m\ge2$ at least one $x_i$ tends to infinity,
+so we can replace $\beta$ by $b-o(1)$ in its share of the
+first term of \eqref{eq:placed}. The extra $\beta(m-1)(N-m)$
+then suffices if $u$ is small enough. This proves the claim.
+
+Suppose now $u\sqrt n\le d\le n/4$. In this section all
+estimates on the sum itself apply on that interval unless
+we explicitly decrease the upper fraction. With relative
+error $e^{-\Omega(n)}$ we may restrict to
+\begin{equation}\label{eq:window}
+              c_8 L_*\le m\le C_8 L_*,
+              \qquad\min_i x_i\ge c_9\sqrt n ,
+\end{equation}
+where $L_*=1+d/\sqrt n$ and the positive constants can be
+widened by decreasing $c_8,c_9$ or increasing $C_8$.
+
+First a single balanced placement with $m$ near
+$\max(1,d\sqrt{\lambda/(2bN)})$ costs at most $O(nL_*)$
+in negative logs after dividing by $p^{D_0(n,d)}$.
+The log count $O(d\ln n)$ is $o(nL_*)$, and \eqref{eq:placed}
+is at least a constant times $nm+d^2/m$. This proves the
+restriction on $m$. In this range $a=d/m\asymp\sqrt n$.
+Choose constants $\kappa,K>0$ with $\kappa\sqrt n<a/2$
+and $K$ large. We may assume some $x_j$ lies between
+$\kappa\sqrt n$ and $K\sqrt n$. Otherwise at least $d/2$
+of the sum is in values above $K\sqrt n$, forcing
+$\sum x_i^2\ge K\sqrt n\,d/2$ and giving the same exclusion.
+
+If some $x_i<c_9\sqrt n$ with $c_9<\kappa$, merge it with
+$x_j$ by replacing the two losses with their sum, reducing
+$m$ by one. In \eqref{eq:groupmass} the log ratio of the old
+ordered summand to the new one is at most
+\[
+ -b(N-m)+\lambda x_i x_j+
+ (N-m)(\ln(1+t_2)+t_{x_j+1})+O(\sqrt n\ln n).
+\]
+The last term includes the factorial and placement ratios.
+The other groups only increase their external factors in
+the new summand. Since $t_{x_j+1}=O(\eta^{\kappa\sqrt n})$,
+the ratio is exponentially small for
+$\lambda c_9 K n<\beta(N-m)/3$. Polynomially many ordered
+preimages suffice, by recording the two positions and
+the loss removed. This proves \eqref{eq:window}.
+
+Consequently we can set every factor $(1+t_{x_i+1})^{N-m}$
+to one with relative error $e^{-\Omega(\sqrt n)}$ and then
+restore all positive sizes within the indicated $m$ interval.
+Restoring adds at most the original discarded mass.
+In the range of Theorem~\ref{thm:graph}, conditional on rank
+loss, all entries between these groups and outside vertices
+are one with the same accuracy. The precision here
+is weaker than in Theorem~\ref{thm:graph}, which keeps the
+external factors exactly.
+
+\subsection{A Gaussian on the integer points}
+Let $G_m$ be the probability measure in \eqref{eq:gaussian}.
+For real $a$ choose $\theta$ so that the law on integers $k$
+proportional to
+\[
+         \exp\{-\lambda(k-a)^2/2+\theta(k-a)\}
+\]
+has mean $a$. Write $v(a)$ for its variance and $H(a)$ for
+the logarithm of the normalising sum. This tilt exists
+uniquely. The mean increases with derivative equal to the
+positive variance, and increasing $\theta$ by $\lambda$
+shifts the law by one. Thus $\theta,v,H$ are smooth periodic
+functions of $a$ with period one, and $v$ is bounded away
+from zero. Conditioning $m$ independent draws to sum to $d$
+gives exactly $G_m$.
+
+Uniformly in $a=d/m$ as $m\to\infty$,
+\begin{equation}\label{eq:theta}
+  \Theta_m(a)
+    =\frac{\exp(mH(a))}{\sqrt{2\pi m v(a)}}\,
+         (1+O(m^{-1/2})).
+\end{equation}
+Indeed the centred characteristic function is
+$1-v(a)z^2/2+O(|z|^3)$ uniformly near zero. Elsewhere on
+$[-\pi,\pi]$ bounded away from zero its modulus is uniformly
+below one by full support and compactness. Fourier inversion
+at the mean gives the estimate, since the integral of the
+local error $O(m|z|^3e^{-c m z^2})$ is $O(m^{-1})$. The
+same argument gives an upper bound $O(m^{-1/2})$ on every
+atom of the sum. These inequalities extend with constants
+to bounded $m$ at the relevant points by periodicity.
+
+For a subset of at most $\lceil m/2\rceil$ coordinates with
+$m\ge2$, its law under $G_m$ is therefore dominated by a
+constant times its unconditioned product law. Divide the
+upper atom bound for the remaining sum by the probability
+of the conditioning event. In particular the centred marginals
+have uniform Gaussian tails and
+\begin{equation}\label{eq:varianceQ}
+       \E_{G_m}|Q-mv(a)|=O(\sqrt m).
+\end{equation}
+Apply the product variance estimate separately to the sums
+of squared deviations in two halves. The assertion is also
+true for $m=1$ by inspection.
+
+Put
+\begin{equation}\label{eq:Wm}
+     W_m=A_m\Gamma(a+2)^{-m}\Theta_m(a)
+                     \exp\{-mv(a)/(2a)\},
+\end{equation}
+where $\Gamma$ here denotes Euler's function.
+The part of \eqref{eq:groupmass} at $m$ with external factors
+removed as above is
+\[
+              W_m\big(1+O(\sqrt m/a+m/a^2)\big)
+\]
+uniformly in the interval for $m$ in \eqref{eq:window}.
+The corresponding size law differs from $G_m$ by
+$O(\sqrt m/a+m/a^2)$ in total variation.
+
+To prove both statements write $f(x)=\ln\Gamma(x+2)$.
+After taking out $\Gamma(a+2)^{-m}$ the residual weight
+relative to \eqref{eq:gaussian} is zero if some $x_i\le0$,
+and otherwise equals
+\[
+  \exp\bigg(-\sum_i\big(f(x_i)-f(a)-f'(a)y_i\big)\bigg)\le1 .
+\]
+We used $\sum y_i=0$ and convexity. Except with probability
+$O(me^{-c a^2})$, all $|y_i|\le a/2$. On that event the
+negative log weight is
+\[
+     \frac{Q}{2a}+
+          O\left(\frac{\sum_i(y_i^2+|y_i|^3)}{a^2}\right),
+\]
+using $f''(a)=1/a+O(1/a^2)$ and $f'''(x)=O(1/x^2)$ for
+large $x$, by the series for the derivative of the digamma
+function. The mean absolute difference of the weight from
+$\exp(-mv(a)/(2a))$ has the asserted order by
+\eqref{eq:varianceQ} and $|e^{-x}-e^{-y}|\le |x-y|$ for
+$x,y\ge0$. The comparison constant is bounded below since
+$m/a=O(1)$. This proves both statements by normalisation.
+
+More precisely, let $I$ be the interval for $m$ in
+\eqref{eq:window}, $S_W=\sum_{i\in I} W_i$ and
+$\epsilon_n=\sup_{i\in I}(\sqrt i/(d/i)+i/(d/i)^2)
+=O(n^{-1/4})$. For every $B'\subseteq I$ we have
+\[
+ \sum_{i\in B'} Z_i=(1+O(\epsilon_n))\sum_{i\in B'} W_i
+                         +O(e^{-c_{10} n}Z).
+\]
+Indeed for retained sizes the external adjustment is uniformly
+$1+O(e^{-\Omega(\sqrt n)})$, and the total omitted weight,
+with or without the adjustment, is exponentially small
+relative to $Z$. Thus $Z=(1+O(\epsilon_n))S_W$. The
+mixture with probabilities $W_m/S_W$ and size laws $G_m$
+has $O(\epsilon_n)$ total variation error. Relative odds
+here concern counts whose mass dominates the absolute error
+by a factor tending to infinity.
+The exponential in \eqref{eq:Wm}
+tends to one when $d=o(n)$. Omitting it can change the leading
+factor when $d$ is proportional to $n$.
+
+\subsection{Where two group counts compete}
+An exact comparison of the two numbers \eqref{eq:Wm} suffices
+in applications. To see its precision write $\Delta f_m=f_{m+1}-f_m$
+at fixed $n,d$ and set
+\[
+ T_m=\ln\Theta_m(d/m)-mv(d/m)/(2a),\qquad
+ J_m=\frac{\lambda d^2}{2m(m+1)},\qquad h_m=\ln(1+1/m).
+\]
+For adjacent counts in our interval, Stirling's formula gives
+\begin{align}
+ R_m:=\ln(W_{m+1}/W_m)
+   ={}&J_m-bN+dh_m+b(m+1)+\ln\frac{N-m}{m+1}
+          \notag\\
+     &-\tfrac32\ln d+\tfrac32\Delta(m\ln m)
+       -\tfrac12\ln(2\pi)-\frac{13(2m+1)}{12d}
+       +\Delta T_m+o(1).
+       \label{eq:odds}
+\end{align}
+Indeed
+$f(a)=a\ln a-a+\frac32\ln a+\frac12\ln(2\pi)+13/(12a)
++O(a^{-2})$, and $m/a^2=o(1)$.
+By \eqref{eq:theta}, $|T_m|=O(m)$. In particular
+$R_m=J_m-bN+O(\sqrt n)$, uniformly for $d\le n/4$.
+
+Widen the interval of counts if necessary so it contains
+the minimisers of $F_m$ and their immediate neighbours
+where positive. At scales $m\asymp L_*$,
+\[
+         J_m-J_{m+1}=\frac{2J_m}{m+2}\gtrsim n/L_* .
+\]
+All constants so far were chosen for the larger range $d\le n/4$.
+Decrease $c$ in $d\le cn$ until this lower bound dominates
+the two $O(\sqrt n)$ errors. Then $R_m$ decreases with
+gaps $\gtrsim n/L_*$. Hence the terms outside a maximiser
+and its larger neighbour in \emph{weight} have relative
+total $e^{-\Omega(n/L_*)}$ in the $W_m$ sum. Indeed of the
+two adjacent terms at least one is down by half a log gap,
+and subsequent ratios decrease geometrically away from
+the maximum. At an endpoint retain its only neighbour.
+The same exclusion holds for the original masses by the
+uniform multiplicative estimate and the exponentially small
+discarded terms in \eqref{eq:window}.
+
+For $d/\sqrt n\to\infty$, the change of sign of $R_m$ is
+within $O(1)$ of $d\sqrt{\lambda/(2bN)}$, by the same
+difference bound. At bounded positive $d/\sqrt n$ the leading
+comparisons give the thresholds $c_i$ in Theorem~\ref{thm:phase}.
+When $m,m+1$ both contribute, the conditional probability
+of the upper count is
+$(1+\exp(-R_m))^{-1}+o(1)$.
+
+\entry{Integer locations}
+Fix $m\ge1$. To see where a nontrivial mixture is possible,
+put $Y=J_m/b$ and define
+\begin{align*}
+ n_* = d+Y+\frac1b\bigg(&d h_m+b(m+1)+\ln\frac{Y}{m+1}
+  -\tfrac32\ln d+\tfrac32\Delta(m\ln m)\\
+  &-\tfrac12\ln(2\pi)+
+     \Delta\ln\Theta_m(d/m)\bigg).
+\end{align*}
+Here the last difference compares the two sums at their
+respective means. When $|N-Y|=O(\sqrt n)$, replacing
+$N-m$ by $Y$ in the logarithm costs $o(1)$. Thus for
+$|N-Y|=O(\sqrt n)$ we have $R_m=b(n_*-n)+o(1)$.
+For given $n$, an integer $d$ near the change with
+bounded log odds must therefore satisfy
+\[
+        d=c_m\sqrt n-\frac{m(m+1)}{\lambda}(b+h_m)
+                 +O\left(\frac{\ln n}{\sqrt n}\right).
+\]
+This follows by solving $J_m+(b+h_m)d=bn$ first and using
+its slope of order $\sqrt n$ for the remaining terms. At
+this scale the integer step in $d$ changes the log odds
+by order $\sqrt n$.
+
+To realise prescribed limiting log odds $z\in\R$, restrict
+$d$ to a residue class modulo $m(m+1)$. The two theta sums
+are then constant by translation. On this progression
+\[
+            n_*-z/b=P_2(d)+(2b)^{-1}\ln d
+\]
+with $P_2$ quadratic, since $\ln Y=2\ln d$
+plus a constant. If the polynomial has a nonconstant
+irrational coefficient, Weyl's equidistribution theorem
+\cite[Theorem 1.1]{Weyl} applies to its values, passing to a
+further progression to remove a rational quadratic term
+modulo one if needed. The same holds with the logarithm
+added. For each nonzero integer frequency, partial summation
+against its logarithmic phase, with derivative $O(1/d)$,
+preserves the $o(X)$ bound on exponential sums up to $X$.
+If both nonconstant coefficients are rational, pass to
+a progression on which the polynomial is constant modulo
+one. The logarithm increases without bound with vanishing
+increments and visits every open arc modulo one infinitely often.
+In either case take a subsequence approaching the integers
+and round $n_*-z/b$ to get $R_m\to z$. The two pure limits
+follow also by taking $n$ nearest to $n_*\pm\sqrt d$.
+A nontrivial mixture need not be accessible for a specified
+$n$. For fixed $m$, consecutive values of $n_*(d)$ differ by
+order $d$, even allowing for the bounded periodic terms. This completes Theorem~\ref{thm:phase}.
+
+\subsection{Following the error through the first split}\label{ss:firstsplit}
+We work out the transition at $p=2/3$. In addition to giving
+a more accurate log ratio, this shows which of the errors can
+affect the odds. Take $d=c_1\sqrt n+O(1)$ with the threshold $c_1$ from
+Theorem~\ref{thm:phase}. Then $b=\ln(3/2)$ and $\lambda=\ln2$.
+By \eqref{eq:groupmass} and \eqref{eq:Wm} both $Z_1,Z_2$
+are $p^{D_0(n,d)}\exp(-3bn+o(n))$. Indeed
+$F_1,F_2=3bn+O(\sqrt n)$, and all placement and factorial
+terms have log magnitude $O(\sqrt n\ln n)$. In particular,
+an exponentially small error relative to the sum is also
+exponentially small relative to \emph{each} term here,
+since their log ratio is $O(\sqrt n)$ by \eqref{eq:odds}.
+
+\entry{From a pivot to two possible counts}
+In Section~\ref{s:reduction} take $\epsilon=\lambda/192$.
+Since $H_\mu-b=\lambda/3$, put
+$A_*=H_\mu-b-2\epsilon=31\lambda/96$ for this calculation.
+The bounded part of \eqref{eq:dense} saves at least
+$\min(A_*,b)=A_*$ in negative logs per entry over $p^{Nl}$,
+up to $o(1)$. For growing $l$ use $t=7/8$ in
+\eqref{eq:tilt} and \eqref{eq:double}. Here
+\[
+ b_t-b=\ln\frac{1+2^{-7/8}}{3/2}<b,\qquad
+ G=A_*/8-(\ln2)(b_t-b)>0.00737 .
+\]
+For instance $2^{-7/8}<0.545254$ by taking eighth powers.
+Using the series $2\sum_{i\ge0}z^{2i+1}/(2i+1)$ for
+$\ln((1+z)/(1-z))$, ten terms and a geometric tail bound
+suffice for the displayed inequality. Thus both proofs
+give a common saving $G/2$ for large $n$.
+
+First reduce to $h=O(l+1)$ by the atypicality tests as
+in \eqref{eq:budgeth}. For $l\ge500$ the saving
+$(G/2)Nl$ absorbs the $o(nl)$ description costs and the
+$\binom l2$ correction there, leaving more than $3bn$
+by a fixed multiple of $n$ since $500G/2>4b$. Otherwise
+$h,l$ are bounded. In that case the crossing test on each
+of the $j$ extra columns in \eqref{eq:external} saves at least
+$\epsilon^2 n/(2\lambda^2)$ by Hoeffding, using a deviation
+of $\epsilon n/2$ and information range $\lambda$.
+The missing all-ones functional saves $\lambda(n-\nu)/2$
+when $f=1$. Thus for $g\ge1$ the calculation from
+\eqref{eq:coreprice} through \eqref{eq:countF} gives,
+in negative logs above the cost of either $Z_i$,
+\[
+ bN(g-w)+A_*Nl+\frac{\epsilon^2 n}{2\lambda^2}j+
+       \frac{\lambda(n-\nu)}{2} f+(\lambda-o(1))R-o(n).
+\]
+All the integer parameters in the linear terms are bounded,
+and at least one is positive off the list. The case $g=0$
+already has the larger penalty following \eqref{eq:coreprice}.
+The upper tail and the loss at overlaps are exponentially small
+by \eqref{eq:successive} and \eqref{eq:overlap}. Within the
+window of \eqref{eq:window}, the closest additional count is
+three with $F_3-F_2=(2b/3)n+O(\sqrt n)$.
+
+\entry{From two counts to the odds}
+Let $a=d/2$ and give $y\in\Z-a$ mass proportional to
+$e^{-\lambda y^2}$. Put $\nu_2=\E y^2$ and
+$\omega_2=\Var(y^2)$. With $\Theta_2(a)$ from
+\eqref{eq:gaussian}, put
+\begin{align*}
+ R_*={}&\lambda d^2/4-b(N-2)+\ln((N-1)/2)
+       +\ln\frac{\Gamma(d+2)\Theta_2(a)}{\Gamma(a+2)^2}\\
+     &-2\nu_2/d+2(3\nu_2+\omega_2)/d^2 .
+\end{align*}
+For either rank condition, the conditional log odds of two
+groups against one are $R_*+O(d^{-3})$. In particular the
+probability of two groups is $(1+e^{-R_*})^{-1}+O(d^{-3})$.
+
+Indeed after removing outside factors as in \eqref{eq:window}
+the one-group factor has no size fluctuations. The two losses
+are $a\pm y$. For $|y|\le a/2$ and $f(x)=\ln\Gamma(x+2)$,
+\[
+ f(a+y)+f(a-y)-2f(a)
+     =\left(\frac1a-\frac{3}{2a^2}\right)y^2
+               +O\big((y^2+y^4)/a^3\big).
+\]
+Here $f''(a)=1/a-3/(2a^2)+O(a^{-3})$ and
+$f^{(4)}(x)=O(a^{-3})$ on the interval, by the series for
+the log gamma derivatives. The difference on the left is
+nonnegative. Expand its negative exponential through degree
+two, bounding the remainder by a constant times the cube
+of the difference. Taking expectation and then the logarithm
+gives $-\nu_2/a+(3\nu_2+\omega_2)/(2a^2)+O(a^{-3})$,
+since all centred lattice moments are bounded. This is the
+second line of $R_*$. The first is the exact ratio of the
+remaining factors, in logs.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Replacement at this switch & Error in log odds\\
+\midrule
+Use the listed masses, by the pivot gap and \eqref{eq:overlap}
+  & $e^{-\Omega(n)}$\\
+Omit sizes outside \eqref{eq:window} & $e^{-\Omega(n)}$\\
+Require all outside contacts to be one
+  & $O(n\,2^{-c_9\sqrt n})$\\
+Drop the Gaussian tails $|y|>a/2$ & $e^{-\Omega(n)}$\\
+Expand the paired factorials & $O(d^{-3})$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The third row uses the two retained counts, with factors
+$(1+2^{-s_i})^{N-m}$ and $s_i\ge c_9\sqrt n$.
+For the Gaussian tail use convexity for the unexpanded weights
+and the same tail estimate with polynomial factors for the
+Taylor terms.
+
+\entry{The effect of one more lost dimension}
+Take $n=25\,277$. For $m=1$ there is one summand in
+\eqref{eq:groupmass}. For $m=2$ sum over $x_1=1,\dots,d-1$
+with $x_2=d-x_1$. Compare the resulting ratio with the
+general estimate \eqref{eq:Wm} and its refinement here.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$d$ & $\ln(Z_2/Z_1)$ & $\ln(W_2/W_1)$ & $R_*$\\
+\midrule
+239 & $-84.130319$ & $-84.133447$ & $-84.130316$\\
+240 & $-0.033551$ & $-0.036666$ & $-0.033549$\\
+241 & $\phantom{-}84.409809$ & $\phantom{-}84.406708$ & $\phantom{-}84.409812$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $d=240$ the share $Z_2/(Z_1+Z_2)$ is about $0.491613$.
+In all three rows the absolute difference between the direct
+log ratio and $R_*$ before rounding is below $0.0000023$.
+For these evaluations one may use directed rounding. In the
+lattice sums, truncating at $|2y|\le40$ drops less than
+$10^{-50}$ even with the factor $y^4$, by geometric comparison.
+This checks the approximation to the two explicit sums.
+We give no finite threshold on $n$ guaranteeing a particular
+error for the conditional probabilities.
+
+\subsection{Which edge weights preserve exponential accuracy?}\label{s:weights}
+For a weighted graph, imposing the endpoint $1$ ruled out
+extra types of columns on a clique. One can test for them
+directly and, when they occur, count their contribution.
+
+\begin{theorem}[A finite test]\label{thm:exception}
+In the weighted version of Theorems~\ref{thm:graph}
+and~\ref{thm:phase} allow any finite real support $S$,
+keeping all other hypotheses, in particular the masses
+at $1$ and $0$ in first and second place.
+The graph formula and conditional description still hold
+with error $O(e^{-\delta\sqrt n})$ in place of
+$O(e^{-\delta n})$. The group-count and size limits
+are unchanged.
+
+The stronger exponential precision holds for all losses
+in the stated range if and only if every finite vector $x$
+satisfying
+\begin{equation}\label{eq:witness}
+      x_i\in 1-S,\qquad \sum_i x_i=\sum_i x_i^2=1
+\end{equation}
+is a coordinate vector. If the test fails, along some
+$d\asymp\sqrt n$ both probabilities in
+Theorem~\ref{thm:graph} exceed $Z(n,d)$ by at least
+$Z(n,d)e^{-C\sqrt n}$.
+\end{theorem}
+
+Let $\xx_g$ be the noncoordinate solutions of length $g$.
+Each has at least three nonzero entries, since for two the
+product must vanish. There are at most $\xi^{-2}$ nonzero entries, where
+$\xi=\min_{s\in S\setminus\{1\}}|1-s|$, by the sum of squares.
+Thus one can test just the words without zeros up to this length.
+For example $\{0,1,2\}$ passes. On $\{0,1,1/3,4/3\}$ with
+respective masses $1/4,1/2,1/8,1/8$, the vector
+$(2/3,2/3,-1/3)$ shows that the test fails.
+
+\entry{Counting the extra types}
+Set $Z^{[0]}=Z(n,d)$. For $t\ge1$ use the following
+arrangements on $s=d+g$ vertices, summed over $g$.
+Take $g$ unordered ordinary groups of sizes $m_i>t$
+and $t$ exceptional vertices. Index the groups by their
+least vertices. Give every vertex $v$ in group $i$ the vector
+$x_v=e_i$ and give each exceptional vertex a vector in $\xx_g$,
+allowing repetitions. Require the entries on these vertices to be
+\[
+                   A_{uv}=1-x_u^\top x_v .
+\]
+For each outside vertex the entries to the $g$ groups must
+be constant within groups, say $y_1,\ldots,y_g$. The entry
+to each exceptional $v$ must be $x_v^\top y$.
+Write $Z^{[t]}$ for the sum of the probabilities of these
+arrangements. In particular their weights are explicit. With
+$p_z=0$ off $S$ and $J$ the $s$ vertices, each is
+\begin{equation}\label{eq:extra}
+ \prod_{\{u,v\}\subset J}p_{1-x_u^\top x_v}
+ \left(\sum_{y\in S^g}
+       \prod_{i=1}^g p_{y_i}^{m_i}
+       \prod_{v\ {\rm exceptional}} p_{x_v^\top y}\right)^{n-s}.
+\end{equation}
+The first product runs over unordered pairs of distinct vertices.
+
+\begin{proposition}[Successive corrections]\label{prop:successive}
+Under the hypotheses of Theorem~\ref{thm:exception}, decreasing
+$c$ if needed, for some $\delta>0$ and either comparison,
+\begin{align}
+ \Pr(\corank A\ \diamond\ d)
+     &=\sum_{t\ge0} Z^{[t]}+O(e^{-\delta n} Z),\label{eq:series}\\
+ \sum_{t>r} Z^{[t]}
+     &\le e^{-\delta\sqrt n} Z^{[r]}+O(e^{-\delta n}Z)
+                           \qquad(r\ge0).\label{eq:tailseries}
+\end{align}
+The sums are finite. Sampling an arrangement from the full
+sum by weight and then the matrix subject to it gives the
+joint conditional law of the matrix and its kernel to
+$O(e^{-\delta n})$ in total variation.
+\end{proposition}
+
+\begin{proof}
+\entry{Recovery at exact loss}
+For $t>0$ the $g\ge3$ representatives form an invertible clique.
+The column at $v$ is their linear combination with coefficients
+$x_v$, including on its own row by \eqref{eq:witness}.
+This gives $s-g=d$ independent relations. The argument of
+\eqref{eq:overlap} again bounds the conditional probability of
+any further loss by $e^{-\Omega(n)}$. Indeed after exposing the
+crossing and eliminating the clique the outside square still
+has fresh entries shifted by constants. Its order is at least
+$n-2d$ since $m_i\ge2$.
+
+At exact loss the union of the supports of the kernel vectors
+recovers $J$, since each ordinary vertex is repeated and each
+exceptional vertex participates in a relation. This recovers $g$.
+Column equality inside $J$ detects equality of vectors by looking
+at the representatives. The $g$ largest classes are precisely
+the ordinary groups because each has more than $t$ members.
+Thus we recover the vectors too, and can recognise $t=0$ by the
+absence of extra classes. This proves disjointness at exact loss
+for all the terms together.
+
+\entry{Where other contributions are negligible}
+For upper bounds we can first work with real algebraic letters.
+In the specialisation of Section~\ref{s:groups}, keep the minimum
+nonzero distance to $1$ above $\xi/2$. On words with at most
+$4/\xi^2$ nonzero entries, preserve every test in \eqref{eq:witness},
+and every equality to a letter in \eqref{eq:extra} for such
+vectors. Only finitely many tests arise since zeros can be dropped
+and each pair uses at most $8/\xi^2$ positions. Equalities
+survive the homomorphism and failures persist by continuity.
+Consequently the arrangements and their probabilities are
+unchanged. The cumulative probability on the original alphabet
+is bounded above by the specialised one. The exact-loss lower
+estimate just proved applies directly on either alphabet.
+
+Consider the algebraic law along $d=o(n)$. For bounded $d$
+the earlier graph estimate used no endpoint. For $d\to\infty$
+the bound following \eqref{eq:countF} discards, at cost
+$Z e^{-\Omega(n)}$, all cases except $l=j=f=g-w=0$
+and $R<\kappa n$ for any fixed small $\kappa>0$.
+When $d=o(\sqrt n)$, even $g\ge2$ loses order $n$ by
+\eqref{eq:coreprice}, since $\Psi(d)=B+o(n)$ and $h$
+is bounded. With $g=1$ only copies are possible. This
+argument applies also up to $d\le u\sqrt n$ for a sufficiently
+small $u>0$, using $\Psi(d)\le B+\lambda d^2/2$.
+Hence take $d\ge u\sqrt n$ and then choose $\kappa$.
+Here $s=d+g$ and $L=s/g\gtrsim\sqrt n$ by \eqref{eq:budgeth}.
+
+\entry{Almost all columns are copies}
+Use clique coordinates as in Lemma~\ref{lem:rigid}.
+The coefficient vectors $x_i$ in $\R^g$ for the $s$
+vertices are unit vectors with coordinate sum one. Their
+pairwise entries in the matrix are $1-x_i^\top x_j$.
+Put $T_0=\sum_i x_i x_i^\top$. Since $\tr T_0=s$
+and $\tr T_0^2=\sum_{i,j}(x_i^\top x_j)^2$, we have
+the exact identity
+\begin{equation}\label{eq:frame}
+ 2R=\norm{T_0-L I_g}_F^2+
+   \sum_{i,j:\ x_i^\top x_j\ne0}\left(1-(x_i^\top x_j)^2\right).
+\end{equation}
+The sum uses ordered pairs. Distinct vectors cannot be
+opposite since each has coordinate sum one. Thus a pair of
+distinct nonorthogonal vectors costs at least a fixed
+$\gamma>0$ in the sum, using the finite set $1-S$.
+In any unit direction the sum of squared projections is
+at least $L-\sqrt{2R}$.
+
+Call a vector frequent if it has at least $L/4$ copies,
+including itself. Choose $\kappa$ so that $R/L^2$ is
+sufficiently small. Distinct frequent vectors must be
+orthogonal by \eqref{eq:frame}. Each position with an
+infrequent vector has at least $L/2$ nonorthogonal partners
+of different type by the projection bound. Thus the number
+$t'$ of these positions is at most
+$4R/(\gamma L)<L/8$. The frequent vectors span, since
+otherwise a unit direction orthogonal to them would have
+squared projection sum at most $t'$. They therefore form
+an orthonormal basis. In this basis we still have
+\eqref{eq:witness}, since the sum functional is one on
+every basis member and inner products belong to $1-S$.
+Thus we have exactly the arrangements above with $t=t'$.
+The ordinary row values determine all other contacts by
+linearity. By making $\kappa$ smaller we can require, for
+any fixed small $\epsilon_0>0$, that every retained
+arrangement with $t>0$ satisfies
+\begin{equation}\label{eq:few}
+         m_*=\min_i m_i\ge c_{11}\sqrt n,\qquad
+                    t\le\epsilon_0 m_*
+\end{equation}
+for some $c_{11}>0$. In particular, the sum of the weights
+with $t>0$ failing \eqref{eq:few} is $O(e^{-\Omega(n)} Z)$.
+Indeed their exact-loss parts are disjoint from all retained
+arrangements and account for at least half their weight.
+
+\entry{Replacing one exceptional vertex}
+Take an arrangement satisfying \eqref{eq:few} with positive
+weight and $t>0$. Replace one exceptional vertex by a copy of
+a smallest group, retaining every other vector in the same
+basis, reordered if needed. The result still satisfies
+\eqref{eq:few} if any exceptions remain.
+Write $H_*=\max_{z\in S}\ln(p/p_z)$. Against the ordinary
+groups the old vertex had at least $3m_*$ nonmodal entries.
+It now has $m_*$, all zeros. Thus the gain in log probability
+there is at least $2\lambda m_*$. Its contacts with the other
+exceptional vertices cost at most $H_*t$ in the change, since
+all new contacts belong to $S$ by \eqref{eq:witness}. Take
+$\epsilon_0$ so small that the net gain is at least $\lambda m_*$.
+
+Each outside row under the old requirements has probability
+at most $p^s(1+|S|\eta^{m_*})^g$, by dropping the normalised
+exceptional factors in \eqref{eq:extra}. Under the new ones
+it has probability at least $p^s$ by taking all ones. Over
+all rows the ratio is at most two for large $n$. Given the
+result it suffices to specify the vertex and its old vector,
+at cost $n^{O(1)}$ by the bounded support. The ordering is
+recovered after deleting that vertex from its new group.
+We have bounded the total weight at each positive $t$
+satisfying \eqref{eq:few} by $e^{-\Omega(\sqrt n)}$ times
+the preceding such total, starting with $Z$. This comparison
+also holds separately for each $g$.
+
+Sum the geometric bound and add back the discarded weight
+once to get \eqref{eq:tailseries}. In particular the entire
+sum is $O(Z)$, so the exact-loss estimates and exclusions
+give \eqref{eq:series} at equality. The uniformity convention
+of Section~\ref{s:reduction} applies to the exclusions with
+fixed $c_{11},\epsilon_0$, and \eqref{eq:successive} and the
+far-tail argument thereupon give the same upper estimate for
+the cumulative event after decreasing $c$. Specialising back
+as above proves the two estimates in general.
+Disjointness at exact loss gives the sampling assertion as
+for \eqref{eq:overlap}.
+\end{proof}
+
+Thus $Z$ alone suffices to relative error $e^{-\Omega(\sqrt n)}$.
+This gives the same conditional description to that precision
+and leaves all the size limits intact. If the test passes, the
+corrections vanish. To prove necessity we compute the first
+correction, including its leading constant.
+
+\subsection{One exceptional vertex and the higher corrections}\label{s:first}
+Use $u$ small enough for both the preceding proof and
+\eqref{eq:window}. We give a formula covering the changes
+of group count too. For $x\in\xx_g$ write
+\[
+  h_i(x)=\ln\frac p{p_{1-x_i}},\qquad
+  D(x)=\sum_i h_i(x)-\lambda,\qquad
+  D_g=\min_{x\in\xx_g} D(x).
+\]
+There are at least three positive terms each at least $\lambda$,
+so $D_g\ge2\lambda$ when defined. Omit the contribution if $\xx_g$ is empty.
+
+\entry{The first correction}
+Take $d/\sqrt n$ tending to a point of $(c_{g-1},c_g)$ for
+fixed $g$. For $a=d/g$ put $a'=(d-1)/g$ and let $Y$ denote
+the deviations from $a'$ under \eqref{eq:gaussian} at total
+$d-1$ on $g$ groups. If $\xx_g$ is nonempty we claim
+\begin{equation}\label{eq:singleexcess}
+ \frac{\Pr(\corank A\ \diamond\ d)}{Z}-1
+              \sim a e^{-D_g a} C_{g,1}(d),
+\end{equation}
+where
+\[
+ C_{g,1}(d)=\frac{\Theta_g(a')}{\Theta_g(a)}
+       e^{-(D_g+\lambda/2)(1-1/g)}
+       \sum_{x:\,D(x)=D_g}\E\exp\left(-\sum_i h_i(x)Y_i\right).
+\]
+This positive factor depends only on $d\bmod g$.
+If $\xx_g$ is empty, the relative error in this interval is
+exponentially small in $n$.
+
+For the four weights above and $g=3$ the three exceptional
+vectors are permutations of $(2/3,2/3,-1/3)$. Each $h_i$
+is $\ln4$, so $D_g=\ln32$ and the exponential in the expectation
+is one. The excess ratio is asymptotic to
+\[
+                3\cdot2^{-11/3}\,
+      \frac{\Theta_3((d-1)/3)}{\Theta_3(d/3)}\,a\,32^{-a}.
+\]
+
+\entry{A fixed number of exceptions}
+Take any fixed positive integer $t$, now with $a'=(d-t)/g$
+and $Y$ centred at $a'$ under \eqref{eq:gaussian} at total
+$d-t$. For an ordered list $X=(x_1,\ldots,x_t)$ of solutions
+in $\xx_g$ put
+\[
+ b_i(X)=\sum_{v=1}^t h_i(x_v),\qquad H_X=\sum_i b_i(X),
+ \qquad P(X)=\prod_{v<w}\frac{p_{1-x_v^\top x_w}}p .
+\]
+Thus $P(X)$ accounts for contacts between exceptional vertices
+and vanishes if one is impossible. Define
+\begin{equation}\label{eq:excess}
+ C_{g,t}(d)=\frac{\Theta_g(a')}{t!\,\Theta_g(a)}
+   \sum_X P(X)\,
+      e^{(\lambda t/2-H_X)(1-t/g)}
+                  \E e^{-\sum_i b_i(X)Y_i},
+\end{equation}
+summing over lists of individual minimisers of $D$, allowing
+repetitions. This specialises to the displayed $C_{g,1}$.
+
+\begin{corollary}\label{cor:first}
+For $u\sqrt n\le d\le cn$, with $I$ and $W_g$ as in
+\eqref{eq:window} and \eqref{eq:Wm}, we have
+\begin{align*}
+ \Pr(\corank A\ \diamond\ d)-\sum_{j=0}^{t-1}Z^{[j]}
+   ={}& (1+O_t(n^{-1/2}))
+         \sum_{g\in I} W_g (d/g)^t e^{-tD_g d/g} C_{g,t}(d)\\
+      &+ O_t(e^{-\delta n} Z).
+\end{align*}
+In particular this gives \eqref{eq:singleexcess}.
+\end{corollary}
+
+\begin{proof}
+By \eqref{eq:tailseries} it suffices to calculate $Z^{[t]}$.
+The replacement estimate at each $g$ iterated $t$ times and
+\eqref{eq:window} discard $g\notin I$ at cost $O(e^{-\Omega(n)}Z)$.
+We can require every exterior contact to be one. The relative
+cost on \eqref{eq:few} is $O(ng\eta^{m_*})$ by the outside
+row estimate, and the remaining weights together are
+$O(e^{-\Omega(n)}Z)$.
+
+\entry{Placement}
+Write $k_i=m_i-1\ge t$, so $\sum k_i=d-t$. For each list
+and each size vector use
+\[
+       \frac{(n)_{d+g}}{g!\,t!\prod_i(k_i+1)!}
+\]
+placements. Ordering the groups and the exceptional vertices
+uses exactly $g!\,t!$ presentations, even when vectors repeat,
+since the vertices are labelled. Remove the common factor
+$p^{D_0(n,d+g)}$. The ordinary groups then cost
+$\exp(-\lambda(\sum k_i^2+d-t)/2)$ and the other contacts
+cost $P(X)\exp(-\sum b_i(X)(k_i+1))$. Dividing the product by
+$\eta^{d^2/(2g)+d/2}$ from $A_g$ and writing $Y_i=k_i-a'$
+leaves
+\[
+   P(X)\exp\left(
+    -a\sum_{v=1}^t D(x_v)+(\lambda t/2-H_X)(1-t/g)
+         -\lambda\norm Y^2/2-\sum_i b_i(X)Y_i\right).
+\]
+This gives the lattice factor $\Theta_g(a')$.
+
+\entry{Factorials under the extra weight}
+Let $F=\exp(-\sum_i b_i(X)Y_i)$, $Q=\sum_i Y_i^2$ and
+$v=v(a')$. For fixed $t$ only boundedly many coefficients of $F$
+are nonzero and all are bounded. Thus $F$ has uniformly bounded
+moments of each fixed order by H\"older and the Gaussian marginal tails,
+and $\E F\ge1$ by Jensen. We need
+\begin{equation}\label{eq:tiltvariance}
+     \E[F(Q-gv)]=O_t(1),\qquad
+     \E[F(Q-gv)^2]=O_t(g).
+\end{equation}
+For the second bound use Cauchy--Schwarz. The fourth moment
+of $Q-gv$ is $O(g^2)$ by splitting into halves as for
+\eqref{eq:varianceQ} and expanding the fourth power in the
+dominating product laws.
+
+For the first bound, indices used in $F$ contribute $O_t(1)$
+in all. For each other index $j_0$ return to the independent tilted
+draws in the proof of \eqref{eq:theta}. Write $\phi$ for
+their centred characteristic function and $\psi(z)$ for
+$\E[(Y_{j_0}^2-v)e^{izY_{j_0}}]$ before conditioning. For the $r$ indices used
+in $F$ put $M(z)=\E[F e^{iz\sum_{j:\,b_j\ne0}Y_j}]$
+under this product law. The numerator for the index in question,
+before dividing by the probability of the required sum, is
+\[
+ \frac{1}{2\pi}\int_{-\pi}^{\pi}
+      \psi(z)\phi(z)^{g-r-1}M(z)\dd z .
+\]
+For $g$ large put $l=g-r-1$. Near zero $\psi(z)=i\E[Y_{j_0}^3]z+O(z^2)$
+with the product expectation, and $M(z)=M(0)+O_t(|z|)$.
+Replacing $\phi(z)^l$ by $e^{-lvz^2/2}$ costs
+$O(l|z|^3 e^{-clz^2})$ pointwise in that factor. The leading
+odd integrand integrates to zero. The remainder is bounded by
+$O_t((z^2+lz^4)e^{-clz^2})$, and away from zero the original
+integral is exponentially small. This gives $O_t(g^{-3/2})$.
+Divide by a probability of order $g^{-1/2}$ and sum over the
+indices. For bounded $g$ use the marginal tails directly.
+
+Extract $\Gamma(a'+2)^{-g}$ as in \eqref{eq:Wm}. The remaining
+factorial weight, set to zero outside $k_i\ge t$, differs from
+$e^{-Q/(2a')}$ in $F$-weighted mean absolute error by
+$O_t(g/(a')^2)$ by the same Taylor estimate. Indeed
+$|Y_i|\le a'/2$ for every $i$ ensures the cutoff for large $n$,
+and the complement has exponentially small cost by the tails.
+Expand $e^{-Q/(2a')}$ at $Q=gv$. Its second derivative for
+nonnegative $Q$ is bounded by $1/(4(a')^2)$. By
+\eqref{eq:tiltvariance} the weighted mean therefore equals
+\[
+        e^{-gv/(2a')}\E F+O_t(1/a'+g/(a')^2).
+\]
+The leading term is bounded below and the error is
+$O_t(n^{-1/2})$ throughout $I$.
+
+Finally $\big(\Gamma(a+2)/\Gamma(a'+2)\big)^g
+=a^t(1+O_t(1/a))$ by integration of the logarithmic derivative.
+Smooth periodicity gives $gv(a')/(2a')-gv(a)/(2a)=O_t(1/a)$
+and \eqref{eq:theta} bounds the ratio of the two theta
+factors above and away from zero. The possible $D(x)$ form
+a fixed finite set. There are at most polynomially many lists,
+and repeating a minimiser gives $P(X)=(q/p)^{\binom t2}>0$.
+Hence the nonminimal lists are negligible at relative cost
+$e^{-\Omega_t(\sqrt n)}$. This proves the formula.
+For a fixed interior limit, all other counts within $I$ lose
+order $n$ in $F_m$ and hence in log weight. The centred
+Gaussian law is unchanged by adding $g$ to the total. This
+proves the first-correction assertions, using the small-$d$
+exclusion where needed. Taking $g$ to be the length of any
+failing word proves necessity in Theorem~\ref{thm:exception}.
+\end{proof}
+
+\section{General finite laws}\label{s:finite}
+Now let $\mu$ have fixed finite support $S\subset\C$ with
+at least two elements. Assume every mass on $S$ is positive
+and the masses are not all equal. Keep
+\eqref{eq:entropy}. Let
+\[
+ \mathcal M=\{x:p_x=\rho\},\quad m_0=\mu(\mathcal M),\quad
+ w(x)=p_x/\rho,\quad
+ \theta_i=L_i/\rho^i,\quad
+ E_d=\rho^{D(n,d)}\theta_d^{\,n-d}.
+\]
+Thus $0<m_0<1$ and
+$\theta_i=\max\{w(0)^i,\E w(X)^i\}$ for $X\sim\mu$,
+with $\theta_0=1$. In particular $1\ge\theta_i\ge m_0$.
+The sequence is nonincreasing and log-convex by H\"older,
+so $\theta_i\theta_j\le\theta_{i+j}$.
+
+If $p_0<\rho$, let
+\[
+         G=\{u\in\C^\times:u\mathcal M=\mathcal M\}.
+\]
+This is a finite group since $\mathcal M$ has a nonzero
+member. We distinguish it from the group
+$G_\mu=\{u\in\C^\times:p_{ux}=p_x\text{ for all }x\}$.
+For instance adding a single rarer letter $2$ to equally
+probable $1,-1$ leaves both signs in $G$ but only the
+identity in $G_\mu$.
+
+\begin{theorem}[The leading events]\label{thm:finite}
+Take an order-$n$ complex symmetric matrix with independent
+entries of law $\mu$ on and above the diagonal. Put
+$r=d+1$. For some $c,\delta>0$ and every $1\le d\le cn$,
+for either $\diamond\in\{=,\ge\}$,
+\begin{equation}\label{eq:full}
+ \Pr(\corank A\ \diamond\ d)
+  = \binom nd p_0^{D(n,d)}
+    +\binom nr \sum_{\boldsymbol\alpha}
+          W(\boldsymbol\alpha)^{n-r} C(\boldsymbol\alpha)
+    + O(E_d e^{-\delta n}).
+\end{equation}
+For $p_0=\rho$ omit the sum. Otherwise take
+$\alpha_1=1$ and sum independently over
+$\alpha_2,\dots,\alpha_r\in G$, with
+\[
+ W(\boldsymbol\alpha)=\sum_{z\in S}\prod_i p_{\alpha_i z},
+ \qquad
+ C(\boldsymbol\alpha)=
+          \sum_{z\in S}\prod_{i\le j}p_{\alpha_i\alpha_j z}.
+\]
+The error is exponentially small in relative terms.
+
+For a diagonal prescribed in a fixed finite alphabet, or
+drawn jointly on that alphabet independently of the strict
+upper entries, keep the same \emph{absolute} error and replace
+the displayed contributions by the sums of the probabilities
+of the corresponding events under this diagonal law.
+The constants can depend on $\mu$ and on the diagonal
+alphabet, uniformly over the joint laws there.
+\end{theorem}
+
+The events in \eqref{eq:full} specify $d$ zero rows or a
+group of $r$ rows in increasing index order with row $i$
+equal to $\alpha_i$ times the first. A column outside that
+group contributes $W$. By symmetry the entire corner consists
+of the entries $\alpha_i\alpha_j z$ for one $z$, giving $C$.
+For a prescribed diagonal $(a_i)$ the zero event needs zero
+diagonal on its set and then costs $p_0^{D_0(n,d)}$. The
+scaled event keeps $W$ and uses the corner probability
+\[
+     \ind_{\{a_i=\alpha_i^2 a_1\ \text{within the group}\}}
+                     \prod_{i<j}p_{\alpha_i\alpha_j a_1},
+\]
+with local indices. Both contributions may vanish. For example,
+if the support is $\{1,2\}$ and the diagonal is zero, neither
+event is possible. Even when a pattern exists, its probability
+can be far below $E_d$. That is why the graph proof required
+a more precise count.
+
+For $p_0=\rho$, \eqref{eq:full} with zero diagonal gives
+\eqref{eq:isolates}. For fixed $d$ and independent diagonal
+of law $\mu$ the sum when present can be replaced, up to
+the error, by
+\[
+          |G_\mu|^d M_{d+1}^{\,n-d-1}M_{\binom{d+2}2}.
+\]
+Indeed H\"older gives $W\le M_r$ with equality exactly
+for multipliers in $G_\mu$, and then
+$C=M_{\binom{r+1}2}$. There are finitely many choices at fixed
+$d$. This recovers the nonuniform part of \cite{Fixed}.
+For example biased signs with probabilities $p,1-p$ give
+\[
+    \Pr(\det A=0)
+      =\big(1+O(e^{-\delta n})\big)\binom n2
+             (p^2+(1-p)^2)^{n-2}(p^3+(1-p)^3).
+\]
+This is the equal-pair contribution of \cite[pp.~7--8]{Bias}
+summed over the placements, with the rest absorbed in the error.
+
+\subsection{A subspace gap independent of the loss}
+Let $X$ have independent coordinates of law $\mu$, and let
+$f_1,\ldots,f_k$ be homogeneous linear forms on them, including
+possibly zero forms. Set
+\[
+               A(F)=\E\prod_{i=1}^k w(f_i(X)).
+\]
+Thus $\rho^k A(F)$ is the probability that $k$ further
+independent coordinates equal the indicated outputs.
+
+\begin{lemma}\label{lem:tensor}
+Always $A(F)\le\theta_k$. For some $\delta_0>0$ depending
+only on $\mu$, the bound improves to $\theta_k-\delta_0$
+for all $k\ge1$ except possibly in the following cases.
+\begin{enumerate}
+\item All the forms are zero.
+\item $p_0<\rho$ and all the forms are multiples of one
+input by members of $G$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For fixed $k$ this is the complex version of the subspace
+lemma in \cite[\S4]{Finite}, with the nonzero exception
+there restricted to $G_\mu$. Here is the argument. If $s$
+forms are nonzero, for each such form expose all but one
+input having nonzero coefficient. For the resulting
+injective affine map $u$, H\"older gives
+\[
+ \sum_{x\in S} p_x p_{u(x)}^s
+ \le M_{s+1}^{1/(s+1)}
+       \left(\sum_{x\in S}p_{u(x)}^{s+1}\right)^{s/(s+1)}
+ \le M_{s+1}.
+\]
+Apply H\"older to their product to get
+$\rho^k A(F)\le p_0^{k-s}M_{s+1}\le L_k$.
+Indeed $M_{s+1}^{1/s}$ is the $L^s$ norm of $p_{X_1}$,
+strictly increasing for $s\ge1$. Thus the mixed cases
+$0<s<k$ have a strict gap. For $s=0$ we have equality
+with $p_0^k$ before normalisation.
+
+If $p_0=\rho$, one nonzero form already costs
+$M_2/\rho<1=\theta_k$ in normalised mass. Suppose henceforth
+$p_0<\rho$ and, for the fixed-$k$ argument, $s=k$.
+If a form uses at least two inputs, freeze the others.
+The image of these two inputs has at least $2|S|-1$
+points. Indeed, order the two summand sets by a generic
+real linear functional and increase each summand in turn.
+Some pair therefore maps outside $S$. For at least one
+value of the second input the last inequality in the display
+is strict. There are only finitely many tables on $S^2$
+of outputs in $S\cup\{\text{outside}\}$, giving a uniform
+gap. For a single input equality requires a multiplier
+in $G_\mu$, by equality of the mass vectors in H\"older.
+The same finite-table argument applies. The remaining
+factors have the form $p_{X_i}$ and equality in the product
+estimate forces them to agree almost surely. By nonuniformity
+they must use the same input. There are only finitely many
+partitions of $k$ outputs by input, so the fixed-$k$ proof
+is complete.
+
+\entry{When $k$ grows}
+Call a form good if it is a multiple by $G$ of one input.
+There exist $u,v>0$ independent of the number of inputs with
+\begin{align}
+ \Pr(f(X)\in\mathcal M)&\le m_0-u
+           &&\text{for any form that is not good},\label{eq:bad}\\
+ \E[\ind_{\{X_j\in\mathcal M\}}w(f(X))]
+     &\le m_0-v
+           &&\text{unless $f$ is good on $X_j$}.
+              \label{eq:outside}
+\end{align}
+For \eqref{eq:bad}, zero misses $\mathcal M$. An injective
+affine slice hits the set with probability at most $m_0$,
+with equality only if it maps $\mathcal M$ onto itself.
+Two translations of the same map cannot do so since a
+nonempty finite set in $\C$ has no nonzero translation
+symmetry. Conditioning down to two inputs as above gives
+the uniform loss. For \eqref{eq:outside}, if another input
+is active, condition on all but that input. The expected
+weight is at most $m_0+(1-m_0)\eta$ with
+$\eta=\max_{x\notin\mathcal M} w(x)<1$. Otherwise at least
+one modal input misses the set of modes.
+
+For a large fixed integer $t$, any $t$ forms that are not
+good give $A(F)\le m_0-u+\eta^t$, by bounding their product
+by the mean of the $t$th powers and using \eqref{eq:bad}.
+Good forms on $t$ different inputs give
+$A(F)\le(M_2/\rho)^t$ by independence. Finally, $t$ good
+forms on a single input $X_j$ give a product bounded by
+$\ind_{\{X_j\in\mathcal M\}}+\eta^t$. If there is any other
+form outside that class, \eqref{eq:outside} gives the bound
+$m_0-v+\eta^t$. Choose $t$ so all three bounds are strictly
+below $m_0$. Outside the exceptions, escaping these three
+tests forces $k\le t-1+(t-1)^2$. Use the fixed-$k$ gap
+for the finitely many remaining values.
+\end{proof}
+
+\subsection{Combining the costs}
+First work on an algebraic alphabet and fix the diagonal.
+We prove that exact loss $d$ without a listed event costs
+$E_d e^{-\Omega(n)}$ along $d=o(n)$. Use the sets and
+matrix of Section~\ref{s:reduction}. Since $E_d\ge
+\rho^{nd}m_0^n$, the exception there fits for large $A_0$.
+As before, given $F$, the $I$ rows are forced by the rest,
+and the $P$ columns must pass the atypicality tests on
+their crossing outside $J$. Thus for $h>C_6(l+1)$ the
+bound
+\[
+     \rho^{D_0(n,k)}\exp\{-c_1nh+O(h\nu)+o(n)\}
+\]
+suffices even after summing choices. Take $C_6$ large since
+$D(n,d)-D_0(n,k)\le nl+k$.
+For the remaining $h$ the log count of all descriptions
+is $o(n)(l+1)$.
+
+On each of the $n-\nu$ exterior rows, the restrictions on
+$I$ are the $k$ forms given by its columns in $F$, evaluated
+at the $h$ entries on $P$. The exterior cost is therefore
+exactly $(\rho^k A(F))^{n-\nu}$ before imposing other
+tests. With $A[P,P]$ given, the corner entries meeting $I$
+are forced. Ignoring diagonal tests gives the joint bound
+\begin{equation}\label{eq:AF}
+                 \rho^{D_0(n,k)} A(F)^{n-\nu}.
+\end{equation}
+For $l=0$ a zero or a single scaled group in
+Lemma~\ref{lem:tensor} gives a listed event by
+\eqref{eq:forced}, renormalising the anchor if necessary.
+Otherwise the uniform gap in that lemma proves the claim.
+Here $h=O(1)$ and the loss from ignoring $k$ diagonal
+entries is $\exp(O(d))$.
+
+For $l\ge1$ apply \eqref{eq:dense} conditional on the entries
+meeting $J$. If $l$ is bounded, use \eqref{eq:AF} and the
+first case of \eqref{eq:dense}. The result including the
+description costs is at most
+\[
+  \rho^{D_0(n,k)}\theta_k^{\,n-\nu}
+                L_1^{Nl} e^{-cNl+o(n)}
+          \le E_d e^{-cNl+o(n)} .
+\]
+In this inequality we absorb $\exp(O(d+l^2+h))$ into the
+last error. Indeed $D(n,d)=D_0(n,k)+Nl+k+\binom{l+1}2$,
+$n-\nu=N+l-h$ and $\theta_k\theta_1^l\le\theta_d$.
+If $l\to\infty$, even dropping the $A(F)$ factor gives
+\[
+        \rho^{D_0(n,k)+Nl}\exp\{-cNl+o(nl)\}
+                   \le E_d e^{-cNl+o(nl)} ,
+\]
+since $n+d+l^2=o(nl)$. This proves the complementary bound.
+
+\subsection{Counting, higher losses and specialisation}
+For a prescribed diagonal a zero event costs at most
+$\rho^{D_0(n,d)}\theta_d^{n-d}$ by its exterior tests.
+For a scaled group, $W\le \rho^d\theta_d$ by H\"older,
+and the corner costs at most $\rho^{\binom r2}$.
+Hence each event costs at most $E_d\exp(O(d+1))$.
+The number of events is $\exp(o(n))$ since $d=o(n)$.
+This gives the upper bound $E_d\exp(o(n))$ on exact loss.
+
+To control all larger losses choose one $j>d$ maximising
+the exact probability. If $j/n$ stays bounded below, the
+Schur bound $2^n\rho^{\binom j2}$ is negligible. If $j=o(n)$
+we have
+\[
+             E_j/E_d\le(\rho^{n-j}/m_0)^{j-d}
+\]
+by monotonicity of $\theta_i$. Applying the exact-loss bound
+at $j$ and allowing the $n$ choices shows an exponential
+gap for the entire higher tail. Thus even the cumulative
+event without a listed pattern costs $E_de^{-\Omega(n)}$.
+
+For arbitrary complex letters specialise the finitely generated
+$\Q$-algebra of all letters, including the diagonal pool and
+zero, to algebraic numbers. Require unequal letters and
+unequal pair products to stay unequal. Adjoin inverses of the
+finitely many nonzero differences in question, take a maximal
+ideal and apply Zariski's lemma to the residue field. This
+preserves all vanishing minors. When $G$ is used, any member
+is the ratio of two nonzero elements of $\mathcal M$.
+All tests of its action on letters reduce to pair-product
+equalities. This also characterises the image group, so the
+pattern events and their complements are preserved.
+Both required cumulative upper bounds therefore transfer.
+
+Distinct patterns specify distinct $d$-spaces in the kernel.
+The support distinguishes the zero type from the scaled type
+and recovers the set. In the latter case the hyperplane on
+the set recovers the ratios. Thus pairwise intersections
+are covered by the higher tail, even after multiplication
+by the subexponential number of pairs. Inclusion and exclusion
+to second order and subtraction of the higher tail now give
+the formula for both comparisons. All bounds were uniform
+over prescribed diagonals, so averaging is allowed.
+
+For independent diagonal of the same law, if the zero term
+wins in $L_d$, one placement contributes the fraction
+$w(0)^{\binom{d+1}2}$ of $E_d$. Either $w(0)=1$ or such
+$d$ are bounded. If $M_{d+1}$ wins, the identity group
+contributes at least $\rho E_d$ per placement. Indeed
+one most likely corner value suffices, and
+$d(n-r)+\binom{r+1}2=D(n,d)+1$.
+This proves the relative assertion. Apply the uniformity
+convention in Section~\ref{s:reduction} to conclude
+Theorem~\ref{thm:finite}.
+
+\section{Symmetries that emerge with the loss}\label{s:modes}
+At fixed $d$, only the symmetries of the entire law need be
+counted in a leading scaled group. The group $G$ in
+Theorem~\ref{thm:finite} can be strictly larger. We first
+explain the effect with three letters.
+
+\entry{A rare letter}
+Put masses $\rho,\rho,p$ on $1,-1,2$ with $0<p<\rho$,
+and write $\alpha=p/\rho$. The only symmetry of the law
+is the identity but both signs preserve the modes. Put
+$r=d+1$, $K=n-r$ and $R=\binom{r+1}2$.
+For any specified set of $r$ positions, the sum of the scaled
+contributions in \eqref{eq:full} is exactly
+\begin{equation}\label{eq:rare}
+   \rho^{rK+R}
+      \big((2+\alpha^r)^K(2+\alpha^R)
+                +(2^d-1)\,2^{K+1}\big).
+\end{equation}
+With both signs used, the rare letter is impossible on
+every outside column and in the corner, since $-2$ is absent.
+There are $2^d-1$ such choices. The first term is for exact
+copies. Paper~2 \cite[subsection on breaking one symmetry]{Finite}
+also treats the disappearance of sign changes when a letter
+is added, for independent entries, fixed loss and changing
+weights. In \eqref{eq:rare} the weights are constant.
+
+As $d\to\infty$ the log ratio of the first term to the
+second is
+\[
+             K\ln(1+\alpha^r/2)-d\ln2+o(1).
+\]
+When $n\alpha^r$ is comparable to $d$, we have $d=O(\ln n)$
+and the first expression $K\ln(1+\alpha^r/2)$ equals
+$n\alpha^r/2+o(1)$. Putting $L=\ln(\rho/p)$, continuous
+balance occurs at
+\[
+       d=\frac{\ln n-\ln\ln n+\ln(L/(2\ln2))}{L}-1+o(1).
+\]
+Near this value one integer step changes the log ratio by
+order $d$. To get a genuine mixture, take $n$ nearest
+to $2(d\ln2+y)\alpha^{-r}$ for fixed real $y$.
+Then, given the rank loss, the probability that the scaled
+group consists of exact copies tends to $1/(1+e^{-y})$.
+Indeed intersections and unlisted outcomes are exponentially
+negligible by the proof of Theorem~\ref{thm:finite}.
+
+\subsection{A bounded sum for all the changes}
+Return to a general nonuniform law with $p_0<\rho$ and
+independent diagonal of law $\mu$. Keep $r,K,R$ above,
+put $a=|\mathcal M|$, and list the positive normalised
+weights below one as $\alpha_1>\dots>\alpha_s$, with
+level sets $L_i=\{x:w(x)=\alpha_i\}$. For nonempty
+$T\subseteq G$ put
+\[
+      c_i(T)=\left|\bigcap_{g\in T}g^{-1}L_i\right|,
+      \qquad B(T)=a+\sum_{i=1}^s c_i(T)\alpha_i^r .
+\]
+Multiplying all members of $T$ by the same group element
+does not change $B(T)$.
+
+\begin{corollary}\label{cor:bounded}
+For $d\to\infty$ and $d\le cn$ as in
+Theorem~\ref{thm:finite}, both probabilities there equal
+the following quantity with relative error $O(e^{-c' d})$
+for some $c'>0$, decreasing $c$ if necessary.
+\begin{equation}\label{eq:bounded}
+     \binom nr a\rho^{rK+R}
+      \sum_{1\in T\subseteq G}|T|^d B(T)^K .
+\end{equation}
+The number of terms depends only on the fixed alphabet and law.
+Normalising the summands gives the conditional law of the
+set of multipliers, to the same accuracy in total variation.
+\end{corollary}
+
+\begin{proof}
+Relative to $E_d$ the zero term at one placement is
+$w(0)^{D(n,d)}\theta_d^{-(n-d)}\le e^{-\Omega(nd)+O(n)}$
+since $\theta_d\ge m_0$. The all-identity term at one placement
+is at least $\rho E_d$ for large $d$ since $L_d=M_{d+1}$
+then, and $\binom nd/\binom nr=r/(n-d)$. For each label word
+$\boldsymbol\gamma=(1,\gamma_2,\ldots,\gamma_r)$ on $G$,
+the corner factor divided by $\rho^R$ is between $a$ and
+$a+|S|\alpha_1^R$. All products of group elements preserve
+the set of modes and its complement.
+Let
+\[
+       B_{\boldsymbol\gamma}
+       =\sum_z\prod_{j=1}^r w(\gamma_j z),
+\]
+where we sum over the finite universe $\bigcup_{g\in G}g^{-1}S$.
+For a word with set of letters $T$, $B_{\boldsymbol\gamma}\ge B(T)$.
+A fraction $1-O(e^{-\Omega(d)})$ of the $|T|^d$ anchored
+words using letters in $T$ use all of them, by excluding
+omissions. This proves a lower bound for each support
+separately. We need only bound the total excess. If $|G|=1$
+we are done.
+
+Write $m=|G|$, let $H$ be the size of the finite universe
+and set $\alpha_{s+1}=0$. Put
+\[
+ \Delta=\min_i(1-\alpha_{i+1}/\alpha_i)>0,\quad
+ b_0=\Delta/(2H),\quad \gamma=\ln(m/(m-1)).
+\]
+Choose $A$ large with $b_0 A>\ln m+1$.
+Take the prefix of levels with $K\alpha_i^r>Ad$, and let
+$G'$ be the subgroup preserving each of those level sets,
+equal to $G$ if the prefix is empty.
+
+\entry{Letters outside the subgroup}
+Take the first prefix level $i$ violated. All previous
+levels contribute in full. On the universe remaining after
+removing those levels and the modes, divide each factor by
+$\alpha_i$. The resulting factors are at most one, and
+when below one are at most $1-\Delta$. For a most frequent
+letter $g$, outside $g^{-1}L_i$ the product is at most
+$(1-\Delta)^{r/m}$. Within $g^{-1}L_i$ at least one point
+loses a factor, since the word contains the identity and
+violates preservation of $L_i$. For large $d$ this gives
+\[
+ B_{\boldsymbol\gamma}\le B(\{1\})-\Delta\alpha_i^r/2,\qquad
+ B_{\boldsymbol\gamma}^K\le B(\{1\})^K e^{-b_0Ad}.
+\]
+Even $m^d$ such terms are exponentially negligible.
+
+\entry{Letters inside the subgroup}
+Let $B_0$ denote the sum of the mode and prefix contributions.
+If all levels are in the prefix the exterior factor is exact.
+Otherwise take $i$ to be the next level and
+$t=K\alpha_i^r/d\le A$. Let $U$ consist of letters occurring
+at least $\epsilon r$ times, where $\epsilon<1/m$ will be
+fixed small. Then $U$ is nonempty. On the universe left
+after removing the modes and prefix levels, outside the common
+intersection for $U$ at this level, the product after dividing
+each factor by $\alpha_i$ is at most $(1-\Delta)^{\epsilon r}$.
+Consequently
+\[
+    B_{\boldsymbol\gamma}\le B_0+
+        \alpha_i^r\big(c_i(U)+H(1-\Delta)^{\epsilon r}\big).
+\]
+If $c_i(U)=c_i(T)$ we get
+$B_{\boldsymbol\gamma}^K\le(1+O(e^{-\Omega(d)}))B(T)^K$
+since $t\le A$.
+
+If $c_i(U)>c_i(T)$, one point in that intersection loses
+a factor. Thus $B_{\boldsymbol\gamma}^K\le B(U)^K e^{-b_0td}$
+for large $d$. For a given $U$ there are at most
+$|U|^d\exp(\kappa d)$ words for any chosen $\kappa>0$
+once $\epsilon$ is small enough. Indeed list at most
+$m\epsilon r$ exceptional positions and their letters, at
+log cost $O_m(\epsilon\ln(1/\epsilon)r)$.
+Choose $\tau>0$ with $H\tau/a<\gamma/4$ and take
+$\kappa<\min(b_0\tau/2,\gamma/4)$. For $t\ge\tau$ the
+loss beats the overhead compared with the term for a
+translate of $U$ containing one. For $t<\tau$ we have
+$|U|<|G'|$ and
+$B(U)^K\le B(G')^K\exp(Htd/a)$, since the remaining
+levels together contribute at most $H\alpha_i^r$.
+The size gap $|U|/|G'|\le e^{-\gamma}$ then suffices.
+Only boundedly many frequent sets occur.
+
+The zero, corner and overlap errors fit the claimed bound.
+Indeed duplicated mass is at most the number of patterns
+times the higher-tail probability, by disjointness at exact loss.
+Apply the uniformity argument to that product relative to $E_d$. The lower bound for each support and
+the upper bound on total mass imply the asserted total
+variation estimate by summing positive and negative parts.
+\end{proof}
+
+\entry{The law at a tie}
+Fix $i$ and let $x_d=K\alpha_i^r/d$ stay in a compact
+subinterval of $(0,\infty)$. Now let $G'$ preserve the
+preceding levels and put $B_0=a+\sum_{j<i}|L_j|\alpha_j^r$.
+The conditional probabilities on $1\in T\subseteq G'$ are
+given, to total variation error $O(e^{-\Omega(d)})$, by
+normalising the weights
+\begin{equation}\label{eq:tieweights}
+           \exp\left(d\left[\ln|T|+\frac{x_d}{a}c_i(T)\right]\right).
+\end{equation}
+Indeed a first violation at $j<i$ loses order $K\alpha_j^r$
+in the exponent, with $K\alpha_j^r/d\to\infty$. Within $G'$,
+remove $B_0^K$ in \eqref{eq:bounded} and expand
+$K\ln(B(T)/B_0)$. With $\alpha_{s+1}=0$ the error is
+$O(d[\alpha_1^r+(\alpha_{i+1}/\alpha_i)^r])$ since
+$B_0-a=O(\alpha_1^r)$. This proves \eqref{eq:tieweights},
+including the case of trivial $G'$.
+
+Fix $x>0$. Take $K$ nearest to $(dx+z)\alpha_i^{-r}$
+for bounded real $z$. Keep all maximisers of
+$\ln|T|+x c_i(T)/a$ and give them weights
+$\exp(z c_i(T)/a)$. This has the same exponential precision,
+since all other supports have a fixed gap and rounding changes
+the exponent by $O(\alpha_i^r)$. For small $x$ the whole
+subgroup wins. For large $x$ one must preserve level $i$
+too. In between, a proper intersection with a translate can
+favour sets of multipliers that are not subgroups.
+
+\subsection{Arbitrarily many changes at one level}
+Fix $a\ge2$ and $0<\alpha<1$. Let $G$ be the $a$th roots
+of unity and put mass $\rho$ on each of them and mass
+$\alpha\rho$ on each member of $2G$ \emph{except} $2$,
+where $\rho=1/(a+(a-1)\alpha)$. Thus $G_\mu=\{1\}$
+and the modes have symmetry group $G$.
+
+\begin{corollary}\label{cor:many}
+For this fixed law, each of $1,\dots,a$ can be the typical
+number of distinct multipliers in the single proportional
+group, conditional on either kind of rank loss.
+More precisely, suppose $d\to\infty$ and
+$K\alpha^r/(ad)\to y\in(0,\infty)$.
+Away from ties the number concentrates on the unique maximiser
+\[
+                \arg\max_{1\le j\le a}\{\ln j-yj\}.
+\]
+Thus the changes occur at $y=\ln(1+1/j)$ for
+$j=1,\ldots,a-1$. At each one every limiting mixture of
+the two adjacent counts occurs along integer sequences.
+\end{corollary}
+
+\begin{proof}
+If the word uses $j$ multipliers, precisely $j$ distinct
+members of $2G$ are excluded from the exterior sum.
+The contribution after removing $\rho^r$ is exactly
+$a+(a-j)\alpha^r$. Since $\binom{a-1}{j-1}$ supports of
+size $j$ contain one, \eqref{eq:tieweights} gives weights
+\[
+       \binom{a-1}{j-1}j^d
+           \exp\big((a-j)K\alpha^r/a\big)
+\]
+with exponentially small total variation error in $d$.
+The difference in successive leading log weights divided by
+$d$ tends to $\ln(1+1/j)-y$, strictly decreasing in $j$.
+At a given
+change take $K$ nearest to
+\[
+      a\alpha^{-r}
+          \bigg(d\ln(1+1/j)+\ln\frac{a-j}{j}-z\bigg),
+               \qquad n=K+r .
+\]
+For bounded $z$, the conditional probability of $j+1$ is
+$(1+e^{-z})^{-1}+O(e^{-\Omega(d)})$, since the adjacent
+binomial ratio is $(a-j)/j$ and all other sizes lose order
+$d$ in the exponent. Adding or subtracting $\sqrt d$ inside
+the parentheses gives the pure limits to error $e^{-\Omega(\sqrt d)}$.
+\end{proof}
+
+For $a=3$, two multipliers win when
+$\ln(3/2)<y<\ln2$. A two-element subset of the cube roots
+of unity is not a subgroup. Restricting the sum to subgroups
+would therefore give even the wrong logarithm of the
+relative factor on the scale $d$.
+
+\input{rank-completion.tex}
+
+\section{Checks and scope}\label{s:checks}
+The formulas above are asymptotic. No numerical value of the
+allowable linear fraction is asserted. For finite controls we
+checked the individual event masses and the non-overlap at
+exact loss on all binary graphs through order six and on
+a weighted three-letter alphabet through order four, using
+integer weights. We also checked \eqref{eq:frame} and the
+rank of explicit exceptional configurations from
+\eqref{eq:witness}. For Corollary~\ref{cor:many}, summing
+over individual label words agrees with counting by support
+on small groups. The corner tests in these finite checks
+depend on the set of pair products, which need not equal the
+set of labels.
+
+The Lean files \texttt{CliqueWeights} and \texttt{FrameIdentity}
+check the endpoint argument, insertion of a new column,
+\eqref{eq:frame} and its projection bound. The paired-threshold
+inequality leading to \eqref{eq:double} is in
+\texttt{PairedThresholds}. The finite-tree argument for columns
+of possibly zero weight is in \texttt{PrefixMass}. Earlier files \texttt{SparseRows}
+and \texttt{FixedWindow} check a linear-system bound and the
+deterministic terminal-window argument. The uniform gap, geometric
+estimates and probability theorems are written proofs. The
+finite calculations and numerical examples play no role in them.
+
+\small\raggedright
+\begin{thebibliography}{15}
+\bibitem{ACK}
+S. Akbari, P. J. Cameron and G. B. Khosrovshahi,
+\href{https://maths.qmul.ac.uk/~leonard/designtheory.org/library/preprints/ranks.pdf}
+{Ranks and signatures of adjacency matrices}, manuscript,
+Proposition 7 and Corollary 8.
+
+\bibitem{Fur}
+Z. F\"uredi, \href{https://arxiv.org/abs/1501.03129v1}
+{A proof of the stability of extremal graphs, Simonovits'
+stability from Szemer\'edi's regularity}, arXiv:1501.03129v1.
+
+\bibitem{Fang}
+Y. Fang, \href{https://doi.org/10.5281/zenodo.25828733}
+{Short relations and singular completions of symmetric Bernoulli
+matrices}, Zenodo, 31 December 2026.
+
+\bibitem{Han}
+Y. Han, \href{https://arxiv.org/abs/2506.01155v2}
+{On the rank of a random symmetric matrix in the large deviation
+regime}, arXiv:2506.01155v2.
+
+\bibitem{JSS}
+V. Jain, A. Sah and M. Sawhney,
+\href{https://doi.org/10.1007/s00039-021-00580-6}
+{Singularity of discrete random matrices},
+\emph{Geometric and Functional Analysis} \textbf{31} (2021),
+1160--1218. \href{https://arxiv.org/abs/2010.06554v2}{Author version}.
+
+\bibitem{Lei}
+Y. Lei, \href{https://arxiv.org/abs/2612.20674v1}
+{Singularity of random regular graphs}, arXiv:2612.20674v1.
+For the cubic case see also
+\href{https://delphi.science/r/palomar/PALOMAR-2026-12-08-000016}
+{Palomar, 8 December 2026}.
+
+\bibitem{LYY}
+H. Liang, K. Yu and T. Yu, \href{https://arxiv.org/abs/2610.39424v1}{Exponential
+singularity and rank bounds for random symmetric matrices},
+arXiv:2610.39424v1.
+
+\bibitem{Milne}
+J. S. Milne, \href{https://www.jmilne.org/math/CourseNotes/ANT.pdf}
+{Algebraic Number Theory}, course notes.
+
+\bibitem{OAI}
+OpenAI, \href{\oaipath/The-sharp-exponential-rate-of-singularity-for-symmetric-Bernoulli-matrices-October-3-2026}
+{The sharp exponential rate of singularity for symmetric Bernoulli
+matrices}, preprint, 3 October 2026.
+
+\bibitem{Bias}
+OpenAI, \href{\oaipath/The-sharp-singularity-rate-for-biased-symmetric-sign-matrices-October-4-2026}
+{The sharp singularity rate for biased symmetric sign matrices},
+preprint, 4 October 2026.
+
+\bibitem{RSD}
+O. Regev and N. Stephens-Davidowitz,
+\href{https://annals.math.princeton.edu/2024/199-1/p01}
+{A reverse Minkowski theorem},
+\emph{Annals of Mathematics} \textbf{199} (2024), 1--49.
+
+\bibitem{Tal}
+M. Talagrand,
+\href{https://www.numdam.org/item/PMIHES_1995__81__73_0/}
+{Concentration of measure and isoperimetric inequalities in product
+spaces}, \emph{Publications Math\'ematiques de l'IH\'ES}
+\textbf{81} (1995), 73--205.
+
+\bibitem{Weyl}
+\href{https://www.epfl.ch/labs/pde/wp-content/uploads/2020/03/Lecture2.1.pdf}
+{Equidistribution of polynomial sequences. Another theorem of Weyl},
+EPFL lecture notes, Theorem 1.1, following H. Weyl,
+\emph{Math.\ Ann.} \textbf{77} (1916).
+
+\bibitem{SR}
+\href{https://github.com/nousance/finite-math-papers/blob/2f24f5de289336da1430b8dee77b6e3e5fa1b320/papers/symmetric-rank/paper.pdf}
+{Low-rank symmetric 0/1 matrices: the exponential count},
+Paper~11, v3, 28 December 2026.
+
+\bibitem{Fixed}
+\emph{Fixed corank of random symmetric matrices with a finite entry law},
+companion article.
+
+\bibitem{Finite}
+\href{https://github.com/nousance/finite-math-papers/blob/2f24f5de289336da1430b8dee77b6e3e5fa1b320/papers/finite-laws/paper.pdf}
+{Fixed corank of random matrices with finitely supported entries:
+the exponential rate conjectured by Jain, Sah and Sawhney},
+Paper~2, v2, 28 December 2026.
+
+\bibitem{Growing}
+\emph{Growing corank of random symmetric matrices on a finite alphabet},
+companion article. The arguments
+used here are given in full above.
+\end{thebibliography}
+\end{document}
