@@ -1,17 +1,18 @@
 #import "expansion-common.typ": *
+#let release = "finite-math-v4.3"
 #let release-file = release-file.with(tag: release)
 #let comparison = comparison.with(tag: release)
 #show: article.with(
   title: "A strict exponential gap for sign matrix singularity and a finite expansion for corank",
   display-title: [A strict exponential gap for#linebreak()sign matrix singularity and a#linebreak()finite expansion for corank],
   short: "Singularity and the finite expansion",
-  issued: datetime(year: 2027, month: 1, day: 1),
+  issued: datetime(year: 2027, month: 1, day: 2),
   status: "published",
-  version: 2,
+  version: 3,
   keywords: ("random matrices", "corank", "rank deficiency", "anticoncentration"),
   msc: ("60B20", "15B52", "60C05"),
   abstract: [
-  For an $n times n$ matrix of independent fair signs we give four terms of the singularity probability, at bases $1/2$, $3/8$, $5/16$ and $35/128$. They come from vanishing signed sums of two, four, six or eight rows or columns. The remainder consists of twelve further explicit terms, an error $O(n^7 (3/16)^n)$ and the probability $Q_n^*$ that the matrix is singular with every cofactor nonzero. The remainder is asymptotic to $(4/3)n^5 4^(-n)$, from the pattern $21111$, but for $14≤n≤1849$ the term from signed sums of ten rows or columns is larger than this. For singular matrices with every cofactor nonzero, deleting any two columns leaves a two-dimensional lattice of integer normals. We also bound a moment of the divisor count of a square minor. At fixed row and column deficiencies $a,b$ we expand the rank probability through any fixed cutoff above $2^(-a-b)$ with exponentially smaller error. At corank two we compute six terms and locate three changes in the dominant contribution to the sixth as zeros become less rare. Lean 4 checks the strict gap below $1/2$, the expansion through $2^(1-a-b)$ and the corank-two formulas. A companion verifies the first two singularity terms in Lean. The four-term estimate and deeper cutoffs have written proofs only.
+  For an $n times n$ matrix of independent fair signs we give four terms of the singularity probability, at bases $1/2$, $3/8$, $5/16$ and $35/128$. They come from vanishing signed sums of two, four, six or eight rows or columns. The remainder consists of twelve further explicit terms, an error $O(n^7 (3/16)^n)$ and the probability $Q_n^*$ that the matrix is singular with every cofactor nonzero. The remainder is asymptotic to $(4/3)n^5 4^(-n)$, from the pattern $21111$, but for $14≤n≤1849$ the term from signed sums of ten rows or columns is larger than this. For singular matrices with every cofactor nonzero, deleting any two columns leaves a two-dimensional lattice of integer normals. We also bound a moment of the divisor count of a square minor. At fixed row and column deficiencies $a,b$ we expand the rank probability through any fixed cutoff above $2^(-a-b)$ with exponentially smaller error. At corank two we compute six terms and locate three changes in the dominant contribution to the sixth as zeros become less rare. For $r<n$ fair sign rows of length $n$ we prove the extra-vertex estimate claimed by Irmatov, despite a false intermediate bound in its proposed proof. For $r≥5$ the error after triples is asymptotic to $16 binom(r,5)(5/8)^n$. Lean 4 checks the strict gap below $1/2$, the expansion through $2^(1-a-b)$ and the corank-two formulas. A companion verifies the first two singularity terms in Lean. The four-term estimate and deeper cutoffs have written proofs only.
   ],
 )
 
@@ -93,7 +94,9 @@ The companion #cited("RS2")[Theorems 1.1 and 2.1] isolates the first two terms f
 
 At this endpoint Xie #cited("X")[#link("https://arxiv.org/pdf/2609.29756v2#page=8")[Proposition 1 and Lemmas 6–7]] reduces span failure, up to exponentially small error, to a large normalized gcd of maximal minors. By #cited("X")[#link("https://arxiv.org/pdf/2609.29756v2#page=14")[(43)]] this gcd is the order of the cokernel of an $N times (N+1)$ fair bit matrix, $N=n-2$. His #link("https://arxiv.org/pdf/2609.29756v2#page=10")[Proposition 2] bounds the order by $exp(b N)$ for each fixed $b>0$, except with probability $O_b (N^(-99))$. In @exponent we bound the exponent of the original ternary quotient on full row rank with exponentially small failure. The number field estimate in #cited("RF")[§22, Squares at all weights] also gives @exponent by taking the rational field and the alphabet $lr({-1,0,1})$. The largest atom is eventually below $3/4$. We give a direct proof here.
 
-For fair signs #cited("RS2")[Theorem 1.2] gives the probability of an extra sign vector as $4 binom(r,3)(3/4)^n+O(nu^n)$ for some $nu<3/4$, uniformly in $1≤r<n$. Its Proposition 9.1 treats the varying law and its Corollary 9.2 refines the mean in @span-count at $r=n-1$. Odlyzko #cited("O")[#link("https://www-users.cse.umn.edu/~odlyzko/doc/arch/random.vectors.pdf#page=2")[(1.1)–(1.3)]] obtained the extra-vector formula with error $O((7/10)^n)$ for $3≤r≤n-(10n)/(log n)$. Kahn, Komlós and Szemerédi #cited("KKS")[Corollary 4(b) and following remark] extended it to $3≤r≤n-C$. Irmatov #cited("I")[#link("https://arxiv.org/pdf/2405.05082v1#page=3")[Theorem 1.2]] claims an error of upper base at most $5/8$ through $r=n-1$. Xie #cited("X")[p. 3] notes difficulties in the argument. In @claims we distinguish the events in #cited("I")[(2.18) and Lemma 3.3] and prove the endpoint of that lemma.
+For fair signs #cited("RS2")[Theorem 1.2] gives the probability of an extra sign vector as $4 binom(r,3)(3/4)^n+O(nu^n)$ for some $nu<3/4$, uniformly in $1≤r<n$. Its Proposition 9.1 treats the varying law and its Corollary 9.2 refines the mean in @span-count at $r=n-1$. Odlyzko #cited("O")[#link("https://www-users.cse.umn.edu/~odlyzko/doc/arch/random.vectors.pdf#page=2")[(1.1)–(1.3)]] obtained the extra-vector formula with error $O((7/10)^n)$ for $3≤r≤n-(10n)/(log n)$. Kahn, Komlós and Szemerédi #cited("KKS")[Corollary 4(b) and following remark] extended it to $3≤r≤n-C$. Irmatov #cited("I")[#link("https://arxiv.org/pdf/2405.05082v1#page=3")[Theorem 1.2]] claims an error of upper base $5/8$ after triples through $r=n-1$. Xie #cited("X")[#link("https://arxiv.org/pdf/2609.29756v2#page=3")[p. 3, before Theorem 3]] reports unresolved issues with that proof. We disprove the intermediate bound #cited("I")[(2.18)] for every $n≥18$ and exhibit the two different events equated in (3.13) there (@extra-objection).
+
+@beyond-triples proves the main estimate of #cited("I") independently. For $5≤r<n$ its error base is exact. @triple-expansion counts the overlaps among triples. In particular the coefficient at $(5/8)^n$ in the full probability is $16 binom(r,5)-48 binom(r,4)$. At $r=19$ it vanishes, and the next correction has base $9/16$.
 
 Voigt and Ziegler #cited("VZ")[#link("https://arxiv.org/pdf/math/0308050v3#page=2")[Theorem 1.1 and Corollary 1.2]] relate the conditional mean size of a binary cube section to square singularity. Their equivalence and the fair-bit case of Hu, Song and Wu #cited("HSW")[Corollary 1.2] give a mean asymptotic to $d^2/2$ for $d-1$ fair binary vectors in dimension $d$ conditioned on linear independence. Normalizing $n-1$ fair sign rows of length $n$ on full row rank gives this model with $d=n-1$. Orient the first row and column to be positive, subtract the first row from the others and divide by $-2$. After deleting the first row and column the remaining binary rows are i.i.d. before conditioning. Each binary point in their span corresponds to two opposite sign points. @span-count gives the unconditional sign mean with exponentially small additive error and allows rare zeros.
 
@@ -114,7 +117,7 @@ Voigt and Ziegler #cited("VZ")[#link("https://arxiv.org/pdf/math/0308050v3#page=
 
 *The unevaluated part.* For fair signs @fair-quarter replaces the candidate count by $O(sqrt(n))$ on average and the cost per test by $O_epsilon (n^(1+epsilon/2)2^(-n))$. Only the latter step uses #cited("HSW")[Lemma 5.3], through @polynomial-atom in @converse. Multiplication gives the bound on $Q_n^*$.
 
-*Other results.* @span[Section] counts extra sign vectors. @converse[Section] reverses the reduction and gives an alternative fair-sign estimate using also #cited("X"). Sections #no(<half>)–#no(<connections>) treat the half-mass terms, rare zeros and the leading term. Sections #no(<divisor-mean>)–#no(<new-words>) use a divisor moment to transfer an exponential saving from a square minor by testing one row and one column.
+*Other results.* @span[Section] counts extra sign vectors. @extra-fair[Section] uses the last exclusion in @four-result to compute the probability of an extra vector for fair signs. @converse[Section] reverses the reduction and gives an alternative fair-sign estimate using also #cited("X"). Sections #no(<half>)–#no(<connections>) treat the half-mass terms, rare zeros and the leading term. Sections #no(<divisor-mean>)–#no(<new-words>) use a divisor moment to transfer an exponential saving from a square minor by testing one row and one column.
 
 = A finite sum with the cutoff included <finite-sum>
 
@@ -203,6 +206,108 @@ Sections #no(<modular>)–#no(<primes>) prove @exponent. The square argument res
 #include "expansion-notes.typ"
 #include "expansion-orders.typ"
 
+= Extra sign vectors beyond triples <extra-fair>
+
+Sample $r$ rows independently and uniformly from $lr({±1})^n$, with $1≤r<n$. Let $P$ be the probability that their real span contains a sign vector other than a sampled row or its negative. Let $P_3$ be the probability that some three rows have an extra sign vector in *their* span, relative to those three. These are the probabilities of #cited("I")[#link("https://arxiv.org/pdf/2405.05082v1#page=2")[(1.1)] and #link("https://arxiv.org/pdf/2405.05082v1#page=3")[(1.7)]]. On linearly dependent samples the two events need not be nested. We use the definition of $P_3$ on pp. 1–2 there. Asking instead for exactly three nonzero coefficients as on p. 8 affects at most the probability of linear dependence, within our error term.
+
+To see where the next term comes from, add five specified rows. In one coordinate their sum is a sign in $20$ of $32$ cases. In two of those cases the first three signs agree, so the sum of the first three fails the sign test. Requiring the triple to succeed in every coordinate leaves $(18/32)^n$. We have to remove this overlap for each of the ten triples. Write $H_j=binom(r,j)$, zero for $j>r$.
+
+#block(width: 100%, breakable: false)[
+#theorem(number: "21", name: "the error after triples")[
+  Uniformly for $1≤r<n$,
+  $
+    P-P_3 &= 16 H_5 ((5/8)^n - 10 (9/16)^n) + 64 H_7 (35/64)^n \
+          &quad + O(n^6 2^(-n)).
+  $
+  In particular, uniformly for $5≤r<n$, the difference is asymptotic to $16 H_5 (5/8)^n$.
+] <beyond-triples>
+]
+
+This proves #cited("I")[Theorem 1.2] by another route and gives the sharp error base $5/8$ as soon as five rows are available. @extra-objection explains the obstruction in the proposed proof. We use the completion argument of #cited("RS2")[§9] with the fourth exclusion in @four-result in place of the second.
+
+== Completing the square <span-completion>
+
+A *test* on $j$ labels asks whether a signed sum of the corresponding rows is a sign vector. Identify coefficients up to simultaneous negation. In one coordinate the success probabilities for three, five and seven labels are $3/4,5/8,35/64$. For any list of tests, raise the probability of joint success in one coordinate to the $n$th power to obtain the probability of success on all coordinates.
+
+Pad the sample with fresh independent rows to $n-1$ rows. The chance these are linearly dependent is $O(n^2 2^(-n))$ by adding one more row and using @gap. The chance of a vanishing signed sum of two, four, six or eight columns of the padded rectangle has the same bound. Indeed for each even size $j$ we have at most $2^(j-1) binom(n,j)$ tests of probability $mu_j^(n-1)$, with $mu_2=1/2$ and $mu_j≤3/8$ for the other sizes.
+
+Outside these exceptions every successful test on at least two labels gives an extra sign vector, by linear independence of the rows. Moreover three independent rows have an extra sign vector exactly when a triple test succeeds. Restrict to three invertible columns. Up to sign, the three rows occupy three corners of the square $lr({1}) times lr({±1})^2$. The fourth corner is a signed sum of the other three. The coefficients determined on these columns are unique on the full rows.
+
+If there is an extra vector $y$ not given by a three-, five- or seven-label test, choose the first such $y$ in a fixed order, using the original sample alone. An independent last row equals $±y$ with probability $2^(1-n)$. The square is then singular. It still has no short column sum of the indicated sizes. Any such vanishing row sum would use the last row, and could use no padding row by uniqueness of the expansion of $y$ in the padded basis. It would make $y$ an original row up to sign or the result of one of the excluded tests.
+
+The square therefore lies outside $cal(E)_4$. By @four-result with $k=4$, this costs $O(n^5 4^(-n))$. Dividing by $2^(1-n)$ bounds the exceptional span probability by $O(n^5 2^(-n))$, without counting the possible choices for $y$. On the remaining samples an extra vector exists exactly when some test succeeds. Thus up to $O(n^5 2^(-n))$ the difference $P-P_3$ is the probability of a successful five or seven with no successful triple.
+
+== Removing the overlaps
+
+*Distinct fives and sevens.* Their joint probability in one coordinate is at most $1/2$, strictly less when the union has more than six labels. Indeed if one test has at least two fresh labels, conditioning on all other signs bounds its chance by $3/4$. Together the tests then cost at most $15/32$.
+
+On equal supports split the labels according as the two prescriptions agree or disagree. The even part must sum to zero and the odd part to a sign. The first condition costs at most $1/2$, with equality only on two labels, when the second costs strictly less than one.
+
+Otherwise each test has one fresh label. Given the shared signs, success has conditional probability $1$ at shared sum zero, $1/2$ at absolute sum two, and zero elsewhere. The two fresh signs are independent. Cauchy–Schwarz bounds the joint probability by the second moment of this conditional probability. For four shared signs this is $(6+8/4)/16=1/2$, and for six it is $(20+30/4)/64=55/128$.
+
+*One triple.* With a seven the joint cost is at most $(3/4)(5/8)$, since four fresh signs hit any two values with probability at most $10/16$. With a five the same bound holds if the triple has two or more fresh labels. With just one fresh label the triple succeeds with conditional probability $1/2$, plus $1/2$ if its other two terms cancel. Given these two terms the five still has three fresh signs, so the joint cost is at most
+$
+  (1/2)(5/8)+(1/2)(1/2)(3/4)=1/2.
+$
+
+Now fix a five and absorb its signs into the inputs. Of its twenty successful patterns, a contained triple with mixed coefficients fails on six. Indeed either of its two failing assignments leaves three choices on the other two labels. A triple with equal coefficients fails on just one opposite pair, with the remaining two signs against the three. The ten such triples remove ten distinct pairs. Keeping one triple successful together with the five thus costs $(18/32)^n$, keeping any two costs at most $(16/32)^n$. The first two inclusion-exclusion bounds give
+$
+  (5/8)^n-10 (9/16)^n+O(2^(-n))
+$
+for the five to succeed without a contained triple.
+
+There are $16 H_5$ fives and $64 H_7$ sevens. The errors from joint tests using at most six labels sum to $O(n^6 2^(-n))$. With more labels there is a fixed strict saving below $1/2$ and only polynomially many tests. This proves @beyond-triples. The asymptotic equivalent follows since $H_7/H_5=O(n^2)$ for $r≥5$. #qed
+
+== Counting repeated triples <triple-count>
+
+If two rows agree in just one coordinate, every other row completes a successful triple with them in one of its two orientations. Counting successes separately can then greatly overstate their probability. The following formula groups the successes by the pair they share.
+
+#block(width: 100%, breakable: false)[
+#theorem(number: "22", name: "the triple probability")[
+  Write $b_t=1/2+2^(-t-1)$. Uniformly for $1≤r<n$,
+  $
+     P_3 &= 4 H_3 (3/4)^n -(240 H_5+160 H_6)(9/16)^n \
+         &quad + 2 H_2 sum_(t=2)^(r-2) (-1)^(t-1) 2^t binom(r-2,t) b_t^n + O(n^6 2^(-n)),
+  $
+  with an empty sum for $r≤3$.
+] <triple-expansion>
+]
+
+*Counting a success once.* A mark is a pair of labels with its relative sign. Each signed triple has three marks, and two distinct triples share at most one. Let $T$ count the successful triples, $T_g$ those carrying mark $g$, and $D$ the unordered pairs of successes sharing no mark. Use the estimate
+$
+   T-D-sum_g (T_g-1)_+ .
+$
+For $T>0$ fix a success. The pairs in $D$ containing it and the deductions at its three marks subtract each other success once. The remaining deductions are nonnegative. Bound each remaining $(T_g-1)_+$ by $binom(T_g,2)$. Every pair charged now gives, with the fixed success, three tests without a common mark. No pair is charged twice. Thus the estimate falls short of $bold(1)_(T>0)$ by at most the number of such sets of three. For $T=0$ it is exact.
+
+*The expectations.* We have $bb(E)T=4 H_3(3/4)^n$. Pairs in $D$ meeting twice have conflicting relative signs. One shared sum cancels and the other doubles, so the joint cost is $1/2$ per coordinate. Pairs meeting once or disjoint cost $9/16$, by conditioning on the common sign if present. Their counts are $5 dot 3 dot 16 H_5$ and $10 dot 16 H_6$. Here we choose a common label and a pairing of the others, or divide six labels into two unordered triples, then orient both tests.
+
+At a fixed mark let $h$ count coordinates where the two signed terms agree. It has law $"Bin"(n,1/2)$. For $h≥1$, each further row can complete a triple in at most one orientation. The $r-2$ rows do so independently given the marked rows, with probability $p=2^(1-h)$ each. Thus for $r≥3$,
+$
+    bb(E)[(T_g-1)_+ thin | thin h]=(r-2)p-1+(1-p)^(r-2).
+$
+When $h=0$ both orientations always work. Putting $p=2$ in the formula then changes the answer by at most one. Expand the polynomial and use $bb(E)p^t=2^t b_t^n$. There are $2 H_2$ marks, giving the sum in @triple-expansion with the indicated sign after subtraction.
+
+*Three tests without a common mark.* We show their one-coordinate joint probability is at most $1/2$. Distinct prescriptions on the same three labels already have this bound, since they exclude disjoint opposite pairs. It also holds for two tests meeting twice with conflicting signs. If the three supports meet pairwise in two places with compatible signs, they occupy four labels. Indeed, a fifth label would force the same pair in each test, hence a common mark. Orient at the common label. Compatibility makes the signs consistent, so after sign changes no tested triple may be monochromatic. Only the six balanced assignments and the two with the omitted triple monochromatic survive.
+
+Otherwise take two tests meeting at most once. They have joint probability $9/16$. If the third uses at least two fresh labels its conditional chance is at most $3/4$. With one fresh label the bound is
+$
+   (1/2)(9/16)+(1/2)(3/8)=15/32.
+$
+Indeed cancellation on the two old labels together with success of the first two costs at most $3/8$, by keeping just the test that omits at least one of these labels.
+
+With no fresh label and disjoint first supports, the third uses two labels of one and one of the other. Conditional on the first two successes, the selected pair has the relative sign needed for failure with probability at least $2/6$. The remaining sign is independently fair. This leaves at most $(9/16)(1-1/6)<1/2$.
+
+If the first two meet once, fix their common sign. Each private pair admits three of its four assignments. At least one of the nine joint choices fails the third test. If it uses the common label, prescribe one sign from each private pair to force failure. Otherwise it uses one private pair in full. At least one of the two opposite assignments needed for failure is available on that pair, and either value is possible for the last sign. This gives at most $(9/16)(8/9)=1/2$.
+
+On seven or more labels at least five occur only once. One test has two private labels, so the joint cost is at most $(3/4)(5/8)$, using the maximum for two different triples. For a shared mark the latter maximum is $(1+1/4)/2$ by conditioning on cancellation. Thus all three-test errors sum to $O(r^6 2^(-n)+r^9(15/32)^n)$. Together with @span-completion this proves @triple-expansion. #qed
+
+*The first corrections.* Truncating the sum after $t=3$ costs at most $2 H_2 dot 16 binom(r-2,4)b_4^n$ for $r≥3$. Indeed Taylor’s remainder for $(1-p)^(r-2)$ has this bound after averaging and summing over marks, since $abs(1-p)≤1$ even at $p=2$. The terms with $t=2,3$ contribute $-48 H_4 (5/8)^n$ and $160 H_5 (9/16)^n$. The latter cancels the triple deduction for the fives in @beyond-triples. Combining the two theorems gives
+$
+  P &= 4 H_3 (3/4)^n +(16 H_5-48 H_4)(5/8)^n \
+    &quad -(240 H_5+160 H_6)(9/16)^n + O(n^7 (35/64)^n).
+$
+The coefficient at $5/8$ is $16 H_4(r-19)/5$. At exactly nineteen rows the five-row contribution cancels the correction for overlapping triples. The next term is strictly negative.
+
 #show: appendices
 = Two earlier claims <claims>
 
@@ -212,15 +317,60 @@ Sections #no(<modular>)–#no(<primes>) prove @exponent. The square argument res
 
 For a full-support example, sample $n-1$ i.i.d. sign columns of height $n$. By #cited("T")[Theorem A] and a union bound, with probability tending to one every row-deletion square is nonsingular. The unit normal $v$ then has full support. Its zero atom $p$ for a fresh sign column, set to zero on rank failure, has expectation bounded by the square singularity probability. By #cited("T") and Markov, with probability tending to one, $0<p≤0.55^n$ and $v$ has full support. Since $0.55^n<0.51^(n/2)$, this is the small-atom regime of #cited("B")[version 7, p. 5]. For $r=floor(0.7n)$ take tail signs relative to coordinate $r$ from one of the sampled columns. The folded test on the first $r$ signs succeeds on its prefix and the opposite prefix. Its probability is at least $2^(1-r)>p$. This contradicts the first inequality in (22) under our reading of (21). The same argument works for #cited("B")[#link("https://arxiv.org/pdf/1511.05283v6#page=7")[version 6, (22)]] with $r=floor(0.8n)$, since $2^(-0.8)>0.55$. The upper bound (11) remains consistent with both examples.
 
-*An extra vertex.* In #cited("I")[(2.11)] just three rows can give the extra vertex. Normalize the first coordinate to one as in #cited("I")[(2.9)]. For $n$ independent such rows in dimension $n+1$, the vector $v_1+v_2-v_3$ is a sign with probability $(3/4)^n$. Conditional on this event, the other $n$ coordinates give independent uniform choices among three projective triple types. Together with the first coordinate they span three dimensions except with probability at most $2(2/3)^n$. The three types have representatives $(1,1,1),(1,-1,1),(1,-1,-1)$.
+== An extra vertex can use just three rows <extra-objection>
 
-At dimension $j$ the next normalized row lands in the span with probability at most $2^(j-n-1)$ by the pivot bound and antipodality. Summing for $3≤j<n$ costs less than $1/2$. On full rank the displayed combination is extra. Thus the left side of #cited("I")[(2.18)] is at least
-$
-   (3/4)^n (1-2(2/3)^n)/2,
-$
-which exceeds the stated $n^2/2^(n-1)$ for every $n≥18$. Lean proves both facts. This contradicts #cited("I")[#link("https://arxiv.org/pdf/2405.05082v1#page=7")[Theorem 2.4, (2.18)]] used in proving Theorem 1.2. Theorem 1.2 itself is consistent with the example.
+Irmatov’s #cited("I")[#link("https://arxiv.org/pdf/2405.05082v1#page=7")[Theorem 2.4]] is false. The bound counts *any* extra sign vector in the span. The proof of #cited("I")[Theorem 1.2] needs to control extra vectors that *use every row*. We disprove the bound and the identification of the two events. The main theorem itself follows from @beyond-triples.
 
-*When every row is needed.* Write $R=R_(n-1)(n-1,n)$ in the notation of #cited("I")[#link("https://arxiv.org/pdf/2405.05082v1#page=8")[p. 8]]. It is the probability that $n-1$ fair sign rows of length $n$ are linearly independent and some combination with *all coefficients nonzero* gives a sign vector. In #cited("I")[#link("https://arxiv.org/pdf/2405.05082v1#page=12")[(3.13)]] this is equated with the left side of (2.18) for $n-1$ rows. The latter event allows zero coefficients. The example above gives it probability at least $(3/4)^n/2$ for large $n$. We now prove the endpoint $R^(1/n)→1/2$ of #cited("I")[#link("https://arxiv.org/pdf/2405.05082v1#page=11")[Lemma 3.3]].
+*The event in (2.18).* Write $E_n=lr({1}) times lr({±1})^n$. Draw $n$ rows $v_1,…,v_n$ independently and uniformly from $E_n$. Let $A_n$ be the event that the rows are linearly independent and their span contains a further point of $E_n$. Each sign line has exactly one representative here. Thus by #cited("I")[#link("https://arxiv.org/pdf/2405.05082v1#page=4")[(2.3)] and #link("https://arxiv.org/pdf/2405.05082v1#page=5")[(2.9)–(2.12)]] the left side of (2.18) is $pr(A_n)$. Its denominator $2^(n^2)$ counts all ordered samples, including repetitions.
+
+#proposition(number: "A.1")[
+  For every $n≥18$,
+  $
+    pr(A_n) ≥ (3/4)^n frac(1-2(2/3)^n,2) > frac(n^2,2^(n-1)).
+  $
+] <extra-counter>
+
+#proof[
+  The vector $v_1+v_2-v_3$ has first entry one. In each remaining position six of the eight sign triples work, giving probability $(3/4)^n$. Conditional on success the columns on these rows are independent uniform choices, up to sign, from
+  $
+    (1,1,1), quad (1,-1,1), quad (1,-1,-1).
+  $
+  The fixed first column already has the first type. The chance of missing either other type is at most $2(2/3)^n$. The three types span three dimensions.
+
+  At rank $j$ the span contains at most $2^j$ sign vectors by projection onto pivot coordinates. By antipodality at most $2^(j-1)$ begin with one. The chance that the next row spoils independence is at most $2^(j-1-n)$. Summing for $3≤j<n$ costs less than $1/2$. On full rank the displayed combination cannot equal any sampled row, by uniqueness of coefficients. This gives the first inequality.
+
+  The strict inequality reduces to $(3/2)^n>4n^2+2$. At $n=18$ the left side exceeds $1477$ and the right side is $1298$. The right side then grows by a factor less than $(19/18)^2<3/2$ at each step.
+]
+
+*The two events in (3.13).* The definition of $R_m (m,m+1)$ in #cited("I")[#link("https://arxiv.org/pdf/2405.05082v1#page=8")[§3]] requires a combination using *every* row with nonzero coefficient. Normalizing the first coordinate preserves the support. For $m≥3$ this event implies $A_m$. Every ordered tuple of normalized rows has probability $2^(-m^2)$. The reverse implication in #cited("I")[#link("https://arxiv.org/pdf/2405.05082v1#page=12")[(3.13)]] already fails for the independent rows
+$
+   mat(
+      1,1,1,1,1;
+      1,1,-1,-1,-1;
+      1,1,1,1,-1;
+      1,-1,1,-1,1
+   ).
+$
+Columns one, two, three and five give a minor of absolute determinant eight. The first two rows minus the third give $(1,1,-1,-1,1)$. Yet if coefficients $a,b,c,d$ give a sign vector with $d≠0$, entries one and two must be distinct signs. Their average $a+b+c$ vanishes. Entries three and four likewise give $a-b+c=0$, forcing $b=0$.
+
+Thus $R_4 (4,5)<pr(A_4)$. For large $m$ the probabilities even differ in exponential base (@all-rows). Changing equality to an upper bound in (3.13) would still use the false (2.18). This leaves the argument in #cited("I")[#link("https://arxiv.org/pdf/2405.05082v1#page=11")[Lemma 3.3]] without the estimate invoked in the last step of the proposed proof of Theorem 1.2. The witnesses in @extra-counter use only three rows. They already contribute to $P_3$, so they do not obstruct the small error in (1.7).
+
+*Where the numerical estimate fails.* In #cited("I")[#link("https://arxiv.org/pdf/2405.05082v1#page=8")[(2.19)–(2.20)]] put $N=2^n$. Divide the sum on p. 7 for the generic extension by $binom(N,n)$. By (2.5)–(2.8) this is the average over ordered distinct rows of the weight $n! slash product_(j=1)^n q_j$ on independent tuples and zero otherwise. Here $q_j$ counts points of $E_n$ spanned by the last $j$ rows. Each $q_j≥j$ on independence. When the last three rows give our witness, $q_3≥4$ and the weight is at most $3/4$. Sampling without replacement only increases the probability of the joint event of this witness and independence, since that event requires distinct rows. Thus the deficit from $1-delta_(n,n)$, the fraction of independent tuples, is at least
+$
+    (3/4)^n (1-2(2/3)^n)/8.
+$
+The lower bound (2.20) would allow a deficit of only $O(n 2^(-n))$.
+
+The bound used for (2.20) is cited there as (135). It appears as the first inequality of #cited("AIJI")[#link("https://arxiv.org/pdf/2004.03400v3#page=38")[(134)]], derived from (112) and (115). One can see a missing factor directly in the proof of Lemma 3 there. In the #link("https://arxiv.org/pdf/2004.03400v3#page=29")[first display on p. 29] put $k=4$, so $t=1$ and $q_1=1$. Write $L=N-1$. After cancelling common factors the step using the integral would require
+$
+  sum_(j=0)^L frac(j,L)(1-frac(j,L)) = frac(L^2-1,6L)
+       ≤ 1/6 + frac(n^2,12 L^2).
+$
+The integral $1/6$ estimates the sum *multiplied* by the mesh $1/L$. The same issue occurs in #link("https://arxiv.org/pdf/2004.03400v3#page=30")[(105)]. These failures concern the proof. They do not disprove the singularity equivalent stated in #cited("AIJI")[Theorem 6].
+
+== When every row is needed <all-rows>
+
+We can recover the upper estimate needed from #cited("I")[Lemma 3.3] without (2.18). First take the endpoint. Write $R=R_(n-1)(n-1,n)$. We claim $R^(1/n)→1/2$.
 
 A zero coordinate of the right normal leaves a singular square on deleting that column. Otherwise appending either sign of the combination gives corank one with both normals of full support, hence all cofactors nonzero. A fresh row has probability at least $2^(1-n)$ of such a completion. Thus
 $
@@ -228,7 +378,20 @@ $
 $
 By @gap and @two-inputs the upper base is at most $1/2$. Require the last two columns to agree, at cost $2^(1-n)$, and drop the last. With probability tending to one the remaining square is invertible even after replacing any one row by a common fresh sign row, by @gap and a union bound. The fresh row uses every basis row by Cramer’s rule. Copying its last entry back gives $R≥2^(1-n)(1-o(1))$.
 
-Conversely, on the event defining $Q_n^*$ deleting the last row leaves a witness for $R$ with full-support right normal. Apply @long-relations to the retained rows with $zeta<1/4$. Off the exception the independent last row hits the span with probability at most $beta^n$. Thus $Q_n^*≤beta^n R+O(theta^n)$ for each $beta>1/2$ and some $theta<1/4$. Letting $beta$ decrease to $1/2$, the endpoint rate would suffice for $expBase(Q^*)≤1/4$.
+We can now quantify the error in (3.13). Normalizing the initial sign in each of $m$ independent draws from $lr({±1})^(m+1)$ gives independent uniform rows of $E_m$. The normalization preserves the event of an extra point. Requiring full rank costs at most $O(m^2 2^(-m))$ by @gap. Applying @beyond-triples and @triple-expansion with $r=m$ and $n=m+1$ gives
+$
+    pr(A_m) ∼ 4 binom(m,3)(3/4)^(m+1), quad
+    R_m (m,m+1)=(1/2+o(1))^m.
+$
+Thus the second equality of (3.13) equates probabilities with bases $1/2$ and $3/4$.
+
+Now let $m≤p<n$ with $n-m=o(n)$. Use the notation of #cited("I")[§3] for the probability $R_m (p,n)$ that the $p$ rows are linearly independent and a combination with exactly $m$ nonzero coefficients is a sign vector. On the $m$ rows used, retain $m$ columns of full rank and one more column. The relation still holds on these columns with the original nonzero coefficients. Thus, as in #cited("I")[(3.1), (3.12)],
+$
+  R_m (p,n) ≤ binom(p,m) binom(n,m+1) R_m (m,m+1) ≤ (1/2+o(1))^n.
+$
+Indeed the two binomial factors are $exp(o(n))$. This is the upper bound needed in the large-support range. We have proved the matching lower rate only at the endpoint.
+
+*The converse at the endpoint.* On the event defining $Q_n^*$ deleting the last row leaves a witness for $R$ with full-support right normal. Apply @long-relations to the retained rows with $zeta<1/4$. Off the exception the independent last row hits the span with probability at most $beta^n$. Thus $Q_n^*≤beta^n R+O(theta^n)$ for each $beta>1/2$ and some $theta<1/4$. Letting $beta$ decrease to $1/2$, the endpoint rate would suffice for $expBase(Q^*)≤1/4$.
 
 = Finite rank counts through rank four <small-counts>
 
@@ -278,7 +441,7 @@ It remains to count $(a,b)=(5,5),(5,6)$ and the transpose of the latter. With fi
     ..row(("Directions", "Correction"))[The numbers and gains of the extra directions in @extra and @windows, and @correction.],
     ..row(("Leaders", "Marked"))[The supports and sizes of the three families in @leading-families, and the coefficients of $P_d$.],
     ..row(("Windows", "Bias", "Profile"))[@leading-families, @transition and the three limits. The averages over orientations. The limits with bias and the places where the leading family changes.],
-    ..row(("Objections",))[The estimates in @claims on #cited("B")[version 7, (22)] and #cited("I")[(2.18)].],
+    ..row(("Objections",))[The estimates in @claims for #cited("B")[version 7, (22)], both bounds in @extra-counter and the four-row example for #cited("I")[(3.13)].],
     ..row(("Known",))[Theorems 3 and 7 of #cited("X").],
   )
 ]
@@ -289,7 +452,7 @@ The equivalences in @transfer require no outside hypotheses. The alternative inv
 
 *Separate comparisons.* In #cited("RS2"), #comparison("ExpansionTwoTerms") checks the first two terms for singularity and exact corank one, and the singularity estimates after excluding $D_2$ or $D_2 union D_4$. The error base is $(3/8)exp(-5 dot 10^(-12))$. The same companion checks the span probability and mean in #comparison("ExpansionExtraVertices") and #comparison("ExpansionVertexMean"). The leading and conditional laws of @connections and the counts in @small-counts have comparisons in #cited("RW"). These companion statements are counted separately.
 
-*Proved only on paper.* Every numbered result through @leading-families has a Lean statement. The four terms and exclusions in @four-result have written proofs only. So do @four-formula, the terms and the error below $1/4$ and the bound at a given size. This includes @quarter and the fair-sign estimate of @fair-quarter, which uses #cited("HSW")[Lemma 5.3] via @polynomial-atom. Another written result is the extension to #box[$2^(-a-b)<T<2^(1-a-b)$] in @deeper-list. For $T≥2^(1-a-b)$, #comparison("ExpansionAllShapes") of #cited("RR")[Theorem 2] already gives both probability formulas uniformly in the shape.
+*Scope of the checks.* In @extra-objection the statements `extra_lower` and `extra_exceeds` give the two bounds, and `strict_support` gives the four-row example. The analysis of #cited("I")[(2.20)] and the estimates in @all-rows are written arguments. Every numbered result through @leading-families has a Lean statement. The four terms and exclusions in @four-result, the error after triples in @beyond-triples and the overlap formula in @triple-expansion have written proofs only. So do @four-formula, the terms and the error below $1/4$ and the bound at a given size. This includes @quarter and the fair-sign estimate of @fair-quarter, which uses #cited("HSW")[Lemma 5.3] via @polynomial-atom. Another written result is the extension to #box[$2^(-a-b)<T<2^(1-a-b)$] in @deeper-list. For $T≥2^(1-a-b)$, #comparison("ExpansionAllShapes") of #cited("RR")[Theorem 2] already gives both probability formulas uniformly in the shape.
 
 The proof of @square-gap in #comparison("ExpansionSquare", public: true) uses @exponent. The alternative proof by deleting two columns in @two-inputs is on paper only, as are the proofs of @small-gcd, @few-divisors, @smooth-test and @boost. The companion #cited("RS2") formalizes a count of eligible orders and estimates for replacing columns. Here @few-divisors counts all divisors on average, and @boost uses a larger gain and a mixture of paired coordinates and sets of fixed sizes, with domination by a product law.
 
@@ -311,7 +474,7 @@ The program #release-file("papers/expansion/code/scripts/corank_two.py")[`corank
 
 Additional computational checks on 20 December 2026 tested the chosen-minor argument, the parity correction and the coefficient counts. For the two-plane calculation, direct reduced row echelon enumeration counts the same allowed-column spaces as an enumeration using the independent successful free strings. Intersections of the actual accepted sign sets recover the incidence corrections at the next defect. A separate direct span enumeration checks the rare-zero configurations at defects one and two. A ternary quotient calculation checks every active block shape through defect five. A second calculation gives the marked-block coefficients through defect twenty. On small arrays the two transfers can also be tested directly by constructing completions and comparing the resulting rank events. The checks use exact arithmetic for combinatorial counts. Floating-point checks of trigonometric inequalities are diagnostics only.
 
-#lean-checks(statements: 138, "ExpansionModular", "ExpansionSmith", "ExpansionSquare", "ExpansionSingularity", "ExpansionProjection", "ExpansionCompress", "ExpansionExclusions", "ExpansionPrescribed", "ExpansionLocalization", "ExpansionFinite", "ExpansionEndpoint", "ExpansionSpan", "ExpansionExplicit", "ExpansionExplicitWindow", "ExpansionConverse", "ExpansionTransferCorrection", "ExpansionCores", "ExpansionFourCube", "ExpansionCharts", "ExpansionLifts", "ExpansionDirections", "ExpansionCorrection", "ExpansionLeaders", "ExpansionMarked", "ExpansionWindows", "ExpansionBias", "ExpansionProfile", "ExpansionObjections", "ExpansionKnown", "ExpansionSteps", "ExpansionTransferKnown")
+#lean-checks(statements: 139, "ExpansionModular", "ExpansionSmith", "ExpansionSquare", "ExpansionSingularity", "ExpansionProjection", "ExpansionCompress", "ExpansionExclusions", "ExpansionPrescribed", "ExpansionLocalization", "ExpansionFinite", "ExpansionEndpoint", "ExpansionSpan", "ExpansionExplicit", "ExpansionExplicitWindow", "ExpansionConverse", "ExpansionTransferCorrection", "ExpansionCores", "ExpansionFourCube", "ExpansionCharts", "ExpansionLifts", "ExpansionDirections", "ExpansionCorrection", "ExpansionLeaders", "ExpansionMarked", "ExpansionWindows", "ExpansionBias", "ExpansionProfile", "ExpansionObjections", "ExpansionKnown", "ExpansionSteps", "ExpansionTransferKnown")
 
 *Earlier Lean work.* Xie’s #link("https://palomar-registry.org/entry?id=PALOMAR-2026-11-20-000020&version=1")[BooleanThreshold] formalization has a #link("https://github.com/XinyuanXie-hub/BooleanThreshold/blob/20954df4139daa40da1659eaf5bbc44ab65350a7/Challenge.lean#L27-L33")[statement] of #cited("X")[Theorem 7]. #comparison("ExpansionKnown", public: true) derives it from our results.
 
@@ -319,9 +482,9 @@ Additional computational checks on 20 December 2026 tested the chosen-minor argu
 ]
 
 #ai-disclosure(
-  read: 13, of: 138,
-  written: [The formula in @four-result, with its four terms, the twelve further terms and the error, has a written proof only. A companion checks the first two terms in Lean. The bound on a moment of the divisor count in @few-divisors and the extension of the expansion to deeper cutoffs in @deeper-list also have written proofs only.],
-  assumed: [The bound on $Q_n^*$ in @four-result, and with it the limit $4/3$, uses Lemma 5.3 of the preprint of Hu, Song and Wu #cited("HSW"). Some of the alternative estimates in Lean assume it too, as Verification says.],
+  read: 13, of: 139,
+  written: [The formula in @four-result, with its four terms, the twelve further terms and the error, has a written proof only. A companion checks the first two terms in Lean. The sharp error after triples and the full overlap sum in @extra-fair are written proofs. The bound on a moment of the divisor count in @few-divisors and the extension of the expansion to deeper cutoffs in @deeper-list also have written proofs only.],
+  assumed: [The bound on $Q_n^*$ in @four-result, used for the limit $4/3$ and the remainder in @beyond-triples, uses Lemma 5.3 of the preprint of Hu, Song and Wu #cited("HSW"). Some of the alternative estimates in Lean assume it too, as Verification says.],
 )
 
 #references()

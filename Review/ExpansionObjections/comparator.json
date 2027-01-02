@@ -9,7 +9,8 @@
     "FiniteMath.Verification.ExpansionObjections.fold_four",
     "FiniteMath.Verification.ExpansionObjections.three_vertices",
     "FiniteMath.Verification.ExpansionObjections.extra_lower",
-    "FiniteMath.Verification.ExpansionObjections.extra_exceeds"
+    "FiniteMath.Verification.ExpansionObjections.extra_exceeds",
+    "FiniteMath.Verification.ExpansionObjections.strict_support"
   ],
   "permitted_axioms": [
     "propext",

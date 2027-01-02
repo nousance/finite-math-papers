@@ -9,11 +9,11 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 @[expose] public section
 
-/-! # Two intermediate estimates in earlier papers
+/-! # Intermediate claims about folds and sign vectors
 
-The first part concerns display (22) of Blinovsky, arXiv:1511.05283v7, and the second part display
-(2.18) of Irmatov, arXiv:2405.05082v1. The statements bound the two probabilities from below. They
-do not concern the leading terms announced in those papers. -/
+The first part concerns (22) of Blinovsky, arXiv:1511.05283v7. The second concerns (2.18)
+and the identification of events in (3.13) of Irmatov, arXiv:2405.05082v1. These examples
+do not contradict either paper's proposed main asymptotic. -/
 
 noncomputable section
 namespace FiniteMath.Verification.ExpansionObjections
@@ -120,6 +120,17 @@ theorem extra_lower (n : ℕ) (hn : 3 ≤ n) :
 /-- It exceeds the bound `n²/2^(n-1)` stated in (2.18) for every `n ≥ 18`. -/
 theorem extra_exceeds (n : ℕ) (hn : 18 ≤ n) :
     (n:ℝ)^2 / 2^(n-1) < ((extra n).card : ℝ) / 2^(n^2) := by
+  sorry
+
+/-- Four independent normalized rows with an extra sign vector. Every real combination
+giving signs has a zero coefficient on the second or fourth row. This separates the
+two events identified in (3.13) of Irmatov, arXiv:2405.05082v1. -/
+theorem strict_support :
+    let w : Fin 4 → Signs 4 := ![![true, true, true, true], ![true, false, false, false],
+      ![true, true, true, false], ![false, true, false, true]]
+    w ∈ extra 4 ∧ ∀ c : Fin 4 → ℝ,
+      (∀ j, (∑ i, c i * point (w i) j) = 1 ∨ (∑ i, c i * point (w i) j) = -1) →
+        c 1 = 0 ∨ c 3 = 0 := by
   sorry
 
 end FiniteMath.Verification.ExpansionObjections

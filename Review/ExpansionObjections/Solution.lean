@@ -11,11 +11,11 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 @[expose] public section
 
-/-! # Two intermediate estimates in earlier papers
+/-! # Intermediate claims about folds and sign vectors
 
-The first part concerns display (22) of Blinovsky, arXiv:1511.05283v7, and the second part display
-(2.18) of Irmatov, arXiv:2405.05082v1. The statements bound the two probabilities from below. They
-do not concern the leading terms announced in those papers. -/
+The first part concerns (22) of Blinovsky, arXiv:1511.05283v7. The second concerns (2.18)
+and the identification of events in (3.13) of Irmatov, arXiv:2405.05082v1. These examples
+do not contradict either paper's proposed main asymptotic. -/
 
 noncomputable section
 namespace FiniteMath.Verification.ExpansionObjections
@@ -161,6 +161,87 @@ theorem extra_exceeds (n : ℕ) (hn : 18 ≤ n) :
   exact Boundary.Objection.extra_exceeds n hn
 
 #print axioms extra_exceeds
+
+/-- Four independent normalized rows with an extra sign vector. Every real combination
+giving signs has a zero coefficient on the second or fourth row. This separates the
+two events identified in (3.13) of Irmatov, arXiv:2405.05082v1. -/
+theorem strict_support :
+    let w : Fin 4 → Signs 4 := ![![true, true, true, true], ![true, false, false, false],
+      ![true, true, true, false], ![false, true, false, true]]
+    w ∈ extra 4 ∧ ∀ c : Fin 4 → ℝ,
+      (∀ j, (∑ i, c i * point (w i) j) = 1 ∨ (∑ i, c i * point (w i) j) = -1) →
+        c 1 = 0 ∨ c 3 = 0 := by
+  intro w
+  -- The leading coordinate is built into point.
+  let u : Fin 4 → Fin 5 → ℝ := ![![1, 1, 1, 1, 1], ![1, 1, -1, -1, -1],
+    ![1, 1, 1, 1, -1], ![1, -1, 1, -1, 1]]
+  have rows (i : Fin 4) : point (w i) = u i := by
+    funext j
+    fin_cases i <;> fin_cases j <;> rfl
+  constructor
+  · refine mem_filter.mpr ⟨mem_univ _, ?_, ?_⟩
+    · refine Fintype.linearIndependent_iff.mpr fun c h => ?_
+      rw [Fin.sum_univ_four] at h
+      have h₁ := congrFun h 0
+      have h₂ := congrFun h 1
+      have h₃ := congrFun h 2
+      have h₅ := congrFun h 4
+      change c 0 * 1 + c 1 * 1 + c 2 * 1 + c 3 * 1 = 0 at h₁
+      change c 0 * 1 + c 1 * 1 + c 2 * 1 + c 3 * (-1) = 0 at h₂
+      change c 0 * 1 + c 1 * (-1) + c 2 * 1 + c 3 * 1 = 0 at h₃
+      change c 0 * 1 + c 1 * (-1) + c 2 * (-1) + c 3 * 1 = 0 at h₅
+      intro i
+      fin_cases i <;> simp <;> linarith
+    · let z := point (w 0) + point (w 1) - point (w 2)
+      have hz : z = ![1, 1, -1, -1, 1] := by
+        ext j
+        fin_cases j <;> norm_num [z, rows, u]
+      refine ⟨z, ?_, ?_, ?_⟩
+      · rw [hz]
+        intro j
+        fin_cases j <;> simp
+      · let V := Submodule.span ℝ (Set.range fun i => point (w i))
+        have mem (i) : point (w i) ∈ V := Submodule.subset_span ⟨i, rfl⟩
+        exact V.sub_mem (V.add_mem (mem 0) (mem 1)) (mem 2)
+      · rw [hz]
+        intro i
+        constructor
+        · intro h
+          have ha := congrFun h 1
+          have hb := congrFun h 2
+          have hc := congrFun h 4
+          fin_cases i
+          · norm_num [rows, u] at hb
+          · norm_num [rows, u] at hc
+          · norm_num [rows, u] at hb
+          · norm_num [rows, u] at ha
+        · intro h
+          have : (1 : ℝ) = -1 := congrFun h 0
+          norm_num at this
+  · intro c h
+    by_cases hd : c 3 = 0
+    · exact Or.inr hd
+    left
+    -- A nonzero fourth coefficient separates each pair of signs, so its average is zero.
+    have pair (a d : ℝ) (ne : d ≠ 0) (hp : a + d = 1 ∨ a + d = -1)
+        (hm : a - d = 1 ∨ a - d = -1) : a = 0 := by
+      rcases hp with hp | hp <;> rcases hm with hm | hm
+      · exact (ne (by linarith)).elim
+      · linarith
+      · linarith
+      · exact (ne (by linarith)).elim
+    have h₁ := h 0
+    have h₂ := h 1
+    have h₃ := h 2
+    have h₄ := h 3
+    simp only [rows] at h₁ h₂ h₃ h₄
+    norm_num [Fin.sum_univ_four, u] at h₁ h₂ h₃ h₄
+    have a := pair (c 0 + c 1 + c 2) (c 3) hd h₁ (by simpa [sub_eq_add_neg] using h₂)
+    have b := pair (c 0 - c 1 + c 2) (c 3) hd (by simpa [sub_eq_add_neg] using h₃)
+      (by simpa [sub_eq_add_neg] using h₄)
+    linarith
+
+#print axioms strict_support
 
 end FiniteMath.Verification.ExpansionObjections
 end
