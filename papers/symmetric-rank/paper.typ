@@ -2463,7 +2463,6 @@ Let $tau→0$ after $t→infinity$ for uniform $o(n t)$ error or after $n→infi
   read: 23, of: 148,
   written: [The estimates near the crossing in @sharp-odds, @sharp-tails-theorem, @adjacent and @width-rank, the alternatives in @sharp-structures at their full range and the power saving in @small-branch have written proofs only.],
   assumed: [The sharper rectangle in @fixed-density uses the preprint #cited("Bla")[Theorem 1.5]. The root Lean proof of the main count assumes the covering theorem of Gowers, Green, Manners and Tao #cited("GGMT")[Theorem 1.1]. A separate Lean project supplies this input from the PFR project and proves the quantitative bounds of @main and @biased-rate without that hypothesis. Other statements assume the theorems named in Verification. The project’s full search for earlier work is not complete for this paper.],
-  open: [The attribution, acknowledgements and funding of this paper also await the author’s confirmation.],
 )
 
 #references()

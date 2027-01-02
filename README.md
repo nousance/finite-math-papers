@@ -8,7 +8,7 @@ David Remahl, Nousance · [david@remahl.se](mailto:david@remahl.se) · [BibTeX](
 
 The collection contains 31 papers in 11 volumes. Papers 1–11 open the volumes. Papers 12–31 are companions with their own permanent numbers. A complete edition combines the papers in a volume into one PDF. The source ZIP for each edition has one editable pdfLaTeX root. The individual papers and the named Lean statements and proofs are the sources for the claims. The experiments illustrate examples.
 
-[Corrections and numbering, 2 January 2027](#corrections-and-numbering) · [Download the complete collection](<https://github.com/nousance/finite-math-papers/releases/tag/finite-math-v4.1>)
+[Corrections and numbering, 2 January 2027](#corrections-and-numbering) · [Download the complete collection](<https://github.com/nousance/finite-math-papers/releases/tag/finite-math-v4.2>)
 
 ## All 31 papers
 
@@ -214,6 +214,10 @@ AI systems contributed to the mathematics, proofs, programs, writing and literat
 
 ## Corrections and numbering
 
+**Version 4.2 · 2 January 2027** · [Paper 11](papers/symmetric-rank/paper.pdf) now uses the collection’s standard AI disclosure. We removed a draft reminder from page 91 in pdfLaTeX, page 81 in Typst and page 92 of [Volume 11](volumes/11-symmetric-rank.pdf). The description of AI involvement, the limits of the checks and the experimental warning remain. This revision changes no mathematical statement or proof. The other 30 papers and all Lean files match [version 4.1](<https://github.com/nousance/finite-math-papers/releases/tag/finite-math-v4.1>). The combined editions link to the new tag.
+
+**Version 4.1 · 2 January 2027**
+
 The [1 January issue](<https://github.com/nousance/finite-math-papers/releases/tag/finite-math-v4>) remains available. The 2 January typesetting revision uses the same paper versions. It adds each paper’s number to the citation file and to the contents and bookmarks of the six multipart volumes.
 
 In four paragraphs, the typesetter put a function’s argument inside its subscript. The corrected expressions are below. Page numbers refer to the standalone PDFs.
@@ -225,4 +229,4 @@ In four paragraphs, the typesetter put a function’s argument inside its subscr
 | 22 | 16 | 13 | The error through order $q$ is $O_q(n^{-q-1})$. |
 | 22 | 18 | 16 | Read $Z_D(z)B_j(z)$, $G(z)R_j(z)$, $O_l(n^{-i}(m/n)n^{-j})$, $H_i(0)=0$ and $O_l(n^{-l-2})$. |
 
-The hypotheses, conclusions and proofs are unchanged. All other standalone PDFs and all Lean files are identical to the 1 January issue.
+The hypotheses, conclusions and proofs are unchanged. In version 4.1 all other standalone PDFs and all Lean files are identical to the 1 January issue.
