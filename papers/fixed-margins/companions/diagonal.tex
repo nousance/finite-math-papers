@@ -146,7 +146,7 @@ The denominator in \hyperlink{relative}{(3)} is the actual probability with no p
 
 Take $F$ to be $D = 1$ or $D \geq 1$ in a square. Let $E$ be the part of $F$ on which every centered minor of order $n - 2$ is nonzero. No table in $E$ has a linked pair for $n \geq 4$, since the two centered rows or columns of a link are proportional. The no-link bound in that theorem gives $\Pr(E) \leq 2e^{- nH_{0}}$ under the displayed conditions, while $\Pr(F)$ has order $n^{5/2}e^{- nH_{0}}$. Thus $\Pr(E) = o\left( n^{- 2} \right)\Pr(F)$.
 
-Also $\Pr\left( E \middle| Z \right) = o\left( n^{- 2} \right)\Pr(F)$. Indeed, if $\Pr(E) \geq e^{- 2n}$ then \hyperlink{transfer}{(1)} gives $M(E) = 1 + o(1)$ since $E$ is column-invariant. Otherwise the polynomial bound after \hyperlink{two}{(14)} gives $\Pr\left( E \middle| Z \right) \leq n^{O_{\eta{(1)}}}e^{- 2n}$, which suffices since $H_{0} \leq \log 2$. Applying \hyperlink{exact-ranks}{Theorem 1.3} to $F \cap E^{c}$ now gives \hyperlink{relative}{(3)} for $F$.
+Also $\Pr\left( E \middle| Z \right) = o\left( n^{- 2} \right)\Pr(F)$. Indeed, if $\Pr(E) \geq e^{- 2n}$ then \hyperlink{transfer}{(1)} gives $M(E) = 1 + o(1)$ since $E$ is column-invariant. Otherwise the polynomial bound after \hyperlink{two}{(14)} gives $\Pr\left( E \middle| Z \right) \leq n^{O_{\eta}{(1)}}e^{- 2n}$, which suffices since $H_{0} \leq \log 2$. Applying \hyperlink{exact-ranks}{Theorem 1.3} to $F \cap E^{c}$ now gives \hyperlink{relative}{(3)} for $F$.
 
 If $m = o(n)$, then $L \leq mn\log 2$ gives $M(F) = 1 + O_{\eta}\left( \left( {m/n} \right)^{2} \right)$ for every $F$. Column invariance matters. At half density with $m \leq n/2$, the event that the first $m$ columns are identical is possible and invariant under row permutations. A prescribed one in each row among those columns is impossible.
 
@@ -712,7 +712,7 @@ The cubes in the double sum are entrywise. More generally \hyperlink{all-orders}
 \FMdisplay{657}{0pt}{n^{- 2}\sum\limits_{i,j}\left| {nT_{ij}} \right|^{6{({q + 1})}}.}
 \end{equation*}
 
-Our entry bound makes this moment at most $K^{6{({q + 1})}}$. The error there is $O_{q{(n^{- q - 1})}}$ through order $q$, giving the precision of \hyperlink{all-orders}{(24)} when $m$ is comparable to $n$. The factor $m/n$ for smaller $m$ can also be obtained by taking $q = l + 1$ there. We give the details after \hyperlink{all-orders}{(24)}.
+Our entry bound makes this moment at most $K^{6{({q + 1})}}$. The error there is $O_{q}\left( n^{- q - 1} \right)$ through order $q$, giving the precision of \hyperlink{all-orders}{(24)} when $m$ is comparable to $n$. The factor $m/n$ for smaller $m$ can also be obtained by taking $q = l + 1$ there. We give the details after \hyperlink{all-orders}{(24)}.
 
 For the first correction compare \hyperlink{ref-Pou}{[Pou, \S{}10.1, (10.3)\textendash{}(10.4)]}. In the notation of that section our matrix $B$ has blocks $\begin{pmatrix}
 {- H} & R \\
@@ -821,7 +821,7 @@ For $k \geq 0$ let $H_{i}(k) = \left\lbrack x^{i} \right\rbrack\prod_{t = 0}^{k 
 \FMtarget{all-orders}\FMdisplay{782}{3.9em}{\mathcal{P}(1) = \sum\limits_{i + j \leq l}n^{- i}\left( {H_{i}(D)\left( {GR_{j}} \right)} \right)(1) + O_{l}\left( \frac{m}{n^{l + 2}} \right).} \tag*{(24)}
 \end{equation*}
 
-In Pouly\textquoteright{}s formula the polynomials $p_{i}$ are $H_{i}$ and the terms $Z_{D{(z)}}B_{j{(z)}}$ correspond to $G(z)R_{j{(z)}}$, with the matrix called $D$ there equal to $T$. The cycles give the determinant factor and the remaining graphs have excess $j$ as in \hyperlink{formal}{(22)}. For $i + j = l + 1$ and $j \geq 1$, \hyperlink{excess}{(23)} bounds each term after applying the fixed differential operator by $O_{l{({n^{- i}{({m/n})}n^{- j}})}}$, since $\lambda > 1$. When $j = 0$, $H_{i{(0)}} = 0$ and the bound on $G - 1$ gives the same saving. The remainder in Pouly\textquoteright{}s theorem at order $l + 1$ is already $O_{l{(n^{- l - 2})}}$, sufficient for $m \geq 1$. For $m = 0$ the normalized permanent is identically one.
+In Pouly\textquoteright{}s formula the polynomials $p_{i}$ are $H_{i}$ and the terms $Z_{D}(z)B_{j}(z)$ correspond to $G(z)R_{j}(z)$, with the matrix called $D$ there equal to $T$. The cycles give the determinant factor and the remaining graphs have excess $j$ as in \hyperlink{formal}{(22)}. For $i + j = l + 1$ and $j \geq 1$, \hyperlink{excess}{(23)} bounds each term after applying the fixed differential operator by $O_{l}\left( {n^{- i}\left( {m/n} \right)n^{- j}} \right)$, since $\lambda > 1$. When $j = 0$, $H_{i}(0) = 0$ and the bound on $G - 1$ gives the same saving. The remainder in Pouly\textquoteright{}s theorem at order $l + 1$ is already $O_{l}\left( n^{- l - 2} \right)$, sufficient for $m \geq 1$. For $m = 0$ the normalized permanent is identically one.
 
 We now finish the direct proof. The bound in \hyperlink{excess}{(23)} grows for large $j$. We never sum the full series of values $R_{j}(1)$. In \hyperlink{formal}{(22)} the coefficient at degree $k$ uses only $j \leq k$. Choose $\varepsilon$ small with $\varepsilon C < 1/2$ in \hyperlink{excess}{(23)} and $\mu = 1/\left( {1 - \varepsilon} \right) < \lambda$. For $k \leq \varepsilon n$, the prefactor $n^{k}/{{(n)}}_{k}$ in \hyperlink{formal}{(22)} is at most $\mu^{k}$. By \hyperlink{excess}{(23)} terms with $j > l$ cost at most
 

@@ -68,7 +68,7 @@ $ H_0-3s log 3<=t s (log 3) sqrt((log n) slash n), quad
 
 Take $F$ to be $D=1$ or $D>=1$ in a square. Let $E$ be the part of $F$ on which every centered minor of order $n-2$ is nonzero. No table in $E$ has a linked pair for $n>=4$, since the two centered rows or columns of a link are proportional. The no-link bound in that theorem gives $pr(E)<=2e^(-n H_0)$ under the displayed conditions, while $pr(F)$ has order $n^(5 slash 2)e^(-n H_0)$. Thus $pr(E)=o(n^(-2)) pr(F)$.
 
-Also $pr(E|Z)=o(n^(-2)) pr(F)$. Indeed, if $pr(E)>=e^(-2n)$ then @transfer gives $M(E)=1+o(1)$ since $E$ is column-invariant. Otherwise the polynomial bound after @two gives $pr(E|Z)<=n^(O_eta(1)) e^(-2n)$, which suffices since $H_0<=log 2$. Applying @exact-ranks to $F inter E^c$ now gives @relative for $F$.
+Also $pr(E|Z)=o(n^(-2)) pr(F)$. Indeed, if $pr(E)>=e^(-2n)$ then @transfer gives $M(E)=1+o(1)$ since $E$ is column-invariant. Otherwise the polynomial bound after @two gives $pr(E|Z)<=n^(O_eta (1)) e^(-2n)$, which suffices since $H_0<=log 2$. Applying @exact-ranks to $F inter E^c$ now gives @relative for $F$.
 
 If $m=o(n)$, then $L<=m n log 2$ gives $M(F)=1+O_eta ((m slash n)^2)$ for every $F$. Column invariance matters. At half density with $m<=n slash 2$, the event that the first $m$ columns are identical is possible and invariant under row permutations. A prescribed one in each row among those columns is impossible.
 
@@ -428,7 +428,7 @@ $ Q=mat(0,T;T^top,0), quad B(z)=z Q(I+z Q)^(-1), quad B=B(1), quad beta_i=B_(i i
 
 *Comparison with Pouly.* For fixed $q>=1$, Pouly #cited("Pou")[Theorem 8.1, pp. 15–16] allows a complex matrix $T$ with zero line sums, a fixed gap below one in operator norm and a bounded moment
 $ n^(-2) sum_(i,j) abs(n T_(i j))^(6(q+1)). $
-Our entry bound makes this moment at most $K^(6(q+1))$. The error there is $O_q(n^(-q-1))$ through order $q$, giving the precision of @all-orders when $m$ is comparable to $n$. The factor $m slash n$ for smaller $m$ can also be obtained by taking $q=l+1$ there. We give the details after @all-orders.
+Our entry bound makes this moment at most $K^(6(q+1))$. The error there is $O_q (n^(-q-1))$ through order $q$, giving the precision of @all-orders when $m$ is comparable to $n$. The factor $m slash n$ for smaller $m$ can also be obtained by taking $q=l+1$ there. We give the details after @all-orders.
 
 For the first correction compare #cited("Pou")[§10.1, (10.3)–(10.4)]. In the notation of that section our matrix $B$ has blocks $mat(-H,R;R^top,-K)$. Its diagonal is the concatenation of $-u$ and $-v$. Thus the sum of cubes counts the entries of $R$ twice, and the quadratic term is $u^top R v-(u^top H u+v^top K v) slash 2$. The other correction there is $G''(1) slash (2n G(1))$. In the dense stochastic case these terms are $O(1 slash n)$, so passing from the logarithm to the ratio costs $O(n^(-2))$.
 
@@ -493,7 +493,7 @@ For $k>=0$ let $H_i (k)=[x^i] product_(t=0)^(k-1)(1-t x)^(-1)$. These are polyno
 #eq[$ cal(P)(1)=sum_(i+j<=l) n^(-i) (H_i (D)(G R_j))(1)
       +O_l (frac(m,n^(l+2))). $] <all-orders>
 
-In Pouly’s formula the polynomials $p_i$ are $H_i$ and the terms $Z_D(z) B_j(z)$ correspond to $G(z) R_j(z)$, with the matrix called $D$ there equal to $T$. The cycles give the determinant factor and the remaining graphs have excess $j$ as in @formal. For $i+j=l+1$ and $j>=1$, @excess bounds each term after applying the fixed differential operator by $O_l(n^(-i) (m slash n) n^(-j))$, since $lambda>1$. When $j=0$, $H_i(0)=0$ and the bound on $G-1$ gives the same saving. The remainder in Pouly’s theorem at order $l+1$ is already $O_l(n^(-l-2))$, sufficient for $m>=1$. For $m=0$ the normalized permanent is identically one.
+In Pouly’s formula the polynomials $p_i$ are $H_i$ and the terms $Z_D (z) B_j (z)$ correspond to $G(z) R_j (z)$, with the matrix called $D$ there equal to $T$. The cycles give the determinant factor and the remaining graphs have excess $j$ as in @formal. For $i+j=l+1$ and $j>=1$, @excess bounds each term after applying the fixed differential operator by $O_l (n^(-i) (m slash n) n^(-j))$, since $lambda>1$. When $j=0$, $H_i (0)=0$ and the bound on $G-1$ gives the same saving. The remainder in Pouly’s theorem at order $l+1$ is already $O_l (n^(-l-2))$, sufficient for $m>=1$. For $m=0$ the normalized permanent is identically one.
 
 We now finish the direct proof. The bound in @excess grows for large $j$. We never sum the full series of values $R_j (1)$. In @formal the coefficient at degree $k$ uses only $j<=k$. Choose $epsilon$ small with $epsilon C<1 slash 2$ in @excess and $mu=1 slash (1-epsilon)<lambda$. For $k<=epsilon n$, the prefactor $n^k slash (n)_k$ in @formal is at most $mu^k$. By @excess terms with $j>l$ cost at most
 $ O(m slash n) sum_(l<j<=epsilon n) (C j slash n)^j=O_l (m slash n^(l+2)). $

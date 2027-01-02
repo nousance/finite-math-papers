@@ -8,6 +8,8 @@ David Remahl, Nousance · [david@remahl.se](mailto:david@remahl.se) · [BibTeX](
 
 The collection contains 31 papers in 11 volumes. Papers 1–11 open the volumes. Papers 12–31 are companions with their own permanent numbers. A complete edition combines the papers in a volume into one PDF. The source ZIP for each edition has one editable pdfLaTeX root. The individual papers and the named Lean statements and proofs are the sources for the claims. The experiments illustrate examples.
 
+[Corrections and numbering, 2 January 2027](#corrections-and-numbering) · [Download the complete collection](<https://github.com/nousance/finite-math-papers/releases/tag/finite-math-v4.1>)
+
 ## All 31 papers
 
 Choose a number for the interactive guide or a title for the standalone PDF. In the volume column, 1B means part B of Volume 1. The [number list](numbers.json) pairs the article keys with their numbers.
@@ -209,3 +211,18 @@ For another group, replace `comparator.json` with the path from its target list.
 [December collection](<https://github.com/nousance/finite-math-papers/releases/tag/finite-math-v3>) · [Earlier Papers 1 and 2](<https://github.com/nousance/finite-math-papers/releases/tag/corank-v2>)
 
 AI systems contributed to the mathematics, proofs, programs, writing and literature searches. Errors may remain in the mathematics and its formalization. No independent human verification, peer review or endorsement is claimed. Text and figures are [CC0 1.0](papers/LICENSE.md). Code is [MIT](LICENSE).
+
+## Corrections and numbering
+
+The [1 January issue](<https://github.com/nousance/finite-math-papers/releases/tag/finite-math-v4>) remains available. The 2 January typesetting revision uses the same paper versions. It adds each paper’s number to the citation file and to the contents and bookmarks of the six multipart volumes.
+
+In four paragraphs, the typesetter put a function’s argument inside its subscript. The corrected expressions are below. Page numbers refer to the standalone PDFs.
+
+| Paper | pdfLaTeX page | Typst page | Correct reading |
+| :-- | --: | --: | :-- |
+| [1](papers/corank/paper.pdf) | 29 | 25 | At the end of the paragraph before *Sampling*, the error is $2^{-hn+O_h(\sqrt n)}$. |
+| [22](papers/fixed-margins/companions/diagonal.pdf) | 3 | 2 | The polynomial factor is $n^{O_\eta(1)}$. |
+| 22 | 16 | 13 | The error through order $q$ is $O_q(n^{-q-1})$. |
+| 22 | 18 | 16 | Read $Z_D(z)B_j(z)$, $G(z)R_j(z)$, $O_l(n^{-i}(m/n)n^{-j})$, $H_i(0)=0$ and $O_l(n^{-l-2})$. |
+
+The hypotheses, conclusions and proofs are unchanged. All other standalone PDFs and all Lean files are identical to the 1 January issue.
