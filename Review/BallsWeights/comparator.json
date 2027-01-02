@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.BallsWeights.Challenge",
+  "solution_module": "Review.BallsWeights.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsWeights.ratio",
+    "FiniteMath.Verification.BallsWeights.ratio_bounds",
+    "FiniteMath.Verification.BallsWeights.center_half"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

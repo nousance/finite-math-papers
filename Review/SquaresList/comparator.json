@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.SquaresList.Challenge",
+  "solution_module": "Review.SquaresList.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SquaresList.list_test"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

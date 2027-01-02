@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.BallsTypical.Challenge",
+  "solution_module": "Review.BallsTypical.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsTypical.sharp_fiber",
+    "FiniteMath.Verification.BallsTypical.winner",
+    "FiniteMath.Verification.BallsTypical.share",
+    "FiniteMath.Verification.BallsTypical.size"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

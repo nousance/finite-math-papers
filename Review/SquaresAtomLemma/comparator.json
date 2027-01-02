@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.SquaresAtomLemma.Challenge",
+  "solution_module": "Review.SquaresAtomLemma.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SquaresAtomLemma.atom_lemma"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -4,9 +4,9 @@
 #show: article.with(
   title: "A sharp comparison for fair signs and lazy walks",
   display-title: [A sharp comparison for#linebreak()fair signs and lazy walks],
-  issued: datetime(year: 2026, month: 12, day: 28),
+  issued: datetime(year: 2027, month: 1, day: 1),
   status: "published",
-  version: 1,
+  version: 2,
   keywords: ("relative anticoncentration", "lazy random walks", "equality cases"),
   msc: ("60G50", "60E15", "60C05"),
   abstract: [
@@ -641,7 +641,7 @@ All other shapes use at most $2k-2$ labels, giving $N=P+T+O_k (m^(2k-2))$ with $
 
 For a square, take $k=2$ and condition on $D>=2$. The stronger prediction following Conjecture 1.2 in the preprint of Jain, Sah and Sawhney #cited("JSS")[p. 2] would then give three rows or three columns equal up to sign with probability tending to one, since zero rows and columns are impossible. Here $N=P+T$ exactly, so the conditional probability of such a triple is $T slash N+O(r_2^n)=4 slash (3n-5)+O(r_2^n)$. Two disjoint pairs give the leading term. The numbered exponential bound allows both shapes, each costing $4^(-n)$ per witness. The paragraph after #cited("JSS")[Conjecture 1.3, p. 2] allows several groups and leaves sign changes unspecified.
 
-See #cited("RB")[§12] for growing $k$ on sufficiently wide rectangles and #cited("RW")[§5] for triples competing with pairs under a changing law.
+The uniform choice of a signed partition already follows from #cited("RB")[#link("https://github.com/nousance/finite-math-papers/blob/2f24f5de289336da1430b8dee77b6e3e5fa1b320/papers/corank/paper.tex#L767-L775")[version 2, Theorem 12.4]]. For some absolute $c>0$ that theorem gives exponentially small total variation error for the sampling law whenever $k<=c n$, including squares. See #cited("RW")[§5] for triples competing with pairs under a changing law.
 
 = The next values after equality <gap>
 Does the triple, the leading alternative to pairs in @probability, also come closest to equality in @bound? For #box[$0<p<=p_*$] normalise the ratio to a score
@@ -1367,6 +1367,7 @@ Here the factor multiplying the parentheses is at most $2c slash (s+1)$, and the
 
 *Checked in Lean.*
 - #comparison("LazyWalk", public: true) has 17 statements. They give @bound for $0<=p<=1 slash 32$ and the equality cases of @main for $0<p<=1 slash 32$, for rational and real matrices and for vectors over extension fields of the rationals. In this range they also give the least base for every minimum rank and @correlated for rational matrices.
+- #comparison("WalkRange") has 8 for real matrices and targets and $0<=p<=1 slash 8$. They give the bound of @main, also with the rank of the columns over $bb(Q)$ as exponent, and $gamma^k$ as the least upper bound at every rank, even for target zero. They locate $p_*$ and give the equality cases for $0<p<=p_*$, strictness beyond it and the case of rank zero.
 - #comparison("WalkBase", public: true) has 11 on rational matrices. They give the equality criterion at $p=0$ in @main, the values $2^(-k)$ and $alpha^k$ for $k$ pairs and the expansion @optimum with an explicit error. Through $p=1 slash 32$ they give optimality for any set of ranks containing a positive one, even for target zero or rational subspaces.
 - #comparison("Shift", public: true) has 4. They give the strict maximum at zero in @merging for rational matrices and the sharp cutoff $p=1 slash 4$ for maximality at zero.
 - #comparison("PairEnergy", public: true) has 4. They give the balancing lemma with real factors, the lower bounds on $kappa$ in @balancing and an example attaining the last bound.
@@ -1381,9 +1382,9 @@ Here the factor multiplying the parentheses is at most $2c slash (s+1)$, and the
 
 *Counted elsewhere.* For @application, #cited("RW") reports #comparison("ExpansionEquality") on the counts, equality at $p=0$ and the criterion by active labels for $0<p<=1 slash 32$. It also reports #comparison("ExpansionConditioning") on the witness distribution, the conditional probability in @probability and its limit. For the estimates proved in @exception[Appendix], #cited("RG") reports #comparison("ExpansionSquare", public: true) for Lemma 7 and #comparison("ExpansionSteps", public: true) for (10.1) in greater generality.
 
-*Proved only on paper.* Above $1 slash 32$ the general bound, optimality and equality cases in @main go beyond the Lean comparisons. The steps outside the comparisons include @near-full, @fourier-bases and the passage from the scalar estimate to the change of variables in the integral. There is no comparison for @sharpness above $1 slash 8$, including the endpoint $p=1 slash 2$.
+*Proved only on paper.* The comparisons do not cover @near-full, @fourier-bases or the passage from the scalar estimate to the change of variables in the integral. There is no comparison for @sharpness above $1 slash 8$, including the endpoint $p=1 slash 2$.
 
-The extensions of @runner and @conditional-gap above $1 slash 32$ through $p_*$, the suprema and attainment in @runner-full and the entire range of @var-main above $1 slash 32$ also have written proofs only. The same holds for @biased-bound and @real-law, including the transitions between maximisers and the use of the scalar estimate under the integral. For real matrices the extension criterion at $p=0$, @runner, @stronger and @var-main have no separate comparison. In @exception[Appendix] the wide-rectangle count, the moment proof of @fresh-test and the fair-bit argument for @large-order have no separate comparisons.
+The extensions of @runner and @conditional-gap above $1 slash 32$ through $p_*$, the suprema and attainment in @runner-full and the entire range of @var-main above $1 slash 32$ have written proofs only. The same holds for @biased-bound and @real-law, including the transitions between maximisers and the use of the scalar estimate under the integral. For real matrices the extension criterion at $p=0$, @runner, @stronger and @var-main have no separate comparison. In @exception[Appendix] the wide-rectangle count, the moment proof of @fresh-test and the fair-bit argument for @large-order have no separate comparisons.
 
 Earlier work and the following steps have no separate comparison statement.
 - the formulas @fibres to @kappa in @parity and @copies,
@@ -1392,10 +1393,11 @@ Earlier work and the following steps have no separate comparison statement.
 - in @overtake, the sum for $Z$ and the short arguments for $n=1$ and $n=2$,
 - in @strong-pair, the two bounds on $kappa$,
 - in @variable, the examples and asymptotic estimate after @fixed-length, the reduced costs, the five-base comparison and the quotient estimates.
-The Lean proof of #comparison("LazyWalk", public: true) has its own versions of the steps in @parity to @merging.
+The Lean proof of #comparison("LazyWalk", public: true) has its own versions of the steps in @parity to @merging. Through $1 slash 32$ #comparison("WalkRange") uses the correlated pair from that proof. Beyond, its Fourier estimate is different.
 
 *Differences.*
 - #comparison("Shift", public: true), #comparison("WalkCrossing", public: true) and the rational matrix statements of #comparison("LazyWalk", public: true) take rational targets. Neither walk on rational columns can hit a nonrational target. #comparison("WalkBase", public: true), #comparison("WalkDensity", public: true), #comparison("WalkGap", public: true) and #comparison("WalkVariable", public: true) allow real targets. The real matrix versions in #comparison("LazyWalk", public: true) use real rank and independence.
+- Above $1 slash 32$ the proof of #comparison("WalkRange") changes the Fourier factors along a path of quadratics in $sin^2 x$, using integration by parts on the torus in place of a change of variables. Bennett, Carbery, Christ and Tao #cited("BCCT") use monotonicity along heat flow for related inequalities. Up to $1 slash 10$ it packs three bases and bounds the projection diagonals by two more integrations by parts. Beyond $1 slash 10$ it needs neither.
 - The Lean version of @correlated also assumes $M>0$. This follows from $0<Z<=(2 alpha)^k M$.
 - In #comparison("PairEnergy", public: true) the factors are positive real numbers, and the diagonal entries come as close to $1/2$ as one likes. Its last bound therefore has $1/4$ in place of $5/36$.
 - #comparison("WalkCrossing", public: true) allows nonzero coefficients of any common size. Its proof uses a substitution in the two Fourier integrals and an integer recurrence at $p=1 slash 22$.
@@ -1407,9 +1409,12 @@ The program #release-file("papers/lazy-walks/first_violation.py")[`first_violati
 
 For $p_i<=1 slash 32$ the program `block_bound.py` constructs minimising partitions for @var-main. Its tests check small instances.
 
-#lean-checks(statements: 88, "LazyWalk", "WalkBase", "Shift", "PairEnergy", "WalkBalance", "WalkCrossing", "WalkDensity", "WalkDisplacement", "WalkMatrix", "WalkGap", "WalkVariable", "ExpansionConditionalMean")
+#lean-checks(statements: 96, "LazyWalk", "WalkRange", "WalkBase", "Shift", "PairEnergy", "WalkBalance", "WalkCrossing", "WalkDensity", "WalkDisplacement", "WalkMatrix", "WalkGap", "WalkVariable", "ExpansionConditionalMean")
 ]
 
-#ai-disclosure()
+#ai-disclosure(
+  read: 26, of: 96,
+  written: [The parts of @runner, @conditional-gap and @var-main above $1 slash 32$, the suprema and attainment in @runner-full, @sharpness above $1 slash 8$ and the results on biased bits in @biased-bound and @real-law have written proofs only. For @main Lean uses another proof above $1 slash 32$ and does not check @near-full. For equality at $p=0$ in @main and for @runner and @var-main Lean treats rational matrices only.],
+)
 
-#references(tag: release)
+#references()

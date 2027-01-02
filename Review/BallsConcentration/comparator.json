@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Review.BallsConcentration.Challenge",
+  "solution_module": "Review.BallsConcentration.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsConcentration.rectangle_bound",
+    "FiniteMath.Verification.BallsConcentration.unbalanced",
+    "FiniteMath.Verification.BallsConcentration.transpose",
+    "FiniteMath.Verification.BallsConcentration.more_cells",
+    "FiniteMath.Verification.BallsConcentration.two_cycles"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

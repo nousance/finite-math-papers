@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.DiagonalRule.Challenge",
+  "solution_module": "Review.DiagonalRule.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.DiagonalRule.first_term",
+    "FiniteMath.Verification.DiagonalRule.excess"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

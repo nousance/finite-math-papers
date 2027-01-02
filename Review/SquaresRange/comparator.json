@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.SquaresRange.Challenge",
+  "solution_module": "Review.SquaresRange.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SquaresRange.interval",
+    "FiniteMath.Verification.SquaresRange.minimum"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

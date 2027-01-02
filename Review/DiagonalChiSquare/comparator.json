@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.DiagonalChiSquare.Challenge",
+  "solution_module": "Review.DiagonalChiSquare.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.DiagonalChiSquare.identity",
+    "FiniteMath.Verification.DiagonalChiSquare.limit_law"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

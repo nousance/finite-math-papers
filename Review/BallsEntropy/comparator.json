@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.BallsEntropy.Challenge",
+  "solution_module": "Review.BallsEntropy.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsEntropy.entropy_le",
+    "FiniteMath.Verification.BallsEntropy.entropy_loss",
+    "FiniteMath.Verification.BallsEntropy.entropy_eq"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

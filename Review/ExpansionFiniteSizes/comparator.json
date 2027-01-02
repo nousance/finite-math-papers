@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Review.ExpansionFiniteSizes.Challenge",
+  "solution_module": "Review.ExpansionFiniteSizes.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionFiniteSizes.mean_pairs",
+    "FiniteMath.Verification.ExpansionFiniteSizes.mean_fours",
+    "FiniteMath.Verification.ExpansionFiniteSizes.mean_triples",
+    "FiniteMath.Verification.ExpansionFiniteSizes.singular_lower",
+    "FiniteMath.Verification.ExpansionFiniteSizes.singular_lower_nonzero",
+    "FiniteMath.Verification.ExpansionFiniteSizes.span_lower"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

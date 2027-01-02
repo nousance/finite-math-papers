@@ -1,0 +1,28 @@
+{
+  "challenge_module": "Review.ProductCapacity.Challenge",
+  "solution_module": "Review.ProductCapacity.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductCapacity.families_finite",
+    "FiniteMath.Verification.ProductCapacity.formula_by_size",
+    "FiniteMath.Verification.ProductCapacity.mobius_function",
+    "FiniteMath.Verification.ProductCapacity.expansion_unique",
+    "FiniteMath.Verification.ProductCapacity.resonance_first",
+    "FiniteMath.Verification.ProductCapacity.resonance_second",
+    "FiniteMath.Verification.ProductCapacity.threshold_first",
+    "FiniteMath.Verification.ProductCapacity.threshold_second",
+    "FiniteMath.Verification.ProductCapacity.classification",
+    "FiniteMath.Verification.ProductCapacity.star_domain",
+    "FiniteMath.Verification.ProductCapacity.star_subsets",
+    "FiniteMath.Verification.ProductCapacity.star_polynomial",
+    "FiniteMath.Verification.ProductCapacity.exact_count",
+    "FiniteMath.Verification.ProductCapacity.formula_five",
+    "FiniteMath.Verification.ProductCapacity.largest_capacity",
+    "FiniteMath.Verification.ProductCapacity.largest_sizes",
+    "FiniteMath.Verification.ProductCapacity.rank_seven"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

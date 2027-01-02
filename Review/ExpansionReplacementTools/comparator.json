@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Review.ExpansionReplacementTools.Challenge",
+  "solution_module": "Review.ExpansionReplacementTools.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionReplacementTools.one_letter",
+    "FiniteMath.Verification.ExpansionReplacementTools.rectangular_test",
+    "FiniteMath.Verification.ExpansionReplacementTools.small_orders",
+    "FiniteMath.Verification.ExpansionReplacementTools.moment_estimate",
+    "FiniteMath.Verification.ExpansionReplacementTools.sumset",
+    "FiniteMath.Verification.ExpansionReplacementTools.ball_growth"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

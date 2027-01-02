@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Review.BallsAvoid.Challenge",
+  "solution_module": "Review.BallsAvoid.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsAvoid.rate_asymptotic",
+    "FiniteMath.Verification.BallsAvoid.avoid",
+    "FiniteMath.Verification.BallsAvoid.avoid_omitting",
+    "FiniteMath.Verification.BallsAvoid.avoid_raised",
+    "FiniteMath.Verification.BallsAvoid.avoid_low"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

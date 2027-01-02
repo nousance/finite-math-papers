@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.ExpansionSuppSupport.Challenge",
+  "solution_module": "Review.ExpansionSuppSupport.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionSuppSupport.bound",
+    "FiniteMath.Verification.ExpansionSuppSupport.sharp",
+    "FiniteMath.Verification.ExpansionSuppSupport.count",
+    "FiniteMath.Verification.ExpansionSuppSupport.eight"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

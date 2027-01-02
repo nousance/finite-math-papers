@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.SquaresExtension.Challenge",
+  "solution_module": "Review.SquaresExtension.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SquaresExtension.endpoint_exists",
+    "FiniteMath.Verification.SquaresExtension.extension_answer",
+    "FiniteMath.Verification.SquaresExtension.extension_no_link"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

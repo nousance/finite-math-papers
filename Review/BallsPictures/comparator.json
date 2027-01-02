@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Review.BallsPictures.Challenge",
+  "solution_module": "Review.BallsPictures.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsPictures.less_than_half",
+    "FiniteMath.Verification.BallsPictures.order_six",
+    "FiniteMath.Verification.BallsPictures.whole_space",
+    "FiniteMath.Verification.BallsPictures.four_cells",
+    "FiniteMath.Verification.BallsPictures.radius_one",
+    "FiniteMath.Verification.BallsPictures.no_two_blocks",
+    "FiniteMath.Verification.BallsPictures.products_far"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

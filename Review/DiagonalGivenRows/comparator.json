@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.DiagonalGivenRows.Challenge",
+  "solution_module": "Review.DiagonalGivenRows.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.DiagonalGivenRows.prescribed"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

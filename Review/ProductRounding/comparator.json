@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Review.ProductRounding.Challenge",
+  "solution_module": "Review.ProductRounding.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductRounding.six_exceptions",
+    "FiniteMath.Verification.ProductRounding.six_gaps",
+    "FiniteMath.Verification.ProductRounding.seven_exceptions",
+    "FiniteMath.Verification.ProductRounding.seven_gaps",
+    "FiniteMath.Verification.ProductRounding.witnesses",
+    "FiniteMath.Verification.ProductRounding.heights",
+    "FiniteMath.Verification.ProductRounding.six_gaps_all",
+    "FiniteMath.Verification.ProductRounding.seven_gaps_all"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

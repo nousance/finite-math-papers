@@ -1,0 +1,28 @@
+{
+  "challenge_module": "Review.ProductSequences.Challenge",
+  "solution_module": "Review.ProductSequences.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductSequences.least_order",
+    "FiniteMath.Verification.ProductSequences.term_counts",
+    "FiniteMath.Verification.ProductSequences.square_six",
+    "FiniteMath.Verification.ProductSequences.square_leading",
+    "FiniteMath.Verification.ProductSequences.square_order",
+    "FiniteMath.Verification.ProductSequences.square_values",
+    "FiniteMath.Verification.ProductSequences.square_five",
+    "FiniteMath.Verification.ProductSequences.first_six",
+    "FiniteMath.Verification.ProductSequences.second_six",
+    "FiniteMath.Verification.ProductSequences.first_values",
+    "FiniteMath.Verification.ProductSequences.second_values",
+    "FiniteMath.Verification.ProductSequences.first_leading",
+    "FiniteMath.Verification.ProductSequences.second_leading",
+    "FiniteMath.Verification.ProductSequences.ratio",
+    "FiniteMath.Verification.ProductSequences.first_order",
+    "FiniteMath.Verification.ProductSequences.second_order",
+    "FiniteMath.Verification.ProductSequences.positive_example"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

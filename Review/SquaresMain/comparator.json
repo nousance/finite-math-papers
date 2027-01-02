@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Review.SquaresMain.Challenge",
+  "solution_module": "Review.SquaresMain.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SquaresMain.main_answer",
+    "FiniteMath.Verification.SquaresMain.main_no_link",
+    "FiniteMath.Verification.SquaresMain.interval_answer",
+    "FiniteMath.Verification.SquaresMain.interval_no_link",
+    "FiniteMath.Verification.SquaresMain.core_negligible"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

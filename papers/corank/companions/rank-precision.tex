@@ -1,0 +1,1063 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,microtype}
+\usepackage[a4paper,textwidth=155mm,top=25mm,bottom=26mm,headheight=23pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{booktabs,xcolor,tikz,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{162837}
+\definecolor{ocean}{HTML}{164A77}
+\definecolor{amber}{HTML}{9B371C}
+\definecolor{wash}{HTML}{EBF3FA}
+\definecolor{cool}{HTML}{ADCFEF}
+\definecolor{warm}{HTML}{F3C6AC}
+\definecolor{light}{HTML}{C1CFD7}
+\hypersetup{colorlinks=true,urlcolor=ocean,linkcolor=ocean,citecolor=ocean,
+    pdftitle={Rare ranks to exponential precision},
+    pdfauthor={},pdfsubject={Experimental research in random matrix theory}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{ocean}RESEARCH PREPRINT \quad\textcolor{ink}{/}\quad 1 JAN 2027}
+\fancyhead[R]{\small\sffamily\bfseries\color{amber}EXPERIMENTAL AI PRODUCTION}
+\fancyfoot[L]{\small\sffamily\color{ink}Rare ranks to exponential precision}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{light}\leaders\hrule height .65pt\hfill}}
+\setlength\parskip{.28em plus .08em minus .06em}
+\setlength\parindent{1.25em}
+\setlength\emergencystretch{1.2em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\corank}{\operatorname{corank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\entry}[1]{\par\smallskip\noindent{\bfseries\color{ocean}#1.}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{10pt}\noindent
+  \colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep}\color{ink}#1\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\Sign}{\{\!-\!1,1\}}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\lineset}{\mathcal L}
+\newcommand{\cores}{\mathcal I}
+\newcommand{\sourcecredit}{\par\smallskip{\footnotesize\color{ink}
+This experimental manuscript and its arguments were produced with AI.
+No human authorship, responsibility for the claims or independent
+endorsement is asserted. The results await independent review.}\par}
+
+\begin{document}
+\noindent{\small\sffamily\bfseries\color{ocean}RANDOM MATRICES \quad / \quad COUNTING AND SAMPLING}
+\par\medskip
+{\raggedright\LARGE\bfseries
+Rare ranks to exponential precision\\[3pt]
+\large in rectangular sign matrices\par}
+\sourcecredit
+\smallskip
+\noindent\textit{Supplement to Paper 1.} References to the main paper
+use the numbering of the accompanying text \cite{P1}. Theorem and
+equation numbers without a citation are local to this supplement.
+\par\bigskip
+\noindent
+Independently fill an $m$ by $n$ rectangle with fair signs and compute
+its rank over the reals. We give a deterministic polynomial-time
+relative approximation to the probabilities of rank $r$ and of rank
+at most $r$, and an expected polynomial-time sampler for either
+conditioning. For each fixed positive integer $h$ the error is at
+most $2^{-h(r+n/r-1)}$ when $n-r\ge h+2$ and $1\le r<m\le n$,
+for all sufficiently large $n$. At ranks at least a fixed positive
+fraction of $n$ the exponent can be increased to $hn$.
+The proof counts intersections with the sign cube. Before subtracting
+smaller spans it tests whether the sample already spans a bounded
+set of distinguished coordinates. That test keeps a single deficient
+array from being charged to too many larger spaces.
+
+\section{Accuracy and the source of the problem}\label{s:scope}
+Write $A$ for the sign matrix and $k=m-r$, $b=n-r$. All logarithms
+are to base two unless written $\ln$. For $1\le t\le x$ set
+\[
+    N_t(x,y)=2^{ty+x-t}S(x,t),\qquad
+    C_t(x,y)=2^{-xy}N_t(x,y).
+\]
+Here $S(x,t)$ is a Stirling number of the second kind. Partition
+the rows into $t$ classes, give each class a word of $y$ signs and
+assign each additional row a relative sign. This counts $N_t(x,y)$
+prescriptions. If the $t$ words are independent the result has rank
+$t$ and the classes are recoverable.
+
+\begin{theorem}\label{thm:precision}
+Fix an integer $h\ge1$ and $0<\eta<1$. There are algorithms with
+the guarantees below, uniformly for $1\le r<m\le n$. Either event
+$\rank A=r$ or $\rank A\le r$ can be specified.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Range & Error bound for large $n$\\
+\midrule
+$b\ge h+2$, all ranks & $2^{-h(r+n/r-1)}$\\
+$b\ge h+2$, $r\ge\eta n$ & $2^{-hn}$\\
+$b=h+1$ & $2^{-hn+O_h(\sqrt n)}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The error is relative for deterministic probability estimation and in
+total variation for conditional sampling. The cost in bit operations
+is polynomial in $n$, in expectation for sampling. At any bounded
+rank one can evaluate and sample exactly.
+\end{theorem}
+
+\entry{Scope}
+The exponent $r+n/r-1$ is at least $2\sqrt n-1$. At rank
+$\lfloor\sqrt n\rfloor$ this gives any fixed multiple of $\sqrt n$
+in the exponent. At $r=\lfloor n/3\rfloor$ we get any fixed multiple
+of $n$. The degree of the polynomial and the threshold for $n$ may
+depend on the requested depth and on $\eta$. We give no practical
+threshold. The result leaves open the same arbitrary precision
+when $b$ is fixed independently of the requested depth.
+
+\entry{Inputs and advance}
+For fair bit squares, Jain, Sah and Sawhney \cite[\S2.2]{JSS} obtained
+the limiting exponent for fixed deficiency. Song and Wang
+\cite[Theorem 1.1 and Remark 1.2]{SW} treated growing deficiency $o(\sqrt{\log n})$.
+For signs, Hunter, Kwan, Sauermann and Sawhney \cite[Theorem 1.1]{HKSS}
+gave an exponential bound uniform in the deficiency on squares.
+Here we need relative errors for individual probabilities.
+The uniform rank equivalent appeared in
+\href{https://github.com/nousance/finite-math-papers/releases/tag/corank-v2}{Paper 1, version 2}.
+We use the proof and numbering of the accompanying paper
+\cite[Theorem 1.2]{P1}. In particular, writing
+$D=N_r(m,n)$, either event has between $D/2$ and $3D$
+arrays for large $n$. Indeed the second orientation occurs in that
+equivalent only for $r\ge3$. Its ratio to $D$ is
+$2^{(1-r)(n-m)}S(n,r)/S(m,r)$. For $r\ge5$,
+$S(x+1,r)/S(x,r)\le r+\binom r2\le 2^{r-1}$ for $x\ge r$,
+by the recurrence and merging two blocks. For $r=3,4$ and
+$m\to\infty$ the ratio is $(1+o(1))(2r/2^r)^{n-m}$ since
+$S(x,r)\sim r^x/r!$. For bounded $m$ it tends to zero at these
+two ranks.
+
+Theorem 12.8 (any fixed depth) of \cite{P1} uses the cutoff
+and subtraction in its equations (58)--(59). At depth $a$ it requires
+$b>a$ and $k\le c_a n$. Its additive probability error is in units
+of $C_r(m,n)$, so the lower bound just proved converts it to a
+relative error at a cost of at most a factor of two. Its sampling
+bound is already in total variation. Taking $a=h$ gives the last
+row of our table since there $k\le h+1$.
+For $b\ge h+2$, apply it at depth $h+1$ when $k\le\delta n$,
+with $\delta\le c_{h+1}$.
+Its relative and sampling errors are bounded by
+\[
+    2^{-(h+1)n+O_h(\sqrt n+k\log(en/k))}.
+\]
+Fix $\delta>0$ small enough to make this at most $2^{-hn}$
+eventually. This suffices since $r+n/r-1\le n$. We address the
+remaining regime $k\ge\delta n$, which includes the case where
+both $r$ and $k$ are proportional to $n$ and that where $r$ grows
+arbitrarily slowly. In this range we replace the unweighted
+subtraction of (59) in \cite{P1} by \eqref{eq:weight} and
+\eqref{eq:subtract} below. The extension depends on controlling
+both the number of weighted incidences and the mass missed by
+the two lists.
+
+\panel{\textbf{What the weight can and cannot do.}
+A rank-one array belongs to $2^{m-1}-1$ two-planes obtained by
+splitting its rows into two nonempty classes of signed copies.
+The weight in Section~\ref{s:weights} retains three quarters of
+each incidence. Of the four subsets of the two coordinate lines,
+only the pair loses independence. This example is below our
+rank cutoff. In general the chain bound depends on the largest
+class of copies, and Lemma~\ref{lem:large} pays for large classes.
+The weight controls the remaining choices while keeping every
+full span at weight one.}
+
+\entry{Route}
+Section~\ref{s:weights} describes the weight and bounds the number
+of larger spaces that can receive it. Section~\ref{s:error} proves
+the error estimate from a density statement. Section~\ref{s:algorithm}
+gives the implementation. The remaining sections prove the density
+statement. Only that step needs separate arguments at different
+rank scales.
+
+\section{Testing a few coordinates before subtraction}\label{s:weights}
+Work in either orientation, with $x$ rows and $y$ columns.
+Only subspaces $V\subseteq\R^x$ spanned by sign vectors are used.
+Put
+\[
+   p(V)=2^{-\dim V}|V\cap\Sign^x|.
+\]
+Projection onto independent coordinates gives $p(V)\le1$. Fix a
+positive integer $M$. Call $V$ dense if $p(V)\ge2^{-M}$. Write
+$\lineset_t(x)$ for the set of dense $t$-planes. Equal coordinates
+up to sign on $V$ give a single line of $V^*$, since proportional
+coordinates agree up to sign on any sign vector. Let $L(V)$ be the
+largest number of labels on one such line.
+
+\begin{lemma}\label{lem:core}
+For constants $c,C$ depending only on $M$, each dense $t$-plane
+has a set $I$ of at most $c$ independent coordinate lines such that
+in $V^*/\Span(I)$ the distinct nonzero coordinate directions are
+independent. Moreover
+\[
+       |\lineset_t(x)|\le 2^{Cn}t^{x-t}\qquad(1\le t\le x\le n).
+\]
+\end{lemma}
+\begin{proof}
+Choose any $t$ independent coordinates as variables. Every other
+coordinate is a linear form taking sign values on at least a
+$2^{-M}$ fraction of the sign cube on those variables. If it has
+$u$ nonzero coefficients, each of its two target values occurs on
+at most $\binom u{\lfloor u/2\rfloor}$ inputs on its support, by
+orienting the coefficients positively and counting an antichain.
+Thus $u\le u_M$ for a constant $u_M$. Its coefficients lie in a
+fixed finite rational set, since we can recover them on that support
+using $u$ independent sign inputs from $V$ and their sign outputs.
+
+A list with two disjoint invertible column minors of full row
+size has length at most $5M$ by \eqref{eq:collision} below. Take the
+union of the supports in a longest such list. A coordinate using
+two fresh indices would extend both minors. The union therefore
+gives the required $I$, with $c=5Mu_M$. Conversely, given such an
+$I$, choose one coordinate for each distinct nonzero direction in
+the quotient. Together with $I$ they form a basis, and every
+coordinate uses at most one variable off $I$. Choose the variable
+labels and $I$, then specify each other form using the finite set
+of coefficients and at most one of $t$ indices. This gives the count.
+\end{proof}
+
+Let $\cores(V)$ contain \emph{all} sets $I$ as in
+Lemma~\ref{lem:core} with size at most $c$. Use distinct lines,
+counting each set just once, including the empty set if it qualifies.
+For $U\subseteq V$ define
+\[
+   f(U,V)=\frac{\#\{I\in\cores(V): I\text{ remains independent on }U\}}
+                    {|\cores(V)|}.
+\]
+The restriction test is independent of the signs of the chosen
+representatives. In particular $f(V,V)=1$.
+
+\panel{\textbf{A fractional incidence.}
+In the three-plane $V$ given by $x_1+x_2=x_3+x_4$, every three
+coordinates are independent. The valid sets are the six pairs and
+the four triples. On $U=\{(a,b,a,b): a,b\in\R\}$ only the four
+pairs taking one coordinate of each kind remain independent.
+Hence $f(U,V)=4/10$. A constant column span receives weight zero.}
+
+Let $a(U)$ count arrays with column span exactly $U$ in this
+orientation. Take as initial weight of $V$ the number of arrays in
+$V^y$ with sign entries that span on the coordinates of $I$,
+averaged over $I\in\cores(V)$. Thus
+\begin{equation}\label{eq:weight}
+    w(V)=\sum_{U\subseteq V} f(U,V)a(U).
+\end{equation}
+There is no density condition on $U$ here.
+
+\begin{lemma}[How many larger spaces can charge one span?]\label{lem:extensions}
+Fix an integer $J\ge1$. From any positive-dimensional sign-spanned $U$ there are at most
+$n^B 2^{B L(U)}$ strict chains
+\[
+     U=V_0\subsetneq V_1\subsetneq\cdots\subsetneq V_s,\qquad
+     \dim V_s-\dim U\le J,
+\]
+with each $V_i$ for $i>0$ dense and $f(V_{i-1},V_i)>0$.
+Here $B$ depends only on $M,J$.
+\end{lemma}
+\begin{proof}
+It suffices to encode the first step $U\subsetneq V$, since $L$
+cannot increase along the chain. Guess labels of a witnessing set
+$I$ of independent coordinate lines. The surjection
+\[
+       V^*/\Span(I)\longrightarrow U^*/\Span(I|_U)
+\]
+has kernel dimension $e=\dim V-\dim U$. From the basis of distinct
+nonzero coordinate directions on the left discard $e$ directions
+so the rest project to a basis on the right. Record one label for
+each discarded direction.
+
+Call a label exceptional if its image on the right is zero or lies
+on a nonzero image line of a discarded direction. In $U^*$ all these
+labels lie in a space $W$ of dimension at most $c+e$. Take a sign
+basis of $U$ and retain a subset giving a basis of $U/W^\perp$.
+Values on those vectors determine any element of $W$. For the
+coordinate labels the values are signs, so there are at most
+$2^{\dim W}$ restrictions, each carrying at most $L(U)$ labels.
+This gives at most $2^{c+e}L(U)$ exceptional labels.
+
+For every other image line exactly one direction on the left maps
+to it. Use its least label as anchor. The expression for each label
+on that line as a combination of its anchor and $I$ is forced on
+$U$ since those functions remain independent. The same expression
+holds on $V$. Among the exceptional labels at most $2e$ directions
+on the left need anchors, the discarded ones and at most $e$
+survivors whose images coincide with discarded images. Guess their
+anchors, then for each exceptional label specify a form on $I$ alone
+or on $I$ and one such anchor. There are boundedly many choices
+per label by fitting to independent sign inputs on $V$. All anchors
+together with $I$ are a basis on $V$, so these data determine the
+plane. Only boundedly many labels were guessed individually.
+
+Agreement up to sign persists under restriction, so each of the
+at most $J$ steps costs $O_{M,J}(\log n+L(U))$ bits. Enlarging
+$B$ covers the whole chain and the choice of its length.
+\end{proof}
+
+\section{The counting error}\label{s:error}
+From now on $k\ge\delta n$. Choose a fixed lower bound $R$ for $r$,
+large enough in terms of $h,\delta,\eta$. We deal with $r<R$ by
+exact counting in Section~\ref{s:algorithm}. Write
+\[
+   \sigma_t=t+n/t-1,\qquad
+   H=\begin{cases}
+        hn & (r\ge\eta n),\\
+        h\sigma_r & (r<\eta n).
+      \end{cases}
+\]
+The next lemma is the structural input to the computation.
+
+\begin{lemma}[Density on one side]\label{lem:cover}
+Fix $A>0$ and $\delta,\theta>0$. There are constants $M,R_0$
+such that for all sufficiently large $n$, whenever
+$m\le n$, $m-t\ge\delta n$ and $t\ge R_0$, at most
+\[
+       N_t(m,n)\,2^{-A\sigma_t}
+\]
+arrays of rank $t$ have neither column nor row span dense.
+For $t\ge\theta n$ the same bound holds with $n$ in place of
+$\sigma_t$.
+\end{lemma}
+
+We prove the lemma in Sections~\ref{s:forms}--\ref{s:small}.
+Apply it with $A=h+4$, $\theta=\min(\eta,1/(4h))/2$.
+At $t=r$ the count missed by both lists is at most
+$D2^{-H-4\sigma_r}$. If $H>n/2$ then $r\ge2\theta n$ for
+$R\ge4h$, since otherwise $h(r+n/r-1)\le n/2$. Consequently the
+stronger bound applies also at every fixed distance below $r$
+in this case.
+
+\entry{Which lists are needed}
+Choose $M$ by Lemma~\ref{lem:cover}, then $c,C$ by
+Lemma~\ref{lem:core}. Fix an integer $J$ with $\delta J>C+h+6$.
+Take $R>J+R_0$, to be increased below.
+Use both orientations. On each keep the lists $\lineset_t(x)$ for
+$t=r-j$, $0\le j<J$, and compute, in increasing dimension,
+\begin{equation}\label{eq:subtract}
+    b(V)= w(V)-\sum_{\substack{U\subsetneq V\\ U\ \mathrm{listed}}}
+                         f(U,V)b(U).
+\end{equation}
+Use only the current orientation inside this formula.
+Sum $b(V)$ over both orientations, in dimension $r$ for the point
+and in all retained dimensions for the tail.
+
+\entry{Comparisons}
+For $t$ large,
+\begin{equation}\label{eq:growth}
+ 2t\le \frac{N_t(x+1,y)}{N_t(x,y)}
+    \le 2t+2\binom t2\le 2^t
+    = \frac{N_t(x,y+1)}{N_t(x,y)}\qquad (x\ge t).
+\end{equation}
+Indeed each partition into $t-1$ classes refines to one with $t$
+classes, and there are at most $\binom t2$ ways to merge two classes.
+Apply the Stirling recurrence. It follows that
+$N_t(n,m)\le N_t(m,n)$, by comparing the two ways to grow from
+the $m$-square. For fixed $j\le J$, merging $j$ times also gives
+\begin{equation}\label{eq:drop}
+  N_{r-j}(x,y)\le D\,2^{-jn+O_J(\log n)}
+   \qquad ((x,y)=(m,n)\text{ or }(n,m)).
+\end{equation}
+By \cite[Theorem 1.2]{P1} this bounds, up to an absolute factor,
+the number of arrays of rank at most $r-j$. For all arrays with
+columns in a listed $t$-plane, counted with multiplicity, a cruder
+bound follows from Lemma~\ref{lem:core}. We have
+\begin{equation}\label{eq:raw}
+       2^{Cn}t^{x-t} 2^{ty}\le 2^{Cn}N_t(x,y).
+\end{equation}
+
+\begin{lemma}[Repetitions and overlaps]\label{lem:large}
+For any fixed $F>0$ and $0<\epsilon<\delta/2$, increase $R$ if
+necessary. Put $l=\lceil\epsilon n\rceil$. The following counts
+are each at most $D2^{-Fn}$ for large $n$.
+\begin{enumerate}
+\item Arrays of rank $t=r-j$, $0\le j<J$, with at least $l$
+equal rows or columns up to sign.
+\item Incidences of arrays with a listed plane $V$ having $L(V)\ge l$,
+regardless of the actual rank.
+\item Incidences with a listed plane on each side simultaneously.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first count specify $l$ labels and their relative signs
+using at most $2n$ bits. Delete $l-1$ copies. Rank is unchanged and
+the deleted entries are determined. Apply the uniform rank equivalent
+on the shortened rectangle. Each of the two copy counts has lost
+a factor of at least $(2t)^{l-1}$ by \eqref{eq:growth}. Take $R$
+large and apply \eqref{eq:drop}.
+
+For the second count perform the deletion in the plane itself. Its
+dimension and number of sign words are unchanged. Apply
+\eqref{eq:raw} to the shortened plane. Compared with the original
+bound we save $t^{l-1}$ up to the $2n$ bits of choices.
+This pays for $2^{Cn}$ and the required error by increasing $R$.
+
+For the third count, projection to the two coordinate bases allows
+at most $2^{r^2}$ arrays per pair. There are at most
+$J^2 2^{2Cn}r^{2n}$ pairs and $D\ge2^{rn}$. Since
+$r(n-r)\ge\delta rn$, the bound follows on increasing $R$.
+\end{proof}
+
+\entry{Summing errors along chains}
+Take $B$ from Lemma~\ref{lem:extensions}, then
+$0<\epsilon<\delta/2$ with $B\epsilon<1/8$, and $F>B+h+6$ in
+Lemma~\ref{lem:large}. This finishes the choices before taking
+$R$ large. For every listed plane, subtract $a(V)$ from
+\eqref{eq:subtract} and use \eqref{eq:weight}. The result is an
+initial error from unlisted proper subspaces, minus the weighted
+errors of listed proper subspaces. Iteration and the triangle
+inequality give the following bound for $\sum_V|b(V)-a(V)|$.
+Count an array of unlisted actual span $U$ once for each chain
+starting at $U$ with one or more listed successors and positive
+edge factors. We can discard the factors since each is at most one.
+We bound this sum on each side separately.
+
+\begin{enumerate}
+\item \emph{Actual rank $r-j$, $0\le j<J$.}
+There is no chain at $j=0$. Otherwise the chain count per array
+is at most $n^B2^{Bn}$, so the large classes cost
+$o(D2^{-H})$ by part 1 of Lemma~\ref{lem:large}. For all other
+arrays the bound is $n^B 2^{n/8}$. If $H\le n/2$ this is paid for
+by \eqref{eq:drop} as $j\ge1$. If $H>n/2$, arrays missed on both
+sides cost at most $N_{r-j}(m,n)2^{-(h+4)n}$ before the chain
+factor. An array listed on the opposite side has an incidence on
+both sides since the chain has a first listed successor. Use
+part 3 of Lemma~\ref{lem:large}.
+
+\item \emph{Actual rank at most $r-J$.}
+Start the count at the first listed successor $V$ of dimension
+$t=r-j$. This avoids counting extensions across a possibly large
+dimension gap. If $L(V)\ge l$, apply part 2 of
+Lemma~\ref{lem:large} and allow $n^B2^{Bn}$ continuations.
+Otherwise there are at most $n^B2^{n/8}$. In the $t$ independent
+coordinates of $V$ the $t$ by $y$ array has lost at least $J-j$
+dimensions. By the rank equivalent, the fraction among all sign
+arrays on these coordinates is at most
+$2^{-(J-j)y+O_J(\log n)}$, since $t\le y$ and a partition
+with $J-j$ mergers has at most $t^{2(J-j)}$ choices.
+The $x-t$ other rows are determined. Thus
+\eqref{eq:raw} and \eqref{eq:drop} give at most
+\[
+      D\,2^{Cn-jn-(J-j)y+n/8+O_{J,B}(\log n)}.
+\]
+Here $y\ge\delta n$ and $jn+(J-j)y\ge\delta Jn$.
+\end{enumerate}
+Both sums are $o(D2^{-H})$. The difference between the requested
+count and the sum of listed actual counts is of this same order.
+Indeed, use \eqref{eq:drop} for the deep tail, the density lemma at
+$r$, the same two cases for $H$ below rank $r$, and the overlap
+bound. Since either target is at least $D/2$, after division by
+$2^{mn}$ this proves the relative accuracy in
+Theorem~\ref{thm:precision}.
+
+\section{Exact arithmetic and conditional sampling}\label{s:algorithm}
+
+\entry{A single plane}
+The coordinate description in Lemma~\ref{lem:core} lets us compute
+$\cores(V)$ by trying subsets of at most $c$ distinct coordinate
+lines. Test independence and compare the number of distinct nonzero
+directions in the quotient with its dimension. Ordinary elimination
+also tests each restriction to a smaller plane, giving $f$ exactly.
+
+For $I\in\cores(V)$ use one coordinate per line in $I$, extended
+by one per nonzero quotient direction. For each sign assignment $z$
+on $I$ count its lifts $g(z)$. Check the pure core forms and then
+multiply the numbers of admissible signs on the other variables,
+each zero, one or two. Write $T(d,S)$ for the number of ways to
+finish with a spanning projection when $d$ columns remain and the
+current projected span is $S\subseteq\R^{|I|}$. Then
+\begin{equation}\label{eq:states}
+ T(0,S)=\ind_{\dim S=|I|},\qquad
+ T(d,S)=\sum_z g(z)T(d-1,S+\Span(z))\quad (d>0).
+\end{equation}
+Only spans of subsets of the bounded cube occur. The average of
+$T(y,0)$ over $I$ is exactly $w(V)$, including the empty set case.
+This computation has no dependence on the number of larger planes.
+
+\entry{Counting chains without listing the planes}
+A direct loop over $\lineset_t(x)$ would be too expensive. Expand
+\eqref{eq:subtract} as strict chains of listed spaces
+$V_0\subsetneq\cdots\subsetneq V_s$, $s<J$. The contribution is
+\[
+   (-1)^s w(V_0)\prod_{i=1}^s f(V_{i-1},V_i),
+\]
+with the dimension test on $V_s$. It is invariant under signed
+permutations of coordinates and under lifting signed copies on
+$V_s$. In the latter assertion, recompute the distinct coordinate
+lines on each smaller space after restriction. Removing a repeated
+coordinate leaves each set of lines and the projection tests
+unchanged.
+
+We give the details of the enumeration, adapting the marking
+argument of \cite[Appendix I.6, equation (69)]{P1}. Merge copies on
+$V_s$ to leave $q$ distinct labels, retaining one per line.
+Let $t=\dim V_s$. Mark a coordinate basis on this reduced space and
+an ordered auxiliary subset $Z$ of size at most
+$Z_0=\max\{4,c+J^2(u_M+1)\}$.
+Within this cutoff require that
+\begin{enumerate}
+  \item every top coordinate uses at most one variable outside $Z$,
+  \item in the top basis coordinates every smaller space is defined
+        by equations involving only $Z$.
+\end{enumerate}
+The cutoff is the same for enumeration, weights and sampling.
+The mark is separate from the tests in \eqref{eq:weight}.
+
+Every basis has a valid mark. Start with the
+support union in Lemma~\ref{lem:core}. Projection of each smaller
+plane onto the top basis preserves dimension and cannot decrease
+sign fraction. Its codimension there is at most $J$, so choosing
+independent coordinates on its image gives at most $J$ equations
+of support at most $u_M+1$. Add their supports for all $s<J$
+smaller planes. This uses at most $c+J^2(u_M+1)$ variables.
+
+On $Z$ record its axes, the other pure forms and the nested
+subspaces for the smaller members. Use each subspace just once,
+for example by putting its defining equations in reduced row
+echelon form. There are boundedly many
+possibilities, since the conditions describe sign-spanned projected
+spaces. For each axis $v$ outside $Z$, record the set of forms
+\[
+       a v+\lambda(z),\qquad a\ne0,
+\]
+including $v$. Record forms up to sign by making the first nonzero
+coefficient positive in the order of $Z$ followed by $v$. There are
+boundedly many such sets, called types. Enumerate only their
+multiplicities $m_P$ with sum $t-|Z|$. This gives polynomially
+many descriptions including the choices of $q,t,Z$ size and chain
+length. Require $q$ forms in all, distinct up to sign.
+
+For each space try every assignment on $Z$ consistent with its
+conditions and use the product of admissible signs outside $Z$.
+This counts all sign words. To test their span use one point in
+each nonempty product and the differences obtained by flipping any
+one free variable. These generate the span of the product.
+Discard descriptions failing the dimension, spanning, inclusion
+or density tests. In \eqref{eq:states} and on the edges of each
+remaining chain, use the actual lines on the relevant space,
+regardless of the auxiliary mark.
+
+\entry{Multiplicity}
+Write $A_*$ for the number of coordinate bases of the reduced
+top. For the particular basis, let $D_*$ count the valid ordered
+subsets of sizes $0$ through $\min(t,Z_0)$. Multiply by
+\begin{equation}\label{eq:marks}
+    S(x,q)2^{x-q}\,
+    \frac{q!\,2^{q-t}}{A_*D_*\,\prod_P m_P!}.
+\end{equation}
+The first factor lifts copies in blocks ordered by least label.
+The numerator assigns labels to forms and signs to nonbasis forms.
+The basis labels themselves define positive axes. With the two
+marks fixed, the only redundancy comes from permuting the outside
+axes of a given type along with their attached forms. Indeed each
+such form identifies its unique outside axis. Averaging first over
+the auxiliary marks removes $D_*$ separately for each basis.
+Averaging over bases then removes $A_*$. This order matters when
+the number of possible auxiliary marks varies.
+
+To find $D_*$ test at most $\sum_{l=0}^{\min(t,Z_0)}t^l$ tuples.
+No longer tuple counts, even if it satisfies both support conditions.
+Each basis counted by $A_*$ must choose a form in every outside group since no other
+group uses its axis. At most $|Z|$ groups contribute extra forms.
+Enumerate these groups and their chosen subsets, and the selection
+of pure forms. In every remaining group the one selected form has
+a private nonzero coefficient. Its choice cannot affect independence,
+so multiply by the group size. This leaves polynomially many rank
+tests. All fitted coefficients have bounded bit size. Determinants
+on the growing arrays, the integer counts and all factorials have
+polynomial bit size. Even a product of the denominators of all the
+polynomially many contributions has polynomial bit size.
+
+\panel{\textbf{Why the order of averaging matters.}
+Give the three-plane $x_1+x_2=x_3+x_4$ one more free
+coordinate $x_5$. Take the smaller space $x_5=x_1$ inside
+this four-plane. Here $Z_0\ge4$, so the cutoff permits every
+size. A top basis omits one of the first four
+coordinates. If it keeps $x_1$, the auxiliary set must contain
+$x_5,x_1$ and at least one of the other two basis variables.
+This gives $D_*=2\cdot 3!+4!=36$. If the basis omits $x_1$,
+the lower equation uses every basis variable, giving $D_*=24$.
+There are $3\cdot36+24$ marked versions. Dividing by the local
+$D_*$ gives $3+1$ and then dividing by the four bases gives one.}
+
+\entry{Sampling}
+Use only length-zero descriptions weighted by \eqref{eq:marks}
+times $w(V)$, in both orientations and the requested dimensions.
+Randomize labels, signs and the partition uniformly. For the
+partition use Stirling recursion, choosing whether the last label
+is a singleton. Choose $I$ with probability proportional to
+$T(y,0)$ and use \eqref{eq:states} to draw successive $z$ and
+uniform admissible lifts. Discard zero weights. All choices reduce
+to uniform integers after clearing denominators, implemented by
+rejecting out-of-range bit strings.
+
+Restart unless the columns span $V$. On a transposed draw also
+restart if the actual span in the original orientation is listed
+there. To test membership, try the bounded core subsets on the
+actual span. Failure to find one excludes density. Otherwise the
+product count gives the exact fraction. Here the input plane might
+have small density. Use ordinary rational elimination on the sampled
+entries, whose minors still have polynomial bit size. Every array spanning $V$
+passes the test for every $I$. Thus every covered array has the
+same weight in a single trial after the two rejection checks, and
+total variation distance is exactly the omitted fraction.
+
+The excess proposal mass over the sum of the listed actual counts
+is $o(D)$. Indeed apply the nonempty chain estimates in
+Section~\ref{s:error} to the first edge, allowing \emph{all} actual
+proper subspaces. At drops $1\le j<J$ use \eqref{eq:drop} even
+when $H>n/2$, since only an $o(D)$ bound is needed. The overlap
+also costs $o(D)$. The number of trials therefore has mean $1+o(1)$.
+
+\entry{Bounded ranks}
+At each $t\le r<R$, there are at most $2^{t-1}$ distinct rows
+up to sign by projection on a basis, and likewise for columns.
+Enumerate every reduced sign table of rank $t$ with no repetitions
+up to sign on either side. A table with $a$ rows and $b'$ columns
+lifts to
+\[
+       S(m,a)S(n,b')2^{m-a+n-b'}
+\]
+arrays by using the least member of each class as its representative
+in increasing order. This decomposition is unique. Sum the weights
+or draw proportionally, as appropriate. This gives exact counts
+and exact conditional samples at bounded rank.
+
+\input{bounded-forms.tex}
+
+\section{Density at large and intermediate ranks}\label{s:middle}
+We prove Lemma~\ref{lem:cover}. In the proofs about the rank
+distribution alone, write $r$ for the rank under test, called $t$
+in the lemma. Use $u=\log n$.
+
+\subsection{Ranks proportional to the order}
+For any fixed $\rho>0$ suppose $r\ge\rho n$. Apply
+Lemma~\ref{lem:forms} with loss exponent $A+2$. In its good
+orientation the coordinate functions on the column span, viewed
+on the first independent rows, are the observed forms of that
+lemma. Their supports and the number of core axes are bounded.
+The same counting argument as in Lemma~\ref{lem:core} therefore gives
+$2^{C'n}r^{x-r}$ planes, with $C'$ fixed before choosing a density
+threshold. Each with $p(V)<2^{-M}$ contributes at most
+$2^{ry-My}$ arrays. Since $y\ge\delta n$ and
+$N_r(x,y)\le N_r(m,n)$ by \eqref{eq:growth}, take
+$\delta M>C'+A+2$. This proves the stronger claim here.
+
+\subsection{Reducing an intermediate rank by deletion}
+We show a square bound for
+\begin{equation}\label{eq:middle}
+      \sqrt n\,u^2\le r\le n/512 .
+\end{equation}
+The following argument builds on the short shifts and the
+marked rows of \cite[Appendices E.4 and F.1]{P1}. By starting with
+Lemma~\ref{lem:forms} we can use a single support cutoff throughout
+\eqref{eq:middle}. A second moment from the rank equivalent will
+suffice after deletion.
+
+Use units of $N_r(n,n)$, set $b=n-r$, and scan the rows, keeping
+each one that increases rank. To count by the resulting ordered
+basis, first draw an $r$ by $n$ sign matrix $X$ uniformly. Write
+$s_i$ for the number of sign words up to sign in the span of its
+first $i$ rows, and $s=s_r$. Use the weight
+\[
+  W(X)=\frac{1}{S(n,r)}
+     \sum_{j_1+\cdots+j_r=b}\prod_{i=1}^r s_i^{j_i}
+\]
+on full rank and zero otherwise. The indices $j_i$ are nonnegative.
+As in \cite[\S12.7]{P1}, each of the $j_i$ skipped
+rows at rank $i$ has $2s_i$ choices. Thus restrictions on $X$ cost
+exactly their weighted expectation. Replacing $s_i$ by $i$ gives
+one by recording first appearances in a partition. We also have
+\begin{equation}\label{eq:history}
+      W(X)\le\binom{n-1}{r-1}(s/r)^b
+\end{equation}
+on full rank by $S(n,r)\ge r^b$.
+
+Apply Lemma~\ref{lem:forms} at exponent $D=4$. Outside its
+exceptional set choose the good orientation, counting both as an
+upper bound. Let $t<T=O(n/r)$ be the maximum separated length in
+the \emph{whole} span of $X$. At $t=0$ there are only copies and
+the column span has density one. Otherwise take a witnessing
+matrix $L$ and minor sets $I,J$. Put
+\[
+       U=\Span(L,e_j:j\in I\cup J)X,\qquad
+       w=\lfloor r/u^2\rfloor.
+\]
+Let $d$ be the dimension spanned by the words in $U$ with entries
+in $\{0,\pm2\}$ and support at most $w$. We have
+\[
+    d\le3t,\qquad Tw=o(n),\qquad T=o(w),\qquad
+    T^2=o(n),\qquad rw/n\longrightarrow\infty .
+\]
+The last and the third inequalities use $r^2\ge nu^4$.
+
+\begin{lemma}\label{lem:many}
+At a total cost at most $2^{-2n}$ in square units, we may discard
+cases where $s>(1+1/64)r2^d$.
+\end{lemma}
+\begin{proof}
+By maximality each sign word outside $U$ is of the form $aX_i+v$
+with $v\in U$, $X_i\notin U$ and $a\ne0$. Call an index exceptional
+if such a word is possible with $a\ne\pm1$, or with $a=1$ and $v$
+of support greater than $w$. Write $f$ for the number of exceptional
+indices. After orienting to $a=1$ in the ordinary case, $v$ has
+entries in $\{0,\pm2\}$. Affine projection thus allows at most $2^d$
+ordinary types per index.
+
+On the discarded event more than $s/65$ types remain to be
+accounted for in $U$ and the $f$ exceptional classes. Assign these
+types to containing classes. Taking $U$ and up to $t$ largest
+exceptional classes captures at least $st/[65(t+f+1)]$ types.
+Perform the construction of $C$ in Lemma~\ref{lem:forms} with
+these indices and $I,J$ initially, using $t$ in place of $p$.
+Let $l,z,H$ be as there. Thus
+\[
+    l\le24t,\qquad
+    W(X)\le2^n(\lambda H)^b,\qquad
+    \lambda=\frac{65(t+f+1)}{rt}.
+\]
+
+Fit $L$ on $r+t$ columns. There are $N=b-t$ fresh columns.
+The three-set atom estimate and the appended square of order
+$l+N$ in Lemma~\ref{lem:forms} give
+\[
+    \E[\mathbf1_E H^N]\le4(2l)^{N+l}2^{l^2-zN/20}
+\]
+given the prefix and fit. Use $H^t\le2^{lt}$. The number of bits
+for positions and fitting in expectation is $O(n+t\log n)=O(n)$.
+Thus the logarithm of the cost at fixed parameters is at most
+\begin{equation}\label{eq:many}
+   b\log\left(\frac{3120(t+f+1)}r\right)-zN/20+O(n).
+\end{equation}
+We used $2l\lambda\le3120(t+f+1)/r$ and $l^2=o(n)$.
+Since $N\ge n/2$, the second term saves at
+least $zn/40$ bits.
+
+For a second bound return to independent draws without fitting.
+Guess $C,z$ and replace the $z$ additional basis outputs by arbitrary
+sign words, paying $zn$ bits. These and the rows indexed by
+$C$ give $l$ independent draws. Keep full rank and call their span
+$Y$. On the choices being counted, $U\subseteq Y$ and $H$ is the
+number of signs in $Y$ counted with both orientations.
+
+Conditionally on those draws a remaining random row $X_i$ either
+lies in $Y$ or admits the exceptional representation using $Y$
+with probability at most
+\[
+  2^{l-n}+(4n)^{l+1}2^{-n}+3^l2^{-w}\le 2^{-w/2}.
+\]
+For the middle term, fit $a,v$ for $a\ne0,\pm1$ on $l+1$
+independent positions using the input and output signs there.
+The two possible input signs cannot both work at a single position,
+so the fit determines the entire row. For the last term project
+the shift onto $l$ positions. Each shift prescribes the input on
+its support. The displayed bound uses $l=o(w)$ and $l\log n=o(n)$.
+
+At least $(f-|C|)_+$ remaining rows must pass this test.
+We gain $2^{r-(f-|C|)_+w/2}$ conditionally, even with weight
+$H^b$. Appending $n-l$ sign words and using \eqref{eq:small-square}
+gives $\E[\mathbf1_{\rm full} H^{n-l}]\le4(2l)^n$.
+Since $b\le n-l$, the power mean bound gives
+\[
+   \log \E[\mathbf1_{\rm full}(\lambda H)^b]
+     \le b\log(2l\lambda)+O(1+l\log n).
+\]
+Put $x=(t+f+1)/r$. Since $tw=o(n)$, this second count costs at
+most $b\log(3120x)+zn-xrw/2+O(n)$ bits. Average one copy of
+this bound with forty copies of \eqref{eq:many}. The $z$ terms
+cancel or save more, leaving at most
+\[
+    b\log(3120x)-xrw/82+O(n)
+       \le b\log\bigl(b/(rw)\bigr)+O(n).
+\]
+Indeed the maximum is at $x=82b/(rw\ln2)$. Since $rw/n$ tends
+to infinity, we save more than any fixed multiple of $n$.
+Summing over polynomially many parameters and both orientations
+proves the lemma.
+\end{proof}
+
+\subsection{Testing the deletion}
+Outside Lemma~\ref{lem:many}, \eqref{eq:history} gives
+\begin{equation}\label{eq:square-history}
+       W(X)\le 2^{db+n/16}.
+\end{equation}
+Indeed $\binom{n-1}{r-1}\le (en/r)^r$ and
+$\log(512e)/512+\log(65/64)<1/16$.
+Specify $d$ independent short shifts by giving their signed positions.
+This takes $O(dwu)=o(dr)$ bits when $d>0$ and none when $d=0$.
+Delete their combined support, of size $v\le dw=o(n)$.
+The rank drops by some $j$ with $d\le j\le v$ since the shifts
+are independent in the row span. Put $N=n-v$.
+
+\entry{A second moment on the remaining coordinates}
+For a fixed specification the undeleted array has independent
+signs. Choose $a=r-j$ independent projected rows in at most
+$n^j$ ways. For independent random draws of these rows, let $s'$
+count the sign types in their span on full rank and be zero otherwise.
+Fitting an extra word on $a$ independent positions gives
+\[
+   \pr(s'>a)\le\binom Na 2^a(3/4)^{N-a}\le 2^{-n/3}.
+\]
+Indeed every form other than a signed axis uses at least two inputs.
+Fixing all others allows at most three of four assignments,
+by squaring and comparing the mixed coefficient. The last inequality
+uses $a\le n/512$ and $v=o(n)$.
+
+Append $2j$ rows in the span. Since $a+2j\le N$, the rank
+equivalent gives
+\[
+      \E[\ind_{\rm full}(2s')^{2j}]
+       \le 3\,2^{2j} S(a+2j,a)
+       \le 3\,2^{2j} n^{4j},
+\]
+also immediate at $j=0$. Indeed this counts possible continuations
+at full rank after division by $2^{aN}$. By Cauchy--Schwarz the
+expected number of continuations by the actual $j$ remaining rows
+is at most $2^{O(1+j\log n)}$, with a further factor $2^{-n/6}$
+when requiring $s'>a$. Divide by $2^{jN}$ to pay for their entries.
+
+\entry{Restoring the deleted columns}
+The kernel of restriction in the coefficient space has dimension
+$j$. Choose $j$ deleted columns evaluating injectively on this
+kernel, possible since the full array has rank $r$. Expose these
+columns. The specified values now determine the coefficients of
+the $d$ shifts uniquely. Require them to be independent. On each
+of the other deleted columns those values cost at least $d$ bits
+by projection. Sum over all choices of the $j$ columns.
+
+Writing $e=1$ when $s'>a$ and zero otherwise, the logarithmic
+probability of the joint event, including specifications, is at most
+\begin{align*}
+   &-dn-(j-d)N+dj-en/6+O(1+j\log n+dwu)\\
+   &\hspace{20mm}\le -dn+dr/128-(j-d)n/2-en/6+O(1).
+\end{align*}
+Indeed split $j=d+(j-d)$ and use $d=o(r)$, $wu=o(r)$
+and $N=n-o(n)$. In view of \eqref{eq:square-history},
+the cases $j>d$ or $e=1$ together cost at most $2^{-n/12}$
+in square units, absorbing polynomial choices.
+
+\entry{Exactly $a$ types}
+In the remaining case $j=d$ and the projected types are independent.
+The span of the first $i$ projected rows contains at most $i$ types.
+Each oriented word there lifts to at most $2^d$ sign words in the
+original span by projection on the affine kernel. Therefore
+$s_i\le i2^d$ and the exact history formula gives $W(X)\le 2^{db}$.
+For $d>0$ all the positive costs in the first line of the joint
+bound, including the constant, are $o(dr)$ when $j=d$ and $e=0$.
+Since $b=n-r$, the cost in square units is at most $2^{-127dr/128}$.
+For $d=0$ the history bound itself gives $W(X)\le1$.
+
+The projected matrix has exactly $a$ row types and rank $a$.
+Its column span is the entire plane of signed copies on these
+classes, by dimension. That plane has $2^a$ sign words and lies
+in the column span before deletion. Hence the original column span
+has density at least $2^{-d}$. Combining all cases, the fraction
+in square units missed at threshold $2^{-M}$ is at most
+\begin{equation}\label{eq:medium}
+       2^{-n/16}+2\sum_{d>M}2^{-127dr/128}.
+\end{equation}
+The first term absorbs the exceptional estimates and polynomial
+choices of $d,j$.
+
+Finally extend rectangles to squares by signed copies as in
+Lemma~\ref{lem:forms}. Both sign fractions are preserved, so the
+loss in \eqref{eq:medium} is at most $e^r$. Here
+$\sigma_r\le(1+u^{-4})r$. Choose
+$\rho\le\min(\theta,1/512,1/(64(A+2)))$ and $M\ge4(A+2)$.
+For $r\le\rho n$ this suffices for Lemma~\ref{lem:cover}. Use
+the proportional argument above for $r\ge\rho n$, increasing $M$
+as needed. The choices are independent of $n$.
+
+\section{Density at small ranks}\label{s:small}
+It remains to prove Lemma~\ref{lem:cover} when
+$r\le\sqrt n(\log n)^2$. It suffices to argue along all sequences
+with $r\to\infty$ in this range. Indeed, failure of uniformity
+above every fixed lower cutoff would supply a sequence with both
+$r$ and $n$ tending to infinity. Choose an integer
+$M\ge 4(A+2)$, enlarging the earlier threshold. Write
+$g=n-m$, $u=\log n$, $U=2^{r-1}$. Divide array counts by
+$2^{m+n}$ in this section. The reference count becomes
+\[
+     F=2^{-m-n}N_r(m,n)=2^{-r}S(m,r) U^n
+       =(1+o(1))\frac{r^m U^n}{2^r r!}.
+\]
+Indeed the fraction of maps from $m$ labels to $r$ cells that miss
+a cell is at most $r\exp(-m/r)=o(1)$, since $m\ge\delta n$.
+
+\entry{Completed tables}
+In a rank factorization the rows and columns are spanning lists in
+dual spaces, with every pairing a sign. Add all possible vectors on
+one side and then on the other, requiring sign pairings. Neither set
+can now be enlarged, and both are finite by projection. Count lines
+up to sign, and call the larger and smaller sizes $a,b$. Both are
+at most $U$. On each side each completed line restricts injectively
+to an actual sign type on the opposite observed list, since that list
+spans. These types lie in the corresponding actual span, by spanning
+on their own side as well. If $b=r$, the observations on that side
+comprise $r$ independent types up to repetitions, giving a signed
+copy plane on the other side. Its density is one. Hence $b>r$
+on the event of interest.
+
+\entry{Small products}
+For $ab\le3(r+1)U/4$ the total is $2^{-\Omega_\delta(n)}F$.
+Here are the precise coding inputs from \cite{P1}. Each complete
+table can be described up to signs and permutations with
+$O(r^2u)$ bits by \cite[Appendix D.1, Encoding a complete table]{P1}. It contributes at most
+$2(ab)^m U^g$ in our units including both placements. For
+$r<n^{1/3}$ the description length is $o(n)$. For larger ranks
+it is $O(nu^5)$, still paid for if $4ab<2^{r-u^6}$, since this
+saves at least $mu^6$ bits against $r^m U^n$.
+In every remaining case $n^{1/3}\le r\le\sqrt n\,u^2$ and the two
+completed sets with both orientations have product $4ab\ge2^{r-u^6}$.
+Thus \cite[Lemma G.1, Two sets of possible lines]{P1}
+gives a direct description of the labelled array. It uses
+$ru^{O(1)}$ bits and a choice for each row and column from sets
+of sizes at most $2a(1+n^{-2})$ and $2b(1+n^{-2})$, in the
+appropriate order. The two signs cancel the normalization.
+Since $ru^{O(1)}=o(n)$, this proves the assertion. This step is
+why just enumerating all complete tables would not suffice.
+
+\entry{Large products}
+We recall the structure proved in \cite[Lemma D.1, Groups of columns]{P1}
+and used in \cite[Appendix G.2]{P1}. Its hypotheses here are
+$a\ge b>r$ and $ab>3(r+1)U/4$.
+Call the side with $a$ types rows for the moment. There are
+$q$ column groups and $d=r-q\ge1$ extra signs. Each group
+allows a designated subset of the $d$ signs to vary, including all
+their combinations. A group with all signs varying exists. The
+ordinary rows are every sign assignment to the $q$ groups,
+constant on each. For each extra sign there are also rows reading
+it wherever it varies and taking an arbitrary constant sign on
+each remaining group. With $t$ groups restricting any signs and
+$D_0=2^{q-1}$ the bounds are
+\begin{equation}\label{eq:groups}
+ q\ge 2r/3,\qquad b\le(q-t/2)2^d,\qquad
+ 2t<q-3,\qquad D_0\le a\le D_0+d2^t.
+\end{equation}
+Indeed each restricted group loses at least $2^{d-1}$ columns,
+so $4b>3(q+1)2^d$ gives $2t<q-3$. The bound $q\ge2r/3$
+uses the consequence $d<(q-3)/2$ for $q\ge7$ in Appendix D.2
+of \cite{P1}. Smaller $q$ forces $d=1$ there and hence bounded rank.
+The ordinary rows alone give sign fraction at least $2^{-d}$
+on one side, so $d\ge M+1$ on our event. Notice the useful bound
+\[
+     n\log(a/D_0)\le (\log e)nd\,2^{t-q+1}=o(n/r).
+\]
+The logarithmic form allows $n$ to grow exponentially or faster
+in $r$.
+
+Every extra sign must be read on at least one observed row by rank.
+Mark one such position for each sign, in index order. Every group
+must occur on the columns, since otherwise the group indicators
+and the extra signs have total rank at most $r-1$.
+At fixed $d,t$ the normalized count is at most the maximum over
+the allowed tables of
+\begin{equation}\label{eq:thinmarks}
+  2\binom qt 2^{dt}\,
+  \frac{n^d2^{td}a^{n-d}b^m}{2^q(q-t)!}.
+\end{equation}
+Indeed choose the restricted groups and their varying coordinates.
+A marked position has at most $2^t$ choices up to sign.
+The displayed placement is at least as large as the other since
+$a\ge b$. Permute the unrestricted groups and independently
+reverse the columns in every group, including the varying signs
+there. Adjust the ordinary sign values, the constants on exceptional
+rows and the recorded orientations. These operations preserve the
+array and the marks. Their action on descriptions is free since the
+observed column labels detect each group and the recorded signs
+detect every reversal. This gives the divisor in \eqref{eq:thinmarks}.
+
+Using $D_0 2^d=U$ and $r!/(q-t)!\le r^{d+t}$, the logarithm of
+\eqref{eq:thinmarks} relative to $F$ is at most
+\begin{equation}\label{eq:thinloss}
+ -dg-d(q-1-2t)-(\log e)m(d+t/2)/r+O((d+t)u)+o(n/r).
+\end{equation}
+The last large negative term comes from
+$m\log((q-t/2)/r)$. Write $s=d+t$. The error including the cost
+of summing the pairs is $o(sm/r)$, as $m/r\gg u$. For
+$s\ge\sqrt r$ drop the second negative term. The saving
+$\Omega(m/\sqrt r)$ dominates $r+n/r$ by a factor tending
+to infinity since $r^{3/2}=o(n)$. For $s<\sqrt r$ we have
+$q-1-2t\ge r-2\sqrt r-1$. Thus we save at least
+$d(g+r/2+m/(2r))$ bits eventually. Since $g+m/r\ge n/r$,
+the choice of $M$ proves the required estimate.
+This finishes Lemma~\ref{lem:cover} and
+Theorem~\ref{thm:precision}.
+
+\section{What fixes the small-rank scale}\label{s:sharp}
+The threshold loss in \eqref{eq:thinloss} is visible in a concrete
+family. Fix $d\ge1$, take $m=n$, $r=\lfloor\sqrt n(\log n)^2\rfloor$
+and $q=r-d$. In the first $n-d$ columns prescribe $q$ signed
+row classes. Fill the last $d$ columns arbitrarily. Among these
+prescriptions a $1-o(1)$ fraction have both of the following
+properties.
+\begin{itemize}
+  \item The $q$ representative rows on the first block have rank
+        $q$ with no further sign types in their span.
+  \item After orienting each row to agree with its representative,
+        all $2^d$ suffixes occur in every class.
+\end{itemize}
+For the first assertion use sequential projection for rank failure
+and the fit on $q$ independent positions in the deletion argument.
+For the second use uniform class labels conditioned on every class
+occurring. The conditioning costs $1+o(1)$, and a union bound gives
+failure at most $(1+o(1))q2^d\exp(-n/(q2^d))$.
+
+Differences in a class generate all suffix directions, giving rank
+$r$. The row span has sign fraction $q2^{1-q}$. In the column span
+a value on class $j$ at suffix $v$ has the form $a_j+\lambda\cdot v$.
+To give signs on every suffix this affine form must be constant
+or a signed coordinate, by comparing coefficients of its square
+on the cube. In the latter case $\lambda$ is common to the classes
+and all $a_j$ vanish. Thus the column fraction is $2^{-d}+2d/2^r$.
+Both fractions are below $2^{-(d-1)}$ eventually. The first block
+recovers its classes and signs, so the count in units of $N_r(n,n)$
+is at least
+\[
+   (1-o(1))\,2^{-d(q-1)}\frac{S(n,q)}{S(n,r)}
+       =2^{-(d+o(1))\sigma_r}.
+\]
+Indeed occupancy gives, with base-two logarithms,
+\[
+ \log\frac{S(n,q)}{S(n,r)}
+   = n\log(1-d/r)+\log\frac{r!}{q!}+o(1)
+   = -(\log e)\frac{dn}{r}+O_d(\log r+n/r^2).
+\]
+At the chosen rank $n/r=o(r)$, so the coefficient $d$ comes
+from the loss on the scale $r$. This does not fix the sharp
+coefficient of $n/r$ at smaller ranks.
+
+In particular, using threshold $2^{-(d-1)}$ cannot give an
+arbitrary exponent larger than $d$ on the scale $\sigma_r$. This
+is a limitation on rejecting thin sections. It gives no lower bound
+on the running time of other algorithms.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{HKSS}
+Z. Hunter, M. Kwan, L. Sauermann and M. Sawhney,
+\href{https://arxiv.org/pdf/2510.12933v1}{On random matrices with large corank}.
+\bibitem{JSS}
+V. Jain, A. Sah and M. Sawhney,
+\href{https://arxiv.org/pdf/2103.02467v1}{Rank deficiency of random matrices}.
+\bibitem{P1}
+\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/corank/paper.pdf}{\emph{Beyond singularity: the uniform exponential rate for corank
+tails of random sign matrices}}. Paper 1, version 3, accompanying
+this supplement.
+\bibitem{SW}
+Z. Song and H. Wang,
+\href{https://arxiv.org/pdf/2607.00495v2}{Rank deficiency of Bernoulli
+random matrices for growing corank}.
+\end{thebibliography}
+\endgroup
+\end{document}

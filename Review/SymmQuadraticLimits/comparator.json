@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Review.SymmQuadraticLimits.Challenge",
+  "solution_module": "Review.SymmQuadraticLimits.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmQuadraticLimits.letter_bound",
+    "FiniteMath.Verification.SymmQuadraticLimits.cover",
+    "FiniteMath.Verification.SymmQuadraticLimits.cover_two",
+    "FiniteMath.Verification.SymmQuadraticLimits.order_two",
+    "FiniteMath.Verification.SymmQuadraticLimits.triple_relation",
+    "FiniteMath.Verification.SymmQuadraticLimits.triple_bound",
+    "FiniteMath.Verification.SymmQuadraticLimits.triple_order",
+    "FiniteMath.Verification.SymmQuadraticLimits.small_examples",
+    "FiniteMath.Verification.SymmQuadraticLimits.mod_five",
+    "FiniteMath.Verification.SymmQuadraticLimits.joint",
+    "FiniteMath.Verification.SymmQuadraticLimits.coefficient"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Review.LawConstants.Challenge",
+  "solution_module": "Review.LawConstants.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LawConstants.constants_range",
+    "FiniteMath.Verification.LawConstants.nine_bounds",
+    "FiniteMath.Verification.LawConstants.phases",
+    "FiniteMath.Verification.LawConstants.witnesses",
+    "FiniteMath.Verification.LawConstants.few_graphs"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

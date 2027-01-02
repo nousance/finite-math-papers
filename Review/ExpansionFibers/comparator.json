@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Review.ExpansionFibers.Challenge",
+  "solution_module": "Review.ExpansionFibers.Solution",
+  "theorem_names": [
+    "FiniteMath.Boundary.Verification.Fibers.family_size",
+    "FiniteMath.Boundary.Verification.Fibers.row_count",
+    "FiniteMath.Boundary.Verification.Fibers.intersection",
+    "FiniteMath.Boundary.Verification.Fibers.unique_event",
+    "FiniteMath.Boundary.Verification.Fibers.finite_counts",
+    "FiniteMath.Boundary.Verification.Fibers.nonempty_iff",
+    "FiniteMath.Boundary.Verification.Fibers.uniform_finite",
+    "FiniteMath.Boundary.Verification.Fibers.low_ranks",
+    "FiniteMath.Boundary.Verification.Fibers.failure_at_four"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

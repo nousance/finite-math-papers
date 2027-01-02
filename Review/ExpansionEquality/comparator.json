@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Review.ExpansionEquality.Challenge",
+  "solution_module": "Review.ExpansionEquality.Solution",
+  "theorem_names": [
+    "FiniteMath.Boundary.Verification.Equality.sign_sections",
+    "FiniteMath.Boundary.Verification.Equality.matrix_equality",
+    "FiniteMath.Boundary.Verification.Equality.intrinsic_equality",
+    "FiniteMath.Boundary.Verification.Equality.attainment_count",
+    "FiniteMath.Boundary.Verification.Equality.complement_count",
+    "FiniteMath.Boundary.Verification.Equality.next_support",
+    "FiniteMath.Boundary.Verification.Equality.count_limits",
+    "FiniteMath.Boundary.Verification.Equality.uniform_proportion"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

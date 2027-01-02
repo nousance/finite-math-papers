@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Review.ExpansionTermsReduction.Challenge",
+  "solution_module": "Review.ExpansionTermsReduction.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionTermsReduction.reduction_theorem",
+    "FiniteMath.Verification.ExpansionTermsReduction.reduction_rate",
+    "FiniteMath.Verification.ExpansionTermsReduction.mass_bound",
+    "FiniteMath.Verification.ExpansionTermsReduction.pivots",
+    "FiniteMath.Verification.ExpansionTermsReduction.normalized",
+    "FiniteMath.Verification.ExpansionTermsReduction.active_bound",
+    "FiniteMath.Verification.ExpansionTermsReduction.types",
+    "FiniteMath.Verification.ExpansionTermsReduction.single_sign",
+    "FiniteMath.Verification.ExpansionTermsReduction.scalar_estimate",
+    "FiniteMath.Verification.ExpansionTermsReduction.large_n",
+    "FiniteMath.Verification.ExpansionTermsReduction.frame_bounds",
+    "FiniteMath.Verification.ExpansionTermsReduction.one_kernel_bound",
+    "FiniteMath.Verification.ExpansionTermsReduction.two_kernels_bound",
+    "FiniteMath.Verification.ExpansionTermsReduction.prescribed_rows"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

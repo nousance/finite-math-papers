@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.BallsCenters.Challenge",
+  "solution_module": "Review.BallsCenters.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsCenters.errors_at_center",
+    "FiniteMath.Verification.BallsCenters.far_apart",
+    "FiniteMath.Verification.BallsCenters.no_errors",
+    "FiniteMath.Verification.BallsCenters.rectangle_center"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

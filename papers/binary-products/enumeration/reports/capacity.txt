@@ -1,0 +1,49 @@
+Active support 4 boundary coefficients 11
+1/2 4 4 1
+1/2 4 3 8
+1/2 4 2 28
+1/2 4 1 56
+1/2 4 0 58
+1/2 2 2 -16
+1/2 2 1 -96
+1/2 2 0 -192
+1/2 1 1 48
+1/2 1 0 192
+1/2 0 0 -58
+Active support 5 boundary coefficients 10
+1/2 3 3 60
+1/2 3 2 480
+1/2 3 1 1560
+1/2 3 0 2160
+1/2 2 2 -480
+1/2 2 1 -3120
+1/2 2 0 -6480
+1/2 1 1 1560
+1/2 1 0 6480
+1/2 0 0 -2160
+Active support 6 boundary coefficients 16
+1/2 2 2 120
+1/2 2 1 960
+1/2 2 0 2400
+1/2 1 1 -960
+1/2 1 0 -4800
+1/2 0 0 2400
+15/32 3 3 480
+15/32 3 2 4320
+15/32 3 1 14880
+15/32 3 0 21120
+15/32 2 2 -4320
+15/32 2 1 -29760
+15/32 2 0 -63360
+15/32 1 1 14912
+15/32 1 0 63584
+15/32 0 0 -21344
+Real rank of signs 2 large-row capacity entries 1 largest capacity 2
+Real rank of signs 3 large-row capacity entries 3 largest capacity 4
+Real rank of signs 4 large-row capacity entries 14 largest capacity 8
+Real rank of signs 5 large-row capacity entries 41 largest capacity 9
+Real rank of signs 6 large-row capacity entries 87 largest capacity 10
+Real rank of signs 7 large-row capacity entries 183 largest capacity 12
+Real rank of signs 8 large-row capacity entries 387 largest capacity 14
+Real rank of signs 9 large-row capacity entries 826 largest capacity 16
+All qualifying cells through sign matrix rank seven agree. Rank seven was held out.

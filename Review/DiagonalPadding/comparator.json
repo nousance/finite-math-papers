@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.DiagonalPadding.Challenge",
+  "solution_module": "Review.DiagonalPadding.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.DiagonalPadding.padding"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

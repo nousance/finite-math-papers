@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.SymmQuadraticLength.Challenge",
+  "solution_module": "Review.SymmQuadraticLength.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmQuadraticLength.uniform"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

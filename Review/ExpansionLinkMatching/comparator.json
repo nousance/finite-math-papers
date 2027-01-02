@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Review.ExpansionLinkMatching.Challenge",
+  "solution_module": "Review.ExpansionLinkMatching.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionLinkMatching.matching_count",
+    "FiniteMath.Verification.ExpansionLinkMatching.shapes",
+    "FiniteMath.Verification.ExpansionLinkMatching.triple_count",
+    "FiniteMath.Verification.ExpansionLinkMatching.further_shapes",
+    "FiniteMath.Verification.ExpansionLinkMatching.deficiency_two",
+    "FiniteMath.Verification.ExpansionLinkMatching.side_table",
+    "FiniteMath.Verification.ExpansionLinkMatching.second_coefficient"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

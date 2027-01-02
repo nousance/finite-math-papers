@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Review.BallsPacking.Challenge",
+  "solution_module": "Review.BallsPacking.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsPacking.order",
+    "FiniteMath.Verification.BallsPacking.pack",
+    "FiniteMath.Verification.BallsPacking.pack_rank",
+    "FiniteMath.Verification.BallsPacking.second_side",
+    "FiniteMath.Verification.BallsPacking.rank_cost"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

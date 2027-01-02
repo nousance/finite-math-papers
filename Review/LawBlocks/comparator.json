@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Review.LawBlocks.Challenge",
+  "solution_module": "Review.LawBlocks.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LawBlocks.expected_number",
+    "FiniteMath.Verification.LawBlocks.one_dimension",
+    "FiniteMath.Verification.LawBlocks.two_dimensions",
+    "FiniteMath.Verification.LawBlocks.fair_bits",
+    "FiniteMath.Verification.LawBlocks.fair_signs",
+    "FiniteMath.Verification.LawBlocks.biased_coin",
+    "FiniteMath.Verification.LawBlocks.biased_coin_sizes"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

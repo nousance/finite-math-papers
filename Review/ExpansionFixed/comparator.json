@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.ExpansionFixed.Challenge",
+  "solution_module": "Review.ExpansionFixed.Solution",
+  "theorem_names": [
+    "FiniteMath.Boundary.Verification.Fixed.rectangular_border",
+    "FiniteMath.Boundary.Verification.Fixed.interior_coefficients",
+    "FiniteMath.Boundary.Verification.Fixed.uniform_coefficients"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

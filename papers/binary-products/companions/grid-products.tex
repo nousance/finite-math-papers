@@ -1,0 +1,1078 @@
+\documentclass[12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{microtype}
+\usepackage[a4paper,textwidth=153mm,top=26mm,bottom=27mm,headheight=25pt,headsep=10mm,footskip=14mm]{geometry}
+\usepackage{booktabs,xcolor,tikz,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{162837}
+\definecolor{ocean}{HTML}{174C84}
+\definecolor{amber}{HTML}{9D381C}
+\definecolor{wash}{HTML}{E7F0F9}
+\definecolor{cool}{HTML}{A9CAE9}
+\definecolor{warm}{HTML}{F2C5AF}
+\definecolor{light}{HTML}{C3CFD3}
+\hypersetup{colorlinks=true,urlcolor=ocean,linkcolor=ocean,citecolor=ocean,
+  pdftitle={Finite alphabets and matrix rank},pdfauthor={},
+  pdfsubject={Experimental research on the maximum product of distinct row and column counts}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\setlength\parskip{.52em plus .06em}
+\setlength\parindent{0pt}
+\setlength\abovedisplayskip{8pt plus 2pt minus 2pt}
+\setlength\belowdisplayskip{8pt plus 2pt minus 2pt}
+\setlength\abovedisplayshortskip{4pt}
+\setlength\belowdisplayshortskip{5pt}
+\setlength\emergencystretch{1em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{ocean} RESEARCH PREPRINT \quad\textcolor{ink}{/}\quad 1 JAN 2027}
+\fancyhead[R]{\small\sffamily\bfseries\color{amber}EXPERIMENTAL AI PRODUCTION}
+\fancyfoot[L]{\small\sffamily\color{ink} Finite alphabets and matrix rank}
+\fancyfoot[R]{\small\sffamily\color{ink} \thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{light}\leaders\hrule height .65pt\hfill}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{21}{24}\selectfont #1\par}\vspace{.55em}}
+\newcommand{\subhead}[1]{\par\vspace{.27em}{\large\sffamily\bfseries\color{ocean}#1\par}\vspace{-.12em}}
+\newcommand{\partmark}[1]{{\sffamily\bfseries\small\color{ocean} #1\par}\vspace{.18em}}
+\newcommand{\result}[1]{\par\smallskip\begingroup\setlength\fboxsep{10pt}\noindent
+  \colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep}\color{ink}#1\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\note}[1]{\vfill{\color{light}\hrule height .7pt}\vspace{.55em}
+  {\small #1\par}}
+\newcommand{\paper}[2]{\href{https://arxiv.org/pdf/#1}{#2}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\spanof}{\operatorname{span}}
+\newcommand{\dir}{\operatorname{dir}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\arxivp}[3]{\href{https://arxiv.org/pdf/#1\#page=#2}{#3}}
+\newcommand{\pg}[4]{\newpage\phantomsection\pdfbookmark[1]{#3}{#1}\partmark{#2}\titleline{#4}}
+\newcommand{\blue}[1]{\textcolor{ocean}{#1}}
+\newcommand{\red}[1]{\textcolor{amber}{#1}}
+\newcommand{\src}[2]{\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/binary-products/companions/#1}{#2}}
+\newcommand{\lean}[1]{\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/FiniteMath/Extensions/#1.lean}{\texttt{#1.lean}}}
+\begin{document}
+\color{ink}
+\phantomsection\pdfbookmark[1]{The main theorem}{overview}
+{\sffamily\bfseries\fontsize{25}{28}\selectfont
+How many different rows and columns\\[2pt]can a low-rank matrix have?\par}
+\vspace{.8em}
+{\large A sharp product bound uniform over finite alphabets\par}
+\vspace{1em}
+
+Reading a row at $r$ independent columns determines the row. A matrix
+of rank $r$ on $q$ letters thus has at most $q^r$ different rows. The same bound applies to columns.
+How closely can one matrix approach both bounds at once?
+
+Take any set $S\subset\C$ of $q\ge 2$ values. Write $g$ for the number
+of nonzero scalars $\lambda$ with $\lambda S=S$, and $z=\ind_{\{0\in S\}}$.
+The rank is over $\C$. Count opposite rows separately when they differ.
+
+\result{\textbf{Theorem 1.}\quad If $\log_q(r+1)\ge (64q)^{24}$,
+the largest product of the numbers of different rows and columns of a
+rank-$r$ matrix on $S$ is
+\[
+                             \boxed{(gr+z)q^r}.
+\]
+Use all $q^r$ words of length $r$ as columns. Read each of the $r$ coordinates
+with every allowed scalar multiplier, and add a zero row if possible.}
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\fill[wash] (0,0) rectangle(146,28);
+\foreach \x/\t/\v in {0/{\{0,1,2\}}/{(r+1)3^r},
+49/{\{-1,0,1\}}/{(2r+1)3^r},
+98/{\{1,\omega,\omega^2\}}/{3r\cdot 3^r}}{
+\node[font=\large] at (\x+24,20) {$\t$};
+\node[font=\Large,text=ocean] at (\x+24,8) {$\v$};
+}
+\draw[light] (49,4)--(49,24) (98,4)--(98,24);
+\end{tikzpicture}\\[-1pt]
+{\small Three alphabets, three answers. Here $\omega=\exp(2\pi i/3)$.}
+\end{center}
+
+The rank condition depends only on the \emph{number} of letters. They may
+vary with the rank, approach one another or be transcendental. The bound
+is deliberately large. For $S=\{-1,0,1\}$ a finite search gives the stated
+maximum at ranks four to six, but larger products at ranks two and three.
+
+Theorem 2 treats successive lower bounds on both sizes. Its consequences
+include a sharp product of lattice point counts for a body and its polar,
+and an oscillating factor in the largest possible square order.
+
+\note{\textbf{Research preprint.} No human authorship, responsibility or endorsement is asserted.
+The proof of the general theorem is independent of the finite computations.
+Pages 19--20 describe the computations. Verification scope is on page~21.}
+
+\pg{bounds}{01\quad THE SIZE THRESHOLDS}{The size thresholds}{What if both sides must be large?}
+
+Let $a,b$ count different rows and columns. Removing repetitions leaves
+the rank unchanged. Put
+\[
+ m=q^{-1}\sum_{s\in S}s,\quad
+ G=\{\lambda\ne0:\lambda S=S\},\quad
+ H=\{\lambda\ne0:\lambda(S-m)=S-m\}.
+\]
+Thus $|G|=g$. Write $f=|H|$. An affine permutation of $S$ fixes its mean,
+so it is $x\mapsto\lambda x+(1-\lambda)m$ with $\lambda\in H$. The image
+of any letter different from $m$ determines the slope, giving $f\le q$.
+When $m=0$ we have $G=H$. Otherwise $g=1$.
+
+\subhead{Two lists of sizes}
+Write $A_{-1}=0$, $A_0=gr+z$, $B_0=q^r$. For $1\le h\le\lfloor r/2\rfloor$
+set $l=r-h$. Except in the case below take
+\[
+    A_h=(gl+z)q^h,\qquad B_h=q^l+t h,\qquad
+    t=\begin{cases}g&0\in S,\\ f&0\notin S.\end{cases}
+    \tag{1}
+\]
+The \emph{polygon case} is $m\ne0$ and $f=q$. Then $S$ is a translated
+and scaled copy of all the $q$th roots of unity: the orbit of any nonzero
+deviation from the mean already uses all $q$ positions. In this case take
+\[
+                  A_h=(l+1)q^h,\qquad B_h=q^l+h-1+z.        \tag{2}
+\]
+If the translated polygon contains zero the two formulas agree.
+
+\result{\textbf{Theorem 2.}\quad Under the rank condition of Theorem~1, simultaneously
+for $0\le h\le\lfloor r/2\rfloor$,
+\[
+                  \min(a,b)>A_{h-1}\quad\Longrightarrow\quad ab\le A_hB_h .
+\]
+Equality is given by the tables on page~3 whenever they pass the test.}
+
+For ternary entries $0,\pm1$, if both counts exceed $2r+1$ the product is at most $3(2r-1)(3^{r-1}+2)$.
+At the threshold the coordinate table violates this bound. At late levels
+the test can be impossible.
+
+For $S=\{-c,c\}$ divide by $c$ and keep one representative per opposite
+pair on each side. The reduced sizes have the binary profile in rank
+$r-1$ by \href{https://github.com/nousance/finite-math-papers/blob/2f24f5de289336da1430b8dee77b6e3e5fa1b320/papers/binary-products/paper.typ\#L350-L352}{Paper~5, Corollary~4}.
+Restoring both signs preserves rank and doubles each size. Thus the
+binary level $h$ gives $2(r-h)2^h$ and $2^{r-h}+2h$ in (1).
+
+\note{\textbf{Binary antecedents.} For $S=\{0,1\}$ the unrestricted bound is due to
+\arxivp{2008.07153v1}{1}{Kupavskii and Weltge}. The first threshold is due to
+\arxivp{2404.17933v1}{2}{Kupavskii and Tsarev}. They proposed the higher bounds.
+\href{https://github.com/edisonymy/binary-scalar-products-stability/blob/v1/PROOF.md}{Edison Yi}
+proved the integer levels. These binary results have stronger rank ranges.}
+
+\pg{models}{02\quad EQUALITY}{Equality tables}{The two ways to attain equality}
+
+Write $l=r-h$ and let $e_i$ denote the $i$th coordinate function.
+
+\subhead{Ordinary table}
+Take the functions $p=\lambda e_i$ with $\lambda\in G$ and $1\le i\le l$.
+Include the zero function when $0\in S$. Use all row labels
+$(p,w)$ with $w\in S^h$. There are two kinds of columns:
+\[
+ \begin{array}{lll}
+  \blue{\text{evaluations}} & p(y) & y\in S^l,\\
+  \red{\text{extra readings}} & \lambda w_j+(1-\lambda)m &
+    1\le j\le h,\ \lambda\in G\text{ if }z=1,\ \lambda\in H\text{ otherwise}.
+ \end{array}
+\]
+A nonzero shift requires $m\ne0$, $g=1$, $z=0$. In that case all $p$ are
+positive coordinates. The sum of their coefficients is one, so a constant
+on these labels is a linear function of their coefficient vectors.
+The row labels span dimension $l+h$ by taking differences in $w$ and
+using the $e_i$. The columns separate the whole span since $S^l$ spans
+$\C^l$ and the extra readings include the coordinate tests. Both lists are
+free of repetitions. Their sizes are given by (1), also at $h=0$.
+
+\subhead{Polygon table}
+Here $m\ne0$, $f=q$ and $h\ge1$. For $p$ take all the affine functions
+\[
+             x\longmapsto\lambda x_i+(1-\lambda)m
+                \quad(\lambda\in H),\qquad
+             x\longmapsto s\quad (s\in S).
+\]
+Use all row labels $(p,w)$ with $w\in S^{h-1}$. Columns are the evaluations
+$p(y)$ at $y\in S^l$, the $h-1$ coordinate readings on $w$ and a zero column
+if $0\in S$. Regard $p$ as its linear coefficients and its constant term.
+These vectors span dimension $l+1$, and the evaluation vectors $(y,1)$
+span the dual dimension. The extra readings give rank $r$. The two sizes
+are (2).
+
+\subhead{Complete list, up to permutations and transposition}
+At level zero use the ordinary table with $h=0$. A translated polygon
+missing zero also permits the polygon table with $h=1$, of sizes
+$r q$ and $q^{r-1}$.
+
+At positive levels use the ordinary table outside the polygon case. In
+the polygon case use its own table, and if $0\in S$ the ordinary table is
+also possible. Retain only tables meeting the size test.
+
+\note{The two lists arise from the distinction between a linear span and an affine
+span missing the origin. The next page shows how losing an input dimension
+can lead to another maximiser.}
+
+\pg{tie}{03\quad EXAMPLE}{The translated polygon}{How a missing dimension pays for itself}
+
+Take $S=\{1,3\}$. It has mean two. The identity is its only scalar
+permutation. Reflection $x\mapsto4-x$ gives a second affine permutation.
+Compare the first two constructions at rank three.
+
+\begin{center}
+\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{c@{\quad}rrrrrrrr}
+\toprule
+\multicolumn{9}{c}{\blue{\textbf{Ordinary, $h=0$}}}\\[2pt]
+$x$ & 1&1&1&1&3&3&3&3\\
+$y$ & 1&1&3&3&1&1&3&3\\
+$z$ & 1&3&1&3&1&3&1&3\\
+\bottomrule
+\end{tabular}
+\qquad
+\begin{tabular}{r@{\quad}rrrr}
+\toprule
+\multicolumn{5}{c}{\red{\textbf{Polygon, $h=1$}}}\\[2pt]
+$x$&1&1&3&3\\
+$y$&1&3&1&3\\
+$4-x$&3&3&1&1\\
+$4-y$&3&1&3&1\\
+$1$&1&1&1&1\\
+$3$&3&3&3&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first table uses three inputs. The second uses two inputs and a
+constant, so each table has rank three. The second has half as many
+columns and twice as many rows. Both products are 24. Only the second
+passes the level-one test $\min(a,b)>3$. This is an illustration of the
+counts, without asserting optimality in this dimension.
+
+For a translated regular $q$-gon missing zero and with nonzero mean, the
+same trade at rank $r$ gives
+\[
+          \blue{r\cdot q^r}\ =\ \red{qr\cdot q^{r-1}}.
+\]
+There are $q$ slopes on each of $r-1$ inputs, plus $q$ constant functions.
+With fewer slopes this way of using an affine dimension falls short.
+
+\subhead{Where the proof goes}
+Pages 5--7 give two tools. One finds a constant rectangle without an
+assumption on the gaps between letters. The other describes tests valid
+on a dense grid. Pages 8--12 use them to place almost all columns, after
+a possible exchange of sides, in one dense span. Pages 13--14 then
+distinguish the linear and affine possibilities and force all labels.
+
+\note{A central point of the proof is that the first tool can be applied at a
+smaller rank. Applying it just once at rank $r$ would lose too much of
+each set to identify the extremisers.}
+
+\pg{cut}{04\quad TOOL I}{A cut relative to absolute deviation}{Finding a rectangle of higher mean}
+
+The entries of a matrix need not be well separated. What matters in
+the next argument is the \emph{mean absolute deviation} at the current
+step. All averages use independent uniform row and column indices.
+
+\result{\textbf{Relative cut.}\quad If $M$ is a real matrix of rank $d>0$
+and mean zero, some rectangle of relative area $s$ has mean $\Delta$ with
+\[
+                          s\Delta\ \ge\ \frac{\mathbb E|M|}{2\pi\sqrt d}.
+\]}
+
+\subhead{A change of coordinates}
+Write $M_{ij}=u_i\cdot v_j$ in $\R^d$, with both lists spanning. Apply a
+determinant-one map to the $u_i$ and the inverse transpose to the $v_j$,
+minimising $L=\mathbb E_i\|u_i\|$. A minimum exists. On a sublevel set
+the images of any basis among the $u_i$ are bounded, and the determinant
+condition is closed. At the minimum
+\[
+                     \mathbb E_i\,\frac{u_i u_i^\top}{\|u_i\|}
+                              =\frac{L}{d}\,I .
+\]
+Zero terms are omitted. Indeed, perturb by $\exp(tH)$ for any trace-zero
+symmetric $H$. The derivative at zero is the trace pairing of the displayed
+left side with $H$, hence vanishes. The trace fixes the scalar.
+
+\subhead{Two signs from one hyperplane}
+Give both lists signs $\sigma_i,\tau_j$ by the same uniform random hyperplane
+through zero. A pair making angle $\theta$ has opposite signs with probability
+$\theta/\pi$ by rotation in its plane, also valid at the endpoints. For
+$c=\cos\theta$ the expected sign product is $2\arcsin(c)/\pi$. Use arbitrary
+signs at zero. Since $c\arcsin(c)\ge c^2$,
+\[
+ \mathbb E\,\sigma_i\tau_j M_{ij}
+ \ \ge\ \frac2\pi\,\mathbb E_{i,j}\frac{M_{ij}^2}{\|u_i\|\,\|v_j\|}
+ \ =\ \frac{2L}{\pi d}\,\mathbb E_j\|v_j\|.
+\]
+By Cauchy--Schwarz, $\mathbb E_i|M_{ij}|
+\le (L\mathbb E_i(M_{ij}^2/\|u_i\|))^{1/2}=L\|v_j\|/\sqrt d$.
+Choose signs attaining at least the expected correlation. By mean zero,
+the two equal-sign rectangles carry half this correlation as their combined
+sum divided by the original area. One carries at least a quarter. \hfill$\square$
+
+\note{The normalisation is Lewis position for the first absolute moment.
+The proof uses the relative size of the cut. No bound on the largest
+entry in terms of a typical entry is needed.}
+
+\pg{constant}{05\quad TOOL I}{An elementary rectangle bound}{Removing one letter at a time}
+
+\textbf{Lemma 3.} In any nonempty matrix of complex rank $j$ on at most $q$
+letters there is a constant rectangle of relative area $s$ with $k=2j+1$ and
+\[
+ -\ln s\le\sum_{t=2}^q\left[4\pi t\sqrt k\,(1+\ln(4k^{t-1}))+\ln 4\right].
+\]
+In particular with $P=64q$ the loss on \emph{each} side is at most
+\[
+             -\log_q s\le P^3(j+1)^{2/3},                         \tag{3}
+\]
+using $\ln(2j+1)\le5(j+1)^{1/6}$. Repetitions are allowed.
+
+Take a real projection separating the letters. Its rank is at most $2j$,
+by taking the real part of a scalar multiple of a rank factorisation.
+Start a stage with $t\ge2$ letters, normalised affinely to have extremes
+zero and one. Keep this alphabet $S$ fixed until the stage ends. Shifting
+the entries by any constant leaves rank at most $k$.
+
+\subhead{If a letter is rare}
+Set $R=k^{t-1}$ and $\eta=1/(4R)$. The indicator of one letter has rank
+at most $R$. Multiply the $t-1$ shifts by the other letters entrywise
+and normalise at the chosen letter. Ranks are submultiplicative here by
+multiplying the rank-one summands. If a frequency falls below $\eta$,
+keep the at least half of the rows with that frequency at most $2\eta$.
+Choose at most $R$ such rows spanning the retained indicator rows.
+Delete the union of their supports, at most half the columns. The letter
+has vanished. End the stage and restart with the smaller alphabet.
+
+\subhead{If every letter is frequent}
+Let $\mu$ be the mean and $\delta$ its mean absolute deviation. Both extremes
+have mass at least $\eta$, so $\delta\ge\eta$. Also $\delta\ge\operatorname{dist}(\mu,S)$.
+Pass to the cut on page~5, applied after centring. It raises the mean by
+$\Delta\ge c\delta/u$ at area fraction $u$, where $c=1/(2\pi\sqrt k)$. Use
+\[
+             \Phi(y)=\int_0^y\frac{dx}{\max(\eta,\operatorname{dist}(x,S))}.
+\]
+At $\mu+v$ the denominator is at most $\delta+v$. Thus the gain is at least
+$\ln(1+\Delta/\delta)\ge\ln(1+c/u)\ge c\ln(1/u)$ by concavity in $c$.
+Each gain is also at least $\ln(1+c)>0$. Integrating on both sides of
+each nearest letter gives $\Phi(1)\le 2t(1+\ln(1/\eta))$. This bounds
+the total log cost before deletion. Sum the stages. \hfill$\square$
+
+\note{The integrand adapts to the actual gaps. A long run of tiny steps near
+one letter spends at most $1+\ln(1/\eta)$ on each side of that letter.
+This removes all dependence on the smallest gap.}
+
+\pg{lists}{06\quad TOOL II}{Two independent input blocks}{What can a test read on a dense grid?}
+
+Use base-$q$ logarithms from now on, except where marked $\ln$.
+Consider $\mathcal G\subseteq S^d$ with $|\mathcal G|=q^{d-\varepsilon}$, and any finite list of
+affine functions taking values in $S$ on $\mathcal G$.
+
+\result{\textbf{Lemma 4.}\quad All linear parts belong to
+\[
+                \bigcup_{i=0}^d(W+\C e_i),\qquad
+                e_0=0,\qquad\dim W\le P\varepsilon .
+\]
+Here $P=64q$. We may span $W$ by input coordinates and linear parts
+of tests from the list.}
+
+\subhead{Uniform control of the difference counts}
+Order $S$ by a generic real linear functional. List the multiplicities of
+the positive differences in decreasing order. The first $j$ account for
+at most $\sum_{i=1}^q\min(j,i-1)$ pairs, by counting possible predecessors
+of the $i$th letter. Their partial sums are bounded by those of
+$(q-1,q-2,\ldots,1,0,\ldots)$. Hence so is the sum of squares, by summation
+by parts against the decreasing sum of the two sequences. Including zero
+and both signs, we get
+\[
+ E=\#\{a-b=c-d:a,b,c,d\in S\}\le(2q^3+q)/3\le3q^3/4.
+\]
+
+\subhead{Why two blocks suffice}
+Choose a maximum list of $u$ tests whose coefficient matrix has two
+disjoint sets of $u$ columns each forming a basis. For independent
+uniform inputs condition off those blocks. The collision probability of
+the output is the inner product of their difference laws up to reflection.
+By invertibility each law has squared $\ell^2$ norm $(E/q^4)^u$.
+Cauchy--Schwarz on the inner product and then on the $q^u$ targets
+bounds success by $(\sqrt3/2)^u$. But success has probability at least
+$q^{-\varepsilon}$. Hence $u\le 7\varepsilon\ln q$.
+
+Use the span $W$ of the marked linear parts and the two sets of inputs.
+For any other form, cancel its entries on each basis by subtracting
+marked forms, separately. If the conclusion fails, each remainder has
+at least two nonzero entries outside both blocks. Choose distinct ones
+to extend the respective invertible minors, a contradiction.
+Now $\dim W\le3u\le P\varepsilon$. \hfill$\square$
+
+\note{A single invertible block could simply permute coordinates. The
+second block forces a comparison of two independent difference laws.}
+
+\pg{route}{07\quad STRUCTURE}{From a product to a span}{How much of each set can we lose?}
+
+Delete repetitions. Factor the matrix as $(x\cdot y)_{x\in X,y\in Y}$
+with both label sets spanning $\C^r$. Pairings are bilinear. Write
+$a=|X|$, $b=|Y|$, $m_X=\log a$, $m_Y=\log b$, $L=\log(r+1)$.
+For the structural argument assume
+\[
+          ab\ge r q^r/(8q),\qquad L\ge P^{24},\qquad P=64q.      \tag{4}
+\]
+Thus $m_X+m_Y\ge r+L-5$. A translate of a $d$-space contains at
+most $q^d$ labels on either side by $d$ independent readings from
+the other. Its direction is the span of its differences.
+
+\result{\textbf{Proposition 4.1.}\quad Under (4) there are nonempty
+$X_0\subseteq X$, $Y_1\subseteq Y$ with affine directions $U,V$ of
+dimensions $d,f_1$, respectively. One can achieve
+\[
+ \log |X_0|\ge m_X-2L,\quad \log |Y_1|\ge m_Y-L,\quad
+                       \rank(U\cdot V)\le3PL .
+\]
+The two sets lose at most $2L$ and $(P+1)2L+6$ in log size relative
+to full grids in their affine hulls.}
+
+Here $\rank(U\cdot V)$ denotes the rank of the restricted pairing.
+A constant rectangle at rank $r$ could cost $P^3(r+1)^{2/3}$
+in each log size by Lemma 3. That can spend the whole surplus
+$L-5$ in (4). We will apply the lemma at a smaller rank.
+
+\subhead{Where the accuracy improves}
+\begin{tabular}{@{}p{.22\linewidth}p{.735\linewidth}@{}}
+\toprule
+Proposition 4.1 & Lose at most a power of $r+1$ in each size.\\
+Lemma 4.2 & Use entropy to bound the exceptional indices.\\
+Lemma 4.3 & Find one span containing half of a label set.\\
+Lemma 4.4 & Keep a fraction $1-r^{-5}$ in a dense span.\\
+Lemma 4.5 & Force each reading to use at most one input.\\
+\bottomrule
+\end{tabular}
+
+\note{The power $24$ comes from the smaller cut. We need
+$P^6 T^{2/3}\le T/P^2$ for $T\ge L$, which holds once $L\ge P^{24}$. The
+last argument can tolerate all missing labels in one fibre.}
+
+\pg{minimise}{08\quad STRUCTURE}{Two losses}{Applying the cut at a smaller rank}
+
+\textbf{Proof of Proposition 4.1.} For nonempty $X_0\subseteq X$
+write $d=\dim\aff X_0$. Choose $X_0$ minimising
+\[
+ D=\max\{m_X-\log|X_0|,\ d-\log|X_0|\}.
+\]
+The first loss counts discarded points and the second counts empty
+grid positions on a logarithmic scale. A singleton controls only the
+second. Write $U$ for the direction of $X_0$.
+
+\subhead{Using Lemma 4 in both directions}
+Choose $d$ coordinate tests from $Y$ independent on $U$. Apply
+Lemma 4 to all readings from $Y$ on $X_0$. A largest class $Y_1$
+using the same index has size at least $b/(r+1)$. Its direction $V$
+restricts to $U$ in rank at most $PD+1$, so $f_1=\dim V\le r-d+PD+1$.
+By (4) and $d\ge m_X-D$,
+\[
+\begin{split}
+  f_1-\log|Y_1|&\le (r-m_Y+L)-d+PD+1\\
+               &\le m_X-d+PD+6\le(P+1)D+6.
+\end{split}
+\]
+Apply Lemma 4 on $Y_1$ with $f_1$ coordinates from $X$. The reverse
+space has dimension at most $P((P+1)D+6)\le2P^2(D+1)$. On the largest
+reverse class $X_1$, of size at least $a/(r+1)$, add one common
+coordinate direction and one constant function. Thus the rank on
+$X_1\times Y_1$ is at most $2P^2(D+1)+2$.
+
+\subhead{Closing the estimate}
+Put $T=\max(D,L)$. At this rank $j$ we have $j+1\le P^4T$, so (3)
+costs at most $P^6T^{2/3}\le T/P^2$ on each side. Take the resulting
+constant rectangle $X_2\times Y_2$. Its directions are orthogonal by
+double differences. The two losses of $X_2$ satisfy
+\[
+\begin{aligned}
+ m_X-\log|X_2|&\le L+T/P^2,\\
+ \dim\aff X_2-\log|X_2|&\le r-\log|Y_2|-\log|X_2|\le L+5+2T/P^2.
+\end{aligned}
+\]
+Minimality gives $D\le L+5+2T/P^2$. If $D>L$, then
+$(1-2/P^2)D\le L+5$, so $D\le2L$. Otherwise this is immediate.
+The size bounds follow, and in particular
+\[
+ d\ge m_X-2L,\quad f_1\ge m_Y-L,\quad d+f_1\ge r-3L,\quad
+                          \rank(U\cdot V)\le3PL.               \tag{5}
+\]
+\hfill$\square$
+
+\pg{entropy}{09\quad STRUCTURE}{Conditional entropy}{Paying for a single coordinate label}
+
+\textbf{Lemma 4.2.} On either side at most $100P^2q\ln(q)L$ coordinate
+indices fail the full-alphabet test below.
+
+For $y\in Y$ write $y=\lambda_y e_{i(y)}+v_y$ using Lemma 4 on $U$ and
+actual tests $e_i\in Y$. Use label zero for zero slopes. We must control
+these residuals on \emph{all} of $X$. The two spaces of residual restrictions
+and the pairing rank in (5) each have dimension or rank at most $6P^2L$.
+
+\subhead{The record for one row}
+For uniform $x\in X$, record its restriction to $V$ and evaluations on
+enough extra $v_y$ to span $V+\spanof\{v_y\}$ together with $V$. Restriction
+to $U$ bounds this dimension by $r-d+12P^2L$. By (5) at most $13P^2L$
+extra forms suffice. Call the record $R_x$.
+
+Within each reverse class, readings on $Y_1$ lie in a space of dimension
+at most $6P^2L+2$, including constants. They have at most $q^{6P^2L+2}$
+possible vectors by projection. They determine the restriction to $V$.
+There are at most $r+1$ classes, and each extra form takes at most $q^2$
+values as a difference of two fixed multiples of tests. Thus $H(R_x)\le35P^2L$.
+The reverse record uses $U$ and readings on $X_0$ in the same way.
+
+The coordinates and $R_x$ determine $x$, since they recover every
+$x\cdot y$. Conditional subadditivity gives
+\[
+        \sum_{i=1}^d (1-H(x\cdot e_i\mid R_x))
+           \le d-m_X+H(R_x)\le42P^2L .
+\]
+Indeed $d\le m_X+2L$ and in reverse $f_1\le m_Y+6P^2L$.
+Call an index exceptional if cells seeing all letters there cover less than
+half of $X$. Each costs at least $(1-\log(q-1))/2\ge1/(2q\ln q)$.
+Including label zero, there are at most $100P^2q\ln(q)L$ exceptions.
+
+\subhead{Exact agreement}
+If at least half of $Y$ have good labels, some index and slope give at
+least $b/(2qr)$ tests. Indeed on every cell seeing all letters there, the
+tests are affine permutations, with at most $q$ slopes and shift determined
+by slope. These tests agree on at least half of $X$. The reverse case
+works identically. We exclude the remaining case next.
+
+\note{The factor $r$ for choosing an index is the one supplied by (4).
+Requiring an additional choice of a cell of $R_x$ here could cost much more.}
+
+\pg{classes}{10\quad STRUCTURE}{Many large classes}{Which row classes can vary?}
+
+Suppose both exceptional sets have more than half the mass. By the
+list bounds and the number of exceptional indices, their spans restrict
+to $V,U$ respectively in rank at most $110P^2q\ln(q)L$. By (5),
+$V\cap U^\perp$ has codimension at most $3L+3PL$ in $U^\perp$.
+So all but at most $110P^2q\ln(q)L+3L+3PL$ dimensions of the exceptional
+column span lie in $V$. First restrict to $U^\perp$ and then to $V$.
+The pairing on the exceptional sets therefore has rank $j$ with
+$j+1\le P^4L$. Lemma 3 costs at most $L/P^2$ on each side as in Proposition 4.1.
+The constant rectangle has log size product at least $r+L-7-2L/P^2>r$,
+impossible by orthogonality.
+
+\subhead{Lemma 4.3. A span carrying half the columns}
+After exchanging sides if necessary, take $Y_0\subseteq Y$ of size at
+least $b/2$ on which at least $a/(2qr)$ row tests agree. Restart the
+dimension notation with $V=\spanof Y_0$, $d=\dim V$, $c=1/(32q^2)$.
+These tests lie in a translate of $V^\perp$ and their number times $|Y_0|$
+is at least $c q^r$. Consequently
+\[
+        c q^d\le |Y_0|\le b\le 2q^d,\qquad
+                            a\ge r q^{r-d}/(16q).             \tag{6}
+\]
+Group $X$ by restriction $p$ to $V$. Each class $X_p$ has at most $q^{r-d}$
+members. In any $j$-space of tests on $V$ there are at most
+$A(j+1)$ occurring restrictions, where $A=q^{10P}$. Indeed use Lemma 4
+on $Y_0$ in $d$ coordinates from $X$. Then $w=\dim W\le P\log(1/c)\le7P$.
+Modulo $W$, keep a basis among the coordinate forms. The image of
+the $j$-space contains at most $j$ of these directions. Only $w$ further
+indices and zero remain. Each index gives at most $q^{w+1}$ readings
+on $Y_0$ by projection. Thus $(j+w+1)q^{w+1}$ suffices.
+
+\subhead{Large classes}
+Put $\rho=1/(128qA)$ and $K=11P$. Call a class heavy if it has at
+least $\rho q^{r-d}$ members. There are at most $2Ar$ classes, so by (6)
+at least $r/(32q)$ are heavy. Their affine directions $D_p$ each have
+codimension at most $\log(1/\rho)\le K$ in $V^\perp$ by projection.
+
+\note{Call a heavy class \emph{active} at $y$ if two of its members read $y$
+differently. This is exactly the condition $y\notin D_p^\perp$.}
+
+\pg{onegrid}{11\quad STRUCTURE}{One dense span}{Most columns are constant on many classes}
+
+\textbf{Lemma 4.4.} Some span of dimension $d'\le d+2K$ contains
+at least $(1-r^{-5})b$ columns and at least $q^{d'-23P}$.
+
+Write $U=\sum_{p\ \mathrm{heavy}}D_p$ from now on. Group $Y$ by cosets of $U^\perp$,
+a space containing $V$ of dimension at most $d+K$. Within each group,
+all differences of readings by members of the same heavy class are
+fixed. In particular the active classes are fixed.
+
+\subhead{How many groups?}
+Choose one heavy class and project it to independent readings on its
+affine direction. Its log density deficit is at most $K$. By Lemma 4,
+the tests in $Y$ have at most $(r+1)q^{PK+2}$ restrictions to this
+direction, counting the possible constants on the translate too. To extend
+to $U$ we can use at most $K$ actual differences within heavy classes,
+by the definition of $U$. Each takes at most $q^2$ values. Hence at most
+$(r+1)q^{13P^2}$ groups occur.
+
+\subhead{A cost for varying too often}
+Discard groups active on at least half the heavy classes. In such a group
+the active restrictions span dimension $j\ge r/(64q A)-1\ge\rho r$
+by Lemma 4.3. Choose $j$ independent ones. In each of their classes take
+two members with different readings. The difference is a fixed nonzero
+constant throughout the group. The first member takes at most $q-1$
+values, since a finite alphabet has no nonzero period.
+
+These $j$ tests are independent on $V$, hence on $U^\perp$. Complete
+to coordinates there with tests from $X$. The group size is at most
+$q^{d+K}(1-1/q)^j$. Thus the fraction of $Y$ discarded is at most
+\[
+                 c^{-1}(r+1)q^{13P^2+K}\exp(-\rho r/q)
+                                \le r^{-5}.                   \tag{7}
+\]
+Indeed $r\ge q^{L-1}$ and $q/\rho\le q^{12P}$ give $\rho r/q\ge q^{L/2}$,
+which exceeds $(6L+13P^2+K+7)\ln q$ under (4).
+
+\subhead{A count in the quotient}
+All members of $X_p$ agree on $V$. Hence no heavy class is active
+on $Y_0$, which lies in the survivor set $Z$. Take a largest list in $Z$
+independent modulo $V$. Each is constant on more than half the heavy
+classes. For any one heavy class at most $K$ chosen columns are constant
+there, since $\dim(D_p^\perp/V)\le K$. Double counting bounds the list
+length by $2K$. Thus $d'=\dim\spanof Z\le d+2K$ and $|Z|\ge q^{d'-23P}$.
+
+\note{Working modulo $U^\perp$ ensured that actual differences of tests
+were available. The last count uses $V$ again.}
+
+\pg{dense}{12\quad THE EXTREMAL TABLE}{Ordinary or affine}{Ordinary or affine readings?}
+
+Choose $d'$ independent readings from $X$ on the span of $Z$. By
+Lemma 4 each row uses a space $W$ of dimension $w\le23P^2$ and one
+coordinate. Partition $Z$ by the readings on a basis of $W$ chosen
+from the valid tests. Remove cells of size less than $|Z|r^{-5}q^{-w}$.
+At most $q^w$ cells occur. The union $Z'$ left satisfies
+\[
+              |Z'|\ge(1-2r^{-5})b,\qquad |Z'|\ge q^{d'-23P-1}.
+\]
+Write $l=\dim\aff Z'$ and $D'=\dim\spanof Z'$. Thus $d'-l\le23P+1$,
+$|Z'|\le q^l$ and $D'$ equals $l$ or $l+1$.
+
+\subhead{Good coordinates and exceptions}
+Each retained cell omits letters at at most $(23P+5L+w)q\ln q$ indices.
+Indeed omissions at $u$ indices leave at most $q^{d'}(1-1/q)^u$ points.
+Taking the union over the cells and including index zero gives at most
+$q^{24P^2}L$ exceptional indices.
+
+At every other index a nonzero slope acts by one affine permutation
+on all retained cells, since the slope determines the shift. If $D'=l$,
+the shift vanishes since the affine hull is linear. An exceptional index
+contributes at most $q^{w+1}$ restrictions by projection. Completing a
+column basis gives at most $q^{r-D'}$ lifts per restriction. With
+$E=q^{50P^2}L\le r^{1/4}$, including the cost of replacing $d'$ by $l$,
+\[
+ \begin{array}{ll}
+    a\le(gl+E)q^{r-l} & (D'=l),\\
+    a\le(fl+E)q^{r-l-1} & (D'=l+1),\\
+    b\le(1+4r^{-5})|Z'|\le(1+4r^{-5})q^l & \text{in both cases}.
+ \end{array}                                                   \tag{8}
+\]
+Here $100P^2+2\log_2 L\le L/8$ by (4).
+
+\subhead{Apply the size test}
+Now assume $\min(a,b)>A_{h-1}$ and $ab\ge A_hB_h\ge g(r-h)q^r$.
+This supplies (4). Put $j=r-l$. For $h>0$,
+$a>(gr/2)q^{h-1}$ while $a\le2grq^j$ since $f/q\le1\le g$. Hence
+$j\ge h-2$ and $l\le r-h+2$, also true at $h=0$.
+If $D'=l+1$ and $f/q<g$, the coefficient of $l$ loses at least $1/q$.
+This is impossible since $(r-h)/q>2q+E+1$ and $4r^{-5}(gr+E)<1$.
+So this line requires $g=1,f=q$ and nonzero mean, the polygon case.
+
+\note{Passing from a linear to an affine span costs a factor of $q$ in
+the number of lifts. Only a full orbit of $q$ slopes can recover it.
+The example on page~4 exhibits this trade exactly.}
+
+\pg{complete}{13\quad THE EXTREMAL TABLE}{Completion}{Every available label is forced}
+
+From (8), $g(r-h)\le (gl+E)(1+4r^{-5})|Z'|/q^l$. Since $l\le r-h+2$
+and $r-h\ge r/2$, we obtain
+\[
+                         |Z'|/q^l\ge1-4r^{-3/4}>1-1/q^2.
+\]
+Project to $l$ coordinates on the affine hull and apply the following test.
+
+\textbf{Lemma 4.5.} An affine form giving letters on more than
+$1-1/q^2$ of a full grid is constant or an affine permutation on
+one input. Indeed two nonzero coefficients give at least $2q-1$
+distinct sums by following a monotone path in a generic real projection.
+At least one pair fails in each slice. A single input must work at all letters.
+
+\subhead{The constant gap between levels}
+When $D'=l$ the restrictions must therefore be ordinary forms. When
+$D'=l+1$ they are on the polygon list. Respectively
+\[
+       a\le(gl+z)q^j\qquad\text{or}\qquad a\le(l+1)q^j\quad(j\ge1).
+\]
+For $j<h$ both would give at most $A_{h-1}$ by monotonicity, so $j\ge h$.
+Multiplying by $b/q^r$ gives coefficients $g(r-j)+z$ and $r-j+1$ with
+errors at most $4(gr+1)r^{-5}<1$. Comparing to $A_h B_h/q^r$ forces $j=h$
+for $h>0$, excluding ordinary forms for a polygon missing zero. At level
+zero it forces $j=0$ for ordinary forms, allowing only $j=1,z=0$ for polygons.
+
+\subhead{The last columns}
+Complete a basis from $Z'$ with $r-D'$ actual column readings $w$. Each
+row is specified by its restriction $p$ and $w$. The full number of such
+labels times $q^l$ is at most $A_h B_h$. By (8) at most
+$4r^{-5}(qr+q)q^{r-D'}<q^{r-D'}/q^2$ labels can be missing altogether.
+For \emph{each} $p$ apply Lemma 4.5 on its $w$-fibre.
+
+For ordinary labels a column is $p(y)+L(w)$. If $L=0$ we need $y\in S^l$.
+Otherwise $L(w)=\lambda w_i$ and every $p(y)$ must be $(1-\lambda)m$.
+A zero option forces shift zero. This gives page~3.
+
+For polygon labels $p(x)=u\cdot x+v$ a column is $u\cdot y+v c'+L(w)$.
+If $L=0$ the constants require $c'S\subseteq S$, forcing $c'=1$ with
+$y\in S^l$, or $c'=0$ when $z=1$. In the latter case all $q$ slope multiples
+of each $y_i$ lie in $S$. A nonzero $y_i$ would give an entire orbit
+of mean zero. Thus $y=0$. If $L\ne0$ all constants must give
+the same shift, forcing $c'=0$, $y=0$ and slope one. Thus only the listed
+columns are possible. Equality forces both lists full. \hfill$\square$
+
+\note{The loss in (7) is small enough to tolerate all missing labels in
+one fibre. This is why the last two-input argument can be applied to
+every restriction, even a constant one.}
+
+\pg{polar}{14\quad GEOMETRY}{A body and a scaled polar}{The bodies giving equality}
+
+For an origin-symmetric convex body $K\subset\R^r$ and a full lattice $\Lambda$,
+use $K^\circ=\{y:\pair{x}{y}\le1\text{ for every }x\in K\}$ and
+$\Lambda^*=\{y:\pair{x}{y}\in\Z\text{ for every }x\in\Lambda\}$.
+
+\result{\textbf{Corollary 5.}\quad Fix a positive integer $k$. Suppose both
+$X=K\cap\Lambda$ and $Y=kK^\circ\cap\Lambda^*$ span. For $q=2k+1$ and
+$\log_q(r+1)\ge(64q)^{24}$,
+\[
+                    |X|\,|Y|\le(2r+1)(2k+1)^r.
+\]
+Equality holds precisely for the cube $[-k,k]^r$ or the unit cross-polytope
+$\sum |x_i|\le1$ in coordinates of a lattice basis.}
+
+The pairing table has distinct rows and columns by spanning. Its rank is
+$r$ and its entries belong to $[-k,k]\cap\Z$. Theorem 1 gives the inequality.
+
+\subhead{The whole equality statement}
+Write $B_1^s$ and $B_\infty^s$ for the standard unit balls of the two norms.
+At any eligible level of Theorem 2 with $q=2k+1$, the two bodies giving
+equality are
+\[
+                       K_0=B_1^{r-h}\times k B_\infty^h
+                      \qquad\text{and}\qquad kK_0^\circ .
+\]
+Indeed put $l=r-h$. The row and column labels of the ordinary table are
+\[
+ \begin{split}
+ X_0&=\{0,\pm e_1,\ldots,\pm e_l\}\times\{-k,\ldots,k\}^h,\\
+ Y_0&=(\{-k,\ldots,k\}^l\times\{0\})
+           \ \cup\ (\{0\}\times\{\pm e_1,\ldots,\pm e_h\}).
+ \end{split}
+\]
+Each contains a coordinate basis. The corresponding points in the two
+lattices pair as the identity. They are lattice bases since pairing with
+the opposite basis gives integral coordinates. These readings identify
+the full point sets with $X_0,Y_0$, possibly after exchanging the sides.
+
+Now $\operatorname{conv}X_0=K_0$ and $\operatorname{conv}Y_0=kK_0^\circ$,
+the latter given by $\|y\|_\infty+k\|v\|_1\le k$ in the two blocks. Thus
+$K\supseteq K_0$ and $kK^\circ\supseteq kK_0^\circ$, forcing $K=K_0$.
+Conversely these bodies have exactly the displayed integer points, since
+an integral $v$ in the second body is zero or a signed unit. \hfill$\square$
+
+\note{The two spanning hypotheses are essential. Arbitrary dilations of a cube
+would give unbounded products if the polar points were allowed not to span.}
+
+\pg{square}{15\quad THE SQUARE PROBLEM}{Largest square order}{The cost of equal side lengths}
+
+Write $L_r$ for the largest order of a square table of rank $r$ on $S$ with
+both sets of lines distinct. Put $\theta_r=r/2+\tfrac12\log_q(gr/2)$, and
+write $\|x\|_{\Z}$ for distance to the nearest integer.
+
+\result{\textbf{Corollary 6.}\quad As $r\to\infty$ with $q$ fixed,
+\[
+            L_r=q^{r/2}\sqrt{gr/2}\,q^{-\|\theta_r\|_{\Z}}
+                            (1+O_q((\log r)/r)).
+\]
+The factor $q^{-\|\theta_r\|_{\Z}}$ comes from the dimension of the dense grid.}
+
+\begin{center}
+\begin{tikzpicture}[x=38mm,y=29mm]
+\draw[light] (0,1) --(3,1) (0,{1/sqrt(3)})--(3,{1/sqrt(3)});
+\foreach \j in {0,1,2}{
+  \draw[light,densely dotted] (\j+.5,.47) -- (\j+.5,1);
+  \draw[ocean,very thick,domain=0:1,samples=101] plot ({\x+\j},{3^(-min(\x,1-\x))});
+  \fill[amber] (\j+.5,{1/sqrt(3)}) circle (1.6pt);
+}
+\draw[ink] (0,1.06)--(0,.47)--(3.1,.47);
+\node[anchor=east] at (-.025,1) {$1$};
+\node[anchor=east] at (-.025,{1/sqrt(3)}) {$1/\sqrt 3$};
+\foreach \j in {0,1,2,3}{\node[below] at (\j,.47) {$\j$};}
+\node[right] at (3.1,.47) {$\theta_r$};
+\end{tikzpicture}\\[2pt]
+{\small The rounding factor as a function of phase at $q=3$.}
+\end{center}
+
+For the lower bound take $l$ nearest to $\theta_r$ and $h=r-l$ in the
+ordinary table on page~3. Trim it to a square keeping a basis on both
+sides. A basis still distinguishes all labels on the other side. The
+smaller size is, to the stated relative error,
+\[
+                 \min((gr/2)q^{r-l},q^l)
+                =q^{r/2}\sqrt{gr/2}\,q^{-|l-\theta_r|}.
+\]
+
+Here $l\ge r/2$, so the displayed minimum is also a lower bound.
+Its square supplies (4) for sufficiently large $r$. Both lines of (8)
+give $L_r\le(gl+E)q^{r-l}$ since $f/q\le1$. Also $L_r\le(1+4r^{-5})q^l$.
+The lower bound forces $\theta_r-1\le l\le\theta_r+3$ using $gl+E\le2gr$.
+For fixed $q$, $E=O_q(\log r)$, so the same minimum gives an upper bound
+to the stated relative accuracy. Maximise over integers. \hfill$\square$
+
+With $S$ fixed, even along the even ranks the logarithmic term increases
+without bound in steps tending to zero. Hence the factor approaches
+both $1$ and $1/\sqrt q$ on subsequences.
+
+\note{The same argument allows $q$ to grow under (4). Since $E\le r^{1/4}$
+and $\log_2(qr)=o(r^{1/4})$, the relative error in that range is $O(r^{-3/4})$.}
+
+\pg{symmetry}{16\quad SYMMETRY}{Order under symmetry}{Symmetry removes the square root of rank}
+
+\result{\textbf{Theorem 7.}\quad For any alphabet of $q$ letters, the largest
+order of a symmetric rank-$r$ table with distinct rows is $\Theta_q(q^{r/2})$
+as $r\to\infty$. Diagonal entries are unrestricted in $S$.}
+
+Start with $0\in S$. Denote this maximum by $F(r)$, so $F(0)=1$.
+Represent the table by a symmetric bilinear form on a set $X$ spanning
+a nondegenerate space of dimension $r$. Indeed, take the form with the
+given matrix and quotient by its radical, the space annihilating every
+vector. Distinct rows correspond exactly to distinct labels.
+
+\subhead{Adding two ranks}
+Take a maximum in rank $r-2$. Add an orthogonal hyperbolic plane with
+basis $w,y$, both self-pairings zero and $\pair{w}{y}=1$. Use all points
+$x+a w$ for old labels $x$ and $a\in S$, and the point $y$. All pairings
+are permitted and the new labels span. Therefore
+\[
+                         F(r)\ge qF(r-2)+1.                    \tag{9}
+\]
+Together with a nonzero entry at rank one this gives the lower bound.
+
+\subhead{Two rows that disagree rarely}
+Let $n=F(r)$. Lemma 3 gives a constant rectangle losing $o_q(r)$ in both
+logs, uniformly in the letters. Its directions are orthogonal. Their
+dimensions are each at least $r/2-o_q(r)$ and sum to at most $r$. Project
+the row part to $d$ independent readings on its affine direction. There
+are $q^{d-o_q(r)}$ input words with $d=r/2+o_q(r)$.
+
+All $n$ columns are affine tests on these words. In Lemma 4 fix the
+readings on a basis of $W$ from valid tests. A largest cell still has
+$N=q^{d-o_q(r)}$ words, and each column now depends on at most one
+coordinate. Choose $\lfloor d-\log N\rfloor+1=o_q(r)$ least used coordinates.
+Together they control only $o_q(n)$ columns by averaging. Two words agree
+outside them since the remaining coordinates have fewer than $N$ values.
+Their full rows differ at only $o_q(n)$ entries.
+
+\note{\textbf{Reduction if $0\notin S$.} Subtract a letter $b$ everywhere,
+changing rank by at most one for the upper bound. For the lower bound
+take a maximum of rank $r-1$ on $S-b$. It has a zero row, since otherwise
+one could adjoin it with a zero column. Adding $b$ everywhere increases
+rank by one. Subtract the resulting constant row to recover the old rows,
+all zero in the old zero column.}
+
+\pg{hyperplane}{17\quad SYMMETRY}{Closing the induction}{Counting the points off a hyperplane}
+
+Let $H$ be a hyperplane containing as many labels as possible, say $n-M$.
+Then $1\le M=o_q(n)$ by taking the hyperplane orthogonal to the difference
+of the close pair. The labels in $H$ span it, or we could add a further
+label to their span inside a new hyperplane.
+
+Put $L_0=q^q+1$. We claim $F(r)\le B q^{r/2}-L_0$ for some $B$ depending
+only on $q$. Otherwise let $B\to\infty$ and take a first failing rank for
+an offending alphabet at each $B$. These ranks tend to infinity since
+$F(r)\le q^r$. A nondegenerate $H$ would give $n-M\le F(r-1)$, impossible
+by induction and $M=o_q(n)$.
+
+\subhead{Full classes inside the hyperplane}
+Now $H^\perp=\C w\subset H$. Project modulo $\C w$. The images span
+the nondegenerate quotient of rank $r-2$ and number at most $F(r-2)$.
+Each class has at most $q$ points by testing against one exterior label.
+Thus the number of missing places satisfies
+\[
+        0\le \nu=qF(r-2)-(n-M)< M-(q-1)L_0 .
+\]
+At most $(q-1)\nu$ labels of $H$ lie in nonfull classes. Let $C$ be the span
+of the full classes. It contains $w$. Write $s=\dim C$, $t=\dim(C\cap C^\perp)$.
+Projection modulo this radical gives
+\[
+     n-M-(q-1)\nu\le|X\cap C|\le q^t F(s-t),\qquad s+t\le r .
+\]
+Use $t$ independent readings on the radical to bound each fibre. Since
+$w\in C\cap C^\perp$, $s-t<r$. Induction bounds the right side by
+$Bq^{(s+t)/2}$ while the left is at least $(1-o_q(1))Bq^{r/2}$.
+Hence $s+t=r$ and $|X\cap C|=(1-o_q(1))q^t F(s-t)$.
+
+\subhead{Why the complement is bounded}
+Now $C^\perp\subseteq C$. Take independent tests on $C^\perp$ from one label
+outside $H$ and $t-1$ inside, using that the latter span $H$ and induce all
+tests annihilating $w$ by linear combination. In a fibre of density
+$1-o_q(1)$ these readings give a grid. By Lemma 4.5 every label outside
+$C$ uses exactly one coordinate on this grid. Each coordinate group has
+at least $M$ points by maximality of $H$, applied to the hyperplane
+orthogonal to its dual basis vector. The first such vector is proportional
+to $w$, so the first group is exactly outside $H$. The other groups lie in
+nonfull classes. Thus $(t-1)M\le(q-1)\nu<(q-1)M$ and $t\le q-1$.
+
+On every full class, an exterior test is an affine permutation of the
+first test's readings, with the same slope on every class. Equal slopes
+force equal shifts, hence agreement on $C$. The labels of any one slope
+lie in a translate of $C^\perp$, so there are at most $q^t$ by projection.
+At most $q$ slopes give $M\le q^q$, contradicting the bound on $\nu$.
+\hfill$\square$
+
+\pg{small}{18\quad COMPUTATION}{The ternary maxima}{Which small ranks are exceptional?}
+
+Take $S=\{-1,0,1\}$. A finite computation gives the maxima below. The
+last two columns count types of extra rows and the actual candidate
+rows up to sign in the search described here.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+Rank & Maximum & Sizes & $(2r+1)3^r$ & Types & Candidates\\
+\midrule
+1 & 9 & $3\times 3$ & 9 & 0 & 0\\
+2 & 49 & $7\times 7$ & 45 & 1 & 2\\
+3 & 195 & $13\times 15$ & 189 & 3 & 16\\
+4 & 729 & $9\times 81$ & 729 & 14 & 352\\
+5 & 2,673 & $11\times 243$ & 2,673 & 67 & 13,360\\
+6 & 9,477 & $13\times 729$ & 9,477 & 804 & 2,087,676\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At rank two pair $0,\pm e_1,\pm e_2$ on both sides, adding $\pm(e_1+e_2)$
+on one and $\pm(e_1-e_2)$ on the other. At rank three take zero and
+both signs of
+\[
+      e_1,e_2,e_3,\quad e_2-e_3,\quad e_1-e_2,\quad
+                    e_1-e_2-e_3,\quad e_1-e_3 .
+\]
+Of the 27 triples, exactly 13 read only letters of $S$ on this list.
+These examples and the ordinary table give the lower bounds $T$.
+
+\subhead{Representing a maximiser}
+A maximiser has zero and both signs on each side, since adjoining any
+missing such line preserves rank. Orient so $a\le b$, hence $b\ge\sqrt T$.
+Choose $r$ independent columns and a row basis of largest absolute
+determinant on them. Each column gives a distinct word $y\in S^r$ on
+this basis. The words span. Every row now reads $x\cdot y$.
+
+Every minor of size one or two of the coefficient array has modulus
+at most one. It is, up to sign, the ratio obtained on replacing one or two
+basis rows. Write $x=u/d$ in lowest terms with $u$ integral and $d>0$.
+By Cramer's rule $d$ divides the absolute determinant of the ternary pivot.
+Thus $d^2\le r^r$ by Hadamard and $|u_i|\le d$ by the one-row test.
+
+\note{At ranks four to six the only sizes, up to exchange, force the ordinary
+table. The smaller side is exactly zero and both signs of a basis. No
+conclusion at rank seven follows from these data.}
+
+\pg{search}{19\quad COMPUTATION}{Why the search is exhaustive}{Why no larger table is skipped}
+
+Represent the nonzero columns up to sign. For a proposed row $x=u/d$ let
+$C(x)$ be all such words with $u\cdot y\in\{-d,0,d\}$. Use the least $b_0$
+with $(2b_0+1)^2\ge T$. Require $|C(x)|\ge b_0$ and spanning. Two preliminary
+tests reduce the work.
+
+\subhead{Two necessary congruence tests}
+For any two coordinates the nine sums $u_i v+u_j w$ with $v,w\in S$
+cannot all differ modulo $d$. Otherwise, fixing the other letters leaves
+at most one pair, giving $b\le3^r/9<\sqrt T$ in the six ranks tested.
+
+For $1\le k\le d/2$, subtract nearest integers from the coordinates of
+$kx$. The resulting vector is nonzero by lowest terms. It reads integers
+on every actual column, so its absolute coordinates must sum to at least
+one. Otherwise it annihilates a spanning set.
+
+Generate all nonnegative nondecreasing numerators in these bounds.
+Omit forms valid on the entire grid. Testing units and then coordinate
+signs shows these are precisely zero and the signed coordinates already
+included. Expand the surviving types by permutations and signs, keeping
+one member of each opposite pair.
+
+\subhead{Intersecting sets of columns}
+Among extra rows actually used, start with one of least $|C(x)|$.
+Permuting and changing signs of the chosen basis puts it in the sorted
+form. Try every such initial type. If there are no extra rows the ordinary
+bound applies. Take further rows in a fixed order, imposing the two-row
+minor test on each chosen pair.
+
+Let $B$ be the current intersection and $k$ the number of selected nonzero
+row pairs, including the basis. Stop below $b_0$ or on failure to span.
+Count as selected every remaining row accepting all of $B$, relaxing
+further minor tests for those rows. Every maximum on a subset of $B$
+can use them. Test $(2k+1)(2|B|+1)$.
+
+A strict descendant keeping $d'$ column pairs can add only rows with
+$|C(x)\cap B|\ge d'$. If there are $h$ such remaining candidates, its product
+is at most $(2(k+h)+1)(2d'+1)$. Stop if no such bound reaches $T$.
+Otherwise branch over each possible next row and intersect. Every
+maximiser follows a branch since its own columns stay available.
+
+\note{The \src{tests/frames.cpp}{C++20 search} uses integer arithmetic. All
+ternary minors have modulus at most 216, so the rank test modulo 257
+is exact. The \src{finite.md}{computation guide} gives replay counts.}
+
+\pg{scope}{20\quad SOURCES}{Questions and sources}{What the proof leaves open}
+
+The cutoff $\log_q(r+1)\ge(64q)^{24}$ is one guarantee for \emph{all}
+alphabets of size $q$. The first rank from which the coordinate product
+always wins is unknown even for $-1,0,1$. It is at least four there.
+A useful finite bound would have to control much smaller dimensions.
+
+\subhead{Extremal antecedents}
+\small
+\textbf{Binary products.} A.~Kupavskii and S.~Weltge,
+\arxivp{2008.07153v1}{1}{\emph{Binary scalar products}}, Theorem~1.
+A.~Kupavskii and D.~Tsarev,
+\arxivp{2404.17933v1}{2}{\emph{Stability for binary scalar products}},
+Theorem~3 and Conjecture~1. E.~Yi,
+\href{https://github.com/edisonymy/binary-scalar-products-stability/blob/v1/PROOF.md}{integer-level proof, version 1}.
+Our \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/binary-products/paper.pdf}{Paper~5}
+analyses the full binary size pairs.
+
+The two-minor and entropy arguments draw on the high-density proof
+in \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/corank/paper.pdf}{Paper~1}.
+The symmetry argument uses a largest hyperplane in the spirit of
+A.~Kotlov and L.~Lov\'asz, \href{https://lovasz.web.elte.hu/morepapers/rsize.pdf}{\emph{The rank and size of graphs}}.
+Corollary~6 and Theorem~7 answer
+\href{https://mathoverflow.net/questions/290987/number-of-distinct-rows-and-columns-in-a-matrix-with-bounded-number-of-entries}{Turbo's 2018 MathOverflow question}
+asymptotically for $[-b,b]\cap\Z$ and for the same interval without zero.
+Here $g=2$ and $q=2b+1$ or $2b$, respectively, for fixed $b\ge1$.
+
+\subhead{Why give the elementary rectangle argument?}
+The relative cut uses \href{https://homes.cs.washington.edu/~jrl/papers/pdf/norm-sparsify.pdf\#page=30}{Lewis position}
+and the discrepancy idea of S.~Lovett,
+\arxivp{1306.1877}{1}{\emph{Communication is bounded by root of rank}}.
+Z.~Hunter, A.~Milojevi\'c, B.~Sudakov and I.~Tomon,
+\arxivp{2411.13510v1}{24}{\emph{Disjoint pairs in set systems and combinatorics of low rank matrices}},
+Theorem~1.13 and Appendix~A, give a stronger dependence on rank for
+bounded nonnegative integer entries. Here the letters can have arbitrary
+gaps. Pages 5--6 give all constants.
+
+For fixed $q$ there is also an asymptotically stronger route to Lemma~3.
+Apply the Boolean rectangle theorem of Z.~Song and X.~Zhang,
+\href{https://www.microsoft.com/en-us/research/wp-content/uploads/2026/12/log_rank_o_1_bound_2026.pdf\#page=42}{\emph{Communication is bounded by $r^{o(1)}$}, Theorem~4.39},
+to the polynomial indicators on page~6. Each application either finishes
+or removes one letter. With at most $q-1$ applications the log loss is
+$(j+2)^{o(1)}$ as $j\to\infty$. See also J.~Luo,
+\href{https://hexagonmath.org/2612.02635v1}{\emph{A subpolynomial bound for the log-rank problem}}.
+The present proof is independent of both preprints.
+
+\subhead{Proof and verification scope}
+The uniform classification and rectangle argument have written proofs.
+Lean checks the \src{rare.md}{rare-letter deletion}, including the rank bound for
+the detecting polynomial. A separate \src{polar.md}{ternary development} gives bounds
+at every rank. The exact finite maxima are computations.
+
+\note{This is experimental AI-produced research. No claim of priority,
+independent human review or human endorsement is made.}
+\end{document}

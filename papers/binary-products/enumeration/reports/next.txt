@@ -1,0 +1,68 @@
+size 1 orbits 1 profiles 1 transitions 0 ranks 1
+Rank 1 signs, 1 profiles, 1 capacity cells
+Rank 0 binary, 1 ordered cells
+n=0, unsigned first 1, second 1
+n=1, unsigned first 1, second 1
+n=2, unsigned first 1, second 1
+n=3, unsigned first 1, second 1
+n=4, unsigned first 1, second 1
+size 2 orbits 1 profiles 1 transitions 1 ranks 1 1
+Rank 2 signs, 1 profiles, 1 capacity cells
+Rank 1 binary, 1 ordered cells
+n=1, unsigned first 1, second 1
+n=2, unsigned first 3, second 3
+n=3, unsigned first 7, second 7
+n=4, unsigned first 15, second 15
+n=5, unsigned first 31, second 31
+size 4 orbits 1 profiles 2 transitions 6 ranks 1 1 2
+Rank 3 signs, 2 profiles, 3 capacity cells
+Rank 2 binary, 3 ordered cells
+n=2, unsigned first 2, second 1
+n=3, unsigned first 15, second 9
+n=4, unsigned first 80, second 55
+n=5, unsigned first 375, second 285
+n=6, unsigned first 1652, second 1351
+size 8 orbits 1 profiles 6 transitions 46 ranks 1 2 3 6
+Rank 4 signs, 6 profiles, 14 capacity cells
+Rank 3 binary, 12 ordered cells
+n=3, unsigned first 9, second 1
+n=4, unsigned first 170, second 45
+n=5, unsigned first 2130, second 845
+n=6, unsigned first 22435, second 11445
+n=7, unsigned first 215439, second 130641
+size 16 orbits 1 profiles 39 transitions 512 ranks 1 2 5 13 39
+Rank 5 signs, 39 profiles, 96 capacity cells
+Rank 4 binary, 46 ordered cells
+n=4, unsigned first 104, second 1
+n=5, unsigned first 5270, second 625
+n=6, unsigned first 159460, second 35525
+n=7, unsigned first 3831835, second 1256675
+n=8, unsigned first 81029004, second 34837761
+size 32 orbits 1 profiles 1320 transitions 30173 ranks 1 3 8 32 153 1349
+Rank 6 signs, 1320 profiles, 567 capacity cells
+Rank 5 binary, 157 ordered cells
+n=5, unsigned first 3485, second 1
+n=6, unsigned first 510524, second 28875
+n=7, unsigned first 37769977, second 4735983
+n=8, unsigned first 2076831708, second 434530719
+n=9, unsigned first 96834110730, second 29191468047
+size 64 orbits 1 profiles 608376 transitions 27996603 ranks 1 3 11 58 475 8927 617608
+Rank 7 signs, 608376 profiles, 3111 capacity cells
+Rank 6 binary, 490 ordered cells
+n=6, unsigned first 371909, second 1
+n=7, unsigned first 169824305, second 4793733
+n=8, unsigned first 30623870732, second 2244857503
+n=9, unsigned first 3829831100340, second 523095824475
+n=10, unsigned first 391868440890003, second 83929022113167
+Verified all reduced-height totals for widths 0 through 6 and alternating Whitney sums.
+Whitney kind 1, 37 nonzero bases
+Whitney kind 2, 37 nonzero bases
+Binary rank six on squares, 189 nonzero bases, denominator 5760
+Leading terms [(448, 16), (396, 99), (384, 288), (374, 561)]
+Binary square rank six n=6, count 28836612000
+Binary square rank six n=7, count 259286329895040
+Binary square rank six n=8, count 720988662376725120
+Binary square rank six n=9, count 1112610050432592768000
+Binary square rank six n=10, count 1192611824659639204682400
+Lower ranks matched.
+All five rank-six files matched.

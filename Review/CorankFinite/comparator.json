@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Review.CorankFinite.Challenge",
+  "solution_module": "Review.CorankFinite.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.CorankFinite.lower",
+    "FiniteMath.Verification.CorankFinite.lower_exact",
+    "FiniteMath.Verification.CorankFinite.upper",
+    "FiniteMath.Verification.CorankFinite.upper_exact",
+    "FiniteMath.Verification.CorankFinite.signs_to_bits",
+    "FiniteMath.Verification.CorankFinite.seven"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

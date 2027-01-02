@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.DiagonalDeficiency.Challenge",
+  "solution_module": "Review.DiagonalDeficiency.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.DiagonalDeficiency.rank_loss",
+    "FiniteMath.Verification.DiagonalDeficiency.loops"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

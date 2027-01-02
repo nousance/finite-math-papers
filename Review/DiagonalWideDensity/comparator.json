@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.DiagonalWideDensity.Challenge",
+  "solution_module": "Review.DiagonalWideDensity.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.DiagonalWideDensity.density_law",
+    "FiniteMath.Verification.DiagonalWideDensity.comparable",
+    "FiniteMath.Verification.DiagonalWideDensity.interval"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

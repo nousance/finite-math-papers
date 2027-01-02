@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.ExpansionSecondSteps.Challenge",
+  "solution_module": "Review.ExpansionSecondSteps.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionSecondSteps.corank_two",
+    "FiniteMath.Verification.ExpansionSecondSteps.deficient_mean",
+    "FiniteMath.Verification.ExpansionSecondSteps.extra_relative"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

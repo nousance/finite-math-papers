@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.DiagonalMoment.Challenge",
+  "solution_module": "Review.DiagonalMoment.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.DiagonalMoment.moment"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

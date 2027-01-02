@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.SquaresLoops.Challenge",
+  "solution_module": "Review.SquaresLoops.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SquaresLoops.loops",
+    "FiniteMath.Verification.SquaresLoops.interval_loops"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

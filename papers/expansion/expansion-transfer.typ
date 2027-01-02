@@ -64,7 +64,7 @@ Conversely, the square used in the unbordered argument of @two-sides has side $t
 #eqn("15.1")[$
       cal(A)(x) ≤ L (N+1)^D 2^(-N).
 $] <polynomial-atom>
-This bound for $M=N+O(1)$ has two uses. The argument below takes $D=2$ and also uses #cited("X"). The polynomial correction in @fair-quarter uses $D=1+epsilon/2$ on the full square and requires only the covering input.
+This bound for $M=N+O(1)$ has two uses. The argument below takes $D=2$ and also uses #cited("X"). The bound on $Q_n^*$ in @fair-quarter uses $D=1+epsilon/2$ on the full square and requires only the covering input.
 
 Decrease $alpha,nu$ if necessary to have $0<alpha≤1/4$, $0<nu≤1/2$. This enlarges the incompressible set. For the uniform law on $lr({-1,1})$, #cited("HSW")[(5.2)–(5.5)] give constants $L,C$ depending only on $alpha,nu$. With $tau$ as in @fresh they give $tau(x)≤nu/sqrt(N)$ and the following cover for any fixed $A≥1$, $D>1$ and all large $N$. Put #box[$h=(N+1)^D 2^(-N)$]. If $0<r≤nu/4$ and $J=floor(nu/r)-1≤1/h$, at most $exp(-A N)(C J)^N$ integer centers suffice to approximate all $sqrt(N)x/tau(x)$ with $r/2<tau(x)≤r$ to within one in each coordinate.
 

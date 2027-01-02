@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.DiagonalSharp.Challenge",
+  "solution_module": "Review.DiagonalSharp.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.DiagonalSharp.table",
+    "FiniteMath.Verification.DiagonalSharp.sharp",
+    "FiniteMath.Verification.DiagonalSharp.decrease"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

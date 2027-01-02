@@ -3,20 +3,20 @@
   title: "Beyond singularity: the uniform exponential rate for corank tails of random sign matrices",
   display-title: [Beyond singularity: the uniform exponential rate for corank tails of random sign matrices],
   short: "Beyond singularity",
-  issued: datetime(year: 2026, month: 12, day: 28),
+  issued: datetime(year: 2027, month: 1, day: 1),
   status: "published",
-  version: 2,
+  version: 3,
   keywords: ("random sign matrices", "corank", "rank deficiency", "large deviations"),
   msc: ("60B20", "15B52", "60C05"),
   number-equations: true,
   abstract: [
-    We determine the probabilities of rank $r$ and rank at most $r$ in a matrix of independent fair signs, uniformly for $1<=r<m<=n$ in size $m times n$. Write $C(m,n)=S(m,r)2^(-(n-1)(m-r))$, counting row partitions into $r$ classes of copies up to sign. Both probabilities are asymptotic to $C(m,n)+C(n,m)$ for $r>=3$ and to $C(m,n)$ for $r=1,2$. We give exponentially small relative errors for $m-r<=c n$ and count the two leading alternatives to copies in each orientation for $r>=2 log_2 n$ and $m-r>=L n slash log_2 n$. We also prove directly the uniform exponential rate proposed for squares by Hunter, Kwan, Sauermann and Sawhney. Lean verifies the rate with relative error $O(1 slash log n)$ in the exponent. The probability equivalents have written proofs.
+    For independent fair signs we determine the probabilities of rank $r$ and rank at most $r$, uniformly in $1<=r<m<=n$ at size $m times n$. Put $C(m,n)=S(m,r)2^(-(n-1)(m-r))$, where $S(m,r)$ counts partitions of the rows into $r$ classes of copies up to sign. Both probabilities are asymptotic to $C(m,n)+C(n,m)$ for $r>=3$ and to $C(m,n)$ for $r=1,2$. As the rectangle widens, the largest relative error moves from rank near $sqrt(m slash log 2)$ to rank four. We determine the maximizing rank exactly for all sufficiently large $m$. If $k=m-r$ tends to infinity with $k=o(n)$, we compute separate expansions with relative error $2^(-h n+o(n))$ in polynomial time for every fixed positive integer $h$. The terms count sections of the sign cube. For $m<=2r$, near $k=2 log_3 m+3 log_3 log m$ the sum over sections above half the maximum size changes from an underestimate to an overestimate. We prove directly the uniform exponential rate proposed for squares by Hunter, Kwan, Sauermann and Sawhney. Lean verifies the rate with relative error $O(1 slash log n)$ in the exponent. The uniform equivalent and the expansions have written proofs only.
   ],
 )
 
 = Introduction <intro>
 #opening[
-  Fill an $n times n$ table with signs by tossing a fair coin for each entry. How likely is a rank loss of at least $k$? If the first $k+1$ rows agree, they contribute only one dimension. This requires $n k$ matches to the first row, with probability $2^(-n k)$. We prove that even counting all other causes of rank loss, the leading exponent stays $n k$ as $k$ varies from $1$ to $n-1$. For even $n$, for example, $2^(n^2 slash 2+o(n^2))$ of the $2^(n^2)$ tables have rank at most $n slash 2$. To this accuracy one can choose half the rows freely and copy the first into all the others.
+  Fill an $n times n$ table with signs by tossing a fair coin for each entry. How likely is a rank loss of at least $k$? If the first $k+1$ rows agree, they contribute only one dimension. This requires $n k$ matches to the first row, with probability $2^(-n k)$. We prove that even counting all other causes of rank loss, the leading exponent stays $n k$ as $k$ varies from $1$ to $n-1$. For even $n$, for example, $2^(n^2 slash 2+o(n^2))$ of the $2^(n^2)$ tables have rank at most $n slash 2$. To this accuracy one can choose half the rows freely and copy the first into all the others. But many different partitions into classes of copies can give the same rank. Counting them leads to the probability itself in @every-rank.
 ]
 
 For an $n times n$ matrix $S_n$ of independent uniform signs in $lr({-1,1})$, put #box[$p(n,k)="Pr"("rank"_bb(R) S_n≤n-k)$]. Since $S_n$ has positive rank, $p(n,n)=0$.
@@ -27,30 +27,38 @@ For an $n times n$ matrix $S_n$ of independent uniform signs in $lr({-1,1})$, pu
   Given the lower bound, which is elementary, the upper bound is equivalent to $sup_(1≤k < n) abs((-log_2 p(n,k))/(n k)-1) arrow.r 0$ as $n arrow.r infinity$.
 ] <main>
 
+*Which tables account for the probability?* Write $S(x,r)$ for the number of partitions of $x$ labels into $r$ nonempty classes and put $C(x,y)=S(x,r) 2^(-(y-1)(x-r))$. A partition of $x$ rows into $r$ classes requires $x-r$ copies up to sign, each of probability $2^(1-y)$ at length $y$.
+
+#theorem(main: true)[
+  Take an $m times n$ matrix of independent fair signs. As $n->infinity$, uniformly for $1<=r<m<=n$, the probabilities of rank $r$ and of rank at most $r$ are both
+  #block(width: 100%)[
+    #set math.equation(numbering: none)
+    $ (1+o(1)) cases(C(m,n)+C(n,m) &quad r>=3, C(m,n) &quad r<=2). $
+  ]
+] <every-rank>
+
+On squares the leading term doubles at rank three and above. For instance, at deficiency one this gives $2 binom(n,2) 2^(1-n)=2n(n-1) 2^(-n)$. At ranks one and two the row and column descriptions coincide at exact rank.
+
+*How to read the proof of @every-rank.* The #link(<rank-assembly>)[assembly of the estimates] is short. For $k=m-r<=c n$ use @few-count. At larger deficiencies split at $r=2 log_2 n$. Use @proportional-count above the split, including equality, and @second-count and the fixed-rank bounds below it. The more precise expansion at small deficiency is independent of this last split and is unnecessary for @every-rank.
+
+The estimates give more information in overlapping ranges.
+
+- For $k<=c n$ with $c>0$ small, @few-count gives exponentially small relative error using just rows on proper rectangles and both sides on squares.
+- For $r>=2 log_2 n$, @proportional-count counts two further contributions in each orientation at every deficiency.
+- For $n-m>=2^15 n slash log_2 n$, @wide-count gives an error exponential in $n-m$ at every deficiency by a different argument.
+
+Where is the approximation least accurate? For a square or a slightly longer rectangle the answer is near rank $sqrt(m slash log 2)$. At a limiting aspect ratio of about $1.159$ the answer jumps to rank four. The same switch governs the best possible sampling error using copy arrays. In @worst-error we give its exact integer rule for both the point and the tail.
+
+*Beyond copies.* Each partition prescribes a space of possible columns. Its $2^r$ sign columns are the most any $r$-plane can hold. Keeping every plane with more than $2^(r-1)$ sign columns gives relative error $2^(-n+o(n))$ when $k=o(n)$ (@relative-count). Lowering that cutoff can count the same matrix many times. In @orders we subtract smaller spans and reach relative error $2^(-h n+o(n))$ for any fixed positive integer $h$ when $k=o(n)$ and $n-r>h$. The calculation takes polynomial time for each $h$. Even the sign of the error before subtraction can change as the deficiency grows (@change-sign).
+
 *Explicit error.* For an $m times n$ matrix let $p$ be the probability of rank #box[$m-k$] or of rank at most #box[$m-k$]. For independent fair signs with $1<=k<m<=n$ and independent fair bits with $1<=k<=m<=n$, @explicit gives
 #block[
   #set math.equation(numbering: none)
   $ 0<=1+frac(log_2 p,n k)<=min lr({frac(1540 k+1025 sqrt(n)+1,n),frac(6350,log_2 n)}) quad (n>=2). $
 ] <minimum>
 The first term is smaller for $k=o(n slash log n)$. The second gives @main uniformly in $k$. Lean proves the logarithmic order with different constants (@log-rate).
-
 #caveats[
-  A $7 times 7$ sign matrix is singular with probability $0.580$, while $2^(-7)<0.008$. The relative error in the exponent is at most $1 slash 2$ for $n>=2^23$ and $k<=n slash 2^14$, or for all $k$ once $log_2 n>=12 thin 700$.
-]
-
-#block(breakable: false)[
-*Which tables account for the probability?* For fair signs put $r=m-k$ and $C(x,y)=S(x,r) 2^(-(y-1)(x-r))$. Each of the $S(x,r)$ partitions of $x$ rows into $r$ classes requires $x-r$ copies up to sign, each of probability $2^(1-y)$ at length $y$. For rank $r$ and for rank at most $r$, @every-rank gives the uniform equivalent
-#block[
-  #set math.equation(numbering: none)
-  $ cases(C(m,n)+C(n,m) &quad r>=3, C(m,n) &quad 1<=r<=2). $
-]
-On squares the leading term doubles at rank three and above. At ranks one and two the row and column descriptions coincide for matrices of exact rank.
-
-- For $k<=c n$ the relative error is exponentially small in $n$ if we use just rows on proper rectangles and both sides on squares (@few-count).
-- For $k>=L n slash log_2 n$ and $r>=2 log_2 n$ we count two further contributions in each orientation (@proportional-count). At smaller ranks we use @second-count and the fixed-rank bounds.
-- For $n-m>=2^15 n slash log_2 n$, @wide-count gives an error exponential in $n-m$ by a different argument, at every deficiency.
-
-Here $c>0$ is small and $L$ large, both absolute. The first two ranges of $k$ overlap for sufficiently large $n$.
+  A $7 times 7$ sign matrix is singular with probability $0.580$, while $2^(-7)<0.008$. The relative error in the exponent is at most $1 slash 2$ for $n>=2^23$ and $k<=n slash 2^14$, or for all $k$ once $log_2 n>=12 thin 700$. In @every-rank we give no size from which $o(1)$ is small. At order nine the exact probability of rank six is $3.1$ times the formula. At rank four and order $n$ the factor is $1.97$ for $n=20$, $1.30$ for $n=40$ and $1.006$ for $n=100$.
 ]
 
 == Previous work <previous>
@@ -63,15 +71,17 @@ Song and Wang #cited("SW")[Theorem 1.1 and Remark 1.2, pp. 3–4] prove the uppe
 
 *Uniform bounds.* For fair signs #cited("HKSS")[Theorem 1.1] gives $p(n,k)≤exp(-c n k)$ for all $1≤k≤n$ with an unspecified absolute $c>0$. Polavarapu #cited("Pol")[Theorem 1.1] allows independent real entries with different laws and maximum atom bounded by $b<1$, with $c=c(b)>0$. For $m times n$ matrices with $m<=n$, his Corollary 1.2 bounds the probability of rank at most $m-k$ by $exp(-c m k)$. Padding by independent rows as in @rectangles gives $exp(-c n k)$ from his square theorem. For i.i.d. nonconstant subgaussian entries, Rudelson #cited("Rud")[preprint, Theorem 1.1, p. 2] proves $"Pr"("rank" A≤n-k)≤exp(-c' k n)$ for $k≤c sqrt(n)$, with unspecified constants. @main gives the conjectured coefficient $log 2$ for signs throughout $1≤k<n$.
 
-*Large deficiencies.* For $k$ proportional to $n$, @completions gives the sharp rate via the approximate duality estimate of Bhowmick, Dvir and Lovett as stated in #cited("HMST")[Theorem 3.7, p. 14]. With Blackthorn’s preprint #cited("Bla")[Theorem 1.2, p. 2] we obtain exponent error $O(n^2 slash log n)$, sufficient for $k log n slash n→infinity$ (@route). The case $k=floor(sqrt(n))$ lies between this range and Song and Wang’s. Our proof of @main is independent of these estimates.
+*Large deficiencies.* For $k$ proportional to $n$, @completions gives the sharp rate via the approximate duality estimate of Bhowmick, Dvir and Lovett as stated in #cited("HMST")[Theorem 3.7, p. 14]. With Blackthorn’s preprint #cited("Bla")[Theorem 1.2, p. 2] the same count has exponent error $O(n^2 slash log n)$, sufficient for $k log n slash n→infinity$. In @route we obtain this error directly from our moment estimate. The case $k=floor(sqrt(n))$ lies between this range and Song and Wang’s. None of our proofs uses approximate duality.
 
-*Deficiency one.* For signs, Tikhomirov #cited("T") proved the $k=1$ exponent. Hu, Song and Wu #cited("HSW")[Corollary 1.2, p. 2] give $p(n,1)=(2+o(1)) n^2 2^(-n)$. Gong #cited("G")[Theorem 1.1, p. 3] obtains an additive error $2^(-n+C n^(1-alpha))$ in a least singular value bound, for absolute $C>0$ and $0<alpha<1$.
+*Deficiency one.* For signs, Tikhomirov #cited("T") proved the $k=1$ exponent. Irmatov #cited("Ir20")[abstract] stated the asymptotic $p(n,1)=(2+o(1)) n^2 2^(-n)$. Jain, Sah and Sawhney #cited("JSS2")[preprint v2, p. 3] report unresolved issues in that argument. Hu, Song and Wu #cited("HSW")[Corollary 1.2, p. 2] prove this asymptotic. Gong #cited("G")[Theorem 1.1, p. 3] obtains an additive error $2^(-n+C n^(1-alpha))$ in a least singular value bound, for absolute $C>0$ and $0<alpha<1$.
 
 For $2≤m<n$, Xie #cited("X")[Theorem 7, p. 5] gives the dependence probability $m(m-1)2^(-n)+O(2^(-n)exp(-c n))$ with absolute $c>0$. Kahn, Komlós and Szemerédi #cited("KKS")[Corollary 4(a), p. 238] obtained the leading term for $m≤n-C$ with an absolute constant $C$ and, as Xie recalls, conjectured the extension to $m=n-1$. Both the square equivalent and Xie’s estimate hold for exact rank $m-1$, possibly with smaller $c$. Indeed, by @border and padding, #cited("JSS")[§2.2] at $k=2$ bounds the subtracted tail by $2^(-(2+o(1))n)$.
 
-For fixed $k$, the companion note #cited("RW")[Proposition 1] gives the leading term $C(m,n)$ on every proper rectangle and twice that term on squares. We give a self-contained argument for this step in @few-proof and allow $k$ to grow up to a small fraction of $n$.
+For fixed $k$, the companion note #cited("RW")[Proposition 1] applies the rectangular expansion #cited("RR")[Theorem 2] at cutoff $2^(-k)$. For both rank events this gives the leading term $C(m,n)$ on every proper rectangle and twice that term on squares. We give a self-contained argument for this step in @few-proof and allow $k$ to grow up to a small fraction of $n$.
 
-*Versions.* #link("https://github.com/nousance/finite-math-papers/tree/83fee9609de563d31b524153c5dcd806ba80a210")[Version 1] of 16 December 2026 gave @main as Theorem 1 and @rect as (41). The corner count and the fixed-prime reduction used in @route appear there in (4) and §11, respectively. Version 2 adds the explicit error bounds in @explicit and @fast, the uniform equivalent in @every-rank, the counts and span moments in @wide, the low-rank analysis in @small-rank and @bridge and the sampling law in @biased-block.
+Arratia and DeSalvo #cited("AD")[Theorem 1] count a union of short relations, giving a lower bound for singularity with several exponential terms. At fixed deficiency and fixed difference of dimensions, #cited("RE")[Theorem A] sums the sections above half for $n-r>=2$, and #cited("RG")[Theorem 2 and Corollary 13] uses subtraction and computes the correction at half. Our estimates in @orders allow both deficiencies to grow. At square deficiency one @square-endpoint proves the error bound we need. The sharper result in #cited("RG")[Theorem 15] gives the leading coefficient there.
+
+*Versions.* #link("https://github.com/nousance/finite-math-papers/tree/83fee9609de563d31b524153c5dcd806ba80a210")[Version 1] of 16 December 2026 gave @main as Theorem 1 and @rect as (41). The corner count and the reduction modulo a prime used in @route appear there in (4) and §11, respectively. Version 2 adds the explicit error bounds in @explicit and @fast, the uniform equivalent in @every-rank, the counts and span moments in @wide, the low-rank analysis in @small-rank and @bridge and the sampling law in @biased-block. As released on 28 December 2026 it used approximate duality theorems for @every-rank. This revision proves @every-rank without them and adds @worst-error, the small-deficiency part of @proportional-count and the relative expansions in @relative to @change.
 
 == Reduction to bits <border>
 Write $P(n,k)$ for the analogous tail for independent fair bits. Williamson’s border construction, as described by Ziegler #cited("Z")[#link("https://arxiv.org/pdf/math/9909177v1#page=18")[preprint, Proposition 11, p. 18]], gives $p(n+1,k)=P(n,k)$. Change row and column signs in a square of order $n+1$ to make the first row and column positive. Given the original border, these fixed sign changes preserve independent fair signs inside. Subtract the first row from all others. The lower right block is $-2$ times a fair binary square of rank one less.
@@ -79,13 +89,13 @@ Write $P(n,k)$ for the analogous tail for independent fair bits. Williamson’s 
 == Outline of the proof
 We seek $n k$ bits in $-log_2 p(n,k)$. For $m<=n$ and $r=m-k$, projection #cited("O81")[Theorem 2 and Lemma 1, pp. 194–195] bounds the rank tail by $binom(m,k) 2^(-(n-r)k)$. Choose $r$ spanning rows, padding a basis if necessary. Each remaining row lies in their span with probability at most $2^(r-n)$. This already gives the sharp rate for $r=o(n)$ since $binom(m,k)<=m^k$. On squares the saving before counting choices is just $k^2$ bits.
 
-At rank $t$ fix a real pivot of order $t$. Each step in @completions sums over one row and one column meeting outside the pivot. While at least about $4t slash log_2 n$ columns remain, it costs at most $t+O(n slash log n)$ bits. The key estimate uses the same Fourier moment twice, once on either side of the pivot.
+At rank $t$ fix a real pivot of order $t$. Each step in @completions sums over one row and one column meeting outside the pivot. While at least about $4t slash log_2 n$ columns remain outside the pivot, it costs at most $t+O(n slash log n)$ bits. The key estimate uses the same Fourier moment twice, once on either side of the pivot. Stop with $j$ rows and columns still to fill outside the pivot of a square of order $N$. The removed pairs cost about $(N-t-j)t$ bits. A rank estimate saving $(t+j)j$ bits on the remaining square leaves $(t+j)t$ bits to specify it. Together these costs give $N t$.
 
 The remaining square still has real rank $t$. In @lifting we count its kernel equations modulo a power of two. A loss of precision increases the number of subgroups to count but frees more positions for the moment estimate of @smoothing. Short relations allow us to delete several columns at once. The exponent error at order $n$ and deficiency $k$ is $O(k^2+k sqrt(n))$. At the stopping point this is $O(n k slash log n)$ as required in @explicit.
 
-For the probability itself, the main division is by deficiency. At small deficiency @few-proof uses the same smoothing estimate at the prime three. After removing the short relations, we use two independent strips and a second moment to pay for any further loss of rank. At deficiency one, where the strips are empty, we control the denominators of a normal vector instead.
+For the probability itself, the main division is by deficiency. At small deficiency @few-proof uses the same smoothing estimate at the prime three. After removing the short relations, we use two independent strips and a second moment to pay for any further loss of rank. On a square at deficiency one, where the strips are empty, we leave out two columns. A common divisor bound limits how many normal directions can pass both tests. To reach the finer error in @orders, we use the strips again. A separate test on a system of rows with fewer rows than columns turns the modular constraints that remain into real equations on boundedly many variables.
 
-Scanning the rows at successive rank increases in @wide connects exceptions to high moments of the number of sign types in a random span. At smaller widths @proportional-proof uses approximate duality at a typical pivot when both orientations give large systems of forms. The low-rank count in @small-rank is independent of the uniform rate. At intermediate ranks @bridge counts the possible lines of a complete table while leaving part of the table to be read from the labelled matrix. For biased signs @biased-block shows how a vanishing bias can concentrate all the deficiency in one class of identical rows.
+Scanning the rows at successive rank increases in @wide connects exceptions to high moments of the number of sign types in a random span. At smaller widths, when both orientations give large systems of forms, @proportional-proof compares two moments of the same set at a typical pivot. The low-rank count in @small-rank is independent of the uniform rate. At intermediate ranks @bridge counts the possible lines of a complete table while leaving part of the table to be read from the labelled matrix. The table after @proportional-count gives the ranges. For biased signs @biased-block shows how a vanishing bias can concentrate all the deficiency in one class of identical rows.
 
 = The number of compatible completions <completions>
 Fix $t$ independent rows and $t$ independent columns at rank $t$ and order $N$. Their intersection $U$ is invertible. We aim to reduce the cost at fixed positions from $t^2+2t(N-t)$ to about $N t$ bits.
@@ -105,7 +115,7 @@ For a nonempty set $X$ of available columns write $X_y$ for the subset compatibl
 $ sum_(y in E^t) abs(X_y)^j
    <= K abs(X)^(j-1)+2^t lambda^j abs(X)^j
    <= (K+2^(2t) lambda^j) abs(X)^(j-1). $
-This holds also for empty $X$.
+For empty $X$ the sum is zero, including at $j=1$.
 
 At fixed positions let $C_R (U)$ count completions to rank $t$ and order $t+R$. Start with all columns available. After $R$ rows the number of choices of columns is the final set size to the power $R$. Summing over rows in reverse order gives, for $0<=j<=R$,
 $ C_R (U)<=C_j (U) product_(l=j+1)^R (K+2^(2t) lambda^l). $
@@ -143,7 +153,8 @@ since $2alpha r<=1 slash 2$ and $l r>=sqrt(2c l)>=4alpha$ eventually. At $l=16q^
 
 For larger $r$ bound the terms with $1<=j<=q slash 2$ by $exp(-4l r^2 j^2 slash q^2)$ and use symmetry. Comparing the decreasing sum with its integral from zero gives
 $ M<=1 slash q+frac(sqrt(pi),2r sqrt(l)). $
-This suffices eventually since $2^alpha<q$. In the explicit range $r>=1 slash q$ and convexity gives $(1+r)^alpha<=(1+r)^(log_2 q)<=1+(q-1)r<=2q r$. Thus $(1+r)^alpha M<=1 slash 2+sqrt(pi) slash 4<1$.
+For fixed $q,alpha$ the right side tends uniformly to $1 slash q$ in this range of $r$, and $(1+r)^alpha<=2^alpha<q$. For the explicit choice $l=16q^2$ we bound the two contributions separately. The hypothesis $2^alpha<=q slash 2$ gives $(1+r)^alpha slash q<=1 slash 2$. For the integral term use $r>=1 slash q$ and convexity to get $(1+r)^alpha<=(1+r)^(log_2 q)<=1+(q-1)r<=2q r$. Hence
+$ (1+r)^alpha M<=1 slash 2+frac(2q r sqrt(pi),2r sqrt(l))=1 slash 2+sqrt(pi) slash 4<1$.
 
 == More coordinates
 We use the tensorization of #cited("DGIM")[Lemma 18, see also Proposition 21 and Remark 22], credited there to Chang et al., with @scalar as the cyclic estimate. Split $X$ into $X_0,X_1$ by the final bit. Expand the $2l$th power and average over the last frequency. The surviving monomials have equal exponents modulo $q$ on the second sum and its conjugate.
@@ -175,8 +186,6 @@ $ lambda^(4l^2) ≤ bb(E)_Z |phi_X (c Z V)|^(2l)
   ≤ |Y|^(-alpha) sum_xi |phi_X (xi)|^(2l)
   ≤ q^t (|X| |Y|)^(-alpha). $
 Taking the $alpha$th root and using $q^(1/alpha)=2^(1+gamma)$ proves @incidence with $C_0=lambda^(-frac(4l^2,alpha))$. In the explicit range $2^alpha slash q=q^(-1 slash (Q+1))<=1 slash 2$ and $lambda>=eta slash 4$. Hence $l=16q^2$ gives the asserted $log_2 C_0<=2^12 q^4$.
-
-#note[Approximate duality #cited("HMST")[Theorem 3.7] gives a substitute for @incidence at $q≥4 slash eta$, sufficient for @completions. We explain the reduction in @route. The proof above uses the cyclic moment estimate and allows every $eta>2/q$.]
 
 == Keeping a prescribed pivot
 Take $u=log_2 n>=6350$, $Q=floor((u-10 log_2 u) slash 4)$ and any real invertible pivot $U$ of order $1<=t<=n$ on either alphabet. The summation in @completions costs at most
@@ -251,6 +260,8 @@ $ h-a>=log_2 g+s, quad 2^(s-m)(2^A+1+abs(cal(L)))<=epsilon slash 2. $
   In particular fix $0<d<1 slash 8$. Take $m=floor(d N slash 8)$, $h=N-k-m$, $g<=2^((1-d)N)$. The probability that $max f>1+d slash 2$ and every nontrivial character product on the final $m$ positions of the prefix is at most $2^(-C k)$ is at most $2^(-20 N k)$, for sufficiently large $C=C(d)$, sufficiently small $k slash N$ with $k>=1$ and all large $N$.
 ] <smooth>
 
+The two terms pay for different parts of the argument. A bound on the maximum prefix density lets us discard dependent masks in the last block. A second bound on the squared norm of the remaining Fourier sum controls the independent masks.
+
 == A moment for every subset
 For $I$ a subset of the prefix of size $b$, write $f_I$ for the density from just these positions. For any integer $j>=1$,
 $ bb(E)_v f_I (z)^j<=product_(i=0)^(j-1)(1+g 2^(i-b)). $
@@ -268,7 +279,7 @@ $ bb(E)_v [bold(1)_("prefix passes") norm(W)_2^(2s)]<=e^2 2^(-2H a s slash h). $
 This uses the moment on each subset separately, avoiding a count of the subsets.
 
 == The independent last positions
-Outside the first exceptional event, $norm(W)_infinity<=2^A+1+abs(cal(L))$ by subtraction. If both requirements hold and the maximum exceeds $1+delta+epsilon$, the convolution of $W$ with just the last $m$ positions exceeds $epsilon$ in absolute value somewhere. Indeed the fixed elements only average translates. Thus for some $z$ the weights
+Outside the first exceptional event, $norm(W)_infinity<=2^A+1+abs(cal(L))$ by subtraction. If both requirements hold and the maximum exceeds $1+delta+epsilon$, the convolution of $W$ with just the last $m$ positions exceeds $epsilon$ in absolute value somewhere. Indeed the constant term stays one, the final contribution from $cal(L)$ is at most $delta$ in absolute value, and the fixed elements only average translates. Thus for some $z$ the weights
 $ w(x)=abs(W(z-sum_(i " last") x_i v_i)) $
 on the last masks average more than $epsilon$.
 
@@ -286,6 +297,8 @@ A graph over $P$ keeps the pivot projections and assigns each nonpivot position 
 Each graph contributes $pi_0^N$. At the uniform mass $pi_0=1 slash g$ the sum over graphs would be $g^(N-k) g^(-N)=2^(-J k^2+k Delta)$. The loss is $k Delta$ bits. There are at most $(J+1)^k 2^(k Delta)$ subgroups for a given $Delta$. Indeed $U slash P$ has order $2^Delta$ and at most $k$ cyclic factors of lengths at most $J$. For each list of lengths padded with zeros, specify the quotient map by the images of the $k$ generators. We must therefore recover $2k Delta$ bits.
 
 == When the normalized mass is too high
+We need to control both the fraction of graphs that pass our tests and the factor $pi_0^N$ for a passing graph. Counting all graphs with a high value of $g pi_0$ at once would leave the latter factor uncontrolled. Instead we count the first crossing of a threshold, where the overshoot is at most a factor of two. Outside this event we use a maximal quiet subgroup to account for lost precision.
+
 Call a graph _quiet_ if $S_L$ on $P$ is at most $1 slash N$ and
 $ product_(i " in the prefix") b(v_i (z)) <=2^(-H), quad H=N slash 672, quad z in P, quad 2^L z!=0. $
 Recall $L=4$. We choose $H$ so that $384 H=4N slash 7$, leaving $3J k$ bits per witness in @price. Among all graphs on $P$ the fraction quiet with $g pi_0>c=1+2 slash N$ is at most
@@ -313,7 +326,7 @@ Maximality forces a failed Fourier test for each deficient direction. We will co
 
 For $i in I$, every coordinate of $u_i$ in $D_J^k$ is even since its order is less than $2^J$. Take $y_i in U$ with $2y_i=u_i$. As a cyclic basis vector, $u_i$ has no half in $P$. Adjoining $y_i$ thus doubles $P$, and the extension contains a forbidden $w_i$ by maximality. Hence
 $ w_i in y_i+P, quad z_i:=2w_i in u_i+2P. $
-Doubling brings each witness back into $P$, where the graph records its evaluations.
+Doubling brings each witness back into $P$, where the graph records its evaluations. The next estimate will pay for either lift using that one recorded evaluation.
 
 == Simultaneous evaluations
 Fix the projected witnesses $z_i$. Draw a uniform graph, so each nonpivot coordinate is an independent uniform $v in G="Hom"(P,D_J)$. Conditional on the coset of $v$ modulo the subgroup killed by $2^L$, the evaluations $(v(z_i))_(i in I)$ are independent and uniform on shifted grids of $2^L$ points.
@@ -364,7 +377,7 @@ Append $n-m$ independent rows. The rank increases by at most $n-m$, so the defic
 
 For the lower bound put $t=m-k$. By Odlyzko’s projection bound #cited("O81")[Theorem 2 and Lemma 1, pp. 194–195], #cited("O")[proof of Proposition 2.2], a span of dimension $j$ contains at most $2^j$ cube vertices, since projection onto $j$ suitable coordinates is injective. For $t≥1$ the first $t$ rows are independent with probability at least $1-sum_(j=0)^(t-1) 2^(j-n)≥1-2^(-k)$. Require each remaining row to equal the first row or its negative. For bits use the first row or zero. These two distinct choices give conditional probability $2^((1-n) k)$. Now $(1-2^(-k)) 2^k≥1$ gives the lower bound at exact rank. For $t=0$ only the zero bit matrix qualifies.
 
-// The remaining displays have no numbers.
+// Only displayed equations explicitly marked with eq have numbers below.
 #set math.equation(numbering: none)
 = Proof of the explicit error bound <explicit>
 
@@ -396,13 +409,15 @@ This includes every fixed limiting aspect ratio $n slash m>1$ and even $g tilde.
 
 Fix a partition and fill one representative of each class freely. Copying up to sign costs $n-1$ bits for each of the other $k$ rows. The representatives are independent for $r=1$, and except for a fraction $2^(-n+o(n))$ for $r>=2$ by @rect, uniformly in the partition. Then the partition is unique and the relative signs are independent fair signs. This gives the lower bound. The upper bound leaves a fraction $O(exp(-c g))$ outside these cases, proving the conditional assertion.
 
-On squares the two orientations have equal weight. Throughout the range of @proportional-count their combined equivalent is $2 S(n,r) 2^(-(n-1)k)$. Their overlap is negligible, since at most $2^(r^2) (2r)^(2n)$ matrices use $r$ types on both sides. At much smaller ranks @second-count also covers squares.
+The two orientations have equal weight on squares. At $r>=2 log_2 n$ their combined equivalent is $2 S(n,r) 2^(-(n-1)k)$. To bound the overlap, choose both partitions, the $2k$ relative signs and the signs on the $r times r$ intersections of representatives. Relative to one side the count is at most
+$ S(n,r)2^((1-r) k)<=(n r 2^(1-r))^k<=(2r 2^(-r slash 2))^k, $
+since choosing representatives and assigning the remaining positions gives $S(n,r)<=binom(n,k) r^k$. At much smaller ranks @second-count also covers squares.
 
 == Beyond the copy count <wide-residuals>
 
-As in @types divide labelled counts by $2^(m+n)$, so multiplication by $2^(m+n-m n)$ converts them to probabilities. The copy prescriptions for $j$ classes have normalized count
+Divide labelled counts by $2^(m+n)$ as in @types. The copy prescriptions for $j$ classes have normalized count
 $ F_j (m,n)=2^(-j) S(m,j) 2^((j-1)n), quad F=F_r (m,n). $
-We shall need two more counts of prescriptions. The classes need not give distinct types or the full intended rank.
+To convert any count in these units to probability multiply by $2^(m+n-m n)$. Thus $2^(m+n-m n) F=C(m,n)$. These are counts with multiplicity. If two representatives agree up to sign the intended rank fails and different partitions may describe the same array. We shall also need the following two kinds of prescriptions.
 
 *Four rows.* Use $r+1$ classes. Choose four representatives with a signed sum zero. There are eight sign patterns up to reversal and each column then admits six choices on the four rows. This gives
 $ H=frac(8 binom(r+1,4) S(m,r+1),2^(r+1)) (3 dot 2^(r-1) slash 4)^n. $
@@ -425,8 +440,8 @@ The error in @wide-second can exceed the smaller of $H$ and $J_*$. The exception
 Write $F^top,H^top,J_*^top$ for the same prescriptions with $m,n$ interchanged, keeping $r$ fixed. Let $R=H+J_*+H^top+J_*^top$.
 
 #theorem[
-  There are absolute constants $L,c>0$ such that uniformly for $m<=n$, $u=log_2 n$,
-  $ r>=2u, quad k=m-r>=L n slash u, $
+  There is an absolute $c>0$ such that uniformly for $m<=n$,
+  $ r>=2 log_2 n, quad k=m-r>=1, $
   the normalized counts at rank $r$ and at rank at most $r$ both equal
   $ F + F^top + R + O(exp(-c r) R). $
   At rank $r$ with more than $r$ types on both sides omit $F+F^top$.
@@ -434,12 +449,27 @@ Write $F^top,H^top,J_*^top$ for the same prescriptions with $m,n$ interchanged, 
   Given either rank event, the law of the matrix is within $O(exp(-c r))$ in total variation of the following experiment. Use rows for $m<n$ and toss a fair coin between rows and columns for $m=n$. Choose a uniform partition of that side into $r$ classes. Give each class an independent uniform sign word and copy it with independent fair relative signs.
 ] <proportional-count>
 
-This includes proportional rank and deficiency. For $m<n$ the term $F^top$ is exponentially smaller in $r$ than $F$, yet it can exceed the error. Take $m=n-1$ and $r=floor(n slash 3)$. Then $R tilde.op J_*$ by @wide-transition and @proportional-finish since $k slash n -> 2 slash 3>log_2(3 slash 2)$. Cancelling in @wide-residuals gives $F^top slash J_*=S(n,r) slash (n S(n-1,r-1))>=1 slash n$, where the inequality follows by adjoining a singleton.
+For $m<n$ the term $F^top$ is exponentially smaller in $r$ than $F$, yet it can exceed the error. Take $m=n-1$ and $r=floor(n slash 3)$. Then $R tilde.op J_*$ by @wide-transition and @proportional-finish since $k slash n -> 2 slash 3>log_2(3 slash 2)$. Cancelling in @wide-residuals gives $F^top slash J_*=S(n,r) slash (n S(n-1,r-1))>=1 slash n$, where the inequality follows by adjoining a singleton.
 
 Two extra columns can also leave the transposed copies ahead of both corrections. Take $m=n-2$, $r=floor(sqrt(n))$. By occupancy as in @bridge-count, $F^top slash F tilde.op (r slash 2^(r-1))^2$ and $R tilde.op J_*$. Thus
 $ log_2 (F^top slash R)=(log_2 e-1) sqrt(n)+O(log n). $
 
-At $r>=L sqrt(n u)$ the proof in @proportional-proof uses approximate duality as in @route. The smaller ranks in @bridge and the bounds of @wide-count and @wide-second use no such input.
+#block(breakable: false)[
+*Combining the six counts for $r>=2 log_2 n$.* Put $u=log_2 n$, $g=n-m$ and $xi=2^15 slash u$. Take $c_0>0$ sufficiently small. Read the first applicable line. The third column bounds the absolute error divided by $R=H+J_*+H^top+J_*^top$. Here $a>0$ can be reduced to the smallest of the constants in these five estimates.
+
+#table(
+  columns: (auto, auto, auto, auto),
+  align: left,
+  tcell[Range], tcell[Method], tcell[Error over $R$], tcell[Proof],
+  [$k<=c_0 n$], [Cube sections], [$O(exp(-a n))$], [@relative-six],
+  [$r<n^(1 slash 3)$], [Opposite pairs], [$O(exp(-a r))$], [@bridge-count],
+  [$g>=xi n$], [Successive spans], [$O(exp(-a r))$], [@wide-second],
+  [$r<=sqrt(n) u^2$], [Two sets of lines], [$O(exp(-a r))$], [@bridge-count],
+  [Remaining ranks], [One pivot], [$O(exp(-a r))$], [@proportional-proof],
+)
+]
+
+The first line pays for all omissions in units of $H<=R$, using @square-endpoint at square deficiency one. For @every-rank we can use @few-count directly instead. After the first line $k>=L n slash u$ eventually for any fixed $L$. For $r<n^(1 slash 3)$ the occupancy loss is $exp(-Omega(m slash r))$ and $n 2^(-r)<=2^(-r slash 2)$. At equality $r=n^(1 slash 3)$ the wide estimate applies if $g>=xi n$, including the boundary. In that range the transpose costs $exp(-Omega(r)) J_*$ or less by @proportional-finish. Otherwise @bridge-count covers ranks through $sqrt(n)u^2$, inclusive. The last proof also estimates ranks down to $r slash 2$ to handle the tail.
 
 == The copy law at small deficiency <few>
 
@@ -449,25 +479,172 @@ At $r>=L sqrt(n u)$ the proof in @proportional-proof uses approximate duality as
   Given either event, the experiment in @proportional-count has total variation error $O(exp(-gamma n))$.
 ] <few-count>
 
-The proof in @few-proof uses the smoothing estimate of @smooth at the prime three. For $k>=2$ we test two strips of fresh entries after deleting pivots of the short relations. For deficiency one we use the denominator estimate of @few-denominator.
+The proof is in @few-proof.
 
-#corollary[
-  For $1<=r<m<=n$ the probabilities of rank $r$ and rank at most $r$ are uniformly asymptotic to
-  $ cases(C(m,n)+C(n,m) &quad r>=3, C(m,n) &quad r<=2), $
-  with $C$ as in @intro.
-] <every-rank>
+#note[*Inputs to the equivalent.* At small deficiency @few-count proves the equivalent independently of the finer expansion in @relative. At larger deficiencies we use the proof in @proportional-proof and @bridge. Neither the equivalent nor the uniform rate uses approximate duality or a singularity estimate from another paper.]
+
+#proof(of: [@every-rank])[
+  #set math.equation(numbering: none)
+  Write $k=m-r$, $g=n-m$, $u=log_2 n$. In units of @wide-residuals the proposed main term is $Q=F+F^top$ for $r>=3$ and $Q=F$ otherwise. We treat both events together.
+
+  *Small deficiency.* Use @few-count when $k<=c n$, taking $c<1 slash 6$. On squares $r>=3$ eventually. Only on proper rectangles with $r>=3$ need we restore an omitted term. Here
+  $ F^top slash F=2^(-(r-1)g) S(n,r) slash S(m,r). $
+  For $r>=n slash 2$ the recurrence bound in @proportional-finish gives at most $(r^2 2^(1-r))^g$, exponentially small even at $g=1$. Otherwise $g>=n slash 3$. Using $S(n,r)<=r^n$ and $S(m,r)>=r^(m-r)$ gives at most
+  $ r^r (r 2^(1-r))^g <= 2^(r u-r g slash 8), $
+  exponentially small even at $r=3$ since $log_2 r<=7r slash 8-1$ for $r>=3$.
+
+  *Larger deficiency.* Now $m>k>c n$, so $k>=L n slash u$ eventually for any fixed $L$. This lets us use @proportional-count at $r>=2u$ without its separate small-deficiency argument. Its error is measured against $R$. By @wide-transition,
+  $ H slash F <= 4 r binom(r+1,4) 2^(2m slash (r+1)) (3 slash 4)^n,
+    quad J_* slash F <= 4n binom(r,2) 2^(-r-g). $
+  The first is at most $2^(-n slash 3)$ eventually since $2m slash (r+1)<=n slash u$. The second is $O(r^2 2^(-r slash 2))$ since $n<=2^(r slash 2)$.
+
+  To check the transposes, the recurrence bound at $j=r,r±1$ gives $S(n,j) slash S(m,j)<=r^(2g)$ for large $r$, even starting at $m=r+1$. Thus
+  $ H^top slash H <= (r^2 (4 slash 3) 2^(1-r))^g,
+    quad J_*^top slash J_* <= (m slash n) (r^2 2^(3-r))^g. $
+  The latter ratio gains $2^g$ from the free line and loses $2^((r-2)g)$ on the other lines. Both bounds are at most one. Hence $R slash Q=O(2^(-r slash 3))=o(1)$ uniformly, including $r=2u$.
+
+  For $16<=r<2u$ we have $512 r^2 ceil(log_2 (2r))=o(m)$. In @second-count the correction $R$ now uses opposite pairs. The total deviation divided by $Q$ is at most $2 exp(-m slash (4r))<=2 exp(-c n slash (8u))$.
+
+  *Bounded ranks.* For $r<=15$ put $U=2^(r-1)$. We have $Q>=F>=2^(-r) r^(m-r) U^n$. By @model-counts copy failures cost at most $2^(r-m) Q$. For $r>=3$ the overlap divided by $Q$ is at most $2^(r^2+r) r^r (r slash U)^n=O((3 slash 4)^n)$. At $r<=2$ projection forces $r$ types on each side at rank $r$, so we count rows alone.
+
+  Complete the remaining tables as in @complete-templates. There are boundedly many, since projection bounds either size by $U$. A table of sizes $a,b$ contributes at most $(a b)^m b^g$. At lower ranks @group-lemma gives $a b<=r U slash 2$. At rank three both sizes cannot exceed three since $16>3 U$. At $4<=r<=15$ with both sizes above $r$ we have
+  $ frac(a b,r U) <= max lr({frac(3(r+1),4r),1-frac(5,8r)}) <= frac(23,24). $
+  Indeed above the first bound, sorting the sizes and applying @groups with $s=r-q>=1$ extra signs gives $a b slash U<=q+s q E slash C<=q+3s slash 8$. This makes the remaining terms $o(Q)$.
+] <rank-assembly>
+
+== Which rank gives the largest error? <profile>
+
+There are two candidates. One exceptional column can split almost every class of copies in two. Its contribution relative to copies peaks near $sqrt(m slash log 2)$. A relation on four of five row types has less room to grow with $m$ but loses less with each extra column. It can win at rank four.
+
+Write $P_r$ for either probability of @every-rank and $Q_r$ for its displayed main term. Call an array a copy array if at least one side has at most $r$ types. To sample one, choose rows or columns with weights $C(m,n),C(n,m)$, using only rows at $r<=2$. Draw the corresponding copy prescription uniformly, including choices that fall short of rank $r$. For total variation we compare to the law conditional on the chosen rank event.
+
+#proposition[
+  #set math.equation(numbering: none)
+  As $m->infinity$ take any $n>=m$. Put $g=n-m$, $a=log 2$, $rho=sqrt(m slash a)$ and
+  $ A=4 (15 slash 16)^m (3 slash 4)^g, quad
+    B(r)=4n r 2^(-g-r)(1-1 slash r)^m. $
+  Define $j$ by $tau_(j-1)<m<=tau_j$, where
+  $ tau_i=frac(log 2-log(1+1/i),-log(1-1/i^2)) quad (i>=2). $
+  Then $j=rho+O(1)$. Set $M=max lr({A,B(j)})$. For $X_r$ take any one of
+  + the relative error $P_r slash Q_r-1$,
+  + the conditional probability of being outside the copy arrays,
+  + the total variation error of the sampler above.
+
+  Uniformly in width, for some absolute $c>0$,
+  $ sum_(1<=r<m) abs(X_r-bold(1)_(r=4) A-B(r)) = O(exp(-c sqrt(m)) M). $
+  In every case $max_(1<=r<m) abs(X_r)=M(1+O(exp(-c sqrt(m))))$. Eventually its rank is unique, $j$ if $B(j)>A$ and four if $A>B(j)$. Equality is eventually impossible.
+] <worst-error>
+
+The second quantity is the least total variation error of _any_ law supported on copy arrays. Restricting the target law to them and renormalizing attains the lower bound. Thus the elementary sampler has the optimal worst error to leading order. Its orientation weights matter. At exact rank $r=3$ with $g=1$, the fraction requiring the column orientation tends to $3 slash 7$ since $F^top slash F -> 3 slash 4$ and the overlap is negligible.
 
 #proof[
-  For $k=m-r<=c n$, use @few-count, decreasing $c$ to be less than $1 slash 6$. On proper rectangles with $r>=3$ the second term is negligible here. Put $g=n-m$. If $r>=n slash 2$, @proportional-finish gives $C(n,m) slash C(m,n)<=(r^2 2^(1-r))^g$. Otherwise $g>=n slash 3$ for small $c$, and
-  $ C(n,m) slash C(m,n)<=r^r (r 2^(1-r))^g <=r^r 2^(-r g slash 8), $
-  since $S(n,r)<=r^n$, $S(m,r)>=r^(m-r)$ and $r<=2^(7r slash 8-1)$ for $r>=3$.
+  #set math.equation(numbering: none)
+  *The two scales.* In the proof $c$ denotes a positive absolute constant which may decrease from line to line. Put
+  $ E=frac(4n rho,sqrt(2)) 2^(-g) exp(-2a rho), quad t=r slash rho. $
+  For $r>=2$, $log(1-x)<=-x-x^2 slash 2$ gives
+  $ log frac(B(r),E)<=log t+frac(a,2)(1-t^(-2))-frac(a rho (t-1)^2,t). $
+  Thus $B(r)=O(E)$, with an extra factor $exp(-Omega(rho))$ outside $rho slash 2<=r<=3rho$. At $r=rho+O(1)$ Taylor expansion gives $B(r) slash E=1+O(1 slash rho)$. Moreover
+  $ log frac(B(i+1),B(i))=log frac(i+1,2i)+m log frac(i^2,i^2-1) $
+  has the sign of $m-tau_i$ for $i>=2$. The thresholds increase strictly since the numerators increase and the positive denominators decrease. They satisfy $tau_i=a i^2-i+O(1)$. This proves the assertion about $j$ and $B(j) tilde.op E$. Both $A$ and $E$ are $exp(-Omega(rho))$ uniformly, since $n 2^(-g)<=m$.
 
-  For $k>c n$ we eventually have $k>=L n slash log_2 n$. For $r>=2 log_2 n$ use @proportional-count and the comparison with $F$ in its proof. Below that cutoff $m>=L n slash log_2 n$ permits @second-count for $r>=16$. The fixed ranks $4<=r<=15$ follow from the earlier bounds in @complete-templates. At rank three the product bound in @group-lemma precludes four types on both sides, and the overlap in @model-counts is negligible since $3<2^(3-1)$. At ranks one and two the projection bound $2^(r-1)=r$ forces copies on both sides. In these fixed ranks the failures for copies and all lower ranks are negligible by @model-counts and @first-rows.
+  *One count for the three errors.* In units of @wide-residuals write $Q$ as in #link(<rank-assembly>)[the proof of @every-rank]. At rank $r$ let $V,T$ count the matrices inside and outside the copy arrays respectively. Let $L$ count all lower ranks. The sampler has $Q$ prescriptions in these units and covers each of the $V$ successes at least once. Thus $V<=Q$. Put $N=V+T$ or $V+T+L$ as appropriate, so $P_r slash Q_r=N slash Q$.
+
+  The conditional mass outside copies lies between $T slash N$ and the total variation error. The latter is at most $1-V slash max(N,Q)$ by the common mass on successful copies. If $N>=Q$ this upper bound is at most $(T+L) slash N$. If $N<Q$ it equals $(Q-V) slash Q$, and $T<Q-V$. We charge every lower rank to $L$, including lower ranks with copies. Hence it suffices at each rank to show
+  $ frac(Q-V+L,Q) = O(eta), quad
+    frac(T,Q)=bold(1)_(r=4) A+B(r)+O(eta), quad
+    eta=M exp(-c_0 rho) $
+  for some sufficiently small absolute $c_0>0$. Indeed $N slash Q=1+O(M)$, so the change of denominator costs $O(M^2)=O(eta)$. Summing over ranks absorbs a factor $m$ by reducing the constant in the exponent.
+
+  The table gives the comparisons for these estimates. Use the first applicable line. A term exponentially smaller than either $A$ or $E$ in $rho$ fits the error, even when that scale is the smaller one.
+
+  #block(breakable: false)[
+    #table(
+      columns: (auto, auto, 1fr),
+      align: left,
+      tcell[Range], tcell[Input], tcell[What to compare],
+      [$r>=2 log_2 n$], [@proportional-count], [$H$ against $A F$, $J_*$ against $E F$],
+      [$r>=16$, $g<=m$], [@second-count], [Opposite pairs against $E F$],
+      [$r<=3$], [Projection and @group-lemma], [Copy losses against $A F$],
+      [$r=4$], [@finite-count], [Keep both orientations of $H$],
+      [$g>=m$], [@table-code], [The factor $(5 slash 8)^g$ against $A$],
+      [Remaining $5<=r<=15$], [@groups], [Compare with $E$ first, then $A$],
+    )
+  ]
+
+  *Ranks at least $2 log_2 n$.* Use @proportional-count at all deficiencies. The three counts there give
+  $ Q-V+L=O(exp(-c r) R), quad T=R+O(exp(-c r) R). $
+  To see the first bound subtract $T$ from the exact count, then subtract the exact count from the tail. By the transpose bounds in #link(<rank-assembly>)[the proof of @every-rank],
+  $ R slash Q=(1+O(exp(-c r))) (H+J_*) slash F, $
+  with exact cancellation of the factors two on squares. For $r>=5$ we have
+  $ H slash F = O(exp(-c m) A). $
+  Indeed @wide-transition bounds the ratio to $A$ by $O(r^5) 2^(2m slash (r+1)) (4 slash 5)^m$ and $r<=m$. For $r>=6$ use $2^(2 slash 7) (4 slash 5)<1$, and for $r=5$ use occupancy in @crossover to give $O((24 slash 25)^m)$ instead.
+
+  For $r<=3rho$ occupancy similarly gives $J_* slash F=B(r)(1+O(exp(-c rho)))$. Below $rho slash 2$ the small size of $B(r)$ absorbs the weaker precision $exp(-Omega(r))$. Above $3rho$ the bound $J_* slash F<=2n r^2 2^(-g-r)$ is exponentially small in $rho$ compared with $E$. This proves both estimates in this range.
+
+  *Ranks below $2 log_2 n$.* Here $B(r)=O(eta)$. For $g<=m$ we have $r<rho slash 2$ eventually. For $g>=m$ use
+  $ E slash A = (n rho slash sqrt(2)) exp(-2a rho) (16 slash 15)^m (2 slash 3)^g=exp(-Omega(n)). $
+
+  If $g<=m$ and $r>=16$ apply @second-count and the same subtraction with its $R$. By @crossover the transpose terms cost at most a constant times the direct terms. We have already bounded $H slash F$. By @types and occupancy,
+  $ frac(J,F) <= 2r (1-1 slash r)^m 2^(-g) (1+2^(2-r))^n
+    <= 2r 2^(-g) exp(-m slash (2r)), $
+  since $2^(3-r)<=1 slash (2r)$ and $n<=2m$. This is $O(eta)$ by comparison with $E$.
+
+  It remains to treat $r<=15$ and the very wide case $g>=m$. We give the details since the rank-four term comes from this range. Write $U=2^(r-1)$ and use $F>=2^(-r) r^(m-r) U^n$. By @model-counts row failures cost at most $2^(r-n) F$. At $r>=3$, column failures and overlap divided by $F$ cost at most
+  $ 2^(r-m) r^r (r slash U)^g + 2^(r^2+r) r^r (r slash U)^n. $
+  Both terms are $O(A exp(-c m))$. For $r=3$ use $r slash U=3 slash 4$, and for $r>=4$ use $r slash U<=1 slash 2$. For growing ranks even $exp(O(r^2 log(2r)))$ is $exp(o(n))$ here, so it is absorbed by any exponential saving in $n$, or in $g$ when $g>=m$. There is no transpose to charge at $r<=2$.
+
+  Complete the tables as in @complete-templates. For $x$ row and $y$ column types their total cost divided by $F$ is bounded by the largest
+  $ (frac(x y,r U))^m (frac(y,U))^g $
+  times $exp(O(r^2 log(2r)))$, by @table-code, enlarging the constant for bounded ranks. This includes assignments missing some types. At lower ranks the two bases are at most $1 slash 2$ by @group-lemma and projection. For $T$ both sizes exceed $r$, requiring $r>=4$.
+
+  At rank four @finite-count gives exactly
+  $ T=900(S(m,5) S(n,6)+S(m,6) S(n,5)+S(m,5) S(n,5)). $
+  The first term counts the prescriptions in $H$ using all six column types, losing at most a fraction $6(5 slash 6)^n$ of $H$. The second counts their transposes. These two sets are disjoint and the last term is exponentially smaller. By occupancy,
+  $ frac(T,Q)=A frac(1+(5 slash 6)^g,1+2^(-g)) (1+O(exp(-c m))). $
+  This is $A+O(eta)$ since the fraction differs exponentially little from one for $g>=m slash 10$, while $A slash E=exp(-Omega(m))$ for $g<=m slash 10$.
+
+  For $r>=5$ any $y>5 U slash 8$ likewise forces $H$, already bounded. For $y<=5U slash 8$ and $g>=m$ use $x y<=r U$. Even before the overhead the ratio to $A$ is at most $(16 slash 15)^m (5 slash 6)^g<= (8 slash 9)^g$. For $g<=m$ only $5<=r<=15$ remain. Here $x y slash (r U)<=23 slash 24$ by #link(<rank-assembly>)[the proof of @every-rank]. Put
+  $ d=log(3 slash 2), quad beta=log(16 slash 15) slash d. $
+  For $g<=beta m$ compare with $2^(-g)$. The ratio is at most $((23 slash 24)(5 slash 4)^beta)^m$, exponentially small since $beta<1 slash 6$. At $g=beta m$ we have $2^(-g)=A slash 4$ and for larger $g$ the ratio to $A$ can only decrease. This completes the estimates for the three errors.
+
+  *Separating close ranks.* The profile already gives the maximum to the stated precision, since $B(4)=O(eta)$. We check that its error cannot reverse either comparison. In the adjacent log ratio above, equality to zero would imply $i^(2m-1)=2(i-1)^m (i+1)^(m-1)$, impossible modulo a prime divisor of $i-1$ for $i>=3$. At $i=j-1,j$ the Baker–Wüstholz bound #cited("BW")[statement in §5, pp. 5–6] therefore bounds its absolute value below by $exp(-O((log m)^3))$. Both rational bases have logarithmic heights $O(log m)$ and the integer coefficients have magnitude at most $m$. By monotonicity away from $j$ this separates it from every other value of $B$.
+
+  For the comparison with four write
+  $ D(g)=log frac(B(j),A)=log(n j)-j log 2 +m log frac(16(j-1),15 j)-g log frac(3,2). $
+  Here $n=m+g$. As a function of real $g>=0$ this decreases strictly for large $m$. Since $B(j) tilde.op E$, $abs(D(g))<=1$ requires $g slash m -> beta$. Equality to zero would imply, by taking the exponent of three on each side of $A=B(j)$,
+  $ n=v_3 (n j)+m (v_3 (j-1)-v_3 (j)). $
+  This is impossible since $v_3 (n j)=O(log m)$ and $n slash m$ tends to a noninteger. Applying the same bound to $D(g)$ gives $abs(D(g))>=exp(-O((log m)^3))$ in this range. Here $n=O(m)$ and the four bases differ from one for large $m$. Only two have growing heights, both $O(log m)$, and all coefficients are $O(m)$. A log gap of at least $u$ with $0<u<1$ gives a difference of at least $u slash 2$ times the larger term. Since $(log m)^3=o(rho)$ the larger candidate exceeds every competitor by much more than $eta$, proving the rule for both rank events.
 ]
+
+*Where the switch occurs.* On squares we can compare the two scales directly. The maximum is asymptotic to
+$ E=frac(4n^(3 slash 2),sqrt(2 log 2)) exp(-2 sqrt(n log 2)). $
+The relative error at rank four is asymptotic to $4(15 slash 16)^n$, which exceeds this expression until about $n=350$. This compares the two asymptotic expressions only.
+
+For fixed large $m$, as columns are added the maximizing rank changes once. Write $G$ for the real zero of $D$ in the proof. With $d=log(3 slash 2)$ and $beta=log(16 slash 15) slash d$,
+$ G=beta m+frac(-2 sqrt(m log 2)+(3 slash 2)log m + log((1+beta) slash sqrt(2 log 2)),d)+o(1). $
+Indeed substituting the displayed approximation in $log(E slash A)$ gives $o(1)$, and $D'(g)=1 slash (m+g)-d$. The first winning integer for four is $floor(G)+1$. For the integer test one compares $A$ and $B(j)$ directly.
+
+*The largest error and the sum of the errors.* Choose a threshold $r$ uniformly from $1,dots,m-1$, then draw a matrix conditional on the corresponding rank event. Call it a miss if both type counts exceed $r$. Put $W=E sqrt(pi rho slash a)$. Uniformly in width,
+$ bb(P)("miss") tilde.op frac(A+W,m-1). $
+Given a miss the following experiment recovers the joint law of threshold and matrix with $o(1)$ total variation error. Choose between two cases with weights $A,W$.
++ Take $r=4$ and sample the four-row prescription $H$ of @wide-residuals uniformly.
++ Choose $rho slash 2<=r<=3rho$ with probabilities proportional to $exp(-a(r-rho)^2 slash rho)$. Sample the exceptional-column prescription $J_*$ uniformly, transposing with probability $1 slash 2$ on squares only.
+
+Thus rank four can give the largest error while almost every miss comes from one exceptional column. The weight $A$ catches up with $W$ later, at
+$ g=G+frac(log(pi rho slash a),2d)+o(1). $
+At bounded offset $s$ from this second location the rank-four share is $(1+exp(-d s))^(-1)+o(1)$. Indeed $log(A slash E)=d(g-G)+o(1)$ throughout $abs(g-G)=O(log m)$.
+
+To check the experiment, put $z=(r-rho) slash sqrt(rho)$. Taylor expansion through the quadratic term in $log(1-1 slash r)$ gives $B(r) slash E=exp(-a z^2)+o(1)$ uniformly on bounded $z$. The bound in the proof on $rho slash 2<=r<=3rho$ is $O(exp(-a z^2 slash 3))$, and the remaining ranks together cost $o(E)$. Summing with mesh $1 slash sqrt(rho)$ proves the estimate for misses and the claimed law of $r$ by @worst-error.
+
+For the matrices, each successful prescription has the same weight within its family. If $g<=m slash 10$, $A=o(W)$ and otherwise the six-type count in @finite-count counts the first component with relative error $o(1)$. If $g>=m$, $W=o(A)$. Otherwise the second component uses ranks above $2 log_2 n$. Put $h=r-1$. Generate the ordinary row partition by independent uniform labels in $1,dots,h$ conditioned on using all labels. Each label splits both ways under the independent exceptional column, except with probability at most
+$ (2h exp(-m slash (2h))) slash (1-h exp(-m slash h)). $
+Indeed after undoing the line signs the two labels for each class are equiprobable. The ordinary $h times (n-1)$ sign representatives have distinct column types and keep rank $h$ after any single column deletion except with probability $O(n^2 2^(-h)+n 2^(h-n))$ by projection and a union bound.
+
+On these successes the new column lies outside the ordinary column span and is the unique deletion lowering rank. We recover the partition and signs from the other columns. There are $2h$ row types and $n$ column types, so on squares the two orientations are disjoint. The successful prescriptions therefore describe distinct misses. Their count divided by $Q$ is $(1+o(1)) B(r)$ by occupancy, with both factors two cancelling on squares. Since $N slash Q=1+o(1)$ uniformly, these successes and those at rank four exhaust the asserted probability up to relative error $o(1)$. For each threshold the successful draws within a component are uniform on their image. Removing all other misses from the target law thus costs $o(1)$ in total variation after averaging over thresholds. Replacing the successful counts by the stated weights and the Gaussian masses costs a further $o(1)$ by the summation above.
 
 == A high moment of the number of types in a random span <span-moment>
 
-Let $X$ consist of $r$ independent uniform draws from $lr({-1,1})^n$. Write $b$ for the number of sign types in their real span. Kalai and Linial proposed that signed triples give the leading term for an extra vertex, as Odlyzko records before his theorem #cited("O")[(1.1)–(1.3)]. Odlyzko proved this for $r<=n-10 n slash (log n)$. Kahn, Komlós and Szemerédi #cited("KKS")[Corollary 4(b), p. 238] extended the range to $r≤n-C$ for an absolute constant $C$, counting extra vertices up to sign as in #cited("X")[§1.3]. Irmatov #cited("I")[Theorem 1.2, p. 3, (1.7)] claims the triple estimate through $r=n-1$ with additive error $O((5/8+o(1))^n)$. Xie #cited("X")[p. 3, Theorem 3 and Remark 4] reports unresolved issues in that proof and proves that the chance of an extra type is $O_A (n^(-A))$ for every fixed $A>0$ throughout this range. For all $1<=r<n$, #cited("RS2")[Theorem 1.2] estimates the probability of an extra vertex with an exponentially smaller error.
+Let $X$ consist of $r$ independent uniform draws from $lr({-1,1})^n$. Write $b$ for the number of sign types in their real span. Kalai and Linial proposed that signed triples give the leading term for an extra vertex, as Odlyzko records before his theorem #cited("O")[(1.1)–(1.3)]. Odlyzko proved this for $r<=n-10 n slash (log n)$. Kahn, Komlós and Szemerédi #cited("KKS")[Corollary 4(b), p. 238] extended the range to $r≤n-C$ for an absolute constant $C$, counting extra vertices up to sign as in #cited("X")[§1.3]. Irmatov #cited("I")[Theorem 1.2, p. 3, (1.7)] claims the triple estimate through $r=n-1$ with additive error $O((5/8+o(1))^n)$. Xie #cited("X")[p. 3, Theorem 3 and Remark 4] reports unresolved issues in that proof and proves that the chance of an extra type is $O_A (n^(-A))$ for every fixed $A>0$ throughout this range. The companion paper #cited("RS2")[Theorem 1.2] gives $4 binom(r,3)(3/4)^n+O(nu^n)$ for the probability of an extra vertex, uniformly for $1<=r<n$ with some $nu<3/4$.
 
 Take $r=n-1$, put $d=r$ and condition on full rank. Make the first row and column positive as in @border. From each word starting with one subtract the first row, divide by $-2$ and drop the initial zero. This maps the types bijectively onto the bit vectors spanned by a uniform linearly independent set of $d-1$ bit rows of length $d$. Thus $bb(E)[b thin | thin rk X=r] tilde.op d^2 slash 2$ by Voigt and Ziegler #cited("VZ")[preprint, Corollary 1.2, p. 2] and the estimate $P(d,1) tilde.op d^2 2^(-d)$ of Hu, Song and Wu #cited("HSW")[Corollary 1.2, p. 2].
 
@@ -515,7 +692,7 @@ The same proof works with earlier bounds whenever $r^2 log^3(2r)=o(g)$, even wit
 Now take $g>=xi n$ and $r>=n^(1 slash 3)$. The cost of listing tables can exceed the saving. Scan the matrix from the top, keeping a row precisely when it increases rank. Sum over all ordered lists $X$ of the $r$ kept rows by drawing them as in @span-moment. Write $b_i$ for the number of types spanned by the first $i$, so $b_r=b$. Define
 $ h_k (z_1,dots,z_r)=sum_(k_1+...+k_r=k) product_(i=1)^r z_i^(k_i), quad
   D = frac(h_k (b_1,dots,b_r), S(m,r)), quad M=(b/r)^k. $
-Give $D,M$ weight zero when the draws are linearly dependent.
+Give $D,M$ weight zero when the draws are dependent. The weight $D$ counts all histories of the rank increases. The simpler $M$ uses only the final span. We can afford an exponential factor between them for large systems, but must return to $D$ to count the surviving cases. For the unconditional moment we restore dependent samples in @survivors.
 
 The normalized count at rank $r$ is exactly $F bb(E)[D]$. Once the rank reaches $i$, let $k_i>=0$ be the number of rows skipped before the next increase or the end. Each has $2 b_i$ choices. Thus the labelled count is $2^(r n+k) bb(E)[h_k (b_1,dots,b_r) bold(1)_(rk X=r)]$. Keeping just copies replaces $b_i$ by $i$ and gives $h_k (1,dots,r)=S(m,r)$ by recording the first appearances of the classes. In particular, more than $r$ row types require $b>r$. Since $S(m,r)>=r^k$ we also have $D<=binom(m-1,k) M<=2^n M$.
 
@@ -523,33 +700,136 @@ The normalized count at rank $r$ is exactly $F bb(E)[D]$. Once the rank reaches 
 
 Finally $F_(j-1)(m,n) slash F_j (m,n)<=2^(1-n) binom(j,2)$ for $2<=j<=r$ by @wide-transition. Lower ranks thus cost $2^(-n+O(log n)) F$, within both errors since $H slash F>=(3 slash 4)^n$ for large $r$. #h(1fr)$square$
 
+== An expansion with growing deficiency <relative>
+
+Write $r=m-k>=1$, $g=n-m$. Each sign column is a point of the cube. The probability it lies in an $r$-plane $V subset.eq bb(R)^m$ is $2^(-k) p(V)$, where
+$ p(V)=2^(-r) abs(V inter lr({-1,1})^m). $
+This fraction is at most one by projection. The copy planes attain one. If $p(V)>1/2$ the sign columns in $V$ span it, since any proper subspace contains at most $2^(r-1)$ of them. So the following sum is finite.
+#eq[$ Z=(1+bold(1)_(m=n)) 2^(-n k) sum_(V : p(V)>1/2) p(V)^n. $] <relative-mass>
+
+We give three results. The first uses the same answer for the point and the tail. The second separates them and reaches any fixed exponential precision when $k$ grows and $k=o(n)$. The third locates the change of sign of the error in the first.
+
+#theorem(name: "above half the copy mass")[
+  There are absolute constants $c,K>0$ such that for $1<=k<=c n$ and $1<=r=m-k<m<=n$, putting
+  $ B=sqrt(n)+k log_2 (exp(1)n slash k), quad E=2^(-n+K B), $
+  the probabilities of rank $r$ and of rank at most $r$ both equal
+  $ Z + O(C(m,n) E). $
+  For either conditioning the following draw has total variation error $O(E)$. Choose $V$ in @relative-mass with weight $p(V)^n$, then draw $n$ independent uniform sign columns from $V$. On squares transpose the result with probability one half.
+] <relative-count>
+
+For $k=o(n)$ this gives relative error $2^(-n+o(n))$. The exponent is best possible for a *common* approximation when $r>=2$. The probabilities differ by the tail one rank lower. By @few-count its ratio to $C(m,n)$ is within constant factors of $2^(1-n) S(m,r-1) slash S(m,r)$. By @wide-transition its base-two logarithm is $-n+O(log n+m slash r)=-n+o(n)$ since $m slash r=1+k slash r$.
+
+The cutoff is relative to the maximum one-column probability $2^(-k)$. A fixed positive cutoff on that probability would eventually keep no terms as $k$ grows. At fixed deficiency and fixed difference of dimensions #cited("RE")[Theorems A and B] gives the sum above half, excluding square deficiency one, and counts the spaces. We include the derivation in @relative-cores. For square deficiency one we derive the four terms from @square-endpoint. Every other case follows from @orders below.
+
+*Evaluating the sum.* Merge coordinates equal up to sign on $V$, retaining the least label in each class. Drop every remaining coordinate absent from all equations defining the projected space. Call the resulting system the core. It has $s$ coordinates and $l$ independent equations. Neither operation changes $p$. For each line below let $A$ count the possible systems on $s$ labelled coordinates. The last line runs over $j>=3$.
+#block(breakable: false)[
+  #align(center)[#table(
+    columns: (auto, auto, auto, auto, auto),
+    align: (left, center, center, center, center),
+    tcell[Core], tcell[$s$], tcell[$l$], tcell[$p$], tcell[$A$],
+    [Empty], [$0$], [$0$], [$1$], [$1$],
+    [One signed sum zero], [$4,6,8$], [$1$], [$2^(1-s) binom(s,s/2)$], [$2^(s-1)$],
+    [Two disjoint fours], [$8$], [$2$], [$9 slash 16$], [$2240$],
+    [Two fours meeting once], [$7$], [$2$], [$9 slash 16$], [$4480$],
+    [Equal signed sums on pairs], [$2j$], [$j-1$], [$1 slash 2+2^(-j)$], [$2^(j-1)(2j)! slash j!$],
+  )]
+]
+Here a four means a vanishing signed sum on four coordinates. In the sum in @relative-mass use the following contribution for each line with $l<=k$ and $s<=r+l$.
+#eq[$ S(m,r+l) 2^(k-l) binom(r+l,s) A p^n. $] <lift-mass>
+Indeed the partition into $r+l$ classes requires $k-l$ relative signs. Choose the $s$ representatives supporting the core. All remaining representatives are free. The reconstruction is unique since the core has no two proportional coordinates. The empty line gives the copy term and $s=4$ gives $H$ after converting units.
+
+In the full list the next base below $3/4$ is $5/8$. It occurs for a signed sum on six coordinates when $r>=5$ and for three equal signed pair sums when $k>=2$ and $r>=4$. The last line runs through $3<=j<=min(k+1,r-1)$. Within this family the spacings halve at each step. The theorem controls the sum, and the error can exceed an individual contribution close to the cutoff.
+
+== Separating the point and the tail <order-statement>
+
+Fix an integer $h>=1$. Use the original orientation with $s=0$ and, if $g<h$, also the transpose with $s=g$. Thus the size in either orientation is $l times N$ with $l=m+s$, $N=n-s$. Keep the two lists separate even on squares. We use $p$ in the dimension of the space being tested.
+
+In each list take the subspaces of $bb(R)^l$ spanned by sign vectors and satisfying
+#eq[$ t=dim V=r-j>=1, quad j>=0, quad 2^(-j-s)p(V)>2^(-h). $] <order-test>
+This requires $j+s<h$. Put
+#eq[$ w(V)=2^(-(l-t)N) p(V)^N, quad b(V)=w(V)-sum_(U subset.neq V) b(U) $] <order-weights>
+in order of increasing dimension, summing only over the same list. The weight $w$ counts all arrays with columns in $V$. Subtracting smaller spans makes $b$ an approximation to the probability of spanning exactly $V$.
+
+#theorem(name: "any fixed depth")[
+  For every $h$ there are $c_h,K_h>0$ such that, uniformly for
+  $ 1<=k=m-r<=c_h n, quad r>=1, quad m<=n, quad n-r>h, $
+  we have, with $B$ as in @relative-count and $E_h=2^(-h n+K_h B)$,
+  $ pr(rk A=r) &= sum_(dim V=r) b(V)+O(C(m,n)E_h), \
+     pr(rk A<=r) &= sum_V b(V)+O(C(m,n)E_h). $
+  The constants may depend on $h$. Both sums include both lists when present. For fixed $h$ the sums can be computed exactly in polynomial time in $n$. For either event there is an expected polynomial time sampler with total variation error $O(E_h)$.
+] <orders>
+
+For example, at $h=2$ we keep $p>1/4$ in dimension $r$ and $p>1/2$ one dimension lower on the original side. Take an array that spans a listed $(r-1)$-plane contained in $d$ listed $r$-planes. Before subtraction it contributes $d$ times to the point sum and $d+1$ times to the tail. Subtraction leaves zero and one. In @order-sum we control missing spans and the overlap between orientations. A single extra column still allows the transposed contribution in dimension $r$ with $p>1/2$. Two extra columns remove that list.
+
+For any fixed $lambda$ with $2^(-h)<lambda<=1$, one may instead keep $2^(-j-s)p(V)>=lambda$. With $c_h$ decreased depending on $lambda$, the relative error is then $O(lambda_0^n)$ for some $lambda_0<lambda$ (@order-gap). Paper 4 #cited("RG")[Theorem 2 and Corollary 16] uses inclusion and subtraction for fixed dimensions of the two kernels, including other entry laws. Here the dimensions may grow. The proof of @orders uses no result of that paper.
+
+The separate appendix _Rare ranks to exponential precision in rectangular sign matrices_ (Theorem 1) uses @every-rank and @orders to treat the full range $1<=r<m<=n$ with $n-r>=h+2$. For fixed $h$ it gives relative error at most $2^(-h(r+n slash r-1))$ for either probability and the same bound in total variation for conditional sampling, for all sufficiently large $n$. For $r>=eta n$ with fixed $0<eta<1$ the bound improves to $2^(-h n)$. The bit cost is polynomial in $n$, in expectation for sampling. At $n-r=h+1$ we already have $k<=h+1$, so @orders gives $2^(-h n+O_h(sqrt(n)))$ for both errors.
+
+*Sampling.* Choose a listed space with probability proportional to the raw weight $w(V)$, restricting to dimension $r$ for the point. Sample $N$ independent uniform sign columns in that space. Restart the whole experiment unless they span it. Return to the original orientation. On a draw from the transposed list also restart if the column span in the original orientation belongs to its list. The law is uniform on the covered part of the event. The polynomial bound includes the choice of space and the restarts. Its degree depends on $h$ and is large.
+
+== When the sum above half changes from too small to too large <change>
+
+The sum $Z$ misses planes with $p=1/2$. In the other direction, some draws from the planes it keeps have lower rank. The two errors need not be comparable. For fixed $k$ and fixed $n-m$ with $n-r>=2$, the first wins by #cited("RE")[Theorem D], and #cited("RE")[Theorem E] gives the optimal sampling error on the retained support. We show that the second can win by an exponential factor.
+
+Put $S=S(m,r)$, $R_0=S(m,r-1) slash S$ and let $S_*$ count partitions with weight $product_A (2^abs(A)-1)$ over their blocks $A$. At an impossible number of blocks either count is zero. Let $D$ count sign-spanned $r$-planes in $bb(R)^m$ with $p=1/2$, divided by $2^k S$. Put
+$ L_0=frac(S_* (m,r-1)-S(m,r-1),S), quad T=bold(1)_(g=1) 2^(k+2)(r+R_0). $
+The extra term $T$ allows copies on the other side. These are the coefficients of #cited("RG")[Corollary 13, fair signs] for fixed deficiencies. The issue here is uniformity.
+
+#theorem(name: "the sign of the error")[
+  Let $F_0$ be the point event and $F_1$ the tail event. Write $Q$ for the draw in @relative-count and $P_e$ for the true conditional law given $F_e$, $e=0,1$. Put $G=D+T$ for the mass missing from the sum, and $M_e=L_0-2e R_0$ for its excess due to lower ranks, both in the units below. Uniformly for $1<=k<=c n$, $r>=1$, $m<=n$, $n-r>=3$, for some absolute $c,eta>0$,
+  $ frac(pr(F_e)-Z,(1+bold(1)_(g=0))C(m,n)) &= 2^(-n) (G-M_e+O(2^(-eta n))), \
+     d_"TV"(P_e,Q) &= 2^(-n) (max(G,M_e)+O(2^(-eta n))). $
+
+  Suppose $k->infinity$ and $m<=2r$. Set
+  $ X=frac(9 dot 3^k,4 k(k-1)(k+1) m^2). $
+  For $lim sup X<1$ the sum $Z$ is eventually too small for both events and $Q$ minimizes total variation among laws supported on its support. For $lim inf X>1$ the sum is eventually too large and $Q$ is not optimal.
+] <change-sign>
+
+Thus under these hypotheses the change occurs at $k=2 log_3 m+3 log_3 log m+O(1)$. For $k->infinity$, $k=O(log m)$, comparing $G$ and $M_e$ decides the sign for all sufficiently large sizes, with a positive remainder at a tie (@order-location). Cancellation can improve the probability estimate even while the variation distance retains the larger of the two errors.
+
+The rate $2^(-n+o(n))$ in @relative-count cannot hold throughout $k<=c n$. For instance at any sufficiently small positive limiting ratio $k slash n$ on squares, $M_e$ grows exponentially while $G$ is polynomial. The sampler in @orders corrects the multiplicities instead of accepting draws of deficient rank.
+
 #show: appendices
 = Remarks on the method <remarks>
 
 == A common proof method
-The small-corank proof uses Tikhomirov’s inversion of randomness #cited("T")[preprint, pp. 3–4]. We draw constraints at random to count those with large concentration. The companion _Fixed corank of random matrices with finitely supported entries_ uses three disjoint blocks and counts a first crossing. For fixed deficiency, typical strings and deletion on both sides allow a single chain of precisions for any finitely supported law. Here growing deficiency calls for simultaneous tests in @price. The proof in @few-proof specializes the companion’s count of short relations, tests on two strips and denominator argument to signs. All three steps are given here, so neither manuscript requires the other.
+The small-corank proof uses Tikhomirov’s inversion of randomness #cited("T")[preprint, pp. 3–4]. We draw constraints at random to count those with large concentration. The companion paper #cited("RF")[§§6–9] uses three disjoint blocks and counts a first crossing. For fixed deficiency, typical strings and deletion on both sides allow a single chain of precisions for any finitely supported law. Here growing deficiency calls for simultaneous tests in @price. The proof in @few-proof specializes the companion’s count of short relations, tests on two strips and denominator argument to signs. We give all three steps here.
 
 == A second route to the incidence bound <route>
-The submatrix lemma of Bhowmick, Dvir and Lovett #cited("BDL")[#link("https://www.cs.princeton.edu/~zdvir/papers/BDL12.pdf#page=20")[full version, Lemma 6.3]] assumed the polynomial Freiman–Ruzsa conjecture. For fixed $q$ the needed covering bound follows from the bounded-torsion theorem of Gowers, Green, Manners and Tao #cited("GGMT")[Theorem 1.1], using Plünnecke’s inequality to pass from small difference sets to small sumsets.
+*Approximate duality.* The submatrix lemma of Bhowmick, Dvir and Lovett #cited("BDL")[#link("https://www.cs.princeton.edu/~zdvir/papers/BDL12.pdf#page=20")[full version, Lemma 6.3]] assumed the polynomial Freiman–Ruzsa conjecture. For fixed $q$ the covering bound it needs follows from the bounded-torsion theorem of Gowers, Green, Manners and Tao #cited("GGMT")[Theorem 1.1]. In @incidence without translates take $q≥4 slash eta$. The bias in @moments is at least $1 slash q$, above the threshold $2 slash (3q^(3 slash 2))$ in #cited("HMST")[Theorem 3.7]. Applied to $V X$ and $Y$, that theorem gives subsets of relative product size at least $2^(-O_q (t slash log t))$ on which the pairing is constant. Their spans of differences are orthogonal, so projection onto independent coordinates gives $|X| |Y|≤2^(t+O_q (t slash log t))$. Blackthorn #cited("Bla")[Theorem 1.2, p. 2] lets $q$ grow, with loss $q^(O(1)) sqrt(t) log q$ in place of $O_q (t slash log t)$. We use neither theorem.
 
-For the unshifted incidence of @incidence with $q≥4 slash eta$, the bias in @moments at the nontrivial root $e_q (c)$ is at least $1/q$, above the threshold $2/(3q^(3/2))$ in #cited("HMST")[Theorem 3.7]. Applied to $V X$ and $Y$, that theorem gives subsets of relative product size at least $2^(-O_q (t/(log t)))$ on which the pairing is constant.
+*A growing prime.* In @restriction we can let $alpha$ approach $log_2 q$ as the dimension grows.
 
-Pull the first subset back by $V^(-1)$. The spans of differences are orthogonal for the nondegenerate pairing, so their dimensions sum to at most $t$. Project each affine span onto independent coordinates. The product of the two subset sizes is at most $2^t$, giving $|X| |Y|≤2^(t+O_q (t/(log t)))$. Enlarging $C_0$ for bounded dimensions proves this version of @incidence. To allow translates in the row count of @completions partition those rows with more than an $eta$ fraction of hits by their translate. Each part permits the same argument, costing a factor at most $q$ in total.
+#lemma[
+  Let $q>=2^10$ be prime, $s>=1$ and $V$ invertible of order $s$ over $bb(F)_q$. Let $X,Y subset.eq E^s$ be nonempty, where more than a $4 slash q$ fraction of the pairs satisfy $y V x in E+a_y$ for given $a_y in bb(F)_q$. Then
+  $ log_2 (abs(X) abs(Y)) <= s+2^15 q^4 (log_2 (2s q))^2. $
+] <near-incidence>
 
-To see what the fixed-modulus estimate gives, take $0<gamma<1$, $eta=2^(-1 slash gamma)$ and a prime $q>4 slash eta$. At rank $t$ modulo $q$, @completions with $V=U^(-1)$ bounds the number of bit squares by
-$ binom(n,t)^2 2^(t^2) product_(j=1)^(n-t)(K_t+2^(2t) eta^j). $
-For $j>=gamma t$ each factor costs at most $(1+gamma)t+O_gamma (1)$ bits, with at most $t$ extra for each smaller $j$. Since reduction cannot increase rank this gives $P(n,k)<=2^(-n k+2gamma n^2+O_gamma (n))$. The error may exceed $n k$ at small deficiency.
+#proof[
+  Put $nu=log_2 q$, $alpha=nu-1 slash s$ and $l=ceil(64 q^2 log_2 (2s q))$. We first verify @scalar. Near zero and for $r<=1 slash (4nu)$ the proof in @restriction needs only $alpha log_2 (256 l)<=l$ and $sqrt(l slash 128)>=4 nu$. For $1 slash (4 nu)<=r<=1 slash 2$ we have $q r>=1$ and $(1+r)^alpha<=1+q r<=2q r$ by convexity. With the bound there on $M$ this gives
+  $ (1+r)^alpha M<=1 slash q+r+q sqrt(pi slash l)<1. $
+  For $r>=1 slash 2$ each term of $M$ with $j!=0$ is at most $exp(-l slash q^2)$, since $sin(pi slash q)>=2 slash q$. Hence
+  $ (1+r)^alpha M<=2^(-1 slash s) (1+q exp(-l slash q^2))<=1. $
+  Thus @restrict holds in every dimension for these $alpha,l$. In @moments the bias is at least $1 slash q$, so $q^(-4l^2)<=q^s (abs(X) abs(Y))^(-alpha)$. Consequently $log_2 (abs(X) abs(Y))<=(s+4l^2)nu slash alpha<=s+1+5 l^2$, and $l<=65 q^2 log_2 (2s q)$.
+]
 
-To let the prime grow we use Blackthorn #cited("Bla")[Theorem 1.2, p. 2] in the following unweighted form. Let $G$ be a finite abelian group killed by $q$, put $D=log_2 abs(G)$ and take independent draws in $G$ and its dual. If the absolute bias of the character pairing is at least $2^(-h)$ with $0<=h<=D$, the pairing is constant on a product of cosets each of mass at least $2^(-q^C sqrt(D h))$ for an absolute $C>=1$.
+#lemma[
+  For $a>=s>=1$ and a prime $q>=2^10$ the number of $a times a$ matrices over $E$ of rank $s$ modulo $q$ is at most
+  $ 2^(a s+s^2 slash log_2 (q slash 4)+2^16 a q^4 (log_2 (2s q))^2). $
+  Those with a pivot modulo $q$ among at most $2^(s^2-w)$ given matrices number at most $2^(-w)$ times this.
+] <modular-count>
 
-Fix $0<a<1/(4C)$ and take a prime $n^a<=q<=2n^a$ by Bertrand’s postulate. Put $eta=4/q$. At $t>=1$ the bias in @moments is at least $1 slash q$. Take uniform draws from $c V X$ and $Y$ in $bb(F)_q^t$ and its dual, so $D=t log_2 q$, $h=log_2 q$. Intersecting with the cosets retains a fraction at least $2^(-q^C sqrt(t) log_2 q)$ on each side. Pulling back and projecting as above lets us replace $K_t$ in the product by
-$ min lr({2^(2t), 2^(t+2q^C sqrt(t) log_2 q)}). $
+#proof[
+  Fix the positions of a pivot of order $s$ and sum in @completions with $eta=4 slash q$. The first $j=min(a-s,floor(s slash log_2 (q slash 4)))$ steps cost at most $2s$ bits each by direct counting. In every later step $2^(2s) eta^i<=2^s$ and @near-incidence gives $K$. Such a step costs at most $s+1+2^15 q^4 (log_2 (2s q))^2$ bits. Add $s^2$ bits for the pivot and $2a$ for its positions.
+]
 
-For $j>=t slash log_2(q/4)$ the term $2^(2t) eta^j$ is at most $2^t$, so each such factor costs at most $t+O(n^(3 slash 4))$ bits. The $O(n slash log n)$ remaining factors cost at most $2t+1$ bits each. Including pivot choices gives at most $n t+O(n^2 slash log n)$ bits at modular rank $t$. Summing over $0<=t<=n-k$, including the zero matrix, gives $log_2 P(n,k)<=-n k+O(n^2 slash log n)$. The relative error tends to zero for $k log n slash n→infinity$.
+Take $q$ between $n^(1 slash 8)$ and $2n^(1 slash 8)$ by Bertrand’s postulate. Reduction cannot increase rank. Summing @modular-count over $s<=n-k$ gives
+$ log_2 P(n,k)<=-n k+O(n^2 slash log n). $
+This is a shorter proof of the sharp rate for $k log n slash n->infinity$.
 
 = Numerical cutoffs and the prescribed pivot <fast>
 
-The three numerical bounds below follow from the #link(<minimum>)[minimum proved in @explicit]. The Lean comparisons for @log-rate and @quant are public. Those for @faster and its two auxiliary lemmas are outside this release.
+The three numerical bounds below follow from the #link(<minimum>)[minimum proved in @explicit]. The Lean files include @log-rate, @quant, @faster and its two auxiliary lemmas.
 
 #theorem[
   Write $p$ for any of the probabilities of @rect, with the same ranges for signs and bits. For each integer $u>=16$,
@@ -805,6 +1085,19 @@ Include a distinguished zero in the row partition and assign the other $j$ class
 
 The bound is exact for $j=0,1,2$. At rank two restrict columns to two independent rows. If all three nonzero bit pairs occur, only zero and the coordinates are linear forms giving bits on them. Otherwise there are just two nonzero column types. Thus on one side the two nonzero types are independent modulo two. For $M=N=d$, substituting $2 S(d+1,3)=3^d-2^(d+1)+1$ in $C_2$ gives the square formula proved by Živković #cited("Ziv")[preprint, Theorem 8(b), p. 13] and listed by Firdous Ahmad Mala in #link("https://oeis.org/A401073")[OEIS A401073].
 
+*The next rank exactly.* Here is a finite form of the rank-four term in @worst-error. In the units of @wide-residuals the exact count of sign matrices of rank four at _any_ size $m times n$ is
+$ sum_(i,j) c_(i j) S(m,i) S(n,j), quad c_(i j)=c_(j i). $
+The only nonzero entries on and above the diagonal are
+$ c_(4 4)=87, quad c_(4 j)=frac(8!,16(8-j)!) quad (5<=j<=8), quad c_(5 5)=c_(5 6)=900. $
+The three ordered pairs $(5,5),(5,6),(6,5)$ count everything outside copies. By @border twice the sum counts bit matrices of rank three with dimensions $m-1,n-1$. For binary squares a formula at this rank already appears in Firdous Ahmad Mala's #link("https://oeis.org/A401074")[OEIS A401074]. We give a direct count by the two type sizes.
+
+Partition both sides into types. Fix the first representative of each type and choose the other line signs freely. Thus $c_(i j)$ is the number of reduced labelled $i times j$ sign tables of rank four divided by $2^(i+j)$. With four rows choose ordered distinct column types from eight. Any five span by projection. Of the $binom(8,4)$ four-sets exactly twelve fail. A relation on three or four nonzero coefficients permits at most three types by the single-level chain bound in @complete-templates. Thus only equality up to sign of two rows is possible, giving $2 binom(4,2)$ distinct four-sets. This gives $c_(4 4)=(70-12)4! slash 16$.
+
+If both sizes exceed four their product is at most 30 by @group-lemma since $q>=5$ is impossible. By symmetry take $i=5$, $j=5,6$. A relation on the five rows must permit at least ten sign columns with both orientations. It cannot use fewer than four coefficients. With five nonzero coefficients orient them positively and view the plus sets as an antichain closed under complements. To attain $binom(5,2)=10$, all sets must have size two or three by averaging over maximal chains. The five pairs would have to meet each other, since the complement of each also occurs. Intersecting pairs form a star or lie in a triangle, allowing at most four.
+
+Four coefficients remain. They must admit at least five sign patterns on their support, hence six by parity and the chain bound. Equality forces the full middle level, so the coefficients agree in magnitude. There are $5 dot 8$ signed relations up to reversal. Choose $j$ distinct ordered column types from the six allowed. They span the hyperplane by projection, so the relation is unique and the five row types distinct. Hence
+$ c_(5 j)=frac(5 dot 8 dot 6!,2^5 (6-j)!)=900. $
+
 For binary squares at ranks four and five, Mala’s #link("https://oeis.org/A401076")[A401076] and #link("https://oeis.org/A401077")[A401077] list formulas, the latter contributed by Vladeta Jovovic. By @border these would also give the counts for sign squares at ranks five and six. We do not use these formulas.
 
 An upper bound on the number of matrices of real rank at most $j$ is
@@ -813,7 +1106,7 @@ Rank modulo two is at most real rank. For each rank $i$ modulo two, count factor
 
 = Counting and recognizing complete sign tables <table-proofs>
 
-Here we prove the bounds used in @complete-templates. The companion _Equality cases for binary scalar products and two-level polytopes_ gives a sharper count at each sign rank $j>=2$ (Theorem 32), product bounds at every integer level (Theorem A) and a completion by a split graph (Appendix B.1). We use the lattice and quadratic tests of that paper directly on signs. For the large products a single induction at the threshold $A$ suffices. We retain one close pair of columns at the lower rank to control the cost of the next step. We need no classification of all maximal size pairs.
+Here we prove the bounds used in @complete-templates. The companion _Equality cases for binary scalar products and two-level polytopes_ gives a sharper upper bound at each sign rank $j>=2$ (Theorem 15 with $d=j-1$), proves Yi’s product bound #cited("Yi")[Theorem] at every integer level (Theorem A) and gives a split graph completion for large products (Appendix B.1). We use the lattice and quadratic tests of that paper directly on signs. For the large products a single induction at the threshold $A$ suffices. We retain one close pair of columns at the lower rank to control the cost of the next step. We need no classification of all maximal size pairs.
 
 Call a sign table _reduced_ if it has no repeated types on either side. All ranks are real. We allow line reversals and permutations.
 
@@ -916,7 +1209,7 @@ Indeed subtract combinations of the rows of $L$ matching the form on $I$ and on 
 
 == A restriction on square exceptions <square-obstruction>
 
-For a basis $X$ consisting of sign vectors write $t(X)$ for the maximum in @two-bases. The following preliminary result isolates a range in which the square count follows without approximate duality.
+For a basis $X$ consisting of sign vectors write $t(X)$ for the maximum in @two-bases. The following preliminary result needs only the estimates of this section.
 
 #block(breakable: false)[
 #theorem[
@@ -1072,15 +1365,15 @@ This error is exponentially small relative to $A>=(3 slash 4)^n$. The estimate a
 
 = Counting at every width <proportional-proof>
 
-We prove @proportional-count here for $r>=L sqrt(n u)$, leaving the smaller ranks to @bridge. Call a rank-$r$ matrix covered if it arises from one of the six prescriptions in @proportional-count. Write $u=log_2 n$ and take
-$ r>=L sqrt(n u) slash 2, quad k>=L n slash u, quad g=n-m<xi n, $
+We prove @proportional-count here when $k>=L n slash u$ and $r>=sqrt(n) u^2$. In this deficiency range @bridge covers smaller ranks. The separate proof in @relative-six covers $k<=c n$. Call a rank-$r$ matrix covered if it arises from one of the six prescriptions in @proportional-count. Write $u=log_2 n$ and take
+$ r>=sqrt(n) u^2 slash 2, quad k>=L n slash u, quad g=n-m<xi n, $
 with $L$ a sufficiently large absolute constant. The factor of two will allow summation over lower ranks. We first show on squares that the uncovered count is
 $ O(exp(-c r) (H+J_*)). $
 Either orientation is available. Short lists of forms will also be treated directly on rectangles.
 
 == The forms actually used <observed-forms>
 
-Take the first independent rows $X$ as in @first-rows. Let $t=t(X)$ and let $p$ be the maximum in @two-bases using only forms giving observed rows. We scale the first cutoff by the number of columns left to test. Put
+Take the first independent rows $X$ as in @first-rows. Let $t=t(X)$ and let $p$ be the maximum in @two-bases using only forms giving observed rows. Thus $p<=t$. Large $t$ gives many tests on $X$. Large $p$ gives rows of the actual matrix that we can mark. Put
 $ beta=min(r,n-r), quad v=frac(n u,n-r), quad G_0=ceil(n v^(3 slash 2) slash beta), quad P=floor(2^(-32) beta). $
 For $r<=n^(3 slash 4)$ replace $G_0$ by $256 p_0$ with $p_0=ceil(A_0 n slash r)$ for a sufficiently large absolute $A_0>=1$. For $r>n^(3 slash 4)$ take $p_0=ceil(n u^(5 slash 4) slash beta)$.
 We deal here with $t>=G_0$ but $p<=P$ on squares, then with $t<G_0$. For an upper bound relative to $F$, draw $X$, retain full rank and count choices for the other $k$ rows divided by $(2r)^k$, allowing $2^n$ for positions since $S(m,r)>=r^k$.
@@ -1091,63 +1384,11 @@ To deal with $p<p_0$, note that the probability of $t>=G_0$ is at most $2^(O(n)-
 
 Let $V$ be the span of the rows of $L_0$ and the coordinate forms on $C$. Write $B$ for the number of sign words in $V X$ with both signs. Then $l=dim V<=24p<=r slash 4$. Our choice of indices ensures at most $r B slash p$ possibilities for each observed row. The indices may depend on all columns. We sum over them before testing.
 
-#[
-#set math.equation(numbering: none)
-*High density at a fixed prime.* We need a sharper bound when many columns remain. Fix a prime $q>=11$ and an invertible $A$ of order $s>=1$ over $bb(F)_q$. Write $⟨ x,y ⟩ = y A^(-1) x$. Consider nonempty sets $X,Y$ in the sign cube and a target $T$. Write $m_X=log_2 abs(X)$, $m_Y=log_2 abs(Y)$. We claim
-$ abs(X) abs(Y)<=cases(
- O_q (2^s) &quad "for" T=lr({0}) "and failure fraction" <=2^(-16),
- O_q (s 2^s) &quad "for" T=lr({-1,1}) "and failure fraction" <=2^(-40),
-) $
-where a pair fails if its pairing lies outside $T$. For the first assertion we also allow each cube to be translated.
-
-*Forms passing almost all tests.* Suppose $Z$ is a set in a translated cube, of affine dimension $a$ and size $2^(a-e)$. Project its affine span onto $a$ independent coordinates. Consider affine forms on those coordinates each giving a value in $T$ on at least a $1-2^(-8)$ fraction of $Z$. For $T=lr({0})$ their linear parts span a space of dimension $O(e+1)$. Indeed, take $t$ independent ones. At least half the points pass all but $t slash 128$ tests by Markov's inequality. For a choice of omissions the remaining equations cost at least $127t slash 128$ bits by projection.
-
-For sign targets take a largest list of $t$ forms whose linear parts admit two disjoint column bases. For each choice of omissions take minors on the remaining rows in both bases. The collision bound in @two-bases works with translates over $bb(F)_q$, since $0,2,-2$ are distinct. Thus in both cases
-$ 2^(-e-1)<=2^(t h_2(1 slash 128)-(127 slash 128)t slash 5)<=2^(-t slash 8). $
-By maximality in @two-bases the linear parts for sign targets all belong to a fixed space of dimension $O(e+1)$ plus a multiple of a single coordinate, which can vary with the form. Call its index the label, using label zero for the fixed space alone. In the zero target case use only label zero.
-
-*An initial loss bound.* Assume $m_X+m_Y>=s$. Write $l=1$ in the zero target case and $l=log_2(2s)$ otherwise. Delete points missing more than a $2^(-12)$ fraction of the opposite set for zero targets or $2^(-32)$ for sign targets. The remaining sets $X_*,Y_*$ have at least half the original sizes, and each retained point misses at most a $2^(-11)$ fraction of the opposite retained set.
-
-Among nonempty $X_0 subset.eq X_*$ minimize
-$ d=max(m_X-log_2 abs(X_0),a-log_2 abs(X_0)), quad a=dim "aff"(X_0). $
-At least half of $Y_*$ miss at most a $2^(-8)$ fraction of $X_0$, by averaging over $X_0$. Call these rows $Y'$ and keep a largest label class $Y_1$ for the restrictions of their pairing forms to the directions $D$ of $X_0$. Then
-$ log_2 abs(Y_1)>=m_Y-O(l), quad b=dim "aff"(Y_1)<=s-a+O(d+1), $
-since the restriction map has kernel of dimension $s-a$. As $a>=m_X-d$, this gives $b-log_2 abs(Y_1)=O(d+l)$.
-
-Average now over $Y_1$. At least half of $X_*$ miss at most a $2^(-8)$ fraction of $Y_1$. Call these columns $X'$. Apply the same observation on $Y_1$, keeping a class $X_1$ of size at least $abs(X) 2^(-O(l))$. The matrix of pairings on $X_1 times Y_1$ has rank $j=O(d+l)$, allowing one dimension for constants. Its failure fraction is at most $2^(-8)$.
-
-Factor the matrix through $bb(F)_q^j$. The uniform draws induce independent distributions on this group and its dual. As in @moments some nonzero frequency has bias at least $1 slash q$. Apply #cited("Bla") as in @route to these distributions and take inverse images. This gives a constant rectangle $X_2 times Y_2$ losing at most $O_q (sqrt(j))$ bits on each side from $X_1 times Y_1$, trivially also for $j=0$. The two affine dimensions sum to at most $s$ by orthogonality. Hence
-$ dim "aff"(X_2)-log_2 abs(X_2)<=s-log_2 abs(Y_2)-log_2 abs(X_2)
-  <= O_q (l+sqrt(d)). $
-The same bound holds for $m_X-log_2 abs(X_2)$. Minimality gives $d=O_q (l)$ and thus $m_X+m_Y<=s+O_q (l)$. This proves the zero target claim.
-
-*Saving a label for sign targets.* In what follows all implicit constants may depend on $q$. Let $E$ be the directions of $Y_1$. They pair with $D$ with rank $O(l)$ since $Y_1$ has a single label. The observations above say that, for $y in Y'$ and $x in X'$,
-$ ⟨ dot,y ⟩ |_D in W_D+"span"(e_i), quad
-  ⟨ x,dot ⟩ |_E in W_E+"span"(e_j), $
-where $W_D,W_E$ have dimensions $O(l)$ and $e_i,e_j$ denote coordinate functionals from the respective projections, indexed by the labels, with $e_0=0$. Also $a=m_X+O(l)$ and $b=m_Y+O(l)$ by the size and dimension bounds above.
-
-We show that at most $O(l)$ labels on either side need special treatment. For $Y'$ take the subspace $D'$ of $D$ annihilated by $W_D$ and by $E$ under the pairing, of dimension $a-O(l)$. Partition $X'$ according to the cosets of $D'$. There are at most $2^(O(l))$ such cosets meeting $X'$. Indeed its restrictions to $E$ take at most $(s+1)q^(O(l))$ values. Each fiber lies in a coset of the annihilator of $E$, which has dimension $s-b=a+O(l)$ and contains $D'$.
-
-For uniform $x in X'$ let $Z$ be its coset. The $a$ selected sign coordinates distinguish points within a coset since $D' subset.eq D$. With entropy in bits we have
-$ sum_(i=1)^a (1-H(x_i thin | thin Z))<=a-H(x thin | thin Z)<=O(l), $
-by subadditivity and $H(Z)=O(l)$. Consequently except for $O(l)$ indices $i$, the probabilities of both signs at $i$ conditional on $Z$ are at least $1 slash 4$ outside cosets of total probability at most $2^(-20)$. Indeed each violating index costs at least $2^(-20)(1-h_2(1 slash 4))$ in the sum. Include label zero in the exceptions.
-
-Fix $y in Y'$ of a nonexceptional label $i$. Write $⟨ x,y ⟩=mu x_i+c(Z)$ with $mu!=0$, since the remainder annihilates $D'$. Its failure fraction on $X'$ is at most $2^(-30)$ by the original pruning. On each of the balanced cosets both values must be signs or at least one quarter of its mass fails. Thus $mu=±1$ and $c(Z)=0$ except on mass at most $2^(-20)+4 dot 2^(-30)<2^(-16)$. For a fixed $i,mu$ translate all these $y$ by the same vector to subtract $mu x_i$ from the pairing. The zero target assertion bounds the product of the class size with $abs(X')$ by $O(2^s)$. Summing over at most $2s$ choices suffices if half of $Y'$ has nonexceptional labels. Interchanging $X',Y'$ and $E,D$ gives the same argument for the $X'$ labels.
-
-Otherwise restrict to the exceptional labels on both sides. These sets retain at least a quarter of each original set by the pruning and averaging bounds (in the sign case each averaging step loses at most a $2^(-23)$ fraction). Their failure fraction is still below $2^(-8)$. Among their at most $O(l^2)$ pairs of label classes choose one with failure fraction at most $1 slash 4$ retaining a fraction at least $Omega(1 slash l^2)$ of pairs, by averaging. Its pairing rank is $O(l)$ because each fixed label class on the $Y'$ side lies in a translate of the annihilator of $D$ enlarged by $O(l)$ dimensions, and similarly on the $X'$ side with $E$. The annihilator of $E$ contains $D'$ in codimension $O(l)$, so the directions pair with rank $O(l)$. Again apply the low rank argument above, valid also at success fraction $3 slash 4$, to obtain
-$ m_X+m_Y<=s+O(log_2(2l)+sqrt(l))<=s+log_2 s+O(1). $
-This proves the claim.
-
-*The modular count.* At rank $s>=1$ modulo $q$, the cost of a sign square of order $a>=s$, including pivot positions, is at most
-$ a s+s^2 slash log_2(q slash 4)+a log_2 s+O_q (s^(3 slash 2)+a). $
-Indeed use @completions at a modular pivot. The first $floor(s slash log_2(q slash 4))$ multipliers cost at most $2s$ bits by direct counting. Up to $j=ceil(s slash log_2(1 slash (1-2^(-40))))$ the rest cost at most $s+O_q (sqrt(s))$ by @route with $eta=4 slash q$. Thereafter the high density bound with $eta=1-2^(-40)$ gives $s+log_2 s+O_q (1)$ per multiplier. Pivot positions cost $O(a)$ bits.
-]
+For arbitrary pivots we will need a bound even when one set of words is small. We shall use the fact that almost every pair is compatible. In @typical-pivot we require large sets on both sides, but allow many failures and gain a saving in the exponent outside a small exceptional set of pivots.
 
 *The cost at smaller rank.* When $l<=24p$ and $l<=a<=n$, the labelled count of sign squares of order $a$ and rank $l$ is at most
 $ p^a 2^(a l+2^(-22) beta p). $
-Indeed fix a prime $q>=257$ and use the modular count above, summing over $s<=l$. The excess over $a l+a log_2 p$ is at most
-$ l^2 slash log_2(q slash 4) + O_q (p^(3 slash 2)+n). $
-Here $l^2<=24^2 2^(-32) beta p$, $p^(3 slash 2)=o(beta p)$ and $beta p>=A_0 n$ eventually. Choose $A_0$ large enough.
+For $p<=2^(-40) beta slash u$ list the completed tables by @table-code and assign their types to the lines by @group-lemma. The excess over $a l+a log_2 p$ is at most $6a+2^12 p^2 u+O(1)$ bits, and $beta p>=A_0 n$. For larger $p$ fix a prime $q>=2^12$ and sum @modular-count over the ranks $s<=l$ modulo $q$. The excess over $a l$ is at most $l^2 slash 10+O_q (n u^2)$. Here $l^2<=24^2 2^(-32) beta p$, and $n u^2=o(beta^2 slash u)=o(beta p)$ by the lower bounds on $r,k$. Choose $A_0$ large enough.
 
 *Fitting the marked rows.* Fix the positions of the $p$ marked rows among the $k$ nonbasis rows, the bases $I,J$, the selected indices and the $r+p$ prefix columns. For each list fitted on this prefix as in @large-systems, $C,z$ and the space $V$ are determined. The fitting cost in bits including all positions is at most
 $ O(n)+6350(r+p)p slash log_2(r+p)<=2^(-21) beta p $
@@ -1214,7 +1455,7 @@ Choose $t$ forms witnessing the maximum among *all* sign types. Form $W,W_i$ as 
 $ w=floor(r slash (2^16 A_0 u)), $
 where $A_0$ is the constant in $p_0$. Use $W X$ as the space of shifts in @shared-shift. Call a shift short if it takes values in $lr({0,±2})$ and has support at most $w$. Let $d<=3t$ be the dimension spanned by the short shifts, and $f$ the number of exceptional indices as there, using this support limit. We use
 $ G_0<=w slash 256, quad 3 G_0 w<=n slash 32, quad G_0^2 u=O_(A_0)(n). $
-These follow from $r^2>=L^2 n u slash 4$ after choosing $L>=2^24 A_0$.
+These follow from $r^2>=n u^4 slash 4$.
 
 *Sampling exceptional indices.* We first discard $b>(1+1 slash 64) r 2^d$ with weight $D$ below $2^(-3n)$ in expectation. Ordinary indices outside $W X$ account for at most $r 2^d$ types by @shared-shift. Assign the other types to $W X$ or to one of the $f$ spaces $W_i X$ for exceptional indices. Select at most $t$ indices accounting, together with $W X$, for at least $b t slash (65(t+f+1))$ types by taking the largest classes.
 
@@ -1231,7 +1472,7 @@ Otherwise use the replacement words above for the $z$ listed basis outputs, payi
 $ 2^(l-n)+(4n)^(l+1) 2^(-n)+3^l 2^(-w)<=2^(-w slash 2) $
 by @shared-shift. At least $epsilon_0 r slash 2$ must do so. Hence we gain a factor $2^(r-epsilon_0 r w slash 4)$ while weighting by $B^k$. Appending $n-l>=k$ words and using the table bound of @large-systems at order $n$ gives
 $ bb(E)[B^k bold(1)_("full rank")] <= (2l)^k 2^(O(l^2 u)), $
-by Hölder. In particular $2l rho=O(1)$, so replacement, choices and the weighted moment together cost $O_(A_0,z_0)(n)$ bits before this gain. All constants so far can be chosen independently of $L$ once $L>=2^24 A_0$. Now $r w slash n>=L^2 slash (2^19 A_0)$ eventually, so choosing $L$ larger if necessary proves the exclusion.
+by Hölder. In particular $2l rho=O(1)$, so replacement, choices and the weighted moment together cost $O_(A_0,z_0)(n)$ bits before this gain. Now $r w slash n->infinity$, which proves the exclusion.
 
 *Testing the deleted columns.* We are left with
 $ D<=binom(m-1,k) M<=2^(d k+n slash 32), $
@@ -1239,7 +1480,7 @@ since $r<=n^(3 slash 4)$ and $log_2(1+1 slash 64)<1 slash 32$. Specify a basis o
 $ 2^(-d n+d r slash 512-(j-d)n slash 2). $
 Indeed the logarithm is at most $-d n-(j-d)(n-s)+d r slash 1024+O(j(j+sqrt(n)+u))$. For $j<=2d$ the last term is $o(d r)$, and otherwise it is $o((j-d)n)$. This discards $j>d$ with weight at most $2^(-n slash 3)$ after summation.
 
-At $j=d$ we also discard an extra type in the projected span, meaning more than $r-d$ projected types in that span. Choose $r-d$ projected rows forming a basis and let $b'$ count the types they span. Given them, the remaining $d$ projected rows land there with probability $(2 b' slash 2^(n-s))^d$. For $d>=1$ apply @wide-span with $r-d$ draws of length $n-s$ and deficiency $d$. Its hypotheses hold since $r-d tilde.op r>=L sqrt(n u) slash 2$ and $r<=n^(3 slash 4)$. On $b'>r-d$ the moment of $(b' slash (r-d))^d$ is at most $2^(-n slash 3)$ by its two explicit terms, since $d=o(n)$ and $s<=n slash 32$. For $d=0$ use the one-form estimate of @shared-shift. Including basis choices and the tests on the deleted columns as above gives probability at most
+At $j=d$ we also discard an extra type in the projected span, meaning more than $r-d$ projected types in that span. Choose $r-d$ projected rows forming a basis and let $b'$ count the types they span. Given them, the remaining $d$ projected rows land there with probability $(2 b' slash 2^(n-s))^d$. For $d>=1$ apply @wide-span with $r-d$ draws of length $n-s$ and deficiency $d$. Its hypotheses hold since $r-d tilde.op r>=sqrt(n) u^2 slash 2$ and $r<=n^(3 slash 4)$. On $b'>r-d$ the moment of $(b' slash (r-d))^d$ is at most $2^(-n slash 3)$ by its two explicit terms, since $d=o(n)$ and $s<=n slash 32$. For $d=0$ use the one-form estimate of @shared-shift. Including basis choices and the tests on the deleted columns as above gives probability at most
 $ 2^(-d n+d r slash 512-n slash 3), $
 since testing only $s-d$ deleted columns loses $d^2$ bits and the remaining overhead is $O(d u)$ bits. For $d>=1$ we have $d^2+d u=o(d r)$ uniformly. Hence the weighted error here is at most $2^(-n slash 4)$ after summation. Both errors are negligible compared with $J_* slash F>=2^(-r-g-O(u+n slash r))=2^(-o(n))$.
 
@@ -1248,43 +1489,102 @@ since testing only $s-d$ deleted columns loses $d^2$ bits and the remaining over
 
 == Incidence at most pivots <typical-pivot>
 
-We need an incidence saving even when the smaller set has size $2^(o(s))$. Write $C$ for the absolute constant in the application of #cited("Bla") in @route.
+The bound of @near-incidence is nearly attained when $V$ is the identity, by two cubes of bits on complementary sets of coordinates. We show that few pivots allow this for two large sets.
 
 #lemma[
-  Let $1 slash (log_2 s)^2<=theta<1 slash 4$, $0<eta<1$, and let $q>=4 slash eta$ be prime with $q^C<=s^(1 slash 4)$. For large $s$, except for at most $2^((1-theta slash 32)s^2)$ invertible sign matrices $A$ of order $s$ over $bb(F)_q$, the following holds. If $X,Y subset.eq lr({-1,1})^s$ have sizes at least $2^(theta s)$ and more than an $eta$ fraction of pairs satisfy $y A^(-1) x in lr({-1,1})$ over this field, then
-  $ abs(X) abs(Y) <= 2^((1-kappa)s), quad kappa=theta slash 4096. $
+  Let $q$ be prime with $2^10<=q<=s^(1 slash 32)$ and let $1 slash (log_2 s)^2<=theta<1 slash 4$. For large $s$, except for at most $2^((1-theta slash 32)s^2)$ invertible sign matrices $A$ of order $s$ over $bb(F)_q$, the following holds. If $X,Y subset.eq lr({-1,1})^s$ have sizes at least $2^(theta s)$ and more than a $4 slash q$ fraction of pairs satisfy $y A^(-1) x in lr({-1,1})$ over this field, then
+  $ abs(X) abs(Y) <= 2^(s-sqrt(s)). $
 ] <balanced-incidence>
 
-#proof[
-  Suppose the conclusion fails. As in @moments some nonzero frequency has bias at least $eta slash 2-1 slash q>=1 slash q$. Apply #cited("Bla")[Theorem 1.2] as in @route to $A^(-1) X$ and $Y$, rescaling by this frequency, then pull back. With $h=log_2 q$ the product loses at most $2 q^C sqrt(s) log_2 q=O(s^(3 slash 4) log s)=o(theta s)$ bits, hence at most $kappa s$. For fixed parameters #cited("HMST")[Theorem 3.7] gives the same conclusion as in @route. Thus the pairing is constant on subsets $X',Y'$ with
-  $ abs(X') abs(Y') >= 2^(-kappa s) abs(X) abs(Y) > 2^((1-2kappa)s). $
+When $q$ is at most a sufficiently small power of $s$, the approximate duality theorems of @route give a saving proportional to $theta s$. The smaller saving suffices for us. If the product is larger, then a sum of $4l$ random elements of $X$ is hardly more spread out than a sum of $l$. We deduce that a subspace of nearly the least possible size carries a large part of $X$. Entropies are in bits, a prime on a variable denotes an independent copy, and $Delta(Z)=H(Z-Z')-H(Z)$.
 
-  Let $D,E$ be the direction spaces of their affine spans, of dimensions $a,b$. Taking differences gives $A^(-1) D subset.eq E^perp$, so $a+b<=s$. Projection bounds the sizes by $2^a,2^b$ and each subset retains at least a $2^(-kappa s)$ fraction. Hence for $d=ceil(2kappa s)$,
-  $ a,b>=theta s slash 2, quad a+b>=s-d, quad
-    abs(X')>=2^(a-d), quad abs(Y')>=2^(b-d). $
+#lemma[
+  Let $q$ be an odd prime and $T$ a random element of a finite vector space over $bb(F)_q$. Some subspace $V$ satisfies
+  $ H(T "mod" V)<=32 q^4 Delta(T), quad log_2 abs(V)<=H(T)+32 q^4 Delta(T). $
+] <entropy-subspace>
+
+Gowers, Green, Manners and Tao #cited("GGMT")[Theorem 1.3] prove this with $O(q^3)$. We specialize their minimization and their grid of group elements, using an arrangement in which every line contains every law once.
+
+#proof[
+  For independent $A,B,C$ we have
+  #eq[$ H(A+B+C)-H(A+B)&<=H(A+C)-H(A), \
+  H(A-C)+H(B)&<=H(A+B)+H(C+B). $] <entropy-sums>
+  The first is data processing for the information about $C$. In the second, the two sums on the right determine $A-C$, and given $A,C$ they retain the entropy of $B$. Take copies in the second, and in the first add two copies in turn to $-Z''$. This gives
+  $ H(Z+Z')-H(Z)<=2Delta(Z)<=4(H(Z+Z')-H(Z)). $
+  For possibly dependent $U,V$ with sum $S$ we also use a weaker form of #cited("GGMT")[Proposition A.1(iii)], proved as in #cited("Bla")[(2.2), p. 4],
+  #eq[$ bb(E)_z Delta(U thin | thin S=z)<=2(I(U;V)+I(U;S)+I(V;S)). $] <entropy-fibres>
+  Indeed take two copies $(U_i,V_i)$ of the pair, independent given $S$, and put $L=U_1-V_2=U_2-V_1$. Each of the pairs $(L,U_1),(L,V_1)$ has entropy at most $H(U)+H(V)$, and together they determine all four variables. By submodularity $H(L)<=2H(U)+2H(V)-2H(U,V)+H(S)$. Given $S=z$ we have $L=U_1+U_2-z$, and $H(U thin | thin S)=H(U,V)-H(S)$. The preceding display proves @entropy-fibres.
+
+  *A minimizing tuple.* For $Z$ independent of $T$ put $R(Z)=H(Z+T)-(H(Z)+H(T)) slash 2>=0$. By @entropy-sums, adding independent $N$ to $Z$ raises $R$ by at most $(H(Z+N)-H(Z)) slash 2$. Conditioning $Z$ on a label $Lambda$ raises the mean of $R$ by at most $I(Z;Lambda) slash 2$, since $H(Z+T)$ can only drop. Among tuples of independent $X_i$, $i in bb(F)_q$, choose one minimizing $d+epsilon P$, where
+  $ t=H(sum_i X_i), quad h=1/q sum_i H(X_i), quad d=t-h, quad P=1/q sum_i R(X_i), quad epsilon=frac(1,8q^3). $
+  It exists by compactness. The numbers $t-H(X_i)$ are nonnegative with sum $q d$.
+
+  *A grid.* For $i,j in bb(F)_q$ let the cells $Z_(i j)$ be independent with the laws of $X_(i+2j)$. As $q$ is odd, each line on which $i$, $j$ or $i+j$ is constant contains every law once. Its sum has entropy $t$. Averaging over its cells bounds $R$ of this sum by $P+d slash 2$. Let $W$ be the sum of all cells. Comparing the $q$ sums of parallel lines with the minimum gives $H(W)>=t+d-epsilon d slash 2$.
+
+  Let $A,B$ be the lists of line sums for two of the three directions, which we call rows and columns. Let $L_j$ consist of $A$ and all cells before column $j$, and let $h_j$ be the mean of $H(Z thin | thin L_j)$ over the cells $Z$ of that column. Given $L_j$ these cells are independent, so minimality gives $H(B_j thin | thin L_j)>=h_j+d-epsilon(h-h_j) slash 2$. The last cell of each row is determined. By the chain rule the other $h_j$ sum to $q h-t$, and hence the $h-h_j$ to $d$. Dropping the last column we get
+  $ H(B thin | thin A)>=q h-t+(q-1)d-epsilon d slash 2, quad
+    I(A;B thin | thin W)=q t-H(W)-H(B thin | thin A)<=epsilon d. $
+  Put $U=sum i Z_(i j)$, $V=sum j Z_(i j)$, $S=U+V$. These are functions of the line sums for $i$, $j$ and $i+j$ respectively. Thus @entropy-fibres given $W$ yields $bb(E) Delta(U thin | thin S,W)<=6 epsilon d$.
+
+  *The minimizing tuple has $d=0$.* We claim $H(U thin | thin S,W)>=t-q d$ and $H(U)<=t+3q^3 d$. For the first fix all cells except $(0,0),(1,-1)$. Then $S$ is known, $W$ gives the sum of the two and $U$ gives the second. Their laws $X_0,X_(-1)$ are different members of the tuple, so their sum has entropy at most $t$, while their entropies sum to at least $2t-q d$.
+
+  For the second let $Sigma$ be a line sum. For each $i$ some $k!=i$ has $t-H(X_k)<=3d slash 2$. By @entropy-sums adding a copy of $X_i$ to $Sigma$ costs no more than adding it to $X_k$, at most $3 d slash 2$. Hence $H(Sigma+Sigma')<=t+kappa$ for $kappa=3q d slash 2$, so $H(Sigma-Sigma')<=t+2kappa$ and $H(Sigma+Sigma'-Sigma'')<=t+3kappa$. The variables $(a-1)Sigma'+Sigma''$ and $Sigma+Sigma'-Sigma''$ determine $Sigma+a Sigma'$, and given $Sigma,Sigma'$ they retain entropy $t$. Thus $H(Sigma+a Sigma')<=t+3a kappa$ by induction. Adding the row sums for $i=2,dots,q-1$, with their weights, to the row $i=1$ proves the claim.
+
+  Averaging over the cells of the row $i=1$ gives $R(U)<=P+(H(U)-h) slash 2$, so the mean of $R$ for $U$ given $S,W$ is at most $P+4q^3 d$. Compare the minimum with $q$ independent copies of $U$ given $S,W$. By @entropy-sums their sum exceeds one of them in entropy by at most $2(q-1)Delta$. Hence $d<=(12q+4q^3)epsilon d$ and $d=0$.
+
+  *The subspace.* Each $H(X_i)$ now equals the entropy of the whole sum. Hence the law of $X_i$ is invariant under differences of the support of every other $X_k$. Interchanging indices, all $X_i$ are uniform on cosets of one subgroup $V$, which is a subspace since $q$ is prime. Thus $P=H(T "mod" V)+(log_2 abs(V)-H(T)) slash 2$. The tuple of copies of $T$ has excess at most $2(q-1)Delta(T)$ and penalty at most $2Delta(T)$, so $P<=16 q^4 Delta(T)$. Both claims follow from $H(T)<=H(T "mod" V)+log_2 abs(V)$.
+]
+
+For a random $X$ let $c_j (X)$ be $-log_2$ of the probability that two independent sums of $j$ copies of $X$ agree.
+
+#lemma[
+  Let $X$ be a random element of a vector space as in @entropy-subspace and $j>=1$. Put $c=c_(4j)(X)$, $e=c-c_j (X)$. Some coset of a subspace $V$ with $log_2 abs(V)<=c+2^10 q^4 e$ contains $X$ with probability at least $2^(-2^10 q^4 e)$.
+] <heavy-coset>
+
+#proof[
+  Let $mu$ be the law of the difference of two independent sums of $j$ copies. Its largest atom is $mu(0)=2^(-c+e)$. As in #cited("Bla")[§3], draw four independent variables with law $mu$ and condition on total zero, which has probability $2^(-c)$. Let $U,V$ be the first two and $S=U+V$. If a partial sum has law $P$ before conditioning and the complementary sum $Q$, its new law is $lambda(x)=2^c P(x)Q(-x)$. Writing $D_"KL"$ for relative entropy and $Q^- (x)=Q(-x)$, this gives
+  $ H(lambda)+D_"KL" (lambda || P)+D_"KL" (lambda || Q^-)=c. $
+  Hence $H(U),H(V),H(S)<=c$. The joint atoms of $U,V$ are at most $2^(-2c+3e)$, so the three informations in @entropy-fibres are at most $3e$ and $bb(E)_z Delta(U thin | thin S=z)<=18e$.
+
+  Let $P_z$ be the law of $U$ given $S=z$. The law of $U$ is at most $2^e mu$ pointwise, so $bb(E)_z D_"KL" (P_z || mu)<=3e+e$. By the identity $bb(E)_z [H(P_z)+D_"KL" (P_z || mu)]<=c$. For each $z$ the bracketed sum is at least $c-e$ by the largest atom of $mu$. Choose $z$ for which $Delta$, the relative entropy and the excess of this term over $c-e$ sum to at most $18e+4e+e=23e$. Apply @entropy-subspace to $T$ of law $P_z$. Then $log_2 abs(V)<=c+22e+736 q^4 e$. On passing to the quotient by $V$, the relative entropy cannot increase by the log-sum inequality. Thus the mean negative log mass of a coset under the image of $mu$, averaged over the image of $P_z$, is at most $736q^4 e+23e$, so some coset has $mu$-mass at least $2^(-2^10 q^4 e)$. The law of $X$ is a factor of the convolution $mu$, so some coset has at least this probability under it.
+]
+
+#proof(of: [@balanced-incidence])[
+  Take $nu=log_2 q$ and $alpha,l$ as in @near-incidence at our $s$. For sets we use the uniform law. By @restrict, $c_j (X)>=alpha log_2 abs(X)$ for $j>=l$ and $X$ in a sign cube of any dimension. Consider $X subset.eq bb(F)_q^a$, $Y subset.eq bb(F)_q^b$ and a phase $e_q (y M x+f(x)+g(y))$ of mean at least $1 slash (4q)$ in absolute value, with $rk M=rho$. As in @moments,
+  #eq[$ c_j (X)+c_j (Y)<=(a+b-rho)nu+4j^2 (nu+2), $] <rank-moment>
+  since $z mapsto z M$ takes each value at most $q^(b-rho)$ times.
+
+  *Two structured pieces.* Suppose $X,Y$ violate the conclusion for $A$. Fix a nonzero frequency of bias at least $1 slash q$ from @moments, so $M$ is a multiple of $A^(-1)$. We pass to subsets $X_1,Y_1$ still having bias at least $1 slash (4q)$. If $abs(X_1) abs(Y_1)>=2^(s-delta)$ with $0<=delta<=s$, put $w=nu(delta+100 l^2)$. Then @rank-moment at $j=4l$ and the lower bounds on $c_l,c_(4l)$ give
+  $ c_(4l)(X_1)<=nu log_2 abs(X_1)+w, quad c_(4l)(X_1)-c_l (X_1)<=w. $
+  By @heavy-coset an affine subspace of dimension at most $log_2 abs(X_1)+2^10 q^4 w$ contains a fraction at least $2^(-2^10 q^4 w)$ of $X_1$. The same holds for $Y_1$.
+
+  Remove such parts from $X$ successively until at most a fraction $1 slash (4q)$ is left or the bias with $Y$ is below $1 slash (4q)$. The rest contributes at most $1 slash (4q)$ to the original mean, so one part $X'$ has bias at least $1 slash (2q)$ with $Y$. Now remove parts of $Y$ in the same way against $X'$, to find $Y'$ having bias at least $1 slash (4q)$ with $X'$. In each application take $delta=max(0,s-log_2(abs(X_1) abs(Y_1)))$. Here $delta<=sqrt(s)+log_2 (4q)$ in the first round. In the second $delta$ also includes the loss from the first. All logarithmic losses and excesses of dimension are therefore
+  $ O(q^8 (log_2 q)^2 (sqrt(s)+l^2))=O(s^(3 slash 4) (log s)^4). $
+  Let $a,b$ be the affine dimensions of $X',Y'$, and $D,E$ the direction spaces of their spans. For $d=ceil(s^(4 slash 5))$ and large $s$ we get
+  $ abs(X')>=2^(a-d), quad abs(Y')>=2^(b-d), quad a+b>=s-d, quad a,b>=theta s slash 2. $
+  Project the two spans onto $a,b$ independent coordinates. The losses above are $o(d)$, so @rank-moment at $j=l$ and the lower bounds on $c_l$ show that the pairing of $D$ and $E$ has rank $rho<=d$. Since $A^(-1) D inter E^perp$ has dimension $a-rho$, the map $E^perp -> bb(F)_q^s slash D$ induced by $A$ has rank $s-a-b+rho<=2d$.
 
   *Counting the spans with signs.* Project the first affine span onto $a$ independent coordinates. The other coordinates are affine forms on these inputs. Among their linear parts take a largest list of length $t$ admitting two disjoint column bases. As in @two-bases the fraction of sign inputs giving signs throughout is at most $2^(-t slash 5)$. The argument works with translated targets over an odd prime field since $0,2,-2$ are distinct. Hence $t<=5d$.
 
   Count the spans together with an ordered affine basis from the projected $X'$. Each span has at least $2^((a-d-1)(a+1-d))$ choices. Indeed in choosing the first $a+1-d$ points the preceding affine span removes at most $2^(a-d-1)$ choices at any step by projection, and the points extend to a basis. Record the basis inputs in $a(a+1)$ bits and the values of the selected forms there in $t(a+1)$ bits. By maximality in @two-bases each remaining affine form belongs to one of $a$ known spaces of dimension at most $3t+2$ including constants. Evaluation on the basis is injective, so each space allows at most $2^(3t+2)$ sign outputs by projection. Including all positions and dividing by the basis multiplicity, the logarithmic cost per span is at most
   $ 2d s+3s t+O(s log s)<=17d s+O(s log s). $
 
-  *Counting pivots.* The matrix of the map $E^perp -> bb(F)_q^s slash D$ induced by $A$ has rank at most $s-b-a<=d$. Choose bases of $D^perp$ and $E^perp$ with identity minors. After fixing the entries of $A$ outside the corresponding $(s-a) times (s-b)$ block, the matrix of the map is this block plus a known translate. A matrix of rank at most $d$ is determined by at most $d$ pivot rows and columns, each entry here having at most two choices. The block thus costs at most $2d s+O(s)$ bits. Since $min(a,b)>=theta s slash 2$ and $max(a,b)>s slash 4$, we have $(s-a)(s-b)>=a b>=theta s^2 slash 8$. Counting both spans and using $d<=theta s slash 2048+1$ gives at most
-  $ s^2-theta s^2 slash 8+36d s+O(s log s)<=(1-theta slash 32)s^2. $
+  *Counting pivots.* Choose bases of $D^perp$ and $E^perp$ with identity minors. After fixing the entries of $A$ outside the corresponding $(s-a) times (s-b)$ block, the matrix of the induced map is this block plus a known translate. A matrix of rank at most $2d$ is determined by at most $2d$ pivot rows and columns, each entry here having at most two choices. The block thus costs at most $4d s+O(s)$ bits. Since $a+b<=s+rho$, $min(a,b)>=theta s slash 2$ and $max(a,b)>=s slash 3$,
+  $ (s-a)(s-b)>=a b-s rho>=theta s^2 slash 6-d s. $
+  As $d=o(theta s)$, counting both spans gives at most $2^((1-theta slash 32)s^2)$ matrices.
 ]
 
-#note[Hu, Song and Wu #cited("HSW")[Theorem 3.1, p. 9 and Proposition 3.4, p. 14] count real subspaces meeting a product set in many points and the possible outputs of interpolation. For the real analogue of the span count, send one sign vertex of the affine span to zero by sign changes and passage to bits. Project onto $a$ coordinates as before. Since at least $2^(a-d)$ bit inputs give bit outputs, their proposition allows $2^(O(s(d+log s)))$ output arrays per input basis. The same order bounds the number of spans. The vertex and projection cost $O(s)$ bits, and among at most $2^(a^2)$ bases, each span admits at least $2^((a-d-1)(a-d))$ by the same greedy choice. Here we need an explicit coefficient of $d s$ over $bb(F)_q$.]
+#note[Hu, Song and Wu #cited("HSW")[Theorem 3.1, p. 9 and Proposition 3.4, p. 14] count real subspaces meeting a product set in many points and the possible outputs of interpolation. The real analogue of our count of spans follows from their estimates, after projecting onto $a$ coordinates and moving one sign vertex to zero.]
 
 == Large lists in both orientations <both-large>
 
 Suppose that on a square the observed maximum $p$ exceeds $P$ on both sides. The factor-twelve basis comparison in @square-obstruction applies also to observed forms alone when changing between bases of observed rows. Indeed these forms still contain every basis vector and the proof uses only their containment in the indicated spaces. Likewise for columns. Thus for any such bases we can mark
-$ h=floor(2^(-48) beta) $
-additional rows and as many additional columns, each list having two disjoint column bases in its coefficients. Restrict a longer list and take minors if needed.
+$ h=floor(tau beta), quad tau=min(2^(-48),c_0 slash 4) $
+additional rows and as many additional columns, each list having two disjoint column bases in its coefficients. Here $c_0$ is the constant $c$ of @few-count. Restrict a longer list and take minors if needed.
 
-Put $theta=h slash (32r)$, $eta=2^(-2^20 r slash h)$ and take a prime $4 slash eta<=q<=8 slash eta$ by Bertrand's postulate. Let $s$ be the rank of the whole matrix modulo $q$. For $s>=r slash 2$ we verify the hypotheses on $theta,q$ in @balanced-incidence. Then $log_2 s>=u slash 2$ eventually. For $beta=r$, $r slash h$ and $q$ stay bounded. Otherwise $r slash h<=2^49 u slash L$, so $theta>=2^(-54) L slash u$ and $C log_2 q<=C(3+2^69 u slash L)<=u slash 8$ for $L$ sufficiently large and then $n$ sufficiently large.
+Put $theta=h slash (32r)$, $eta=2^(-2^20 r slash h)$ and take a prime $4 slash eta<=q<=8 slash eta$ by Bertrand's postulate. Let $s$ be the rank of the whole matrix modulo $q$. For $s>=r slash 2$ we verify the hypotheses of @balanced-incidence. Here $log_2 s>=u slash 2$ eventually. For $beta=r$, $r slash h$ and $q$ stay bounded. Otherwise $r>=n slash 2$ and $r slash h<=2u slash (tau L)$ eventually. Thus $theta>=tau L slash (64u)$ and $log_2 q<=3+2^21 u slash (tau L)<=u slash 64$ for $L$ sufficiently large and then $n$ sufficiently large.
 
-*Exceptional pivots.* Use a modular pivot $A$ of order $s$. If $s<r slash 2$ or $A$ is exceptional, count directly at modular rank $s$. For $beta!=r$ use @route, taking the first $floor(s slash log_2(q slash 4))$ multipliers at $2s$ bits and charging the rest by approximate duality. This costs at most
-$ n s+s^2 slash log_2(q slash 4)+O(n q^C sqrt(s) log_2 q + n) $
-bits before any saving on $A$. For $beta=r$ the prime is bounded, so use the modular count in @observed-forms with the last error replaced by $n log_2 s + O_q (s^(3 slash 2)+n)$. Both estimates include positions and rank choices. The second term is at most $r h slash 2^20$ and the error is at most $r h slash 2^20$. Indeed for $beta=r$ use $n u<=4r^2 slash L^2$, taking $L$ sufficiently large, and otherwise $r>=n slash 2$, $h>=2^(-49) L n slash u$ and $q^C<=n^(1 slash 4)$ by the choice of $L$. In the exceptional case with $s>=r slash 2$ save a further $theta s^2 slash 32>=h r slash 4096$ bits. The total count in either case is at most $2^(n r-Omega(r h))$.
+*Exceptional pivots.* Use a modular pivot $A$ of order $s$. If $s<r slash 2$ or $A$ is exceptional, use @modular-count at order $n$. The second term there is at most $r h slash 2^20$. The third is $o(r h)$. Indeed for $beta=r$ it is $O_tau (n u^2)$ while $r^2>=n u^4 slash 4$, and otherwise it is $O(n^(17 slash 16) u^2)$ while $r h>>n^2 slash u$. In the exceptional case with $s>=r slash 2$ save a further $theta s^2 slash 32>=h r slash 4096$ bits. The total count in either case is at most $2^(n r-Omega(r h))$, including the choice of $s$.
 
 *Restricting both sets.* Extend a remaining $A$ to a real pivot $U$ of order $r$ by extending first its rows and then its columns to bases. This is possible since $A$ is invertible over the reals. Mark $h$ additional rows and columns for these bases as above. The positions of $A,U$ and the marks cost $O(n)$ bits as six subsets.
 
@@ -1297,19 +1597,17 @@ $ x=U_(dot,J_0) A^(-1) hat(x), quad y=hat(y) A^(-1) U_(I_0,dot) quad "over" bb(F
 Keep only words satisfying these equations. Both projections are now injective since reduction distinguishes signs. A pair used in the corner must give a sign both at $y U^(-1)x$ over the reals and at $hat(y) A^(-1) hat(x)$ over $bb(F)_q$.
 
 *Reverse summation.* Let $X$ be the nonempty set of columns still available after any initial rows. Let $Y'$ be the available rows passing both tests on more than an $eta$ fraction of $X$. Then
-$ abs(X) abs(Y')<=2^(r-kappa r). $
-If either size is below $2^(theta s)$ the product is at most $2^(r-3theta r+theta s)$. Otherwise @balanced-incidence on the projections gives $2^((1-kappa)s)$. Sum in @completions from $j=k-h$ down through $h+1$. Since $eta^j<=2^(-2^20 r)$, each multiplier is at most
-$ 2^(r-kappa r)+2^(2r) eta^j<=2^(r-kappa r slash 2). $
+$ abs(X) abs(Y')<=2^(r-sqrt(r)). $
+If either size is below $2^(theta s)$ the product is at most $2^(r-3theta r+theta s)$, and $2theta r>=sqrt(r)$ eventually. Otherwise @balanced-incidence on the projections applies since $eta>=4 slash q$. Sum in @completions from $j=k-h$ down through $h+1$. Since $eta^j<=2^(-2^20 r)$, each multiplier is at most
+$ 2^(r-sqrt(r))+2^(2r) eta^j<=2^(r-sqrt(r)+1). $
 
-Stop with $h$ unmarked rows and columns. Together with the marks and $U$ they form a square of order $r+2h$ and real rank $r$. At fixed positions it records all the entries fixed above, so summing over those choices counts each square at most once. By @explicit the cost in bits is at most
-$ r(r+2h)+2h (3080h+1025 sqrt(r+2h)+1). $
-The leading costs sum to $r(r+2h)+r(k-2h)=n r$. Since $kappa r=h slash 2^17$, the $k-2h$ multipliers save at least $k h slash 2^19$ bits. The excess including positions is $6160 h^2+O(h sqrt(n)+n)<k h slash 2^21$ eventually, as $h<=2^(-48) k$, $sqrt(n)=o(k)$ and $n=o(k h)$. This leaves at most $2^(n r-Omega(k h))$ labelled matrices. Both $r h$ and $k h$ are of larger order than $n$, and $H>=(3 slash 4)^n F>=2^(n r-O(n))$ by @wide-transition. This proves the uncovered bound on squares.
-
-For $min(r,k)>=epsilon n$ with fixed $epsilon>0$, bypass the high density argument and modular count of @observed-forms. Then #cited("HMST")[Theorem 3.7] suffices as the only approximate duality input. Use it in @balanced-incidence with fixed positive lower bounds for $theta$ and $eta$, choosing a single sufficiently large prime. For $s<r slash 2$ or exceptional $A$ we then save $Omega_epsilon (n^2)$ bits on $U$ alone. In the first case choose $s$ spanning rows modulo $q$ and project each remaining row to $s$ coordinates. In the second use the saving on $A$. The excess in @stop-square at $U$ is $o(n^2)$. At order $a$ and rank $l<=24p$ in @observed-forms use the table bound for $p<=beta slash u^2$ from @table-code and @group-lemma, with excess $O(n u+p^2 u)=o(beta p)$. Otherwise @stop-square including pivot positions gives excess $O(n p slash u+n^(7 slash 4))=o(beta p)$.
+Stop with $h$ unmarked rows and columns. Together with the marks and $U$ they form a square of order $N=r+2h$ and real rank $r$. At fixed positions it records all the entries fixed above, so summing over those choices counts each square at most once. Since $2h<=c_0 N$, @few-count applies to this square. Its proof in @few-proof does not use the present section. With $S(N,r)<=N^(4h)$, by merging classes, it bounds the number of these squares by
+$ 2^(r N+2h+2) S(N,r)<=2^(r N+O(h u)). $
+The leading costs sum to $r(r+2h)+r(k-2h)=n r$. The $k-2h>=k slash 2$ multipliers save at least $k sqrt(r) slash 4$ bits. This exceeds any multiple of $h u+n$ eventually, since $h<=k$, $k>=L n slash u$ and $sqrt(r)>=n^(1 slash 4)$. Including positions this leaves at most $2^(n r-k sqrt(r) slash 8)$ labelled matrices. Both savings, $Omega(r h)$ and $k sqrt(r) slash 8$, are of larger order than $n$, and $H>=(3 slash 4)^n F>=2^(n r-O(n))$ by @wide-transition. This proves the uncovered bound on squares.
 
 == Transferring the error and counting prescriptions <proportional-finish>
 
-Suppose $0<g<xi n$. Extend any uncovered rectangle by $g$ arbitrary sign rows from its span. Every resulting square is uncovered. Indeed there are already more than $r$ types on both sides. A four-word prescription at full rank has exactly $r+1$ distinct types on its prescribed side, since a coincidence would give a second independent relation. All these types persist on restriction. An exceptional column leaves at most $r-1$ ordinary row types also on restriction. An exceptional row must lower rank on deletion, so it cannot be a new row, and the ordinary column classes persist.
+Suppose $0<g<xi n$. Extend any uncovered rectangle by $g$ arbitrary sign rows from its span. Every resulting square is uncovered. Indeed there are already more than $r$ types on both sides. A four-word prescription at full rank has exactly $r+1$ distinct types on its prescribed side, since a coincidence would give a second independent relation. On the row side the original rectangle already has more than $r$ types, so all $r+1$ remain. For columns, restriction preserves types because the added rows are linear combinations of the original ones. An exceptional column leaves at most $r-1$ ordinary row types also on restriction. An exceptional row must lower rank on deletion, so it cannot be a new row, and the ordinary column classes persist.
 
 For $b$ types in the row span the extension gains $b^g$ in normalized count. For $j=r,r+1,r-1$ and $m<=a<n$ we have
 $ S(a+1,j) slash S(a,j) <= j + binom(j,2) slash (a-j+1). $
@@ -1317,26 +1615,26 @@ Indeed each partition into $j-1$ classes allows at least $a-j+1$ splits, since a
 
 For $r>=n slash 4$, division by $r^g$ already transfers the square bound with a smaller $c$. Both corrections grow by at most $(O(r n slash k))^g$ on extension, including the factor $2^g$ in $J_*$. Here $g log(2n slash k)=o(n)$. For $r<n slash 4$ the square $H$ is negligible beside $J_*$ by @wide-transition. For $b>=2r$, divide the square bound by $(2r)^g$. The residual factor for $J_*$ is at most $(1+O(r slash n))^g=exp(o(r))$. For $b<2r$ the case $t<G_0$ was treated directly in @observed-forms. At $t>=G_0$ use $D<=2^n M<=2^(2n)$ and the probability bound from fitting $G_0$ forms, now with $n-r-G_0$ tests. This proves the transfer in all cases.
 
-*The six counts.* For $g>=1$ all three transposed counts are exponentially small in $r$ relative to the corresponding original ones. Indeed the Stirling ratio above is at most $r^2$ for large $r$, so each ratio is at most $2^(-r g+O(g log n))$ by @wide-residuals. For $g>=2$, since $k-n=-r-g$, @wide-transition gives $F^top slash J_* <= 2^(-(g-1)r+O(g log n+n slash r))<=exp(-c r)$. In this rank range only at $g=1$ can the transposed copy term exceed the error on a proper rectangle. For $g>=xi n$ the counts now follow from @wide-second.
+*The six counts.* The Stirling recurrence above applies at all widths. The comparison below uses $r>=sqrt(n)u^2 slash 2$, or $r>=n^(1 slash 3)$ with $g>=xi n$. For $g>=1$ all three transposed counts are exponentially small in $r$ relative to the corresponding original ones. Indeed the Stirling ratio above is at most $r^2$ for large $r$, so each ratio is at most $2^(-r g+O(g log n))$ by @wide-residuals. For $g>=2$, since $k-n=-r-g$, @wide-transition gives $F^top slash J_* <= 2^(-(g-1)r+O(g log n+n slash r))<=exp(-c r)$. Only at $g=1$ can the transposed copy term exceed the error here. For smaller ranks and $g<xi n$, @bridge-count keeps both copy terms, as the example after @proportional-count requires. For $g>=xi n$ the counts now follow from @wide-second.
 
 For smaller widths the upper bound at exact rank follows by adding the prescriptions to the uncovered bound. For the lower bound the successes in @survivors for $H,J_*$ apply unchanged since $n-r>=xi n$. These have more than $r$ types on both sides. As there we may drop $J_*$ when $k<n slash 2$, at exponentially small cost compared with $H$. On squares also include the transposed successes. They are disjoint from the original ones. Indeed the successful prescriptions have $n$ distinct column types, but $H^top$ has at most $r+1$ and $J_*^top$ at most $2(r-1)$, the latter used only when $k>=n slash 2$.
 
 The copies in either orientation give their indicated counts up to relative error $2^(-n+o(n))$ by @rect, since $g=o(n)$. On proper rectangles we retain both copy counts. Their overlap has at most $2^(r^2)(2r)^(m+n)$ labelled matrices, negligible since $n log n=o(r(n-r))$. This proves both exact-rank formulas since $H slash F >= (3 slash 4)^n$.
 
-Finally sum the exact-rank bounds down to $r slash 2$. The comparison in @first-rows bounds these lower ranks by $2^(-n+O(log n)) F$. For still lower ranks and $g<xi n$ use @rectangles to choose $j<r slash 2$ spanning rows and project the others, at cost at most $n+n j+(m-j)j<=n r-r^2 slash 4+n$ bits. Since $n=o(r^2)$ this proves the tail assertion. For the sampling law, the successful copy prescriptions recover their partitions uniquely at full rank. Their failures, overlaps, the smaller orientation on proper rectangles and all other contributions have relative weight $O(exp(-c r))$ by @wide-transition. On squares the two copy counts are equal. This proves @proportional-count for $r>=L sqrt(n u)$. #h(1fr)$square$
+Finally sum the exact-rank bounds down to $r slash 2$. The comparison in @first-rows bounds these lower ranks by $2^(-n+O(log n)) F$. For still lower ranks and $g<xi n$ use @rectangles to choose $j<r slash 2$ spanning rows and project the others, at cost at most $n+n j+(m-j)j<=n r-r^2 slash 4+n$ bits. Since $n=o(r^2)$ this proves the tail assertion. For the sampling law, the successful copy prescriptions recover their partitions uniquely at full rank. Their failures, overlaps, the smaller orientation on proper rectangles and all other contributions have relative weight $O(exp(-c r))$ by @wide-transition. On squares the two copy counts are equal. This proves @proportional-count for $r>=sqrt(n) u^2$. #h(1fr)$square$
 
 = From complete tables to labelled matrices <bridge>
 
-We finish @proportional-count at smaller ranks. The difficulty is already present at $r=floor(sqrt(n))$. A constant loss in the product of the type counts saves order $n$ bits. Simply listing the complete tables in @table-code can cost order $n log n$. Instead we describe two sets of possible lines and specify the labelled lines in them. Some entries needed to reconstruct the table will come from the lines themselves.
+We finish @proportional-count at smaller ranks for $k>=L n slash u$. The difficulty is already present at $r=floor(sqrt(n))$. A constant loss in the product of the type counts saves order $n$ bits. Simply listing the complete tables in @table-code can cost order $n log n$. Instead we describe two sets of possible lines and specify the labelled lines in them. Some entries needed to reconstruct the table will come from the lines themselves.
 
 == Two sets of possible lines <pools>
 
 Put $u=log_2 n$. For the two-set description and grouped count a short description uses $u^(O(1))$ bits. A short rational has numerator and denominator of this length. We assume
-$ n^(1 slash 3) slash 2 <= r <= sqrt(n) u. $
-The upper endpoint exceeds $L sqrt(n u)$ eventually, so the two ranges overlap. Complete a rank-$r$ sign matrix as in @complete-templates. In a rank factorization write $X,Y$ for the two spanning sets in dual real spaces of dimension $r$, taking *both* orientations. Thus $X$ consists of all $x$ giving signs against every $y in Y$, and conversely.
+$ n^(1 slash 3) slash 2 <= r <= sqrt(n) u^2. $
+Complete a rank-$r$ sign matrix as in @complete-templates. In a rank factorization write $X,Y$ for the two spanning sets in dual real spaces of dimension $r$, taking *both* orientations. Thus $X$ consists of all $x$ giving signs against every $y in Y$, and conversely.
 
 #lemma[
-  Suppose $abs(X) abs(Y)>=2^(r-u^5)$. The original labelled matrix admits a description consisting of
+  Suppose $abs(X) abs(Y)>=2^(r-u^6)$. The original labelled matrix admits a description consisting of
   + at most $r u^(O(1))$ bits specifying two finite sets and a reconstruction rule,
   + one element per row from the first set, and one per column from the second.
 
@@ -1344,27 +1642,27 @@ The upper endpoint exceeds $L sqrt(n u)$ eventually, so the two ranges overlap. 
 ] <pool-bound>
 
 *Finding two large subsets.* We first obtain $X_0,Y_0$ with constant pairing and
-$ log_2 abs(X_0)+log_2 abs(Y_0)>=r-O(u^5). $
+$ log_2 abs(X_0)+log_2 abs(Y_0)>=r-O(u^6). $
 
 On any nonempty subset of either side with linear span of dimension $a$ and size $2^(a-e)$, project onto $a$ independent coordinates supplied by the opposite side. Every opposite line gives a linear form on these coordinates. A largest list having two disjoint column bases has length at most $5e$ by @two-bases. Hence every form is in a fixed space of dimension at most $15e$ plus a multiple of one coordinate. The fixed space is spanned by forms giving signs, including the coordinates used in the two bases.
 
 Put $m_X=log_2 abs(X)$ and similarly for $Y$. Among nonempty $Z subset.eq X$ minimize
 $ d=max(m_X-log_2 abs(Z), a-log_2 abs(Z)), quad a=dim "span"(Z). $
-Apply the observation to $Z$. Keep a largest class $Y_1$ using the same single coordinate. It has size at least $abs(Y) slash r$, and its span has dimension $b<=r-a+15d+1$ by restriction to the span of $Z$. Thus $b-log_2 abs(Y_1)=O(d+u^5)$. Applying the observation to $Y_1$ gives $X_1 subset.eq X$ of size at least $abs(X) slash r$ whose pairing with $Y_1$ has rank $j=O(d+u^5)$.
+Apply the observation to $Z$. Keep a largest class $Y_1$ using the same single coordinate. It has size at least $abs(Y) slash r$, and its span has dimension $b<=r-a+15d+1$ by restriction to the span of $Z$. Thus $b-log_2 abs(Y_1)=O(d+u^6)$. Grouping $X$ by the single coordinate on $Y_1$ in a second application gives $X_1 subset.eq X$ of size at least $abs(X) slash r$ whose pairing with $Y_1$ has rank $j=O(d+u^6)$.
 
 A rank-$j$ sign matrix has a constant rectangle retaining a fraction $2^(-O(sqrt(j) log(2j)))$ of its entries. We give the short argument below. Apply this to get $X_0,Y_0$. The span of $X_0$ annihilates the differences of $Y_0$, so its dimension is at most $r-log_2 abs(Y_0)$ by affine projection. Minimality gives
-$ d<=O(u^5+sqrt(d+u^5) u), $
-hence $d=O(u^5)$, as required.
+$ d<=O(u^6+sqrt(d+u^6) u), $
+hence $d=O(u^6)$, as required.
 
 *Constant rectangle.* We recall the random hyperplane argument of Rothvoß #cited("Rot")[§3] for Lovett’s bound #cited("Lov")[preprint, §§3–4]. Factor a sign matrix by vectors $p_i,q_j$ in dimension $s$ equal to its rank. Maximize the determinant of a convex combination $M$ of $q_j q_j^top$. The maximum is positive since the vectors span. Differentiating towards each summand gives $q_j^top M^(-1) q_j<=s$. Also $p_i^top M p_i=1$. Use $M^(1 slash 2) p_i$ and $M^(-1 slash 2) q_j slash sqrt(s)$, padding the latter to unit length in an extra coordinate. Two such vectors have inner product $plus.minus 1 slash sqrt(s)$. A random central halfspace contains both with probability
 $ p_±=1 slash 4 ± arcsin(1 slash sqrt(s)) slash (2pi) $
 by the angle in their plane. Assume at least half the entries positive. Retain the vectors lying in each of $l=O(sqrt(s) log(2s))$ independent such halfspaces, taking $(p_- slash p_+)^l<=1 slash (16s)$. The expected number of positives retained minus $8s$ times the number of negatives is at least $p_+^l slash 4$ times the original area. For a rectangle attaining this bound discard rows with at least a fraction $1 slash (2s)$ negative. At least half the rows remain. On at least half the columns a basis of these rows is all positive. Every remaining row is constant there and must be positive.
 
-*Single coordinates on two subsets.* Apply the initial observation to $X_0$, for which $e=O(u^5)$ by projection and orthogonality. Fix the signs on the generators of the fixed space to their most frequent joint values. Do the same independently on $Y_0$. The resulting subsets $X_*,Y_*$ still have product at least $2^(r-O(u^5))$. On $X_*$ each opposite line is constant or a signed coordinate, since it is affine in one sign.
+*Single coordinates on two subsets.* Apply the initial observation to $X_0$, for which $e=O(u^6)$ by projection and orthogonality. Fix the signs on the generators of the fixed space to their most frequent joint values. Do the same independently on $Y_0$. The resulting subsets $X_*,Y_*$ still have product at least $2^(r-O(u^6))$. On $X_*$ each opposite line is constant or a signed coordinate, since it is affine in one sign.
 
-Let $D,E$ be the spans of differences in $X_*,Y_*$ respectively, with dimensions $a,b$. They are orthogonal and $c=r-a-b=O(u^5)$. Choose observed columns $y_1,dots,y_a$ restricting to a basis on $D$, and observed rows $x_1,dots,x_b$ similarly on $E$. This is possible since the original matrix has rank $r$. Write $lambda_y,mu_x$ for the column vectors of coefficients in these respective bases. Each list of possible coefficient vectors is contained in the union of zero, the signed unit vectors and at most $O(u^5)$ further vectors. Indeed on $X_*$ there were at most $dim "span"(X_0)<=a+O(u^5)$ coordinate directions up to sign, and similarly on $Y_*$.
+Let $D,E$ be the spans of differences in $X_*,Y_*$ respectively, with dimensions $a,b$. They are orthogonal and $c=r-a-b=O(u^6)$. Choose observed columns $y_1,dots,y_a$ restricting to a basis on $D$, and observed rows $x_1,dots,x_b$ similarly on $E$. This is possible since the original matrix has rank $r$. Write $lambda_y,mu_x$ for the column vectors of coefficients in these respective bases. Each list of possible coefficient vectors is contained in the union of zero, the signed unit vectors and at most $O(u^6)$ further vectors. Indeed on $X_*$ there were at most $dim "span"(X_0)<=a+O(u^6)$ coordinate directions up to sign, and similarly on $Y_*$.
 
-*Short coefficients.* Every entry of the further vectors is a short rational. For $lambda=lambda_y$, on at least $2^(a-O(u^5))$ affinely spanning inputs $S=(x dot y_j)_(j<=a)$ with $x in X_*$ we have $lambda^top S+"const"=±1$. Take a maximal sublist of its coefficients admitting no nonzero relation with coefficients in $lr({0,±1})$. If its length is $h$, the sums over those $h$ signs are distinct. Fixing all other signs leaves at most two possibilities, so $h=O(u^5)$. Each coefficient is a ternary combination of this list by maximality. Substitute these expressions and solve for the $h$ numbers and the constant. The system has full column rank by affine spanning and the identity rows on the list. Its entries are integers of size at most $a+1$, giving the claim by determinants. All coefficients on both sides therefore have a common short denominator, by multiplying denominators for the short lists of generators.
+*Short coefficients.* Every entry of the further vectors is a short rational. For $lambda=lambda_y$, on at least $2^(a-O(u^6))$ affinely spanning inputs $S=(x dot y_j)_(j<=a)$ with $x in X_*$ we have $lambda^top S+"const"=±1$. Take a maximal sublist of its coefficients admitting no nonzero relation with coefficients in $lr({0,±1})$. If its length is $h$, the sums over those $h$ signs are distinct. Fixing all other signs leaves at most two possibilities, so $h=O(u^6)$. Each coefficient is a ternary combination of this list by maximality. Substitute these expressions and solve for the $h$ numbers and the constant. The system has full column rank by affine spanning and the identity rows on the list. Its entries are integers of size at most $a+1$, giving the claim by determinants. All coefficients on both sides therefore have a common short denominator, by multiplying denominators for the short lists of generators.
 
 *Coordinates for reconstruction.* Put
 $ x'=x-sum_i mu_(x,i) x_i, quad y'=y-sum_j lambda_(y,j) y_j. $
@@ -1383,17 +1681,17 @@ The affine functions have short coefficients. By completeness and the isomorphis
 
 Group the tests by $lambda_y$ up to sign, reversing the whole form if needed. For each group that we keep, choose a basis from the test polynomials after subtracting one and store its numerical coefficients including the contributions from $A$, treating $lambda_y^top S$ as a single variable along with $v$. This takes a short description since the degree is two in $c+1$ variables. Keep every group except possibly the signed unit vectors. For the unit vector groups we use the following selection.
 
-Choose a basis from among the affine functions $f_y$ in the remaining unit groups and keep all groups it meets. Remove those groups and repeat for $N$ rounds, with $N$ a sufficiently large fixed power of $ceil(u)$. This keeps at most $(c+1)N$ unit groups. If some omitted test fails on a word passing the retained tests, then its $f_y (v)$ is nonzero. In each round some basis member must therefore be nonzero at $v$. Each such member forces at most one value of the corresponding sign $S_j$, since adding a nonzero shift cannot preserve both signs. The rounds use disjoint coordinates. For fixed $mu,v$ this leaves at most $2^(a-N)$ spurious words, since the coordinates forced depend only on $mu,v$. There are at most $2^(u^(O(1)))$ choices of $mu,v$ with exponent independent of $N$. Choose $N$ to absorb these and the $O(u^5)$ loss in $abs(X)>=abs(X_*)>=2^(a-O(u^5))$, leaving at most $n^(-2) abs(X)$ extra words.
+Choose a basis from among the affine functions $f_y$ in the remaining unit groups and keep all groups it meets. Remove those groups and repeat for $N$ rounds, with $N$ a sufficiently large fixed power of $ceil(u)$. This keeps at most $(c+1)N$ unit groups. If some omitted test fails on a word passing the retained tests, then its $f_y (v)$ is nonzero. In each round some basis member must therefore be nonzero at $v$. Each such member forces at most one value of the corresponding sign $S_j$, since adding a nonzero shift cannot preserve both signs. The rounds use disjoint coordinates. For fixed $mu,v$ this leaves at most $2^(a-N)$ spurious words, since the coordinates forced depend only on $mu,v$. There are at most $2^(u^(O(1)))$ choices of $mu,v$ with exponent independent of $N$. Choose $N$ to absorb these and the $O(u^6)$ loss in $abs(X)>=abs(X_*)>=2^(a-O(u^6))$, leaving at most $n^(-2) abs(X)$ extra words.
 
 This costs a short description per $mu$, hence $r u^(O(1))$ bits in all. Repeat for columns. The stored tests define both sets before we read any words, even though the full matrix $A$ is supplied only by the words. This proves @pool-bound. #h(1fr)$square$
 
 == Counting the remaining matrices <bridge-count>
 
-Take $g<xi n$ and $n^(1 slash 3) slash 2<=r<=sqrt(n) u$. In particular $m tilde.op n$. At exact rank $r$ we bound the part outside the six prescriptions by $O(exp(-c r) J_*)$. Write $a>=b$ for the two completed type counts, now up to sign, and $U=2^(r-1)$. We need only $b>r$. By occupancy in @crossover,
+Take $g<xi n$ and $n^(1 slash 3) slash 2<=r<=sqrt(n) u^2$. In particular $m tilde.op n$. At exact rank $r$ we bound the part outside the six prescriptions by $O(exp(-c r) J_*)$. Write $a>=b$ for the two completed type counts, now up to sign, and $U=2^(r-1)$. We need only $b>r$. By occupancy in @crossover,
 $ F tilde.op frac(r^m U^n,2^r r!), quad
  frac(J_*,F) tilde.op 4 n r 2^(-r-g) (1-1 slash r)^m = 2^(-o(n)). $
 
-*Products at most $3(r+1) U slash 4$.* If $4a b<2^(r-u^5)$ sum over the $2^(O(r^2 u))$ tables in @table-code, each contributing at most $a^n b^m$. The loss of at least $m u^5$ bits from $r^m U^n$ absorbs $O(r^2 u)=O(n u^3)$. Otherwise @pool-bound bounds the normalized count by
+*Products at most $3(r+1) U slash 4$.* If $4a b<2^(r-u^6)$ sum over the $2^(O(r^2 u))$ tables in @table-code, each contributing at most $a^n b^m$. The loss of at least $m u^6$ bits from $r^m U^n$ absorbs $O(r^2 u)=O(n u^5)$. Otherwise @pool-bound bounds the normalized count by
 $ 2^(r u^(O(1))) (1+n^(-2))^(m+n) (3(r+1) U slash 4)^m U^g = 2^(-Omega(n)) F, $
 since $r u^(O(1))=o(n)$. Here division by $2^(m+n)$ removes the two signs included in each set.
 
@@ -1470,6 +1768,44 @@ The witness saving pays all three losses even after summing in $l$. Summing and 
 $ N^d (2^(-15N d)+2(J+1)^d b^(N+u) 3^(-J d(d+u))). $
 This proves the estimate since $J d log_2 3>=(1-2epsilon)N$, $log_2 b<=epsilon$ and $d log N=o(N d)$.
 
+=== A sharper bound at fixed depth <order-normals>
+
+Keep $d,u,N$ as in @few-normals. We need two variants, first for one missing dimension and later for @orders. Fix $R>=2$ and allow $0<=u<=R d$. The translates may be rational with denominator prime to three. Clear a common denominator in constructing the lift, then cancel that unit in each test. The sign probabilities are unchanged and the atom bound is uniform in the target.
+
++ The estimate with fixed $epsilon$ holds as stated for the larger range of $u$, with constants depending on $R$. We may take any short weight cutoff $W>=C_* d$.
++ For $d$ bounded we can take $W>=C_0 ceil(log_2 n)$ and obtain
+  #eq[$ 2^(-N(d+u)+O(sqrt(N))) $] <few-tight>
+  for the upper bound, with $C_0$ sufficiently large depending on $R$ and the bound on $d$.
+
+Here are the parameter details. Increase $L$ to $ceil(R)+12$ and fix the grid exponent $T>=1$ accordingly. For fixed $epsilon$, increase $C$ in the proof of @few-normals to give a quiet exceptional fraction at most $2^(-(R+20)N d)$. Indeed both negative exponents in @smooth grow at least as a constant times $C N d$ before losses $O(N)$ for fixed $epsilon$, taking $d slash N$ sufficiently small after $C$. Require also $u<=N slash 4$, $J>=L$ and $T C d<=N$. At the first crossing $(3b)^(N+u)<=2^(3N)$. Summing over at most $2^(N d)$ subgroups gives $2^(-(R+16) N d)$ as an upper bound before the pivot choices. For each deficient direction the grid test saves at least
+$ h' (L log_2 3-1)-N >= (R+8)N $
+bits where $h'>=3N slash 4$ is the prefix length. The loss from shortening a cyclic factor is at most $J(d+u) log_2 3<=(1+R)N$ bits. The count of subgroups and projected witnesses costs another $2N$ bits per direction apart from the common factor $(J+1)^d$. This proves the first variant by the same summation.
+
+For the second take $epsilon=M slash sqrt(N)$ with $M$ a sufficiently large constant. The low-order character sum is at most $epsilon slash 4$ for $C_0$ large. Keep $m_0=floor(epsilon N slash 8)$ and use in @smooth, with both tolerances $epsilon slash 4$,
+$ a=m_0, quad s=floor(m_0 slash 2), quad A=m_0 slash 4, quad H=N slash (2T). $
+Use this $H$ also for the prefix test in the deficient directions. Here $h'-log_2 g>=epsilon N-d-m_0$, and $m_0-s-A$ grows at least as a constant times $sqrt(N)$. Dividing $A floor(h'-log_2 g)$ and $2H a s slash h'$ by $N$ gives lower limits at least $7M^2 slash 256$ and $M^2 slash (128T)$. The loss $O(s log(1 slash epsilon))$ is $o(N)$. Thus we obtain the same quiet exceptional fraction by increasing $M$, while $T H<=N$ in the grid test. Finally $J d log_2 3=N-O(sqrt(N))$ and $N log(1+epsilon)=O(sqrt(N))$, giving @few-tight.
+
+*One normal.* We will need one more conclusion _before_ summing full quiet graphs. Take $R=2,d=1,u=0$ in the second variant. Except with probability at most $2^(-3N)$, every primitive integer right normal $v$ with more than $W$ nonzero coordinates modulo three satisfies
+#eq[$ sup_z pr(sum_i v_i Y_i=z) <= 2^(-N+O(sqrt(N))) $] <normal-price>
+for independent fair signs $Y_i$.
+
+Indeed reduce $v$ modulo $3^J$ and normalize a unit pivot. The weight bound gives the low-order test for this graph. A first crossing costs at most $2^(-18N)$ before pivot choices. On a proper maximal quiet subgroup the one deficient direction saves $10N$ bits, against at most $3N$ for shortening and $2N$ for subgroup and witness choices, apart from polynomial factors and $b^N=2^(O(sqrt(N)))$. On every remaining graph the maximum atom modulo $3^J$ is at most $b slash 3^J$. This bounds each exact sign atom since two is a unit.
+
+=== Exposing short relations <long-elimination>
+
+Fix a positive integer $h$. Let $1<=u<=h$ and $q=u+1$. Choose $D$ large enough that $2^(-z)binom(z,floor(z slash 2))<=2^(-h-1)$ for all $z>D$. For at most $N-u$ independent fair sign rows of length $N$, the chance of dependence over the reals with no dependence on at most $D$ rows is at most
+#eq[$ 2^(-q N+O(sqrt(N))). $] <long-row>
+
+Put $w=C_0 ceil(log_2 N)$ as in @few-tight. First count minimal real dependences on $z$ rows with $D<z<=u w$. List their positions and a nonsingular $(z-1)$-minor with its entries and the dependent row there. This determines the relation at cost $O(log^2 N)$ bits. After orienting coefficients positively, the solutions on signs form an antichain. The maximal chain bound in @complete-templates gives success probability at most $2^(-q)$ on each other column.
+
+Otherwise pad to $N-u$ rows preserving absence of real dependences through $u w$. At a first failure the new row lies in the span of fewer than $u w$ previous ones, with conditional probability at most $2^(-N+O(log^2 N))$ even after summing over their positions and the padding steps, by projection. It suffices to bound the padded event.
+
+We now expose up to $q$ short modular relations successively. After deleting $z$ rows and $z$ columns the residual array must still have dependent rows. Its entries are fresh signs with fixed translates of denominator prime to three. If there is no modular row relation on at most $w$ positions, apply @few-tight on the transpose with $d=1$ and excess $u$. This gives @long-row since $z=O(log N)$.
+
+For a specified modular relation on $b<=w$ rows pay $2^(-(N-z))$ by matching one entry in each column. If this is the $q$th such payment stop. Otherwise $z+b<=u w$. The selected rows must be independent over the reals, since a dependence lifts with at most the $z$ earlier rows. Expose just these $b$ rows. On them choose a nonsingular column minor of order $b$ minimizing the exponent of three in its determinant, breaking ties by position. Express the other columns on these rows in the chosen basis. By Cramer's rule all coefficients have denominators prime to three. Expose the remaining entries of the chosen columns. Subtract the same combinations from the full columns and delete the $b$ rows and the chosen columns. This leaves independent signs with translates of the same kind.
+
+Indeed the rank drops by exactly $b$. A dependence among residual rows lifts by adding a combination of the deleted rows that cancels the chosen columns, and hence lifts through all previous steps. We used no conditioning on the overall rank or on which relation occurs first. Summing over specified relations and their positions costs $O(log^2 N)$ bits in all. Either @few-tight applies at some stage or the $q$ payments give @long-row.
+
 == Counting systems of short relations <few-systems>
 
 Put $U_0=k log(exp(1)n slash k)$. We may make $U_0 slash n$ uniformly small by decreasing $c$. Consider spans of $l<=k+1$ independent short vectors on $M<=n$ positions. Solve their equations for $l$ pivots, giving forms in $M-l$ free variables. Let $t$ be the largest number of these forms for which two disjoint sets of $t$ coordinates each give an invertible coefficient matrix. With $f=max(1,M-l)$, for each $t$ we have
@@ -1509,60 +1845,109 @@ Write $t_1,t_2$ for the two counts of forms in @few-systems. If $t_1<=10D$, then
 $ n^(d_1+d_2) exp(O(D U_0))<=n^k exp(O(D(U_0+log n))). $
 This fits the saving for small $c$. If $t_1>10D$, impose only the row system. Its mass bound saves $n(t_1 slash 5-a)>=n t_1 slash 10$ bits beyond $n k$, paying for the factor $exp(O(t_1 U_0))$ besides $n^k$. Summing over the polynomially many parameters proves the claim.
 
-== A denominator at deficiency one <few-denominator>
+== A common divisor at two positions <few-denominator>
 
-When $a=b=k=1$ both strips are empty. For an equivalent alone one may use #cited("HSW")[Corollary 1.2] and #cited("X")[Theorem 7] at $k=1$. To retain an exponential saving we prove the extra estimate needed here. We follow Xie #cited("X")[Lemma 7, Proposition 2 and (43)] in reducing a denominator question for signs to an integral cokernel for bits. Xie bounds its order at an exponential threshold with polynomially small failure probability. We only need its exponent, for which we obtain exponentially small failure probability.
+On a square at deficiency one both strips are empty. We will recover two independent tests by leaving out two columns. The number of possible normal directions then depends on a common divisor of two entries of the opposite normal. This is the disk argument of #cited("RG")[proof of Theorem 15]. We give it below with the sign atom @normal-price and an elementary estimate for the common divisor. These suffice for the error in @relative-count.
 
-For a $j times (j+1)$ integer matrix $T$ of full row rank let $E_T$ be the least positive integer such that $E_T bb(Z)^j subset.eq T bb(Z)^(j+1)$. This is the exponent of the finite quotient by the column lattice. For $T$ of independent fair signs we claim
-$ pr(rk T=j, E_T>=2^(j slash 3))<=exp(-Omega(j)). $
-Apply @border and subtract the first column from each other column. These invertible integer operations reduce $T$ to $"diag"(1,-2B)$ with $B$ a $(j-1) times j$ fair bit matrix. Thus $E_T=2 E_B$ for $j>=2$. We prove the bound for a $d times (d+1)$ bit matrix $B$ with threshold $exp(kappa d)$ for any fixed $kappa>0$, so $kappa=(log 2) slash 4$ suffices.
+As in Xie #cited("X")[Lemma 7 and Proposition 2], passing to bits lets us use all prime powers, including powers of two. Here we only need the following two properties of a square $B$ of $d$ independent fair bit rows of length $d$. A row $v$ modulo $Q>=2$ is primitive if its entries generate $bb(Z) slash Q$. Write $P(v)=pr(v X=0 " mod " Q)$ for a fresh bit column $X$.
 
-*An atom bound at all moduli.* Allow $B$ also to have width $d$. A row $v$ modulo $Q>=2$ is primitive if its entries generate $bb(Z) slash Q$. Put $P=P(v)=pr(v X=0)$ for a fresh bit column $X$. For some $c_0>0$, except with probability $exp(-Omega(d))$, on full row rank every primitive relation $v B=0$ satisfies
-$ P<=max(2 slash Q,exp(-c_0 d)). $
+#lemma(name: "relations on a bit square")[
+  There are absolute constants $c,C,J>0$ with the following property. On real invertibility, outside an event of probability $2^(-d+O(log^3 d))$, the following hold for every primitive relation $v B=0$ modulo $Q$.
+  + If $Q<=Q_0=2^(c d)$ then
+    $ P(v)<=(1+d^(-2)) slash Q, quad sum_i log_2 gcd(v_i,Q)<=C d^(3 slash 2). $
+  + If $Q>Q_0$ is prime, fewer than $J$ entries of $v$ vanish modulo $Q$.
+] <bit-relations>
+
+*An atom bound at all moduli.* First we need a weaker atom estimate with a smaller exceptional probability. Call $Q$ admissible if no prime dividing $Q$ has a nonzero left relation on $B$ of support at most a fixed $K$. This property passes to divisors. On invertibility every prime above $K^(K slash 2)$ is admissible by Hadamard on a nonzero minor of the selected rows. We claim that for $K$ sufficiently large and some $c_0>0$, except at cost $2^(-4d)$ on invertibility, each primitive relation at an admissible modulus has
+$ P=P(v)<=max(2 slash Q,exp(-c_0 d)). $
 
 To see this, take independent $xi_i$ of mass $beta slash 4$ at each sign and otherwise zero, for a small fixed $beta>0$. Write $L=pr(sum_i xi_i v_i=0)$ and $s(h)=sum_i norm(h v_i slash Q)^2$, where the norm is distance to an integer. Fourier inversion gives
 $ P<=frac(1,Q) sum_h exp(-2s(h)), quad L>=frac(1,Q) sum_h exp(-2pi^2 beta s(h)). $
 Indeed $abs(cos(pi x))<=exp(-2 norm(x)^2)$, and $1-beta sin^2(pi x)>=exp(-2 pi^2 beta norm(x)^2)$ for $beta<=1 slash 2$.
 
-If $P>2 slash Q$ and $L<4P$, take $S={h:s(h)<=4}$. The first sum outside $S$ after division by $Q$ contributes at most $exp(-4)L<P slash 2$, so $abs(S)>P Q slash 2>1$. On the sumset $60S$ the triangle inequality gives $s<=4 dot 60^2$. Choose $beta$ small enough that each auxiliary exponential there is at least one half. Then $abs(60S)<=2Q L<=16 abs(S)$, so $60S$ is a subgroup. Indeed until stabilization each three additions gain at least $abs(S)$, since for $x in (i+2)S without (i+1)S$ the sets $x+S,i S$ are disjoint in $(i+3)S$ by symmetry. Averaging $s$ on this subgroup shows that all but boundedly many $v_i$ are killed by every member. Each exception contributes at least $1 slash (2pi^2)$ by averaging $1-cos(2pi h v_i slash Q)$. Taking a nonzero member and reducing $v$ modulo a prime dividing its order gives a nonzero relation on bounded support. On full rank the prime divides a nonzero minor on that support and is thus bounded. Polynomially many choices at cost at most $2^(-d)$ each dispose of this case.
+Fix $H=2^10$, take $D$ with $H exp(-D)<1 slash 2$ and set $T=13 H$. If $P>2 slash Q$ and $L<H P$, take $S={h:s(h)<=D}$. With $2pi^2 beta<=1$, the first sum outside $S$ after division by $Q$ contributes at most $exp(-D)L<P slash 2$, so $abs(S)>P Q slash 2>1$. On the sumset $T S$ the triangle inequality gives $s<=T^2 D$. Choose $beta$ small enough that each auxiliary exponential there is at least one half. Then $abs(T S)<=2Q L<4H abs(S)$, so $T S$ is a subgroup. Indeed until stabilization each three additions gain at least $abs(S)$, since for $x in (i+2)S without (i+1)S$ the sets $x+S,i S$ are disjoint in $(i+3)S$ by symmetry.
 
-*Encoding a violation.* Outside this exception, if a violation exists choose one with $Q$ minimal. The auxiliary zero probabilities $L_i$ through position $i$ decrease from one to $L>=4P$ by the nonnegative Fourier factors. Mark $i$ free when $L_i<(1-beta slash 4)L_(i-1)$. Their number $r$ satisfies
+Averaging $s$ on this subgroup shows that all but at most $K=ceil(2pi^2 T^2 D)$ entries are killed by every member. Each exception contributes at least $1 slash (2pi^2)$ by averaging $1-cos(2pi h v_i slash Q)$. Taking a nonzero member and reducing $v$ modulo a prime dividing its order gives a nonzero relation on at most $K$ positions, contrary to admissibility.
+
+*Encoding a violation.* If there is a violation, choose one with $Q$ minimal among admissible moduli. The auxiliary zero probabilities $L_i$ through position $i$ decrease from one to $L>=H P$ by the nonnegative Fourier factors. Mark $i$ free when $L_i<(1-beta slash 4)L_(i-1)$. Their number $r$ satisfies
 $ 1<=r<=tau d, quad tau=c_0 slash (-log(1-beta slash 4)), $
 since the first nonzero position is free and $exp(-c_0 d)<L<=(1-beta slash 4)^r$. Elsewhere the preceding auxiliary sum equals $v_i$ with probability
-$ frac(L_i-(1-beta slash 2)L_(i-1),beta slash 2)>=L_(i-1) slash 2>=2P. $
+$ frac(L_i-(1-beta slash 2)L_(i-1),beta slash 2)>=L_(i-1) slash 2>=H P slash 2. $
 
-Break ties among minimal violations deterministically. For each proposed free set independently draw a $d times r$ integer matrix $Z$ with identity rows there, using at every other position a fresh auxiliary combination of the preceding rows. For $g$ the free entries of $v$, the probability of $v=g Z^top$ is at least $(2P)^(d-r)$ by successive conditioning. Weight a successful representation by $(2P)^(r-d)$, giving weight zero unless this is the chosen violation’s free set and the representation succeeds. On a violation the conditional expectation of the sum of the weights given $B$ is at least one.
+Break ties among minimal violations deterministically. For each proposed free set independently draw a $d times r$ integer matrix $Z$ with identity rows there, using at every other position a fresh auxiliary combination of the preceding rows. For $g$ the free entries of $v$, the probability of $v=g Z^top$ is at least $(H P slash 2)^(d-r)$ by successive conditioning. Weight a successful representation by $(H P slash 2)^(r-d)$, giving weight zero unless this is the chosen violation’s free set and the representation succeeds. On a violation the conditional expectation of the sum of the weights given $B$ is at least one.
 
 Now fix $Z$. Remove a prime factor $p$ with its full power $p^a$ from $Q$, leaving $Q'$. A prime on a row denotes reduction to $Q'$. The reduction is still primitive and $P>exp(-c_0 d)$, so minimality gives
 $ P<=P(v')<=2 slash Q', quad Q'<=2 exp(c_0 d), $
 allowing $Q'=1$. Choose $r$ columns $I$ of $Z^top B$ minimizing the power of $p$ dividing a nonzero determinant. Full rank ensures existence. By Cramer's rule all other columns are in their span modulo $p^a$, since the denominators after cancellation are prime to $p$. Also $p^a$ divides the determinant by primitivity of $g$ and the adjugate identity. Its absolute value is at most $exp(O(d^2))$, since the sum of absolute values in each column of $Z$ is at most $2^d$ by induction. Thus exposing $I$ leaves $O(d^2)$ candidate prime powers.
 
-For the upper bound enumerate $I,Q'$ before exposing any columns, together with the at most $(Q')^r$ choices of $g'$ with $P(g' Z^top)<=2 slash Q'$. For each choice of $g'$ the tests on $I$ modulo $Q'$ cost at most $(2 slash Q')^r$. For each candidate power coprime to $Q'$ choose, using only the exposed columns, an extension $tilde(g)$ of $g'$ killing these columns with least $P_* = P(tilde(g) Z^top)$, skipping impossible choices. Here $P_*>0$ by the zero column. If the witness exists with these data, $tilde(g)$ kills every column of $Z^top B$ by spanning modulo $p^a$ and the common projection modulo $Q'$. The weight is at most $(2P_*)^(r-d)$. Drop the spanning condition and test only $d-r$ other independent columns, at cost $(2P_*)^(r-d) P_*^(d-r)=2^(r-d)$ including weight. Altogether the probability is bounded by
-$ O(d^2) exp(c_0 d) sum_(r<=tau d) binom(d,r) binom(d+1,r) 2^(2r-d), $
-exponentially small for small $c_0$ by @short-lists. This proves the atom bound.
+For the upper bound enumerate $I,Q'$ before exposing any columns, together with the at most $(Q')^r$ choices of $g'$ with $P(g' Z^top)<=2 slash Q'$. For each choice of $g'$ the tests on $I$ modulo $Q'$ cost at most $(2 slash Q')^r$. For each candidate power coprime to $Q'$ choose, using only the exposed columns, an extension $tilde(g)$ of $g'$ killing these columns with least $P_* = P(tilde(g) Z^top)$, skipping impossible choices and breaking ties deterministically. For fixed exposed data the selected violation can contribute only one weight, regardless of how many extensions there are. Here $P_*>0$ by the zero column. If the witness exists with these data, $tilde(g)$ kills every column of $Z^top B$ by spanning modulo $p^a$ and the common projection modulo $Q'$. The weight is at most $(H P_* slash 2)^(r-d)$. Drop the spanning condition and test only $d-r$ other independent columns, at cost $(H P_* slash 2)^(r-d) P_*^(d-r)= (2 slash H)^(d-r)$ including weight. Altogether the probability is bounded by
+$ O(d^2) exp(c_0 d) sum_(r<=tau d) binom(d,r)^2 2^r (2 slash H)^(d-r) <= 2^(-4d), $
+for large $d$, choosing $c_0$ so $tau<=1 slash 8$ and $exp(c_0)<=2$. This proves the atom bound.
 
-*From atoms to denominators.* Every divisor $Q>=2$ of $E_B$ gives a primitive relation, by taking a cyclic quotient of order $Q$. For fixed $t>0$ the probability that $E_B$ has a prime divisor above $exp(t d)$ is exponentially small. Grow the leading squares from order $floor(d slash 2)$ to $d$. Require full real rank by @rect and the atom bound on each square and its transpose, at exponentially small total exception. At each step only $O(d log d)$ primes divide the current determinant. For each such large prime choose nonzero left and right normals modulo it. Except with exponentially small probability the fresh column and row both escape the corresponding spans by the atom bound. Test using only the old square, without conditioning on later requirements. The rank grows by two regardless of the corner, since the new row escapes even after projection off the new column. Thus positive corank drops by one, and zero corank grows to at most one. The initial coranks are at most $floor(d slash 2)$, so at order $d$ all these coranks are at most one, and the last independent column repairs them by the same test.
+*Small moduli.* Take $Q_0=2^(c d)$ with $c>0$ sufficiently small that $P<=2 slash Q$ for $Q<=Q_0$ in the preceding bound. First exclude on invertibility every relation over a prime field with support at most $F log d$, where $F$ is a large fixed constant. Hadamard on that support bounds the prime by $exp(O(log d log log d))$. Thus $2^(O(log^3 d))$ choices, each costing at most $2^(-d)$, suffice. All moduli are now admissible.
 
-Choose $0<t<min(kappa,c_0 slash 2)$ sufficiently small. If $E_B>=exp(kappa d)$, multiply its prime factors with multiplicity to first reach $exp(t d)$. It remains to exclude primitive relations for
-$ exp(t d)<=Q<=exp(2t d). $
-Here $P<=2 slash Q$ outside the preceding exceptions. For all such relations every nonzero $h$ satisfies $s(h)>=sigma d$ for a fixed $sigma>0$, except with exponentially small probability. Indeed for orders at most a fixed large $R$ a failure gives a nonzero relation modulo a prime at most $R$ supported on at most $R^2 sigma d$ entries. Sum the cost $2^(-d-1)$ over these vectors by @short-lists. At higher orders a failure puts at least half the entries within distance $sqrt(2 sigma)$ of zero after multiplication by $h slash Q$. For fixed $Q,h$ this leaves at most
+For each $Q<=Q_0$ and frequency $h$ of order above a large fixed $R$, fewer than
 $ Q^d 2^d (1 slash R+2 sqrt(2 sigma))^(d slash 2) $
-vectors, by the uniform grid on each coordinate, with test cost at most $(2 slash Q)^d$ each. Choose $R$ large then $sigma$ small, then $t$ small to absorb $exp(4t d)$ choices.
+vectors have $s(h)<sigma d$ for small fixed $sigma>0$. Indeed at least half the entries then lie within $sqrt(2 sigma)$ of zero on the frequency grid. In counting relations keep only vectors with $P<=2 slash Q$, each costing at most $(2 slash Q)^d$ on $B$. Sum over at most $Q_0^2$ choices of $Q,h$. Take $R$ large, $sigma$ small and then $c$ small, giving probability at most $2^(-2d)$ and $Q_0 exp(-2 sigma d)<=d^(-4)$. For orders from two to $R$, reduction modulo a prime dividing the order gives $s(h)>=F log(d) slash R^2$. Choose $F$ so the $O(R^2)$ such frequencies together contribute at most $d^(-3)$ to the unnormalized Fourier sum. This proves the sharper atom bound in @bit-relations.
 
-Fourier inversion now gives $P<=(1+exp(-sigma d)) slash Q$ for $2t<=sigma$. Primitive rows come in orbits of size $phi(Q)>=sqrt(Q slash 2)$ under multiplication by units, by the product formula for Euler's function. The $d+1$ tests therefore cost in total at most
-$ sum_(Q>=exp(t d)) O(Q^(-3 slash 2))=exp(-Omega(d)). $
-This proves the denominator estimate.
+For a uniform residue $U$ modulo $Q<=Q_0$ we have
+$ bb(E) sqrt(gcd(U,Q))<=sum_(a∣Q) a^(-1 slash 2)<=product_(p∣Q) (1-p^(-1 slash 2))^(-1)<=2^(O(sqrt(d))), $
+where the product is over primes. For the last inequality order the $O(d)$ distinct primes and bound the sum of their inverse square roots. Apply Markov's inequality to the product over $d$ independent residues. For large $C$ the fraction of vectors failing the logarithmic bound in @bit-relations is at most $2^(-d^(3 slash 2))$. Multiply by $Q^d ((1+d^(-2)) slash Q)^d$ to count relations satisfying the atom bound and sum over $Q$.
 
-== Returning to a singular square <few-one>
+*Large primes.* If a relation at $p>Q_0$ vanishes on $J$ positions, omit those rows. On the others choose $d-J$ columns minimizing the exponent of $p$ in a nonzero determinant. Enumerate the two index sets before exposure. The determinant of this square is divisible by $p$, giving only $O(d log d)$ possible primes. On each such square the first atom estimate applies except at cost $2^(-4(d-J))$. All primes above $Q_0$ are admissible there. Thus any one nonzero left relation selected on the square modulo such a prime has atom at most $2 slash Q_0$ for large $d$.
 
-Take $k=1$ and a singular sign square $X$ with no short relation on either side. Rank below $n-1$ costs $2^(-(2-o(1))n)$ by @rect. At rank $n-1$ choose a left normal $x$ and delete a row $i$ where $abs(x_i)$ is largest. The remaining $T$ has full row rank.
+The selected relation has to work on the $J$ other columns, even if the modular kernel has dimension greater than one. Indeed each remaining column is in the span of the exposed columns modulo $p$, by Cramer's rule and the minimum exponent choice. Drop that choice condition before testing the $J$ columns. They cost at most $(2 slash Q_0)^J$ by independence. Taking $c J>3$ absorbs the polynomial choices and proves @bit-relations. #h(1fr)$square$
 
-For each fixed deletion let $f(T)$ be the chance that a fresh row leaves the row span unchanged and leaves no short right relation, taking $f=0$ unless $rk T=n-1$. Two independent passing rows give @few-normals with $N=n,d=u=1$. Thus the cost with $E_T>=2^((n-1) slash 3)$ is at most
-$ sqrt(pr(rk T=n-1,E_T>=2^((n-1) slash 3)) bb(E) f(T)^2)
-  <= exp(-Omega(n)) 2^(-(1-4epsilon)n). $
-Choose $epsilon$ sufficiently small after the denominator estimate, before fixing $C_*,c$. Even summing over deletions saves exponentially against $2^(-n)$.
+== Two fresh columns on a singular square <few-one>
 
-Otherwise $E_T x slash x_i$ is integral. Indeed multiply the row relation by integer columns mapping under $T$ to $E_T$ times each coordinate vector. Since $abs(x_j slash x_i)<=1$, the scalar products of $x$ with sign words take at most $2n E_T+1<=2^(n slash 2)$ values. Given $X$, two fresh sign rows $y,z$ have equal products with probability at least $2^(-n slash 2)$ by Cauchy–Schwarz. Appending $y-z$ to $X^top$ then preserves the rank bound and absence of short right relations. For fixed $z$ the enlarged matrix passes with probability at most $2^(-2(1-4epsilon)n)$ over $X,y$ by @few-normals with a translated last row. Multiplying by $2^(n slash 2)$ still saves exponentially against $2^(-n)$. This proves the square estimate of @few-strips also for $k=1$.
+#lemma(name: "the square endpoint")[
+  Let $M$ be a square of order $n$ with independent fair signs. The probability that $M$ is singular but no signed sum on $2,4,6$ or $8$ rows or columns vanishes is at most $4^(-n) 2^(O(sqrt(n)))$.
+] <square-endpoint>
+
+The stronger expansion in #cited("RG")[Theorem 15] keeps the leading coefficient at base $1/4$. We need the bound above. We follow that paper in separating the event on which every cofactor is nonzero and counting possible directions of the shorter normal. Here @normal-price supplies the cost of each fresh test, and @bit-relations controls how many directions we have to test.
+
+*Zero cofactors.* Write $F=4^(-n)2^(O(sqrt(n)))$ for the error allowance, absorbing polynomial factors. If a singular square has a zero cofactor, some row or column deletion leaves rank at most $n-2$. This is immediate below rank $n-1$. At rank $n-1$ the adjugate is a nonzero outer product of the two normals up to scale, so one normal omits a label.
+
+Apply @long-row at $h=u=1,D=8$ to each possible rectangle of $n-1$ rows of length $n$, transposing as needed. The central probabilities at nine and ten are $63 slash 256$ and never increase thereafter. Outside cost $F$ there is a minimal dependence on at most eight labels. List these equations by specifying the labels and the signs on a basis of the restricted columns. There are only polynomially many. Two unequal nonzero coefficient magnitudes give at most one choice in four per independent test. Equal magnitudes give one of the excluded sums.
+
+*The two normals.* Let $cal(Q)$ be the event of rank $n-1$ with every cofactor nonzero. Its primitive integer normals $x,z$, with $x^top M=0$ and $M z=0$, have full support. Outside cost $F$ on this event, each has maximum atom against fresh signs at most
+$ rho=2^(-n+O(sqrt(n))). $
+
+Indeed put $w=C_0 ceil(log_2 n)$ as in @few-tight. Any specified nonzero relation modulo three on at most $w$ columns costs $2^(-n)$ or less. Those columns are independent over the reals on $cal(Q)$. Eliminate them by the minimum exponent pivot of @long-elimination, transposed. The remaining square must be singular and has independent signs with fixed translates given the exposed entries. Retain the original cutoff $w$, at least the logarithmic cutoff for the smaller square. Drop the cofactor condition before testing its remaining entries. Another short relation costs at most $2^(-n+O(log^2 n))$ by enumeration, otherwise @few-tight with $d=1,u=0$ costs at most $2^(-n+O(sqrt(n)))$. Sum over $2^(O(log^2 n))$ first prescriptions and transpose. Now @normal-price applies on both sides.
+
+*One row pays for the exceptions.* Delete the last row to get $T$. On $cal(Q)$ the primitive $z$ is determined up to sign by $T$. An exceptional set of such rectangles of probability $b$ contributes at most $rho b$ to the remaining square event. Keep only rectangles passing the atom bound for $z$ and test the last row independently.
+
+Fix distinct column labels $k,l$. Change column signs to make the first row positive, then row signs to make column $l$ positive. Remove the first row and columns $k,l$ of $T$ and apply $s |-> (1-s) slash 2$ to the remaining signs. The result is a square $U$ of order $d=n-2$ of independent fair bits, by conditioning on the normalizing row and column. It is invertible on $cal(Q)$ by subtracting the first row in the cofactor omitting column $k$. By the one-row test we may require @bit-relations on $U^top$ for every $k,l$ in both orientations, at cost
+$ O(n^2) rho 2^(-d+O(log^3 d))<=F. $
+
+*Selecting a pair.* Put $q=abs(z_k)<=n^(n slash 2)$ by Hadamard on the maximal minors of $T$. Adjust $z$ by the column signs. The adjusted entries sum to zero. At every divisor $Q>=2$ of $q$, omitting $k,l$ gives a primitive right relation $v$ modulo $Q$ on $U$. Indeed the entry at $l$ is determined modulo $Q$ by the retained ones. The relation holds even at even moduli, since we subtract the first row and divide by two over the integers before reducing.
+
+We claim that for some $j$ distinct from $k,l$ we have
+$ g=gcd(q,z_j)<=Q_0. $
+For each prime factor above $Q_0$ discard positions divisible by that prime. This discards $O(log n)$ positions by @bit-relations and the bound on $q$. Group the remaining prime factors, with multiplicity, into batches of product at most $Q_0$ by starting a new batch only when necessary. Consecutive products multiply to more than $Q_0$, so there are $O(log n)$ batches. Summing the logarithmic bound of @bit-relations over them gives
+$ sum_j log_2 gcd(q,z_j) <= O(n^(3 slash 2) log n) $
+on the remaining positions, since the gcd with a product is at most the product of the gcds. The mean is $o(n)$, proving the claim. For $q=1$ any available $j$ works.
+
+*Count before testing.* Orient so $norm(x)_2<=norm(z)_2$, take $k$ maximizing $abs(z_k)$ and take $j$ as above. In the count we sum over fixed orientations and triples $j,k,l$, using the original independent law each time. We keep no conditioning on $T$.
+
+Expose only the block $B$ of the full $M$ omitting columns $j,k$. Its bit interior, formed as for $U$ with reference column $l$, has $d+1$ rows and $d-1$ columns. Let $G(B)$ be the largest $a<=Q_0$ with a primitive right relation on this interior modulo $a$ of zero atom at most $(1+d^(-2)) slash a$, taking one if none. On the retained event $g<=G(B)$. Indeed if $g>1$, drop the zero coordinate $j$ of the relation modulo $g$ on $U$. This preserves primitivity and its atom. The last row satisfies it too because $M z=0$.
+
+For fixed $a>=2$ the existence probability is at most
+$ frac(a^(d-1),phi(a)) ((1+d^(-2)) slash a)^(d+1)<=frac(O(1),a^2 phi(a)). $
+Test only vectors with the stated atom on the independent bit rows. Each primitive vector gives $phi(a)$ distinct unit multiples, where $phi$ denotes Euler's function. Hence $bb(E) G(B)=O(1)$ since $phi(a)>=sqrt(a slash 2)$ by the product formula.
+
+*A disk in a plane.* Keep $B$ of full column rank. The integer vectors in $ker B^top$ form a lattice of rank two. Let $A_B$ be the least area spanned by two independent lattice vectors. We will put $x$ in the disk
+$ norm(x)_2^2<=A_B n G(B). $
+
+Write $M^j$ for the omitted column and let $p$ be its distance from the span of $B$, positive on $cal(Q)$. Choose a lattice vector $y$ with $a=y^top M^j$ least positive. Pairing with $M^j$ has image $a bb(Z)$ and kernel $bb(Z)x$ on the lattice, by primitivity. Thus $x,y$ are a lattice basis. In the plane the projection of $M^j$ has length $p$ and is perpendicular to $x$. Hence the height of $y$ above the line through $x$ is $a slash p$, giving $A_B=norm(x)_2 a slash p$. Pairing $M z=0$ with $y$ gives $z_k∣a z_j$, so $abs(z_k) slash g ∣ a$ and $abs(z_k)<=a g$. Consequently
+$ frac(norm(x)_2^2,A_B) <= frac(p norm(x)_2 g,abs(z_k)) <= n G(B), $
+using $p<=sqrt(n)$ and the choice of $k$ and orientation.
+
+The disk is determined by $B$ alone. Any two distinct lattice directions in it have angular separation modulo $pi$ at least $1 slash (n G(B))$ by the minimum area. Each line gives at most two primitive candidates. Keep only candidates of sign atom at most $rho$. For each, both fresh columns must pass, independently given $B$. This costs at most
+$ O(n rho^2) bb(E) G(B)<=F $
+for each fixed triple and orientation, proving @square-endpoint after summation. #h(1fr)$square$
+
+For $k=1$ in @few-strips the two short spans have dimension zero and $W>=8$. Every excluded sum of @square-endpoint would reduce to a short relation modulo three. This proves the required estimate there, with room to spare.
 
 == Padding and the two orientations <few-finish>
 
@@ -1575,6 +1960,230 @@ $ n^(k+1) slash (m-k)^k <= n (n slash k)^k <= exp(O(U_0)), $
 both bounds are at most $(m-k)^k 2^(-n k) exp(-Omega(n))$ for small $c$. The square bound has the same comparison since $n-k>=k$.
 
 Together with @few-systems this bounds everything outside the copy prescriptions in the stated orientations. Their summed probability is $(1+bold(1)_(m=n))C(m,n)$ with $C(m,n)>=(m-k)^k 2^(-n k)$ by assigning the last $k$ rows to the first $m-k$. For each partition the representatives are linearly independent except with probability at most $2^(-n+o(n))$ by @rect for $m-k>=2$, trivially also for $m-k=1$. This gives exact rank and a unique partition. On squares discard also any match up to sign on the other side, costing at most $binom(n,2) 2^(1-(n-k))$ by testing on the representatives. The surviving prescriptions are disjoint and the sampler gives equal mass to every surviving matrix. This proves both probability estimates and the sampling assertion of @few-count. #h(1fr)$square$
+
+= Relative expansions at small deficiency <orders-proof>
+
+We prove @orders first. Fix $h$. We use $O_h$ throughout this proof, also when the subscript is omitted. We can make $B slash n$ as small as needed by decreasing $c_h$ and taking $n$ large.
+
+*Proof plan.* Up to the required error, an array of rank $r-j$ has enough short relations modulo three on one side to determine all but $r-j$ rows or columns. The first step uses the two strips in @few-strips. We then lift the description to short real equations. A single long real relation would pay almost the whole error by itself. This reduces the probability estimate to an incidence calculation among the listed spaces. To evaluate the sum, we show that every listed system has only boundedly many free variables that occur together in complicated ways.
+
+== The error at successive steps <order-route>
+
+Compare all errors with $C(m,n)$. In the lists below the gap $g=n-m$ must be less than $h$ for transposed terms to occur. Each rank drop costs one factor $2^(-n)$ and transposition costs $g$ such factors, up to the counting error. A plane of sign fraction $p$ supplies the further factor $p$ in each column. Thus the test at depth $h$ is on $2^(-j-s)p$, where $j$ is the rank drop and $s$ is zero in the original orientation and $g$ in the other one. The counts of descriptions may change this estimate by $2^(O(B))$. We absorb that factor in the error.
+
+For example, with $h=2$ and one extra column, the original orientation can contribute at $j=0,1$. In the other orientation only $j=0$ survives, with $p>1/2$. At $j=1$ there the factor $2^(-j-s)$ already equals the cutoff. We now justify the count, including the cost of all discarded cases.
+
+== Finding one side with enough short relations <order-strips>
+
+Fix $t=r-j>=1$, $0<=j<h$, and put $K=m-t=k+j$. Call relations modulo three short up to weight
+$ W=C_* (K+h+ceil(log_2 n)), $
+with $C_*$ large enough for @order-normals with $R=2h$, $epsilon=1 slash (128h)$ and all $d<=2h+1$ in @few-tight. The counts of systems in @few-systems apply up to $K+2h$ pivots with cost $O(B)$ in place of $O(U_0)$ per description, by the same binomial bound. The added $O(log^2 n)$ bits fit in $O(B)$.
+
+At rank at most $t$, except for probability at most
+#eq[$ t^K 2^(-n K-h n+O(B)), $] <order-budget>
+there are $K$ independent short row relations, or, if $g<h$, there are $K+g$ independent short column relations.
+
+First take $g<=h$ with both short spans below their required dimensions. Let their dimensions be $d_1,d_2$, ordered after possibly transposing so that the remaining excesses satisfy
+$ 1<=a=K+alpha-d_1 <= b=K+beta-d_2. $
+Here $(alpha,beta)=(0,g)$ or $(g,0)$ and the size after orientation is $(n-beta) times (n-alpha)$. Fix both systems. Delete the pivots, retaining $t+a$ rows and $t+b$ columns. Reconstructing costs
+$ (n-alpha)d_1+(n-beta)d_2-d_1 d_2 $
+bits of probability. There is no short relation on either side after deletion, by the argument in @few-strips.
+
+Trim to $t+b'$ columns and choose a central square of order $N$ as there, with
+$ b'=min(b,a+h), quad d=ceil(b' slash (h+1)), quad N=t+d. $
+Indeed $1<=d<=a$ and $a-d,b'-d<=h d$. Retain a modular column basis extended to a real one before filling to size, and keep a maximal nonsingular minor in the central square. Only the retained index sets and square positions need specifying, at cost $O(B)$ bits. Each strip must separately preserve rank and exclude short relations on the opposite side. At fixed positions use the unrestricted sign law to test these conditions. Doubling the strips by Cauchy–Schwarz (allowing width zero) gives excesses $2(a-d),2(b'-d)$ as in @few-strips. By @order-normals this saves at least $(1-4epsilon) N A$ bits, where
+$ A=a+b'-d, quad P=d_1+d_2+A-K=alpha+d_2+b'-d. $
+
+The point of this choice is $P>=h$. If we trimmed, $b'-d>=h$. Otherwise
+$ P=K+g-d>=K+g-ceil((K+g) slash (h+1))>=h $
+since $K+g>=n-r>h$. Also $a<=b'<=2P+1<=3P$ since $d<=ceil(b' slash 2)$. Thus $A<=4P$ and $d_2<=P$. Including reconstruction, the saving beyond $n K$ is at least
+$ n(P-4epsilon A)-O(K P). $
+
+Let $v_1,v_2$ be the two parameters counting forms with disjoint bases in @few-systems. For $v_1<=40P$ we have $v_2<=d_2$ and the number of choices is at most $n^K 2^(O(P B))$ since $d_1+d_2<=K+P$. If $P>=h+1$ then $4epsilon A<=P slash (8h)<=(P-h) slash 4$. Thus we can absorb these costs beyond $n^K$ and retain $h n$ bits. If $P=h$, then $d$ is bounded. Use @few-tight on both doubled strips to save $h n-O(B)$ bits instead. If $v_1>40P$, impose only the first system. It saves at least $n(v_1 slash 5-a)-O(K)>=n v_1 slash 10-O(K)$ bits beyond $n K$, paying the $O(v_1 B)$ bits of choices beyond $n^K$ and leaving $h n$. Summations over polynomially many parameters cost $O(log n)$ bits. Here $t>=K$ and $n^K slash t^K<=2^(O(B))$, proving @order-budget.
+
+When $g=h$ even the event of $K+h$ independent short column relations costs at most
+$ n^(K+h) 2^(-(n-h)(K+h)+O(B)) $
+by summation in @few-systems. This fits @order-budget. Finally take $g>h$ with fewer than $K$ independent short row relations. Then $m>W$ by reduction modulo three, so $t>=K$. Pad to $n-h$ rows. Rank loss stays at least $K$. A short relation involving any new row prescribes that row given the others, so the chance of any such relation conditional on the old rows is at most $2^(-n+O(B))$. Apply the preceding bounds at gap $h$, with rank threshold $n-h-K$ and unchanged $K,W$, using the factor $n^K$ there. At least half the paddings preserve the exclusion, proving the claim also in this case.
+
+== Turning modular relations into real ones <order-long>
+
+Choose $D$ for this $h$ as in @long-elimination. Take exact rank $t=r-j$ in @order-strips. Use an orientation with $l=m+s$ rows, $N=n-s$ columns and at least $a=l-t$ independent short row relations. Put
+$ u=h-j-s. $
+If $u<=0$, the whole event costs at most $t^a 2^(-N a+O(B))$ by @few-systems. This fits our target whenever $s+j>=h$. From here on the common error allowance is
+#eq[$ C(m,n) 2^(-h n+O(B)). $] <order-error>
+In fact $t^a 2^(-N a)<=C(m,n) 2^(-(j+s)n+O(B))$ since $S(m,r)>=r^k$, $a=k+j+s$ and $s<h$.
+
+Assume $u>=1$. We may dismiss $a+u$ independent short relations by the same count. Otherwise take the entire short span of dimension $a+b$ with $0<=b<u$. A large parameter $v>=5(h+1)$ in @few-systems gives @order-error at once, since the saving $N v slash 5$ pays also for the choices. For bounded $v$ there are at most $t^a 2^(O(B))$ systems. If no free coordinate remains, the system is impossible on signs.
+
+Fix such a system. Its $t-b$ free rows determine the $a+b$ pivot rows. A short modular relation among the free rows would extend by zeros and vanish on all pivots of the entire span. Thus it is impossible. So a real dependence on at most $D$ of them is impossible too, by reduction of a primitive integral relation, since $W>=D$ eventually. If the free rows are dependent use @long-row and then match the pivots. This is valid since
+$ t+1<=N-u $
+by $n-r>h$. Otherwise extend the free rows to a real basis using $b$ pivot rows. If another row uses more than $D$ inputs in this basis, the basis and that row give a dependence with no dependence on at most $D$ rows. Apply @long-row to those $t+1$ rows alone, leaving $a-1$ pivots each costing $N$ bits since the free rows are exposed. At fixed positions this costs
+$ 2^(-(u+1)N+O(sqrt(N))) 2^(-(a-1)N). $
+There are only polynomially many choices of the $b$ rows and the extra row. Both cases fit @order-error.
+
+== Counting real systems <order-real>
+
+We have reached graphs of $a$ real linear forms on $t$ inputs with at most $D$ nonzero coefficients each. Start the count afresh. The coefficients belong to a finite set depending only on $h$, by solving on a nonsingular minor of the input rows used. Let $v$ be the maximum number of forms admitting two disjoint column bases as in @two-bases. The number of systems is at most
+#eq[$ t^a 2^(O(B+v log n+a v)). $] <real-cost>
+Indeed choose the free rows in $2^(O(B))$ ways, then the $v$ marked positions and their forms in $n^(O(v))$ ways. Every other form uses only indices in the union of the marked supports, of size at most $D v$, and at most one further index. Two further inputs would extend both bases, one input per basis. This gives at most $t (C'(1+v))^D$ choices per remaining form.
+
+Each system defines a $t$-plane $V$. The probability of meeting it on every column is $2^(-N a)p(V)^N$, with $p(V)<=2^(-v slash 5)$ by @two-bases. For $v>=5(h+1)$ this gives @order-error after summing @real-cost. For smaller $v$ discard the systems with $p(V)<=2^(-u)$, again within @order-error.
+
+Conversely every space in @order-test has a presentation in this count on *any* basis of coordinate functions. Its sign vectors span it. Each output equation including its pivot accepts a fraction greater than $2^(-h-1)$ of independent signs. The antichain bound used above gives the support restriction, and @two-bases bounds $v$. Thus at each dimension the list has size at most $t^a 2^(O(B))$. We have proved that at rank $t$ the probability of missing both lists fits @order-error. If $r>h$, all ranks at most $r-h$ together fit it by @few-count at loss $k+h$ and the Stirling ratios in @first-rows.
+
+== Subtracting smaller spans <order-sum>
+
+Let $a(V)$ be the probability that the columns in the chosen orientation span exactly $V$. We show
+$ sum_V abs(b(V)-a(V))<= C(m,n) 2^(-h n+O(B)). $
+
+First control overlaps between orientations, which require $g<h$. At most $2^(r^2)$ arrays meet a specified plane on each side by projection on both sets of free coordinates. Sum over the lists and divide by $C(m,n)$. By @real-cost the result is at most
+$ 2^(-r(n-r)+O((k+h) log n+B))<=2^(-h n+O(B)). $
+Indeed $n-r=k+g>=h+1$. For bounded $k$ the loss apart from $-r(n-r)$ is $O(B)$ and for $k>=4h$ we can use $r>=n slash 2$.
+
+Second, any sign-spanned space $U$ of dimension at least $r-h+1$, listed or not, has at most $2^(O(B))$ listed superspaces on its side. Fix a basis of coordinate functions on $U$. Extend it to one on a superspace $V$ in the list by adding at most $h$ positions. In the graph for $V$ specify the coefficients on the added positions, from the fixed finite set, at cost $O(k+h)$ bits. The coefficients on the original basis are now forced by restriction to $U$.
+
+In $w(V)$ we count every actual span inside $V$. Consider those spans that are missing from the list, first at dimension at least $r-h+1$. If such a span is covered from the opposite side, the array lies in a listed plane on each side. Thus the uncovered estimate and the overlap estimate bound the total by @order-error even after multiplying by the number of superspaces. For dimensions at most $r-h$, test directly on the $r-j$ free rows of $V$ at loss $h-j$, then match the prescribed outputs. By @few-count this costs at most
+$ 2^(-N(l-r+j)) 2^(-N(h-j)+O(log n)) $
+per plane when $r>h$, and zero otherwise. The list size bound again gives @order-error in total.
+
+Thus replacing $w(V)$ by the sum of $a(U)$ over listed $U subset.eq V$ costs @order-error in aggregate. In @order-weights the errors propagate up chains by at most $h$ steps, with at most $2^(O(B))$ choices per step. This proves the asserted absolute error bound. Summing over dimensions and using the overlap estimate proves the probability formulas in @orders.
+
+*The draw.* In each trial every pair consisting of a chosen plane and an array in it has the same probability by cancellation of $w(V)$. The two restart tests leave one representation of every covered array in the desired event. Hence the total variation error is exactly the uncovered fraction. For the expected number of trials, the sum of the weights for all listed planes is at most
+$ (1+bold(1)_(g=0)+exp(-Omega(n))) C(m,n). $
+To see this, at fixed $j,s$ the total weight of planes with $2^(-j-s)p(V)<=rho<=1$ is at most $C(m,n) 2^(O(B)) rho^(n-s)$ by @real-cost, since $t^a<=r^k n^(j+s)$ and the orientation change costs $2^(k s)$. A noncopy output has at least two nonzero coefficients and admits at most three of four choices on these inputs. Thus $p<=3/4$ off the copy planes, which pays for $2^(O(B))$ beyond $C(m,n)$ by decreasing $c_h$. For copies, $j+s>=1$ gives another factor at most $2^(-n+O(B))$. The exact copy planes at $j=s=0$ contribute the main term. By @few-count the chance of restarting is exponentially small. We next show how to draw from the lists.
+
+== Computing a fixed number of orders <order-time>
+
+Expanding the recurrence in @order-weights reduces either sum to strict chains
+$ V_0 subset.neq dots subset.neq V_d, $
+with weight $(-1)^d w(V_0)$ and the dimension test on $V_d$. We have $d<h$. We count these chains in polynomial time for fixed $h$. The point is to group coordinates *before* assigning labels.
+
+*Copies and bases.* Merge equal coordinates up to sign on the largest space, keeping one of each. Proportional coordinates are equal up to sign since the space contains a sign vector. If $q$ distinct coordinates remain, a chain on $q$ labels lifts in $S(l,q)2^(l-q)$ ways, preserving all section sizes. Order the blocks by least member and use independent relative signs for their other members.
+
+Mark a basis of $t=dim V_d$ coordinate functions on the reduced largest space. In these coordinates every other function is a form from @order-real. Mark also an ordered subset $I$ of the basis, of bounded size, as follows.
+- Each coordinate form uses at most one basis variable outside $I$.
+- Each smaller space, viewed on the $t$ basis coordinates, is defined by equations involving only $I$.
+
+Such $I$ exist. For the first property take the union of the supports of the marked forms in @real-cost. For the second, project a smaller space onto the $t$ coordinates. Its sign fraction cannot decrease since projection is injective here. Choose a basis among these coordinates for the smaller space. Each remaining coordinate gives one equation with bounded support by the same antichain argument. Add all their supports to $I$. For instance the size bound $5(h+1)D+h^2(D+1)$ suffices. Allow every ordered $I$ with the two properties within this bound.
+
+*Finite descriptions.* On $I$ record the nested subspaces, the axes and all other coordinate forms supported there. These choices are bounded in number in terms of $h$ alone, since each subspace there is spanned by sign words. For each other basis variable $x$ record the set of forms
+$ f(z)+a x, quad a!=0, $
+including $x$ itself, where $z$ are the variables in $I$. Take forms up to sign, choosing the first nonzero coefficient positive in the order of $I$ followed by the outside variable if present. There are only finitely many possible sets, called types here. Record only the multiplicity $m_A$ of each type $A$. There are polynomially many choices of these integers, which sum to $t-abs(I)$. Require $q$ coordinate forms in total.
+
+For each space try all sign assignments on $I$ respecting the recorded conditions. For each such assignment, the other axes independently admit zero, one or two values. Multiply to count words. Test spanning by taking, for each nonempty product, one word and the unit directions of every independently flippable variable on the basis. These span the product by taking differences. Check dimensions, strict inclusions and @order-test. This validates the descriptions without enumerating the full cube.
+
+*Removing the marks.* For a description let $A_*$ be the number of coordinate bases of its reduced top space, and $D_*$ the number of allowed ordered subsets for the particular basis. Besides the lifting factor, give it multiplicity
+#eq[$ frac(q! 2^(q-t), A_* D_* product_A m_A !). $] <mark-factor>
+Indeed assign labels to the coordinate forms and signs to the nonbasis forms. The basis functions themselves define the positive axes. With the marks fixed, the only redundancy is permuting axes of the same type along with their attached forms. Each attached form identifies its axis by its nonzero coefficient outside $I$. Dividing by $D_*$ removes the second mark for each basis separately, even if the numbers of choices vary. Division by $A_*$ then removes the first mark. These factors can be fractional.
+
+Compute $D_*$ by trying all ordered subsets of bounded size. For $A_*$, every basis must select at least one form for each axis outside $I$, since only that group of forms sees the axis. Thus at most $abs(I)$ groups supply more than one form. Enumerate those groups and their selections and the selections supported on $I$. From every other group take any one form and multiply by the number of choices. It is the only selected form involving that axis, so its choice does not affect independence. Test the resulting sets by ordinary rank. All integer and rational computations have polynomial bit cost for fixed $h$, including summation over polynomially many descriptions.
+
+*Implementation of the draw.* Use chains of length zero with @mark-factor and the lifting factor. Clear denominators of the rational weights before choosing a description. Randomize labels, signs and the partition uniformly. Stirling recursion gives the uniform partition by deciding whether the last element is a singleton. Draw each column by choosing among the products above in proportion to size. To check the other orientation, compute its actual span and choose a coordinate basis. Try all bounded sets $I$ for the first property. If none works, membership is impossible. Otherwise the product count tests membership. Uniform integers up to a given bound can be drawn by rejecting out-of-range bit strings, using the bit length of the bound. This proves the expected time assertion and completes @orders. #h(1fr)$square$
+
+=== Including a cutoff <order-gap>
+
+In each of the product counts, $p$ is a sum of a bounded number of terms that are zero or powers of two with nonpositive integer exponents. In any infinite sequence of such sums we can pass to a subsequence on which every term is nonincreasing. Thus no positive value can be approached strictly from below. This also holds for $2^(-j-s)p$. Discarding values below $lambda$ as after @orders therefore gives a strict gap. In the chain formula, if any member is discarded then the smallest member has one-column mass no greater than its mass. The list bounds and superspace counts lose at most $2^(O(B))$ beyond $C(m,n)$, allowing also for $N=n-s$. Decrease $c_h$ to keep a strict gap after this loss. The same argument bounds missed arrays for the draw. For fixed $lambda$ take a fixed dyadic number strictly between the discarded values and $lambda$, above $2^(-h)$. Testing against it suffices.
+
+== Which spaces survive? <relative-cores>
+
+We include a short derivation of the list in @relative, following #cited("RE")[Theorem B]. Melo and Winter #cited("MW") study the possible sizes of binary cube sections. For the large sizes see Groenland and Johnston #cited("GJ")[Theorems 1 and 9]. To pass from signs to bits, flip coordinates so $V$ contains the all-ones word. Take the half of its sign words ending in one, subtract them from that word and divide by two. Dropping the last coordinate gives precisely the binary section of the $(r-1)$-plane obtained by setting that coordinate to zero. The fraction of the maximum size is unchanged.
+
+Use $r$ independent sign columns in $V$ as witnesses and solve for the other coordinates in terms of $r$ independent ones. Each equation holds on more than a quarter of independent signs including the output. Two unequal nonzero coefficient magnitudes would produce four distinct sums after fixing the other signs. Thus all nonzero coefficients have magnitude one. Parity and the central binomial coefficients allow only one, three, five or seven inputs.
+
+In the core no solved form has just one input. The test on coefficient magnitudes works for every choice of free coordinates. Two forms therefore have the same relative signs on their shared inputs. Otherwise exchanging a shared input with the first output would give a coefficient of magnitude two in the second form. Thus distinct forms have distinct supports.
+
+Take a longest form of length $u>=5$, succeeding with probability at most $5/8$. A second form using at least two fresh inputs succeeds conditionally with probability at most $3/4$, by fixing all but two. This gives less than half jointly. With one fresh input its conditional chance is at most half plus half the indicator that its shared sum vanishes. This vanishing together with first success has probability at most $3/8$. For at least four shared signs use the central atom. For two, cancellation has chance one half and leaves at least three inputs on the first form. Again joint success is at most $1/2$.
+
+For a contained form of length $v<u$, the joint chance is its own success probability times the chance that $u-v$ signs sum to zero or two, by alignment and symmetry. This gives $15/32$ at $(u,v)=(7,3),(7,5)$ and $9/16$ at $(5,3)$. Of the twenty successful words for five positive inputs, each contained triple fails on the two words where it is the majority set. Two triples would leave only sixteen words. With one triple, write $y=x_1+x_2+x_3$, $z=y+x_4+x_5$ after sign changes. These are two fours meeting at $y$.
+
+It remains to consider triples. If each pair shares at most one input, the failure events are pairwise independent by conditioning on that input. Three such triples fail somewhere with probability at least $3/4-3/16>1/2$ by inclusion-exclusion. This leaves at most two, giving the first three nonempty types of core in the table.
+
+Otherwise normalize two forms to $x_1+x_2+x_3$ and $x_1+x_2+x_4$. When $x_1=-x_2$ both succeed. A triple missing either common input still sees three independent signs then and succeeds with probability $3/4$. At $x_1=x_2$ the first two successes together contribute only $1/8$ unconditionally. Hence every form uses both common inputs. By alignment this says exactly that $j$ signed pair sums agree. Cancellation of the first pair suffices and otherwise each other free sign is prescribed. Thus $p=1/2+2^(-j)$.
+
+For one signed sum, choices of signs are taken up to reversal. For two fours the only relations on four coordinates are the two generating lines, since combinations using both have support at least six. The numbers of support pairs are $binom(8,4)/2=35$ and $7 binom(6,3)/2=70$, each allowing $8^2$ orientations. For equal pair sums the proportional classes of columns in an equation matrix recover the matching. Their directions in suitable coordinates are $e_1,dots,e_(j-1),-bold(1)$. A change of basis preserving each direction is scalar, so only simultaneous reversal identifies sign choices. Multiply $(2j)! slash (2^j j!)$ matchings by $2^(2j-1)$ orientations. In all cases the given relations impose no copies. This verifies @lift-mass.
+
+== Proof of the common approximation <relative-proof>
+
+For $n-r>=2$ use @orders with $h=1$. The only possible dimension is $r$. The list comprises exactly the spaces in @relative-mass and the weights need no subtraction. The draw in @relative-count omits the restarts. Each rejected trial has an unlisted smaller span inside the chosen plane or lies in both orientations. The absolute incidence bounds of @order-sum for these two cases give rejection probability $O(E)$.
+
+For a square of deficiency one the possible equations are single signed sums on $2,4,6$ or $8$ coordinates by the coefficient test in @relative-cores. Thus $Z$ sums their probabilities on both sides, counting repeated incidences. By @square-endpoint the missing probability for either event is at most $4^(-n)2^(O(sqrt(n)))$.
+
+Within a prescribed plane, rank failure requires dependence of the $n-1$ free rows. Test first on these rows by @few-count at loss one, then match the last row. This costs $O(n^2 4^(-n))$ per plane. At rank $n-1$ the span in either orientation is unique. A plane on each side allows at most $2^((n-1)^2)$ arrays by projection, so each such overlap costs at most $2 dot 4^(-n)$. There are only polynomially many planes.
+
+Since $C(n,n)=n(n-1)2^(-n)$ at this rank, the total of omissions, failures and repeated incidences divided by $C(n,n)$ is at most $2^(-n+O(sqrt(n)))$. Every incidence has equal weight in the draw. Removing the exceptions leaves the same uniform law for the draw and for either conditioning. This proves @relative-count. #h(1fr)$square$
+
+== The six counts at small deficiency <relative-six>
+
+To complete @proportional-count take $r>=2 log_2 n$ and $k<=c n$. Put $lambda=log_2(4/3)$ and $u=log_2 n$. We compare every error with $H$, which is at most $R$ and satisfies $H slash F>=(3/4)^n$ by @wide-transition.
+
+In @relative-mass the terms with $p>=3/4$ give exactly $F+H$ in normalized units, doubled on squares. All remaining terms have $p<=5/8$. Their total is at most $F 2^(O(B)) (5/8)^n$ by @real-cost and the bounded-$v$ converse in @order-real at $h=1$. That support count uses only $p>1/2$, even at the square endpoint. The estimate @relative-count, including @square-endpoint when $n-r=1$, adds at most $F 2^(-n+O(B))$. Also $J_* slash F<=4n binom(r,2) 2^(k-n)$. Dividing by $H$ gives a common bound
+$
+  2^(O(B)) (5/6)^n + 2^(-(1-lambda)n+O(B)).
+$
+Both terms are exponentially small in $n$ for sufficiently small $c$.
+
+*Transposition on proper rectangles.* For $g=n-m>=1$, @proportional-finish and @wide-transition give
+$
+  F^top slash F &<= (r^2 2^(1-r))^g, \
+  H^top slash F^top &<= 4 binom(r+1,4) r 2^(2n slash (r+1)) (3/4)^m, \
+  J_*^top slash F^top &<= 4m binom(r,2) 2^(g-r).
+$
+Thus
+$
+  log_2 frac(F^top+H^top+J_*^top,H)
+  <= lambda n-g(r-1-2 log_2 r) + max(0,g-r) + O(u+n slash r).
+$
+For $g<=n/2$, $r>=(1/2-c)n$ with $1/2-c>lambda$. The right side is at most $lambda n-r+O(u)$ since $max(0,g-r)<=g$ and $g>=1$. For $g>n/2$ we have $r>=2u$ and $r-1-2 log_2 r>r slash 2$ eventually, so $g r$ dominates $n$. This proves the count in both orientations.
+
+At rank $r$ having at most $r$ types on some side is exactly the union of the two copy prescriptions. The row prescriptions lose a fraction at most $2^(-n+O(sqrt(n)))$ to rank failures by @explicit and never repeat at rank $r$. On squares the same holds on the other side, with overlap at most $binom(n,2) 2^(1-r) F$ by testing on the representatives. On proper rectangles the whole transposed count fits the error. Subtraction gives the assertion with more than $r$ types on both sides. The sampling statement follows from @few-count. This proves the remaining range of @proportional-count. #h(1fr)$square$
+
+== Proof of the sign change <change-proof>
+
+*The two errors.* Take $h=2$ with $lambda=1/2$ in @order-gap. We work in units of $(1+bold(1)_(g=0)) C(m,n) 2^(-n)$, allowing error $O(2^(-eta n))$ in these units and decreasing $eta>0$ when necessary. Beyond the planes counted by $Z$, at dimension $r$ we gain the planes with $p=1/2$ and, if $g=1$, transposed copies. The latter contribute
+$ 2^n C(n,m) slash C(m,n)=2^(k+2)(r+R_0) $
+by the Stirling recursion. Thus we gain $G$. One dimension lower the only retained planes are copies, contributing $2R_0$ for the tail. All estimates here hold in aggregate by @order-sum. In particular, discarding a smaller plane below the cutoff costs exponentially little even with its multiplicities.
+
+As in #cited("RG")[Corollary 13], we must count how often a copy plane $W$ of dimension $r-1$ occurs in @relative-mass. Orient each block so its coordinates agree on $W$. Adjoining a sign word outside $W$ gives a plane with $p>1/2$ since $W$ already supplies $2^(r-1)$ words. The image of the new word modulo $W$ records one choice for a constant block and $2^b-2$ choices of a nonconstant pattern for each block of size $b$. Two nonzero images span the same line precisely up to simultaneous reversal, by comparing a nonzero difference within one block. Thus the number of extensions is
+$ (product_A (2^abs(A)-1)-1) slash 2. $
+Every such $W$ occurs. Summing this number over the $2^(k+1)$ signings per partition gives the subtraction $L_0$. Hence the probability coefficient is $G-M_e$. At $r=1$ there is no lower plane and the sums over it are zero.
+
+*Variation distance.* Let $J$ count representations by the oriented planes of @relative-mass. The missing probability $"Pr"(F_e,J=0)$ has coefficient $G$ in the same units. Indeed the lower copy planes are covered, and an exact span of dimension $r$ on a given side cannot have two representations there. The overlap on opposite sides fits the error by @order-sum. The draw has density $J slash Z$ against the original sign law. If $"Pr"(F_e)>=Z$ this dominates the target density wherever $J>=1$, so the variation distance is exactly the missing conditional mass, the best possible with this support. Otherwise we must add
+$ (1-"Pr"(F_e) slash Z) "Pr"(J=1 thin | thin F_e) $
+to that distance. No higher multiplicity contributes a deficit since $"Pr"(F_e) slash Z->1$. At rank $r$ repeated representations require opposite-side overlap. Lower ranks have exponentially small conditional mass by @few-count and @first-rows. Thus the probability of a single representation given $F_e$ is $1-exp(-Omega(n))$ by @order-sum. Both normalizers divided by $(1+bold(1)_(g=0))C(m,n)$ equal $1+O(exp(-Omega(n)))$. Since the coefficients cost only $2^(O(B))$, decreasing $c$ proves the variation estimate.
+
+=== Counting the dominant half sections <order-half>
+
+Let $U(d,s)$ count cores as in @relative with $p=1/2$, spanning signs, $d$ equations and $s$ coordinates. Then
+#eq[$ S D=sum_(d,s) 2^(-d) S(m,r+d) binom(r+d,s) U(d,s). $] <order-D>
+This is the same lift as @lift-mass. For the complete table see #cited("RG")[Proposition 12]. We prove the two facts about the list we need, following #cited("RE")[Theorem F]. It is finite, and $s<=2d+3$ except that $U(2,8)=26 thin 880$.
+
+As soon as some of the equations already succeed on half the free cube, every remaining expression must work there for every choice of unused signs. An expression using a fresh variable would then be a copy. Indeed flipping that sign forces its coefficient to have magnitude one and the rest of the expression to vanish on all successful words, which span. Thus only the inputs of the subsystem can occur in the core. A bounded number of inputs bounds the whole core, since all forms are determined by their values on a basis of successful sign words and no form repeats up to sign.
+
+If some choice of free coordinates gives unequal nonzero coefficient magnitudes in an equation, the four sums test of @relative-cores forces that equation alone to attain half. With $v$ terms including its output, every sum on the other $v-2$ terms must take one of four values. Successive flips in the increasing direction give at least $v-1$ values. Hence $v<=5$, so $s<=d+4$.
+
+Otherwise keep the aligned signs of @relative-cores. The possible input counts are still three, five and seven. A seven cannot occur. Alone it exceeds half, and with another form it gives strictly less than half by @relative-cores. With a five, a second form using two fresh inputs gives less than half. A second form with one fresh input forces equality, using six inputs in all. If every other support is contained in the five, then $s<=d+5$ with $d>=2$.
+
+For triples alone a pair always exceeds half. Three whose pairwise intersections have size at most one give less than half. For two sharing two variables we need a third missing one of the common variables, since otherwise equal signed pair sums exceed half. The third forces equality by @relative-cores and the three use at most six inputs. Seven would make the third disjoint from the first two and give $(5/8)(3/4)<1/2$. Thus $s<=d+6$ with $d>=3$.
+
+To reach $s=2d+4$ we are left with a five and a second form using one fresh variable. The two equations equate signed sums on three classes of sizes $2,2,4$, whether the second form has three or five inputs. The classes are the common terms and the two sets of remaining terms including the respective outputs. There are $2 dot 2 dot 6+2 dot 4=32$ successful words on the eight coordinates. The zero sums span five dimensions by differences of balanced words, and common sum two supplies the sixth. The classes are recovered as the proportional columns of the two equations. Only simultaneous reversal is redundant, giving $8! 2^7 slash (2!2!4!2!)=26 thin 880$ spaces. No two coordinates agree up to sign, since a nonzero relation uses at least two whole classes. This proves the claims about @order-D.
+
+=== Locating the change <order-location>
+
+First take $k->infinity$, $k=O(log m)$. For $b<=k+1$ we have
+$ frac(m! slash (m-2b)!,2^b b!)<=S(m,m-b)<=frac(m^(2b),2^b b!). $
+Use $b$ disjoint pairs below and a forest with $b$ edges connecting the blocks above. The bounds differ by a factor $1+O(k^2 slash m)$. For $S_*$ multiply both bounds by $3^b$, using $2^v-1<=3^(v-1)$ for a block of size $v$. Thus
+$ R_0 tilde.op frac(m^2,2(k+1)), quad L_0 tilde.op 3^(k+1) R_0. $
+In @order-D, for each fixed $d$, $S(m,r+d) slash S tilde.op (2k slash m^2)^d$. The exceptional core therefore gives
+$ D tilde.op frac(2,3) k(k-1)m^4 $
+as $26 thin 880 slash 8!=2 slash 3$, while all other terms together cost at most $m^3$ times a fixed polynomial in $k$. Also $T=o(L_0)$. Thus $L_0 slash D tilde.op X$.
+
+Even a near tie can be decided by the exact coefficients. Any nonzero $G-M_e$ has absolute value at least $1 slash (2^k S)=2^(-O(log^2 m))$. At equality return to @orders with $h=2$ before discarding the terms strictly below half. Disjoint signed sums zero on four and six coordinates, together with $k-2$ disjoint copies, give a positive term with $p=15 slash 32$. The balanced signs span each sum-zero plane by differences, and symmetry gives the direct sum. After division by $C(m,n)$ this contributes at least $(15 slash 32)^n 2^(-O(log^2 m))$. All subtractions involving lower copies are already in $L_0$, since every extension of such a copy plane has $p>1/2$. Remaining negative terms can come only from smaller spans. A noncopy one rank lower has $p<=3/4$ and contributes at most $(3/8)^n$ up to the common factor $2^(O(B))$ even after summing multiplicities. The error @order-error at $h=2$ is smaller still since $B=o(n)$. Thus a tie gives a positive remainder.
+
+Finally let $k slash log m->infinity$ and $m<=2r$. In @order-D each ratio $S(m,r+d) slash S$ is at most polynomial in $m$, by successively merging the two smallest blocks. Each merged block has bounded size and can be specified and split again at polynomial cost. On the other hand
+$ L_0>=(2^(k+1)-1)R_0, quad R_0>=1 slash ((r-1)2^(2m slash r)) $
+by $2^v-1>=2^(v-1)$ and @wide-transition. If $g=1$ we also have $k<=2 c m$ and need a bound beating $T$. Retain only the partitions with $k+1$ doubletons in the numerator of $L_0$. The forest bound above gives
+$ L_0 >= (3^(k+1)-1) frac(m^2,2(k+1)) exp(-O(k^2 slash m)). $
+For small $c$ this exceeds $2^k$ times any fixed polynomial in $m$ eventually. Hence $M_e$ dominates. Together the two regimes give the claim by passing to subsequences. The optimality statements follow from the variation calculation, since almost all conditional mass has $J=1$. This finishes @change-sign. #h(1fr)$square$
 
 = When a small bias favors a single block <biased-block>
 
@@ -1657,7 +2266,7 @@ Finally, for a given set of $k+1$ rows equality costs exactly $(p^(k+1)+q^(k+1))
 
 #comparison("CorankExplicit", public: true) has three statements giving @quant with its constants for signs and bits, and the order of the error with a numerical constant.
 
-#comparison("CorankLog", public: true) proves @log-rate, the sharper linear cutoff following it and the order of the error with one constant for every $n>=2$. These four public comparisons contain fifteen statements. The next five comparisons are outside this release.
+#comparison("CorankLog", public: true) proves @log-rate, the sharper linear cutoff following it and the order of the error with one constant for every $n>=2$. These four comparisons contain fifteen statements.
 
 #comparison("CorankFast") has three statements giving @faster for signs and bits, for exact rank and for the tail. `faster` bounds the relative error by $7 slash u$ under either condition. `uniform_order` and `small_order` give the two orders of error, each with one constant for all $n>=2$ and all $m$ and $k$. The two statements of #comparison("CorankFastLemmas") are @cheap and @overlap-lemma.
 
@@ -1665,11 +2274,11 @@ Finally, for a given set of $k+1$ rows equality costs exactly $(p^(k+1)+q^(k+1))
 
 The seven statements of #comparison("CorankTransition") cover @crossover. They bound the errors in the four conditional probabilities and give the occupancy bound, the comparison of the two orientations and the limit of the logarithmic ratio. They also show which family predominates on each side of the limiting aspect ratio, give this ratio to four decimals, and bound the effect of one more column.
 
-#comparison("CorankFinite") has six statements on @finite-count. They give the lower bound at each rank and its exactness for $j<=2$, the upper bounds for the tail and at exact rank, the reduction from signs to bits, and the probability of rank at most three for the seven by seven sign square.
+#comparison("CorankFinite") has six statements on @finite-count. They give the lower bound at each rank and its exactness for $j<=2$, the upper bounds for the tail and at exact rank, the reduction from signs to bits, and the probability of rank at most three for the seven by seven sign square. The exact rank-four formula in that section has a written proof only.
 
 *Complete tables.* The Lean proof of @second-count uses results proved and counted in three comparisons of the binary products paper. In `ProductComplete`, `all_ranks` gives the bound in @table-code for every $r>=1$. `BinaryProducts` gives the product bounds. `ProductSplit` gives the split graph completion for $r>=6$ and the maximality of the full tables. The direct encoding of signs and the single induction in @table-proofs are specific to the paper proof.
 
-*Proved only on paper.* The #link(<minimum>)[minimum in @intro] proved in @explicit and the general smoothing estimate in @smooth have written proofs only. The prescribed-pivot count in @stop-square and the restriction on square exceptions in @square-small have written proofs only. The nine comparisons here omit @wide and its proof in @wide-proof, including the uniform copy law, the two corrections to the rank count and the high moment of the span size. In particular, @proportional-count and the incidence bound @balanced-incidence in its proof use approximate duality as in @route and have no Lean comparison here. We use #cited("Bla") for the extended range. For proportional rank and deficiency #cited("HMST") suffices. The continuation to smaller ranks in @bridge, the small-deficiency count in @few-proof and hence the all-rank equivalent in @every-rank have written proofs only. The transition in @wide-transition concerns $J_* slash H$ and $C slash A$. The comparison `CorankTransition` treats $J slash H$ in the different range of @second-count. The result for vanishing bias and its sampling law in @biased-block are also proved only on paper.
+*Proved only on paper.* The #link(<minimum>)[minimum in @intro] proved in @explicit and the general smoothing estimate in @smooth have written proofs only. The prescribed-pivot count in @stop-square and the restriction on square exceptions in @square-small have written proofs only. The nine comparisons here omit @wide and its proof in @wide-proof and @proportional-proof, including the uniform copy law, the two corrections to the rank count, the error profile, maximizing rank and sampling results in @profile and the high moment of the span size. In particular @every-rank, the incidence bounds @near-incidence and @balanced-incidence, the entropy estimates used for the latter, the continuation to smaller ranks in @bridge and the small-deficiency count in @few-proof have written proofs only. The same applies to @bit-relations, @square-endpoint, @relative-count, the expansion and algorithm in @orders and the transition in @change-sign. These proofs assume no theorem on approximate duality. The transition in @wide-transition concerns $J_* slash H$ and $C slash A$. The comparison `CorankTransition` treats $J slash H$ in the different range of @second-count. The result for vanishing bias and its sampling law in @biased-block are also proved only on paper.
 
 *The choice of pivot.* For @log-rate Lean can choose the pivot after fixing one prime. A maximal minor modulo that prime is nonsingular over the reals. Extend it to a pivot of full real rank. This pivot still captures the modular rank. The modular Schur formula on the inner minor then recovers each exterior word along the pivot from its projection, while the real Schur formula gives the smaller square of @stop-square. For a prescribed pivot in @large-systems the modular rank can drop, which is why @pivot-differences handles that case separately.
 
@@ -1681,6 +2290,8 @@ The Lean project for this paper proves both sides of the equivalence at the end 
 
 *Computed.* The singularity probability $0.580$ at $n=7$ in @intro comes from an exact count outside these comparisons. The program #release-file("papers/corank/small_ranks.cpp")[`small_ranks.cpp`] counts the bit matrices of order six by rank and applies the border identity of @border. #link("https://oeis.org/A064231")[OEIS A064231] also lists the sign counts at order seven for ranks one through six. #link("https://oeis.org/A064230")[A064230] gives all seven rank counts for $6 times 6$ bit matrices. No proof depends on these entries.
 
+The program `copy_law.cpp` counts the $9 times 9$ sign matrices of each rank and all square sign matrices of rank four. It merges equivalent spans by an invariant that is not proved complete. A separate enumeration with canonical forms gave the same values. It gives the order-nine comparisons with @every-rank in @intro. At rank four the exact count in @finite-count gives the ratios in @intro directly, independently of the program. For $r=1,dots,8$ the exact probability of rank $r$ at order nine is $1$, $0.996$, $0.850$, $1.523$, $2.428$, $3.085$, $2.772$ and $1.455$ times the formula.
+
 The program #release-file("papers/corank/bounds.py")[`bounds.py`] gives finite enclosures for both rank events and evaluates the cutoffs in @quant, @faster and the paragraph following @log-rate. Its `loss` command bounds the error from @explicit by rounding the square root up and the base-two logarithm down. The conditional percentages in @width-example have no Lean statement. They come from #release-file("papers/corank/residual.py")[`residual.py`]. It uses outward rounding and the occupancy bound of @crossover. For the displayed example, integer inclusion and exclusion independently locates both sides of the crossing. No part of @faster or @second-count depends on either program.
 
 #lean-checks(statements: 35, "Signs", "CorankBits", "CorankExplicit", "CorankLog", "CorankFast", "CorankFastLemmas", "CorankLow", "CorankTransition", "CorankFinite")
@@ -1688,6 +2299,10 @@ The program #release-file("papers/corank/bounds.py")[`bounds.py`] gives finite e
 *Earlier Lean work.* #link("https://github.com/google-deepmind/formal-papers-2025/blob/6ef2753ce1aa0af97ab518e696ca3cd9f6a75421/arxiv/2510.12933/Papers/arxiv_2510_12933/MainTheorem.lean#L193-L199")[Google DeepMind] formalized #cited("HKSS")[Theorem 1.1], with an unspecified $c>0$ in $exp(-c n k)$. As of 16 December 2026, #link("https://leanprover.github.io/lean-eval-leaderboard/problems/annals_random_bernoulli_matrices/")[Lean Eval] lists nine accepted submissions for Tikhomirov’s singularity theorem #cited("T"), which includes the square sign case $k=1$. For $2<=m<n$ and $k=1$, Xie’s #link("https://palomar-registry.org/entry?id=PALOMAR-2026-11-20-000020&version=1")[BooleanThreshold] formalization gives a #link("https://github.com/XinyuanXie-hub/BooleanThreshold/blob/20954df4139daa40da1659eaf5bbc44ab65350a7/Solution.lean#L129-L137")[finer estimate] with a leading term and an error bound #cited("X")[Theorem 7].
 ]
 
-#ai-disclosure()
+#ai-disclosure(
+  read: 15, of: 35,
+  written: [@every-rank on the probability of every rank and the formulas of @wide have written proofs only, including their error terms, the counts beyond copies, the relative expansions, the polynomial time algorithm, the change of sign and the sampling laws. So have the exact rank-four count in @finite-count, the minimum in the explicit bound of @explicit, the bound with a growing prime in @route and the result for small bias in @biased-block.],
+  assumed: [The exact integer decisions in @worst-error use the Baker–Wüstholz theorem.],
+)
 
 #references()

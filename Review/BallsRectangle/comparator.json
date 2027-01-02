@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.BallsRectangle.Challenge",
+  "solution_module": "Review.BallsRectangle.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsRectangle.rect_value",
+    "FiniteMath.Verification.BallsRectangle.z_decreasing",
+    "FiniteMath.Verification.BallsRectangle.z_two"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

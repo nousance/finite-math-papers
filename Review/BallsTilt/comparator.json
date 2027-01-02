@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.BallsTilt.Challenge",
+  "solution_module": "Review.BallsTilt.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsTilt.tilt"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

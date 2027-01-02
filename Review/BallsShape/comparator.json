@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.BallsShape.Challenge",
+  "solution_module": "Review.BallsShape.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsShape.shape"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

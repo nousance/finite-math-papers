@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Review.ExpansionRankFour.Challenge",
+  "solution_module": "Review.ExpansionRankFour.Solution",
+  "theorem_names": [
+    "FiniteMath.Boundary.Verification.RankFour.compression",
+    "FiniteMath.Boundary.Verification.RankFour.all_types",
+    "FiniteMath.Boundary.Verification.RankFour.shapes",
+    "FiniteMath.Boundary.Verification.RankFour.five_rows",
+    "FiniteMath.Boundary.Verification.RankFour.missed",
+    "FiniteMath.Boundary.Verification.RankFour.rank_four",
+    "FiniteMath.Boundary.Verification.RankFour.examples"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

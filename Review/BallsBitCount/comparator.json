@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.BallsBitCount.Challenge",
+  "solution_module": "Review.BallsBitCount.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsBitCount.search_correct",
+    "FiniteMath.Verification.BallsBitCount.search_cost"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

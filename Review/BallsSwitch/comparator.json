@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.BallsSwitch.Challenge",
+  "solution_module": "Review.BallsSwitch.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsSwitch.switch_count",
+    "FiniteMath.Verification.BallsSwitch.order_eight",
+    "FiniteMath.Verification.BallsSwitch.switch_ratio"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.LawSampling.Challenge",
+  "solution_module": "Review.LawSampling.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LawSampling.sampling"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

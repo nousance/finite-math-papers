@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.BallsBlock.Challenge",
+  "solution_module": "Review.BallsBlock.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsBlock.block_example",
+    "FiniteMath.Verification.BallsBlock.fibers_small"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

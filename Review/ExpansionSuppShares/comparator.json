@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Review.ExpansionSuppShares.Challenge",
+  "solution_module": "Review.ExpansionSuppShares.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionSuppShares.substitution",
+    "FiniteMath.Verification.ExpansionSuppShares.derivative",
+    "FiniteMath.Verification.ExpansionSuppShares.growth",
+    "FiniteMath.Verification.ExpansionSuppShares.region",
+    "FiniteMath.Verification.ExpansionSuppShares.four",
+    "FiniteMath.Verification.ExpansionSuppShares.pair",
+    "FiniteMath.Verification.ExpansionSuppShares.triple",
+    "FiniteMath.Verification.ExpansionSuppShares.example_three_four"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -3,21 +3,21 @@
   title: "Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured by Jain, Sah and Sawhney",
   display-title: [Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured by Jain, Sah and Sawhney],
   short: "Fixed corank with finitely supported entries",
-  issued: datetime(year: 2026, month: 12, day: 28),
+  issued: datetime(year: 2027, month: 1, day: 1),
   status: "published",
-  version: 2,
+  version: 3,
   keywords: ("discrete random matrices", "corank", "rank deficiency", "finite support"),
   msc: ("60B20", "15B52", "60C05"),
   number-equations: true,
   abstract: [
     #set math.equation(numbering: none)
-    We prove the exponential bound in Conjecture 1.3 of Jain, Sah and Sawhney for i.i.d. entries of finite support, including complex entries. For a fixed law $mu$ on at least two values, the probability of losing at least $k$ dimensions of rank in an $n times n$ matrix has logarithm asymptotic to $n log M_k$, where $M_k=max{mu(0)^k,sum_x mu(x)^(k+1)}$. This holds uniformly for $1≤k<n$. For fair bits and fixed $k≥2$, disjoint pairs rule out the single group proposed in the preprint. The journal version allows several groups. Lean checks these results and the leading terms for fixed $k$ at nonuniform weights. For fixed weights we count the leading patterns with exponentially small relative error through $k≤c_mu n$. For varying weights on a fixed alphabet with largest atom bounded away from one, we prove the count up to $k≤frac(c n,sqrt(log n))$. With a larger constant at this order the conditional probability of the listed patterns can tend to zero. The sharp uniform error scale in the proven range is $exp(-Omega(n log(k+1)/k))$. For real entries, groups of equal rows up to sign and zero rows, or the same for columns, account for asymptotically all the probability for $k≤frac(c n,log n)$. For fixed $k$ Lean checks the formula on proper rectangles and on unrestricted squares for $k≥2$. At $k=1$ on squares the Lean argument uses a denominator estimate proved on paper.
+    We prove Jain, Sah and Sawhney’s exponential bound (Conjecture 1.3) for i.i.d. real entries of finite support and extend it to complex entries. For a fixed law $mu$ on at least two values, the logarithm of the probability of losing at least $k$ ranks in a square of order $n$ is asymptotic to $n log M_k$ uniformly for $1≤k<n$, where $M_k=max{mu(0)^k,sum_x mu(x)^(k+1)}$. For fair bits and fixed $k≥2$, the single group and zeros suggested after the preprint conjecture account for a vanishing share. The journal version allows several groups. We count the leading patterns with exponentially small relative error through $k≤c_mu n$. When weights vary on a fixed alphabet with largest atom bounded away from one, ordinary proportional groups can miss almost all the mass near $k=n sqrt((log 2)/(2 log n))$. We determine the logistic transition for worst coverage, attained by biased bits on a square, and the effect of extra columns and rare letters. Allowing one row to enter several groups restores exponential precision through $k≤c n$ and gives efficient counting and sampling for rational weights. For the pattern formula at fixed loss, uniformly in the weights, Lean checks proper rectangles at $k≥1$ and unrestricted squares at $k≥2$. At $k=1$ on squares the Lean proof assumes a denominator estimate proved on paper.
   ],
 )
 
 = Introduction <intro>
 #opening[
-  Fill an $n times n$ matrix by independent coin tosses, writing 1 for heads and 0 for tails. How can it lose two dimensions of rank? Three equal rows suffice, as do two disjoint pairs of equal rows. With a fair coin either arrangement on prescribed rows has probability $4^(-n)$. The extra choice of a fourth row eventually favours the pairs. With heads probability $3 slash 4$, the triple costs $(7 slash 16)^n$ and the pairs $(25 slash 64)^n$. For large $n$ the triple wins even after counting placements. We determine the exponential rate of rank loss. For fixed loss we count the leading events even as the bias varies with the size.
+  Fill an $n times n$ matrix by independent coin tosses, writing 1 for heads and 0 for tails. How can it lose two dimensions of rank? Three equal rows suffice, as do two disjoint pairs of equal rows. With a fair coin either arrangement on prescribed rows has probability $4^(-n)$. The extra choice of a fourth row eventually favours the pairs. With heads probability $3 slash 4$, the triple costs $(7 slash 16)^n$ and the pairs $(25 slash 64)^n$. For large $n$ the triple wins even after counting placements. We determine the exponential rate of rank loss. For fixed loss we count the leading events even as the bias varies with the size, provided both bit probabilities stay bounded away from zero.
 ]
 
 Let $X$ be an $n times n$ matrix of independent samples from a fixed law $mu$ with finite support $cal(A) subset.eq bb(C)$ of size at least two. Its corank is $n-"rank" X$ over $bb(C)$. Write $E_k$ for corank at least $k$. Logarithms are natural. For $d≥1$ put
@@ -60,28 +60,34 @@ What survives when $k$ grows with $n$? The same $M_k$ still determines the logar
 One cutoff $n_0$ works for all $k$ and $m$. Since $|n log M_k|$ has order $n k$, a small relative error can exceed the additive $o(n)$ in @rate. We use @first for bounded $k$. For larger $k$ we reuse @special, the kernel construction in @normals and the smoothing argument in @graphs and @smoothproof. Both theorems are checked in Lean, as detailed in Verification.
 
 #caveats[
-  Beyond @edge-thm and @fixed-fraction we leave the dominant events for growing $k$ undetermined. No law admits an additive $o(n)$ in @rate uniformly in $k$ (@additive). Even at fixed $k$, equal weights can change the leading events. For fair bits and $k≥2$, separate pairs of equal rows are far more likely than the patterns in @main (@pairs).
+  For varying weights @center-thm covers a small fraction of the width. Beyond it the dominant events for growing $k$ remain undetermined. No law admits an additive $o(n)$ in @rate uniformly in $k$ (@additive). Even at fixed $k$, equal weights can change the leading events. For fair bits and $k≥2$, separate pairs of equal rows are far more likely than the patterns in @main (@pairs).
 
-  Neither theorem gives a numerical cutoff. In a simulation with $mu(1)=3/4$ and $mu(0)=1/4$, only 54% of the singular $20 times 20$ matrices had a zero row or column or two equal rows or columns. The leading terms in @main gave 55% of the observed singularity probability. At $n=25$ both figures were about 75%. See _Computed_ in Verification.
+  The asymptotic estimates give no practical starting size. In a simulation with $mu(1)=3/4$ and $mu(0)=1/4$, only 54% of the singular $20 times 20$ matrices had a zero row or column or two equal rows or columns. The leading terms in @main gave 55% of the observed singularity probability. At $n=25$ both figures were about 75%. See _Computed_ in Verification.
 ]
 
 For fixed $k$ we can count the leading events uniformly over weights on a fixed finite alphabet with largest atom bounded away from one. The sum $B_k (m,n)$ in @patterns counts disjoint blocks of proportional rows and zero rows in an $m times n$ matrix. Each label carries its own probability. The leading term for rank at most or exactly $m-k$ is $B_k (m,n)$ for $k<m<n$ and $2 B_k (n,n)$ for $m=n$, counting columns too. The relative error is exponentially small on proper rectangles (@proper) and on squares (@whole), including at $k=1$. Lean checks @moving, @proper and the part of @whole for #box[$k≥2$]. At $k=1$ on squares the Lean proof assumes a denominator bound supplied by @whole-count. The two transitions in @splitting are checked in Lean for $m<n$ and proved on paper for $m=n$.
 
-For $k≤frac(c n,log n)$ the same sums work by @growing-patterns, proved on paper. The relative estimate extends to $k≤frac(c n,sqrt(log n))$ by @edge-thm, while @pair-loss shows this order is sharp. For each fixed law @fixed-fraction extends the range to $k≤c_mu n$ with an exponentially small relative error in $n$. A bias of order $(log k)/k$ in the bit example shows why the uniform saving weakens as $k$ grows.
+For $k≤frac(c n,log n)$ the same sums work by @growing-patterns, proved on paper. How far can $k$ grow while the law varies? For the first approximation to the transition put $Phi=2(k/n) log n-(n/k) log 2+log(4k/n)$. With any fixed negative margin @edge-thm gives the relative estimate. With any fixed positive margin and $k=o(n)$, @pair-loss gives a bit law for which the list captures a vanishing fraction of the probability. For each fixed law @fixed-fraction extends the range to $k≤c_mu n$ with an exponentially small relative error in $n$. A bias of order $(log k)/k$ in the bit example shows why the uniform saving weakens as $k$ grows.
+
+*What replaces the failing patterns?* Take a row $x$ of ones. Two bit rows may now be equal or sum to $x$. Several different pairs can use this same row. Allowing a common input in this way, with the coefficients appropriate to the alphabet, restores an exponentially accurate count for $k≤c n$ uniformly in the weights (@center-thm). We give a polynomial-time algorithm for this larger sum in @center-draw.
+
+*How much of the probability do the original patterns capture?* The worst fraction still tends to one at $Phi=0$. A little above zero it drops through a window of order $2^H/H$ ranks, where $H=n/k$. In @edge-profile we give the limiting curve and locate its centre to a vanishing fraction of this width. Ordinary patterns compete both by forming one large class and by distributing the loss across many small groups. The crossover of these two contributions determines the bias that makes the extra patterns most effective.
 
 == The conjecture <conjecture>
 For every $epsilon>0$, $max{(p_0+epsilon)^k,c_k+epsilon}>M_k$, so @rate gives, for all sufficiently large $n$,
 $ "Pr"(E_k)≤(p_0+epsilon)^(k n)+(c_k+epsilon)^n, $
-as asked in #cited("JSS")[Conjecture 1.3, p. 2, numbered 1.2 in preprint v1]. The one-point case is immediate.
+as asked for real entries in #cited("JSS")[Conjecture 1.3, p. 2, numbered 1.2 in preprint v1]. The one-point case is immediate.
 
-The next paragraph in the journal asks which groups of rows or columns account for the probability to relative error $o(1)$. For real letters we show in @coincidences that groups of equal rows up to sign, together with zero rows, or the same for columns, suffice even as the weights vary and $k$ grows up to $frac(c n,log n)$. Requiring exact equality captures only a fraction asymptotic to $2^(-k)$ for fair signs.
+The next paragraph in the journal asks which groups of rows or columns account for the probability to relative error $o(1)$. For a fixed finite real alphabet and largest atom bounded away from one, @coincidences shows that groups of equal rows up to sign and zero rows, or the analogous column patterns, suffice through $k≤frac(c n,log n)$. Requiring exact equality captures only a fraction asymptotic to $2^(-k)$ for fair signs.
 
 == Previous work <previous>
 For Bernoulli bits with #box[$0 < u="Pr"(1)≤1/2$], Jain, Sah and Sawhney #cited("JSS")[proof of Theorem 1.1, §2.2, pp. 3–4] give the upper bound $(1-u+epsilon)^(k n)$ for fixed $k$, $epsilon>0$ and sufficiently large $n$. Prescribing $k$ zero rows gives the matching rate from below. Their Remark 1.2 on p. 2 sketches a modification giving #box[$"Pr"(E_k)≤(p+o(1))^(k n)$] for any fixed, finitely supported real law, where $p=max_x mu(x)$. This matches $M_k$ for uniform weights or $p_0=p$. With at least two atoms, $p^(k+1)<c_k$, so the same bound at $k+1$ makes $"Pr"(E_(k+1))$ exponentially smaller than $M_k^n$.
 
 At $k=1$, the next-tail bound and #cited("JSS2")[preprint v2, Theorems 1.2 and 1.4, Corollary 1.3] imply @first over the reals. For nonuniform weights Jain, Sah and Sawhney resolve the pair term even when zeros dominate. The sharper real base in @first concerns fixed $k≥2$ with nonuniform weights and $p_0<p$. The error in @main need not be uniform as the weights approach equality.
 
-Tikhomirov #cited("T")[preprint v4, Theorem A] gives the fair-sign singularity rate. For fixed uniform real alphabets, Hu, Song and Wu #cited("HSW")[Theorem 1.1 and Corollary 1.2] obtain the singularity asymptotic with relative error $O(n^(-1+epsilon))$ for every $0<epsilon<1$. For fair signs, He and Cheng #cited("HC")[Theorem 1.1] and Gong #cited("G")[Theorem 1.1] bound the probability that the least singular value is at most $t/sqrt(n)$ by $t$ plus an error. At $t=0$ these give $exp(-c n)$ and $2^(-n+C n^(1-alpha))$ respectively, with $0<alpha<1$.
+Tikhomirov #cited("T")[preprint v4, Theorem A] gives the fair-sign singularity rate. Irmatov stated a leading asymptotic for fair signs in #cited("Ir20")[Theorem 1], writing it as $n^2 2^(1-n)$ in #cited("AIJI")[#link("https://arxiv.org/pdf/2004.03400v1#page=1")[v1, abstract]]. Jain, Sah and Sawhney #cited("JSS2")[#link("https://arxiv.org/pdf/2010.06554v2#page=3")[preprint v2, p. 3]] report difficulties with the earlier argument. The later formula $(n-1)^2 2^(1-n)$ in #cited("AIJI")[#link("https://arxiv.org/pdf/2004.03400v3#page=36")[v3, Theorem 6, (126)]] gives the same leading equivalent. An equivalent alone gives no exponential saving relative to the pair sum $n(n-1)2^(1-n)$.
+
+For fixed uniform real alphabets, Hu, Song and Wu #cited("HSW")[Theorem 1.1 and Corollary 1.2] obtain the singularity asymptotic with relative error $O(n^(-1+epsilon))$ for every $0<epsilon<1$. For fair signs, He and Cheng #cited("HC")[Theorem 1.1] and Gong #cited("G")[Theorem 1.1] bound the probability that the least singular value is at most $t/sqrt(n)$ by $t$ plus an error. At $t=0$ these give $exp(-c n)$ and $2^(-n+C n^(1-alpha))$ respectively, with $0<alpha<1$.
 
 For any two complex letters the real results already give @first at $k=1$. After scaling, write the matrix as $B+t J$ with $B$ a bit matrix and $J$ all ones. Only nonreal $t$ needs consideration. Each minor is affine in $t$ with integer coefficients, so if it vanishes it also vanishes at $t=2$. The real upper bounds thus apply, including the next-tail bound. Both laws have $p_0=0$ and $h=1$, so equal rows or columns give matching lower bounds up to exponentially small overlaps. For equiprobable letters this comparison and $k+1$ prescribed equal rows give the rate at every fixed $k$.
 
@@ -101,7 +107,7 @@ Combined with the count in @large, these duality bounds give the upper bound in 
 
 Arratia and DeSalvo #cited("AD")[Conjecture 1 and Theorem 1] used integer null-vector patterns to lower-bound the singularity probability for fair signs and conjectured bounds on the probability left after excluding successive patterns. For higher corank we must count simultaneous relations and control intersections between systems.
 
-*Versions.* #link("https://raw.githubusercontent.com/nousance/finite-math-papers/83fee9609de563d31b524153c5dcd806ba80a210/docs/papers/finite.pdf")[Version 1] of 16 December 2026 gives @first (Theorem 1, p. 1), @histo (Corollary 6, p. 12) and the case $k=2$ of @pairs (equation 38, p. 13). Version 2 gives the rate for all $k$ in @all and the estimates for varying weights in @moving, @proper and @whole.
+*Versions.* #link("https://raw.githubusercontent.com/nousance/finite-math-papers/83fee9609de563d31b524153c5dcd806ba80a210/docs/papers/finite.pdf")[Version 1] of 16 December 2026 gives @first (Theorem 1, p. 1), @histo (Corollary 6, p. 12) and the case $k=2$ of @pairs (equation 38, p. 13). #link("https://github.com/nousance/finite-math-papers/blob/d0afd1ed3423b08c45dd70ff8ae4d9888d41d5a4/papers/finite-laws/paper.pdf")[Version 2] of 28 December 2026 gives @all, @moving, @proper and @whole. Its Theorems 24.1–24.3 include @growing-patterns, @fixed-fraction and the ordinary count for varying weights through a small multiple of $n/sqrt(log n)$. Its Proposition 24.4 uses complementary pairs with a common row of ones to show failure on squares for $3n/sqrt(log n)≤k=o(n)$. Here @edge-thm and @pair-loss locate the cutoff up to any fixed margin in $Phi$, @edge-profile resolves the transition and @center-thm counts the enlarged family through a small linear loss.
 
 == Outline of the proof
 *Fixed corank.* To prove @first we look for short relations, each supported on boundedly many rows or columns. If neither side supplies $k$ independent short relations, @mechanisms explains why losing $k$ dimensions is exponentially less likely than the best row pattern for unequal weights.
@@ -893,7 +899,7 @@ A zero row costs $Z$ and accounts for one missing dimension. A block of $j+1$ ro
 
 For nonnegative integers $z,l_1,dots,l_k$, choose $z$ zero rows and $l_j$ disjoint blocks of size $j+1$ for each $j$, all on distinct rows. They use $v=z+sum_j (j+1)l_j$ indices. Summing pattern probabilities for total loss $k$ gives
 $ B_k (m,n)=sum_(z+sum_j j l_j=k)
-   frac((m)_v,z! product_(j=1)^k [((j+1)!)^(l_j) l_j!])
+   frac((m)_v,z! product_(j=1)^k [((j+1)!)^(l_j) l_j !])
      Z^z product_(j=1)^k W_j^(l_j), $
 where $(m)_v$ counts ordered choices of $v$ distinct indices and vanishes for $v>m$. The denominator forgets the order of the zero rows, the order within each block and the order among equal-sized blocks. Thus $B_k$ is the expected number of labelled patterns.
 
@@ -1017,9 +1023,9 @@ At $k=1$ the estimate for the full i.i.d. pattern sum in @whole sharpens the pol
 
 The border construction in @patterns gives the same precision for fair bits. For both laws this suffices for the histogram equivalent at $k=1$, since conditioning costs only a polynomial factor.
 
-Irmatov #cited("I")[v1, (1.1) and Theorem 1.2] claims an exponentially small probability of an extra sign vertex. This would give an exponential saving in the argument above. Xie #cited("X")[p. 3] points out difficulties with the proof. The intermediate bound #cited("I")[#link("https://arxiv.org/pdf/2405.05082v1#page=7")[v1, Theorem 2.4, (2.18)]], used in (3.13) there, fails as stated.
+In a separate paper Irmatov #cited("I")[v1, (1.1) and Theorem 1.2] claims an exponentially small probability of an extra sign vertex. This would give an exponential saving in the argument above. Xie #cited("X")[p. 3] points out difficulties with the proof. The intermediate bound #cited("I")[#link("https://arxiv.org/pdf/2405.05082v1#page=7")[v1, Theorem 2.4, (2.18)]], used in (3.13) there, fails as stated.
 
-Draw $r$ independent uniform rows from $lr({1}) times lr({±1})^r$. By #cited("I")[v1, (2.3), (2.9)–(2.12)], (2.18) bounds the probability of linear independence with an extra sign vertex in the span by $r^2 slash 2^(r-1)$. Fix the prefixes $(1,1,1),(1,-1,-1),(1,1,-1)$ of the first three rows $u,v,w$ respectively, at cost $2^(-6)$. They are linearly independent. Then $u+v-w$ starts with $(1,-1,1)$ and is a sign vertex with probability $(3 slash 4)^(r-2)$, since six of eight triples work at each remaining coordinate. In the span of $j$ independent rows the slice with first coordinate one has dimension $j-1$. Projection onto some $j-1$ coordinates is injective there, so the slice contains at most $2^(j-1)$ sign vertices. Thus the chance of losing independence later is at most $sum_(j=3)^(r-1)2^(j-1-r)<1/2$. If independence persists, $u+v-w$ differs from every row up to sign. The resulting lower bound $2^(-7)(3 slash 4)^(r-2)$ contradicts (2.18) for large $r$. It is consistent with Irmatov’s main claim in Theorem 1.2.
+Draw $r$ independent uniform rows from $lr({1}) times lr({±1})^r$. By #cited("I")[v1, (2.3), (2.9)–(2.12)], (2.18) bounds the probability of linear independence with an extra sign vertex in the span by $r^2 slash 2^(r-1)$. Fix the prefixes $(1,1,1),(1,-1,-1),(1,1,-1)$ of the first three rows $u,v,w$ respectively, at cost $2^(-6)$. The determinant of the three prefixes is $4$, so the rows are independent. Then $u+v-w$ starts with $(1,-1,1)$ and is a sign vertex with probability $(3 slash 4)^(r-2)$, since six of eight triples work at each remaining coordinate. In the span of $j$ independent rows the slice with first coordinate one has dimension $j-1$. Projection onto some $j-1$ coordinates is injective there, so the slice contains at most $2^(j-1)$ sign vertices. Thus the chance of losing independence later is at most $sum_(j=3)^(r-1)2^(j-1-r)<1/2$. If independence persists, $u+v-w$ differs from every row up to sign. The resulting lower bound $2^(-7)(3 slash 4)^(r-2)$ exceeds the bound in (2.18) by a factor $(3 slash 2)^r/(144 r^2)$, which tends to infinity. This contradicts (2.18) alone. It is consistent with Theorem 1.2 of #cited("I") and with the singularity equivalent in #cited("AIJI")[Theorem 6].
 
 The two strips of fresh tests for $k≥2$ occur for signs with rare zeros and small bias in #cited("RG")[§10, proof of Lemma 8] and #cited("RR")[§6, proof of Theorem 2]. At $k=1$ a bound on the mass of a hyperplane alone would count its $n-1$ defining rows. We adapt the denominator argument of #cited("RG")[Lemmas 17–18] and #cited("RE")[Theorem 3 and proof of Lemma 7]. In a number field we must control all embeddings at the same deleted position.
 
@@ -1554,17 +1560,25 @@ In particular the Stirling count for uniform weights extends to this range. For 
   Finally the same tail estimate at $k+1$ costs $P_k exp(-Omega(n))$ since the extra factor at uniform weights is at most $n$ apart from $p^n$. For $m=k+1$ the next tail just requires the all-zero table. This proves both formulas and the sampling estimate.
 ]
 
-== Varying weights up to order $frac(n,sqrt(log n))$ <edge-range>
+== The uniform cutoff for varying weights <edge-range>
+
+For $1≤k<n$ put
+$ H=n/k, quad Phi_n (k)=frac(2 log n,H)-H log 2+log(4/H). $
+This last quantity increases with $k$. Below zero, with any fixed margin, the same formula counts both rank events. Above zero, again with any fixed margin and $k=o(n)$, a varying bit law can defeat it.
 
 #theorem[
-  For fixed $A,q,eta$ the two probability estimates on the scale $B_k^("eq")$ in @growing-patterns and the sampling conclusion hold throughout
-  $ 1≤k<m≤n, quad k≤lambda' frac(n,sqrt(log n)) $
-  for some $lambda'>0$, with a possibly smaller $gamma>0$.
+  Fix $A,q,eta$ as in @growing-patterns and $epsilon>0$. Uniformly for $1≤k<m≤n$ with $Phi_n (k)≤-epsilon$, both probabilities in @growing-patterns equal
+  $ (1+bold(1)_(m=n)) B_k (m,n)+O(B_k^("eq")(m,n) exp(-gamma n omega_k)). $
+  The sampler there has total variation error $O(exp(-gamma n omega_k))$. The constant $gamma>0$ and the cutoffs may depend on $A,q,eta,epsilon$.
 ] <edge-thm>
 
-We must track two costs more closely. The first is the choice of an input coordinate for each of the single positions in the system count. We retain the probabilities of the corresponding equality blocks. The second is the choice of affine maps on these blocks after one large class has taken a common value. We compare with the contributions from merging or splitting the large class. The example below shows that the order of the range cannot be increased uniformly.
+In particular the estimate holds through $k=n sqrt((log 2)/(2 log n))$. More precisely, writing $L_0=log n$ and $b_0=log 2$, the real zero $k_0$ satisfies
+$ k_0/n=sqrt(b_0/(2L_0)) + frac(log(2L_0/b_0)-4b_0,8L_0) + o(1/L_0). $
+Indeed at the first term the derivative of $Phi_n$ with respect to $k/n$ is $4L_0+O(sqrt(L_0))$, and it is $(4+o(1))L_0$ throughout a relative $o(1)$ neighbourhood. Taylor expansion gives the display. For $Phi_n (k)→0$, @edge-profile gives the sharp worst coverage. Its proof reuses the comparison below up to the step where the fixed margin is spent.
 
-For the rest of the proof take $k→infinity$ in this range, with $U=k log(exp(1)n/k)=o(n)$ as in @fixed-fraction. Constants do not depend on the varying law. We may decrease $lambda'$ throughout. We use systems of up to $k+1$ independent short relations, with $W=ceil(C_* k)$ for a sufficiently large fixed $C_*$. The choices of constants in the mass bounds below are independent of $C_*$. It affects the constants in the counts only.
+*Proof strategy.* First retain the probability of each ordinary equality block while counting systems of equations. The only systems still needing attention outside the proposed list have one large class. Once its common value is known, a group of two other rows may have two choices, equality or a reflection. The issue is whether this extra choice pays for prescribing the common value. We express the entire ordinary count as a moment. A lower moment controls the groups left over after the large class has been specified. Only near a two-letter law can the two costs balance. There we compare the two choices directly.
+
+It suffices to consider $k→infinity$ by @growing-patterns. We have $H≥c sqrt(log n)$ and $U=k log(exp(1)n/k)=o(n)$ as in @fixed-fraction. All constants are uniform over the varying law. We use systems of up to $k+1$ independent short relations, with $W=ceil(C_* k)$ for a sufficiently large fixed $C_*$. The constants in the mass bounds below are independent of $C_*$. It affects the constants in the counts only.
 
 === Retaining the weights of blocks
 
@@ -1644,49 +1658,122 @@ This ends the argument along sequences. By choosing the fixed threshold $epsilon
 
 For a fixed placement of the zeros, large class and groups, the choices of free representatives and coefficients cost at most $n^(O(1)) C^r binom(R+1,h) q^h$ for a fixed $C$. Here the common coefficient, the large anchor and $z_*$ take only polynomially many choices. The sum over $h$ after the mass saving costs at most $exp(O(R exp(-c n delta_2)))=exp(o(n sigma))$, since $sigma≥(p/2) exp(-2 R delta_2)$ and $n/R→infinity$. We retain a saving $exp(-c n sigma)$ with smaller $c$.
 
-=== Merging or splitting the large class
+=== The ordinary count as a moment <ordinary-moment>
 
-At fixed $z,R$ we must therefore sum the weights of the corresponding identity placements, with an extra factor $C^r exp(-c n sigma)$ apart from polynomial factors. We may neglect polynomial factors whenever we save $exp(-Omega(n omega_k))$, since $frac(n omega_k,log n)→infinity$ in this range.
+Fix $z,R$ and return to $H=n/k$. The large class uses $R$ units of loss and the other groups share $r=K-R$ units, where $K=k-z$. We compare with identity patterns having the same $z$ but *any* distribution of the $K$ units. We omit zero weights before dividing. Put $f=m-k=L+1$, the number of groups including singletons. We need $f≥2$ since a mixed form uses a second input.
 
-Require $epsilon_0<1/(8 |A|)$ and take the preceding near-maximum threshold sufficiently small. First suppose $n Delta≥C_0 log n$ with $C_0$ sufficiently large. For each group merge its $j_i$ pivots into the large class, leaving its input single. This gives one block of loss $K$. In reverse choose $r$ of its positions and the input to attach to each, costing $exp(O(r log n))$. Lightness gives $j_i Delta=O(1)$ and
+*One class or many.* Use as unit the weight with all $K$ losses on one class whose entries take the heaviest value. Write $V$ for the entire identity count at this $z$ in these units. Thus
+$ Z_*=binom(m,z) p_0^(n z) binom(m-z,K+1) p^(n(K+1)), quad
+ V=frac(B_(k,z)^("eq"),Z_*)≥(S_K/p)^n≥1. $
+Here $B_(k,z)^("eq")$ denotes the part of $B_k^("eq")(m,n)$ with $z$ zero rows.
+
+To recover the factorials in @patterns, take independent copies of
+$ T=U_0 product_(i=1)^n frac(mu(X_i),p), $
+where $X_i$ are independent with law $mu$ and $U_0$ is independent uniform on $[0,1]$. Write $T_s$ for the sum of $s$ copies. With $S_0=1$, the multinomial theorem gives
+$ frac(bb(E) T_s^l,l!) =
+  sum_(j_1+dots+j_s=l) product_(i=1)^s w_(j_i),
+  quad w_j=frac(S_j^n,(j+1)!). $
+Indeed $bb(E) T^j=S_j^n/(j+1)$. Ordering the $f$ groups and dividing by $f!$ gives the first identity below. Distinguishing one class of loss $K-l$ and ordering the other $L$ groups gives the second, for $0≤l<K$.
+$ V &= frac(K+1,f p^n) bb(E) T_f^K, \
+  V(l) &= (S_(K-l)/p)^n binom(K+1,l) bb(E) T_L^l. $
+The common factorial before ordering and after division by $Z_*$ is $(K+1)!L!$. We have $V(l)≤f V$, and $V(l)≤V$ when $l<K/2$ since then the distinguished class is unique.
+
+Put $P=(bb(E) T_f^K)^(1/K)$, $a=n/K$, $d=p^a$. These identities compare a large class with all ways of splitting it, without choosing a particular split. In fact
+$ V=frac(K+1,f)(P/d)^K, quad bb(E) T_L^r≤P^r $
+by the power mean inequality. If $P>d$, dividing by $V$ more than pays the excess of $P^r$ over $d^r$, apart from a polynomial factor.
+
+Let $N$ be the total of the unlisted system weights under consideration at $z,R$, divided by $Z_*$. The placement bound gives
+$ N ≤ n^(O(1)) C^r exp(-c n sigma) V(r). $
+We seek $N/V≤exp(-Omega(n omega_k))$. This suffices since there are polynomially many $z,R$ and $n omega_k$ dominates $log n$.
+
+*Large gaps in the law.* First suppose $n Delta≥C_0 log n$ with $C_0$ sufficiently large. Each occupied group is light, so $j Delta=O(1)$ and
 $ product_i S_(j_i)≤exp(-c'(r Delta+tau)) $
-by pairing with the letter of weight $p(1-Delta)$ and using $S_j≤1-tau/2$ for $j≥1$. Since $S_R/S_K≤exp(O(r/R))$ and $R Delta$ can be required sufficiently large, this pays for the choices and gives the desired saving, using $sigma≥(p/2)(1-Delta)^k$.
+by pairing with a letter of weight $p(1-Delta)$ and using $S_j≤1-tau/2$ for $j≥1$. Compare to $V(0)$ by merging all the other pivots into the large class. Reversing this costs $exp(O(r log n))$ choices. Since $S_R/S_K≤exp(O(r/R))$ and we required $R Delta$ sufficiently large, this gives the desired bound, using $sigma≥(p/2)(1-Delta)^k$.
 
-Assume now $n Delta<C_0 log n$. Write $T=max(tau,sigma)$ and $b=n/R$. We have
-$ log(1/T)≤O(1)+2 R Delta≤O(1)+2 C_0 (lambda')^2 b, quad T≥sigma≥(p/2)exp(-2R Delta). $
-Thus $T$ dominates $Delta$ and $T≥c' omega_k$. By taking $lambda'$ small, $log(1/T)+log b$ is at most any prescribed small multiple of $b$ for large $n$.
+=== Where the two counts could compete <edge-balance>
 
-*When splitting pays.* For each light $1≤j≤r$ put
-$ D(j)=log min(L,R/j)+frac(log^+ (L j/R)+n log S_j,j), quad log^+ (x)=max(0,log x). $
-If some $D(j)≥-gamma_2 b$ for a sufficiently small fixed $gamma_2>0$, split the large block. For each $z,R$ fix one such $j$ before summing. Here $j<R$ since $j Delta=O(1)$. To verify the saving, order the other $L$ groups, including unused inputs as singleton groups. Up to a common factor their weights and that of the distinguished class are
-$ w_R product_(i=1)^L w_(j_i), quad w_u=frac(S_u^n,(u+1)!). $
-Indeed the common factor is $m! p_0^(n z) p^(n K)/(z! L!)$. Summing over all loss allocations counts the identity patterns for this $z$ with one distinguished nonzero class, possibly a singleton, at most $n$ times the ordinary sum.
+For the rest of the proof $n Delta<C_0 log n$. Put
+$ b=n/R, quad Y=-R log(1-delta_2), quad G=n sigma/p, quad Q=K d. $
+Here $G$ bounds the logarithmic gain from allowing all values on the large class instead of prescribing the heaviest one. We will see that $Q$ controls how many pairs can compete with it. We have
+$ 1≤Y=O((log n)/b), quad b≥a≥H, quad
+ G≥n(1-delta_2)^(R+1)≥n exp(-Y)/2. $
+In particular $G≥n exp(-O(sqrt(log n)))$, $Delta=o(sigma)$ and $n omega_k=O(G+n tau)$. We prove a saving exponential in $G+n tau$.
 
-Take $a=floor(R/j)$, $R'=a j$ and $t=R-R'$. Transfer $a$ lots of $j$ units from $R$ to the other groups. For $a≤L$ use distinct groups in all $binom(L,a)$ ways. Otherwise distribute the lots as evenly as possible. If group $i$ receives $u_i$, then
-$ w_(j_i+u_i)≥w_(j_i) frac(S_j^(n u_i/j),u_i !) 2^(-(j_i+u_i+1)) $
-by supermultiplicativity of the moments. Use no loss at $u_i=0$. We have $frac((R+1)!,(t+1)!)≥R^(R') exp(-O(K))$, and $S_t/S_R≥exp(gamma_3)$ for a fixed $gamma_3>0$ by lightness and $S_R≤p+eta/4$.
+*Very few remaining pivots.* We may assume $r≥c_1(G+n tau)$ with a small fixed $c_1>0$. If $n tau≤C_1 G$ for fixed $C_1$, the comparison with $V(r)$ suffices for smaller $r$. Otherwise use $V(0)$. By lightness,
+$ n log S_j ≤ -c_2(b Y j+n tau) quad (j≥1) $
+for occupied sizes. Use $S_j≤p+(1-p) exp(-j Y/R)$ with $j Y/R=O(1)$ and separately $S_j≤1-tau/2$. With $l$ occupied groups the log ratio against $V(0)$ is at most
+$ G+O(r+log n)+l log n+r log(K l/r) - c_2(b Y r+l n tau). $
+Indeed choose the occupied slots in at most $n^l$ ways, the positive sizes in at most $2^r$ ways, and use $(K+1)_r l^r/r!$ for the remaining factorials. Now
+$ r log(K/r)-c_2 b Y r ≤ K exp(-1-c_2 b Y)=o(G). $
+Also $r log l≤r l$. Take $C_1$ large and then $c_1$ small to obtain the saving.
 
-Thus the logarithm of the total new weight divided by the old weight, summing over transfers, is at least
-$ gamma_3 n+R' D(j)-O(K). $
-Indeed for $a≤L$ use $binom(L,a)≥(L/a)^a$ and $j!≤j^j$. For $a>L$ each $u_i≤2R/L$. Given an output allocation, at most $2^K$ choices recover the old one and the increments, since an integer $u$ splits in $u+1≤2^u$ ways. This proves an exponential saving even with $C^r$, since $K=o(n)$ and we may take $gamma_2<gamma_3/2$.
+*Consequences of a failure.* If no uniform saving holds, take a sequence with $N/V≥exp(-o(G+n tau))$, hence $N/V≥exp(-o(r))$. Since $(S_R/p)^n≤exp(G)$ and $V≥1$, the moment comparison gives
+$ frac(N,V) ≤ exp(O(r)) binom(K+1,r) d^r. $
+In particular $r=O(Q)$. Thus $r/K≤exp(-Omega(H))$, $b-a=o(1)$ and $n r Delta^2=o(1)$. For $1≤j≤r$, Taylor expansion of the bound using the second letter now gives
+$ S_j^n ≤ exp(-j ((1-p)b Y-o(1))). $
+In the moment formula this implies $bb(E) T_L^r ≤ L^r exp(-r ((1-p)b Y-o(1)))$, by dropping $1/(j+1)$ for each group. Using $V≥1$ in the original comparison and $r≥c_1 G$ gives
+$ (1-p)b Y ≤ log L + log(K/r)+O(1) ≤ log n+Y-log H+O(1). $
 
-*When splitting does not pay.* Suppose every $D(j)< -gamma_2 b$ for light $j≤r$. Compare instead to merging, retaining the possibility of the direct comparison within one placement. Let $l_j$ count the groups of loss $j≥1$, $l=sum_j l_j$. By the factorials just used, the logarithm of the ratio to the merged placement, including $C^r$ but dropping $exp(-c n sigma)$, is at most
-$ frac(n sigma,p)+O(r)+sum_(j:l_j>0) l_j (j log(K/j)+log(L/l_j)+n log S_j). $
-Indeed $S_K≥p$ and we pay at most $(K+1)^r$ for the large factorial and $frac(L^l,product_j l_j !)$ for assigning losses. There are at most $2^r$ profiles, covered by $O(r)$.
+Since $p≤1/(2-delta_2)$, combining this bound with $G=O(Q)$ yields
+$ a log(1/p)+log a-O(1) ≤ Y ≤ frac(2 log n,b)+O(1). $
+Here $Y/b=O(1)$. The hypothesis $Phi_n (k)≤-epsilon$ gives $frac(2 log n,H)≤H b_0+log H+O(1)$, where $b_0=log 2$. Therefore
+$ a=H+O(1), quad Y=H b_0+log H+O(1), quad
+ 2 log n=H^2 b_0+H log H+O(H). $
+Indeed $a delta_2=o(1)$ and $log(1/p)≥b_0-O(delta_2)$. The same inequalities force $p→1/2$. The set $B$ now contains just two letters since $Delta→0$. Moreover $G,r,Q$ are within constant factors of one another by these bounds and $G≥n exp(-Y)/2$.
 
-The sum is at most $-gamma_2 b r+O(r(log b+log(exp(1)K/r)))$. To check this subtract $sum_j j l_j D(j)$ over occupied sizes. For each group of loss $j$ the subtraction leaves
-$ j log(K/R)+log(R/(j l_j))+(j-1)log^+(R/(L j)). $
-Thus the difference is at most
-$ r log(K/R)+sum_j j l_j log(1+R/(L j))+sum_(j:l_j>0) l_j log(R/(j l_j)). $
-The first is at most $r log b$. The middle sum is at most $r log(1+R/r)$ by concavity and $l≤L$. The last is at most $l log(R/l)+O(r)$ since the entropy of the law $l_j/l$ is bounded by $(r/l) log 2$ by comparison to $2^(-j)$.
+*The two costs.* Put $alpha=b Y/2$. We have $tau=O(Q/n)$ and $p=1/2+O(tau+Delta)$. The preceding bound on $(1-p)b Y$ gives
+$ alpha=log n+O(H), quad alpha≤log n+H b_0+O(1), quad
+ S_j^n≤ exp(-j (alpha-o(1))) quad (1≤j≤r). $
+Since all further letters have normalized weight below $1/2$,
+$ G=(1+o(1))n exp(-Y), quad n log(S_(K-l)/p)=G+o(G) quad (0≤l≤C Q) $
+for each fixed $C$, using $Q delta_2=o(1)$. In particular $log V≥G+o(G)$. On the other hand $P≤(1+o(1))d$. Indeed retaining $P$ in the comparison for $N$ gives
+$ (K-r)log(P/d)≤O(r)+log(binom(K+1,r)d^r)≤O(Q) $
+and $Q=o(K)$.
 
-For $r≥C_2 R T$ take $C_2$ sufficiently large that $n sigma/p≤gamma_2 b r/4$. Then $log(exp(1)K/r)≤1+log b+log(1/T)$, small compared to $b$. This proves a saving $exp(-Omega(n T))$.
+Now $Y=2alpha/a+o(1)$ since $b-a=o(1)$ and $alpha=O(H^2)$. Put $g(t)=log t+t b_0-frac(2 log n,t)$, an increasing function. Since $a≥H$ and $alpha≤log n+H b_0+O(1)$,
+$ log(G/Q) &=g(a)-frac(2(alpha-log n),a)+o(1) \
+  &≥g(H)-2 b_0-o(1)=-Phi_n (k)-o(1)≥epsilon-o(1). $ This is the strict comparison we need. It remains to show why the extra choices of labels can gain at most $Q+o(Q)$ against the ordinary count.
 
-Finally take $r<C_2 R T$. When $tau≤16 sigma/p$ use the original placement without merging. Its extra factor $C^r exp(-c n sigma)$ suffices since $r=O(R sigma)=o(n sigma)$. Otherwise $T=tau$. Use the merged comparison before subtracting the $D(j)$. Each occupied size saves $n tau/2$ per group from $n log S_j$. By concavity the positive costs apart from $n sigma/p$ are at most
-$ O(r)+l log n + r log(K l/r). $
-Here $log n=o(n tau)$, $r log l=o(l n tau)$, and
-$ r log(exp(1)K/r)≤C_2 R tau (1+log b+log(1/tau))≤n tau/16 $
-by taking $lambda'$ small, using monotonicity with $K$ enlarged to $n$. Since $n sigma/p<n tau/16$, the saving follows in this case too.
+=== Equality and reflection <edge-mixed>
+
+Write $B={u,v}$, with $u$ the heaviest letter. In the large class choose a coordinate taking $u$ when $x=z_*$. Such a coordinate exists since we may require $h delta_2≤1/2$ and $R delta_2≥1$. It is a nonzero multiple of $x$, so $u≠0$. Use this coordinate as $x$ and thus $u$ as $z_*$. There are at most $n$ choices.
+
+*Counting the labels.* At this value of $x$ every map on the other inputs sends $B$ onto itself. Otherwise its group loses a fixed fraction since some letter of $B$ is sent outside and the group is light. For the exceptional forms use the same argument before including the regular groups, since $A_(z_*)=p-o(1)$ and $Z=o(1)$ in @almost-maximal. Thus the fixed near-maximum threshold can be chosen to exclude all such failures.
+
+Use the least label of each group as its input $y$. This composes the other affine permutations with the inverse of one of them. Since $u≠0$, their values at $x=u$ determine both coefficients. Each output is either
+$ y quad "or" quad frac(u+v,u) x-y. $
+If $u+v=0$ there is no mixed form, which is impossible here. Thus the second choice is a reflection involving $x$. Call a group mixed when both choices occur, counting the input itself. The number $s$ of mixed groups is positive. A pure group has one labelling and a mixed group of loss $j$ has at most $2^j$. These statements hold in the reduced field, including when $v=0$.
+
+At every other value of $x$ a mixed group loses a fixed fraction of $S_j$ since the reflection no longer preserves $B$. The inputs are independent given $x$. Thus after taking out the zero, pivot and group factors, the one-trial bound for the large class is at most
+$ (1-theta) A_u + theta S_R ≤ p exp(-c h delta_2+theta sigma/p),
+  quad theta=(1-c')^s $
+for some fixed $c,c'>0$. Here $A_u≤p exp(-h delta_2)$ and $1-exp(-t)≥t/2$ on $[0,1]$. Summing the choices of the $h$ exceptional coefficients costs $exp(o(G))$ after this saving, as before.
+
+This recount replaces the factor $C^r$ in @ordinary-moment. Only the exceptional central coefficients cost more than a polynomial apart from the explicit $2^j$ choices on mixed groups.
+
+*Few mixed groups.* For $s≤H$ retain the original factor $exp(-c n sigma)$ against the identity placement. Choose the $s$ slots in at most $n^s$ ways. If their total loss is $t$, remove these losses and compare the unmarked slots with $V(r-t)≤V$, padding the vacated slots by singletons. The large class changes from loss $R$ to $R+t$, costing $exp(o(G))$ by @edge-balance. The ratio of falling factorials is at most $(K+1)^t$. Thus the marked slots, summed over their sizes, cost at most
+$ (sum_(j=1)^r (2(K+1))^j w_j)^s
+  ≤ exp(2s(K+1)exp(-alpha+o(1)))=exp(o(G)). $
+Indeed $K exp(-alpha)≤exp(O(H))$, while $G≥n exp(-O(H))$. The choices of slots and the sums over $s,t$ also cost $exp(o(G))$. The saving remains exponential in $G$.
+
+*Many mixed groups.* For $s>H$ we have $theta=o(1)$. The large class now costs at most $p^n exp(o(G))$ after summing its labels. Allow two choices per remaining pivot. The contribution to $N$ is at most
+$ exp(o(G)) binom(K+1,r) 2^r bb(E) T_L^r ≤ exp(2Q+o(Q)), $
+since $P≤(1+o(1))d$ and $(1+2P)^(K+1)≤exp(2Q+o(Q))$. Thus $G≤2Q+o(Q)$ on the supposed sequence of failure. In the formula for $log(G/Q)$ this forces
+$ frac(2(alpha-log n),a)≥2 b_0+epsilon-log 2-o(1), $
+so $K exp(-alpha)→0$.
+
+*Charging for pairs on both sides of the comparison.* Put
+$ Lambda=K L S_1^n/2≤K P≤(1+o(1))Q, $
+using $bb(E) T_f=f S_1^n/2$. For $1≤j≤r$ we have
+$ (S_j/S_1)^n≤exp(-(j-1)(alpha-o(1))). $
+Indeed in the second-letter bound replace $p$ by $p/S_1≤1/(1+(1-delta_2)^2)$ and $j$ by $j-1$. Therefore the contribution of the systems with many mixed groups is at most
+$ exp(o(G)) (1+sum_(j=1)^r (2(K+1))^j w_j)^L ≤ exp(2 Lambda+o(Q)). $
+Only the first term matters since the successive upper bounds after it decrease by a factor $O(K exp(-alpha))$.
+
+In the ordinary count take one large class and $l=floor(Lambda)$ equal pairs. This time $l=o(K)$ and $l=o(L)$ since $K S_1^n=o(1)$. Hence
+$ V≥(S_(K-l)/p)^n frac((K+1)_l (L)_l,l!) w_1^l
+   =exp(G+Lambda+o(Q)) $
+by Stirling's formula, also valid for bounded $l$. Consequently failure requires $G≤Lambda+o(Q)≤Q+o(Q)$, contradicting $log(G/Q)≥epsilon-o(1)$. This proves the required saving.
 
 *Conclusion.* The bound outside the patterns is now proved. For intersections on one side add one extra independent equation as in @fixed-fraction and use the sum bound on systems with $l=k+1$. For each first witness we only need the existence of a second. Given the augmented span, the first span has at most $q^(k+1)$ choices and recovers its label. This suffices since $(N-1)_+≤N bold(1)_(N≥2)$ for the witness count. Removing a copy or a zero gives $B_(k+1)^("eq")(m,n)≤n^2 p^n B_k^("eq")(m,n)$ including the all-zero endpoint. The opposite orientation estimate in @fixed-fraction still applies. For the next tail use the sum bound and the case with too few short relations. Both estimates hold for $k+1$ since they used only $k=o(n)$ with $k→infinity$. The endpoint $m=k+1$ requires all zeros. The sampling proof is unchanged. #h(1fr)$square$
 
@@ -1695,23 +1782,31 @@ by taking $lambda'$ small, using monotonicity with $K$ enlarged to $n$. Since $n
 A block of ones changes the cost of adding a dependency. Two bit rows may now sum to the block. If there are many such pairs, omitting this second choice can miss nearly all of the rank event.
 
 #proposition[
-  Take $k=o(n)$ with $k≥frac(3n,sqrt(log n))$. Put $h=n/k$, $alpha=log n+4 h$, $v=exp(-2alpha/n)$, and take the alphabet $A={0,1}$ with $p=mu(1)=1/(1+v)$. For either square rank event $E$ in @growing-patterns,
-  $ frac(2 B_k (n,n),"Pr"(E))≤exp(-(1+o(1)) Lambda)→0, quad Lambda=frac(k n,2) (c_1/p)^n tilde.op frac(k,2) exp(-4h). $
-  In particular even the conditional probability of the listed patterns tends to zero.
+  Fix $epsilon>0$ and take $k=o(n)$ with $Phi_n (k)≥epsilon$. Put
+  $ H=n/k, quad D=(H-1) log 2+epsilon/3, quad
+    alpha=log n+D, quad v=exp(-2alpha/n). $
+  Take the bit law $p=mu(1)=1/(1+v)$. For either square rank event $E$ in @growing-patterns,
+  $ frac(2 B_k (n,n),"Pr"(E))≤exp(-(1-exp(-2epsilon/3)+o(1)) Lambda)→0, $
+  where $Lambda=frac(k n,2) (c_1/p)^n tilde.op frac(k,2) exp(-D)$. Thus even the conditional probability of the listed patterns tends to zero.
 ] <pair-loss>
 
 #proof[
-  Put $S_j=c_j/p^j=p(1+v^(j+1))$. For $1≤j≤n/(log n)^3$,
+  Here $H→infinity$ and $H=O(sqrt(log n))$. Put $S_j=c_j/p^j=p(1+v^(j+1))$. For $1≤j≤n/(log n)^3$,
   $ n log S_j=-alpha j+O(alpha^2 j^2/n)=-alpha j+o(j) $
-  uniformly by Taylor expansion. Thus $Lambda$ has the stated equivalent, $Lambda→infinity$ and $Lambda=o(k)$. Also $n v^(k/2)=o(Lambda)$ since $log n≥9h^2$. Use the baseline
-  $ Z_*=binom(n,k+1)p^(n(k+1)). $
+  uniformly by Taylor expansion. Thus $Lambda$ has the stated equivalent, $Lambda→infinity$ and $Lambda=o(k)$. Use the baseline
+  $ Z_*=binom(n,k+1)p^(n(k+1)), quad G=n v^(k+1). $
+  Now $log(G/Lambda)=-Phi_n (k)+epsilon/3+o(1)≤-2epsilon/3+o(1)$. We show that the log gain over $Z_*$ is at most $G+Lambda+o(Lambda)$ for the list and at least $2 Lambda+o(Lambda)$ when we also allow complementary pairs.
 
-  *Upper bound on the list.* After removing $p^(n k)$, the total weight for loss $k$ using blocks of loss at most $k/2$ and any zeros is bounded, for $x>0$, by
-  $ x^(-k) exp(n x v^n+sum_(1≤j≤k/2) frac(n^(j+1) x^j S_j^n,(j+1)!)). $
-  Here we used $(n)_b≤n^b$ in @patterns. At $x=exp(h)$ the exponent inside the exponential is $o(n)$, so this part costs $exp(-n+o(n))$ against $p^(n k)$. For a block of loss $k-i>k/2$, its own weight is at most $p^n exp(o(Lambda))$ after removing $p^(n(k-i))$. The ratio $frac(binom(n,k-i+1),binom(n,k+1))$ is at most $x^i$ for $x=(k+1)/(n-k)$. Thus the remaining blocks cost at most the same exponential without $x^(-k)$ at this second $x$. Its exponent is $(1+o(1))Lambda$. This gives
-  $ B_k (n,n)≤Z_* exp((1+o(1)) Lambda). $
+  *No large block.* After removing $p^(n k)$, the total weight with all losses at most $k/2$ and any zeros is bounded for $x>0$ by
+  $ x^(-k) exp(F(x)), quad F(x)=n x v^n+sum_(1≤j≤k/2) frac(n^(j+1) x^j S_j^n,(j+1)!). $
+  Here we used $(n)_b≤n^b$ in @patterns. At $x=2 exp(D)/H$ we have $F(x)=k+o(k)$. Indeed the zero term is negligible and the terms through $n/(log n)^3$ are $n (x exp(-D+o(1)))^j/((j+1)!)$, so the first gives the equivalent. Up to $M frac(n,log n)$ from there, for any fixed $M>1$, use $n log S_j≤-c_M j log n$ from $1-S_j=(1-p)(1-v^j)$. This dominates $log n+j(log(exp(1)n/j)+log x)$. Finally take $M$ large so that above this range $log S_j≤-(3/4) log 2$. Here $j log x≤(n/2) log 2+o(n)$ and $j log(exp(1)n/j)=o(n)$. The same upper bounds apply at smaller $x$.
 
-  For both evaluations the zeros are negligible. Up to $n/(log n)^3$, the terms of the sum are at most $n (x exp(-4h+o(1)))^j/((j+1)!)$ by the expansion above. At the second $x$ only the first matters. Up to $frac(n,log n)$ from there use $n log S_j≤-c j log n$ for an absolute $c>0$, immediate from $1-S_j=(1-p)(1-v^j)$. This dominates $log n+j(log(exp(1)n/j)+h)$. Finally at $frac(n,log n)≤j≤k/2$, $log S_j≤log((1+exp(-2))/2)+o(1)<-0.55$, whereas $j h≤n/2$ and $j log(exp(1)n/j)=o(n)$.
+  Since $log binom(n,k+1)=k(log H+1)+o(k)$ and $n log p=-n log 2+o(k)$, the log ratio to $Z_*$ is at most
+  $ -k log x+k-k(log H+1)+n log 2+o(k)=-epsilon k/3+o(k). $
+
+  *One large block.* For loss $k-i>k/2$, its weight after removing $p^(n(k-i))$ is at most
+  $ p^n exp(G+beta i), quad beta=2alpha exp(-alpha/H)=o(1). $
+  Indeed $n log(1+v^(k-i+1))≤n v^(k-i+1)$ and the derivative of this upper bound in $i$ is at most $beta$. The ratio of $binom(n,k-i+1)$ to $binom(n,k+1)$ is at most $((k+1)/(n-k))^i$. Summing the remaining blocks over all $i$ thus gives a ratio to $Z_*$ at most $exp(G+F(x))$ at $x=frac(k+1,n-k)exp(beta)$. Here $F(x)=(1+o(1))Lambda$ by its first nonzero block term and the same three ranges as before.
 
   *A larger contribution.* Take $l=floor(2 Lambda)$, prescribe $k-l+1$ rows of ones and $l$ disjoint pairs on the other rows, each equal or complementary. For each pair the probability is
   $ c_1^n+(2p(1-p))^n=(2+o(1))c_1^n $
@@ -1720,7 +1815,7 @@ A block of ones changes the cost of adding a dependency. Two bit rows may now su
   Counting gives
   $ frac("Pr"(E),Z_*)≥(1-o(1)) frac(binom(n,k-l+1),binom(n,k+1)) frac((n-k+l-1)_(2l),2^l l!) ((2+o(1)) S_1^n)^l
      =frac((2 Lambda)^l,l!) exp(o(l)). $
-  Indeed $l=o(k)$ and $k=o(n)$. The logarithm is at least $(2+o(1))Lambda$ by Stirling's formula. This proves the proposition.
+  Indeed $l=o(k)$ and $k=o(n)$. The logarithm is at least $(2+o(1))Lambda$ by Stirling's formula. Together with $G/Lambda≤exp(-2epsilon/3+o(1))$ and the upper bound on the list this proves the proposition.
 ]
 
 == Coincident groups with and without sign changes <coincidences>
@@ -1809,10 +1904,366 @@ Otherwise put $rho=max_(mu(y)<p) mu(y)/p<1$, including zero weights. If a label 
 $ "Pr"(L_k ∣ E)=frac(1+O(exp(-c n)),1+(2^k-1)(2/(2+delta^s))^n), $
 where $c>0$ may depend on $delta$. Indeed $M_k=c_k=p^s (2+delta^s)$. By log convexity, merging blocks of losses $i,j≥1$ gives $c_i c_j/c_(i+j)≤c_1^2/c_2<1$. For $l≥2$ blocks this saves $exp(-Omega((l-1)n))$. Relative to $binom(n,k+1)$ the count of labels is at most $n^(l-1) l^(k+l) |cal(R)|^k=exp(o((l-1)n))$, by choosing the extra indices and assigning blocks. In a single block any multiplier other than a sign permits at most one anchor letter, costing at most $p^(s n)$ and saving exponentially against $c_k^n$ even after $|cal(R)|^k$ choices. Each nonidentity sign label excludes just the letter 2 and costs $(2p^s)^n$. Counting these labels gives the display. For $k=floor(b log n)$ with fixed $b>0$, choose $delta$ so small that $b log(1/delta)>1$. Then $n delta^s→0$ and the fraction is asymptotic to $2^(-k)$.
 
+== One shared input beyond the cutoff <centered>
+
+In @pair-loss several pairs use the same row of ones. We now allow a common row to enter many relations without prescribing its value. With this change the pattern sum works through a small *linear* loss, uniformly over the weights. We first describe the spaces over the original field. In particular, their definition uses no prime.
+
+*Two finite sets.* Use the ratios $cal(R)$ of @patterns. Form $cal(D)$ by solving
+$ t_i=a x_i+b y_i quad (i=1,2), quad x_1 y_2≠x_2 y_1, $
+on all pairs of triples $(x_i,y_i,t_i) in A^3$. Keep the distinct pairs $(a,b)$ with $a b≠0$. These are fixed tables for the alphabet, including its letters of mass zero.
+
+*The enlarged list.* Include the ordinary patterns in @patterns. For each further space choose zero coordinates, one central class and at least one other group, with $m-k$ groups counting the central class. The least label in each group is free.
+- Write $x$ for the central free coordinate. Its class consists of nonzero multiples of $x$ using $cal(R)$.
+- In each other group write $y$ for its free coordinate. Every other coordinate there is $b y$ with $b in cal(R)$ or $a x+b y$ with $(a,b) in cal(D)$. Call the group mixed if the latter occurs.
+- Require a mixed group. If there is just one, require the least label in its union with the central class to be central.
+
+Each description gives a space $V$ of codimension $k$ on $m$ coordinates. Put
+$ C_k (m,n)=sum_V F(V)^n, quad F(V)="Pr"((X_1,dots,X_m) in V) $
+for independent letters of law $mu$. On the two letters $0,1$ a mixed group can contain $x-y$, which on $x=1$ is the complement of $y$.
+
+#theorem(main: true)[
+  For fixed $A$ and $eta>0$ there are $c,gamma>0$ such that uniformly for $p≤1-eta$, $1≤k<m≤n$ and $k≤c n$, the probabilities of rank exactly and at most $m-k$ are each
+  $ (1+bold(1)_(m=n)) C_k (m,n) + O(B_k^("eq")(m,n) exp(-gamma n)). $
+  Choosing a space with weight $F(V)^n$ and drawing independent columns conditioned to lie in it, with a fair choice of orientation on squares, gives total variation error $O(exp(-gamma n))$ for either event. Given the fixed alphabet tables, rational weights allow exact evaluation of $C_k$ and exact sampling of this mixture in polynomial bit cost, in expectation for sampling.
+] <center-thm>
+
+The error is measured against the identity terms alone even when the new terms dominate. Here is a check at the smallest size permitting a mixed group. For fair bits and three rows, at loss one we have
+$ C_1 (3,n)=6 dot 2^(-n)+3 (3/8)^n. $
+The ordinary choices are three zero rows taken one at a time and three equal pairs. The further equations each say that one row is the sum of the other two. Each accepts three of eight triples. At $n=3$ the sum exceeds one even before we count columns. It is the expected number of witnesses. The approximation to a probability is asymptotic.
+
+=== Recognizing a space
+
+Restrict the coordinate functions to $V$. Delete zeros and identify proportional nonzero functions as one point, retaining their labels. Regard three distinct points as collinear if their functions span a plane. In a presentation with central point $x$, the different groups off $x$ give independent directions modulo $x$. Each collinear triple therefore lies in the plane of $x$ and one mixed group. Indeed in a dependence on three distinct points every coefficient is nonzero, so a group off $x$ cannot occur just once. Conversely every mixed group together with $x$ gives such a line.
+
+With two or more such lines their intersection determines the central point. With one line any of its points can serve as the centre, and the least-label rule selects one. This assertion concerns the geometry before testing the coefficient tables. We test only the canonical coefficients. Below we show that a missing coefficient forces a further relation on the inputs. All points outside that line are independent modulo its plane. In either case the other groups are recovered by direction modulo the centre, and their least labels together with the central representative form a basis. The coefficients are now unique. With no such line an ordinary pattern is recovered by proportionality alone. Thus the sum counts each space once. This argument works over the residue field as well.
+
+=== Proof of the probability and sampling estimates
+
+*An auxiliary prime.* Run the proof of @special with the additional requirement that all nonzero minors through order three on $A union {0}$ map to units. This is a finite requirement depending only on $A$. Use this prime throughout the present proof. In particular every set of letter triples has the same rank before and after reduction, by testing minors. In particular nonzero letters stay nonzero. The distinction matters already on ${1,2,3}$, where the six products remain distinct modulo $11$, but the rows $(1,2,1),(2,1,3),(3,1,1)$ have determinant $11$.
+
+Every member of $cal(D)$ reduces to the solution on the same two triples. A third letter triple satisfies that equation exactly when the three-row determinant vanishes. Hence membership is preserved in both directions. Distinct pairs remain distinct since two sets of defining triples for the same residue equation together have rank two and thus give the same complex solution. The same claims for scalar multiples follow from @special. Nonzero coefficients stay nonzero by the two-row minors. By the preceding recognition argument distinct listed spaces remain distinct and have unchanged one-trial masses.
+
+Call a residue system *centred* if it has the displayed form allowing all nonzero field coefficients in place of the ratios and all pairs with $a b≠0$ in place of $cal(D)$, or uses only zeros and proportional classes. Take its canonical description by the same rule. If a scalar coefficient is missing from $cal(R)$ the input of that scalar must vanish on every satisfying letter vector. For a missing mixed pair take all letter triples satisfying its pivot equation. Their input pairs cannot span two dimensions, or the two corresponding triples would supply an entry of $cal(D)$. Thus in either case a further equation on at most two free coordinates holds for every such vector. If the input span is zero one can impose either input zero. The extra equation is independent of the system since its inputs are free.
+
+*Why a fixed fraction is allowed.* Use $3≤k≤2 c n$, $U=k log(exp(1)n/k)$ and $W=ceil(C_* k)$ as in @edge-range. We recall precisely the two estimates needed from the first part of that proof, before @ordinary-moment.
++ The sum of the $N$th powers of the one-trial masses of the spans of $l$ independent short equations on $m'$ positions is at most $exp(O(U)) B_l^("eq")(m',N)$ for $l≤min(k+1,m')$ and $N=n-1,n$. Here we take the mass of the solution space and count each equation span once. At $l=k$, the sum over systems which are not centred has factor $exp(-Omega(n))$ in place of $exp(O(U))$.
++ The rank tail with fewer than $k$ independent short equations on the row side, and on both sides for squares, costs at most $B_k^("eq")(m,n) exp(-Omega(n))$.
+
+For the first estimate stop at the common input $x$ in the description of the remaining spaces. The classes with large $v$ save $exp(-Omega(n v))$ before paying $exp(O((v+1)U))$. For bounded $v$ the gap outside the description is fixed. Indeed a sequence with ratio tending to one gives the stated form eventually by @almost-maximal and the argument for the regular inputs. That argument uses only the one-trial law. Thus $U/n$ sufficiently small absorbs the counting costs. There is no need here to sum the exceptional coefficients using $n/R→infinity$.
+
+For the second estimate choose the constants $C_1,J_0,C_*$ of the strip argument in that order. The enlarged height in @many-normals only requires a sufficiently small fixed upper bound on $k/n$. In particular $N≥n/2$, $W≤N/2$, the cutoff $W-k$ is sufficient by increasing $C_*$, and the rounding cost $r(r+u) log q$ with $u≤6 J_0 r$ is a small fraction of $N r$. For $t>C_1 a$ the loss from extending the exceptional placement is at most $|A|^(a+1)$ per trial and is absorbed by $exp(-Omega(v))$. For $b≤J_0 a$ the gain $Omega(n k/J_0)$ in the exponent pays $O(k U)$. In the other case the error $O_(J_0)(k(a+d_T)/n)$ in the exponent divided by $n$ fits with room to spare. After paying $q^(3t n)$ the gain $Omega(n(a+d_T))$ pays $O((t+1+d_T)U)$ since $t≤C_1 a$. There is room for the extra block as $2k+1≤n$. Finally in padding, the ratios of placement counts and the choices of new short equations cost $exp(O(U))$ against fixed exponential savings. All these absorptions hold at once on decreasing $c$ since $U/n≤2c log(exp(1)/(2c))$. For bounded $k$ we can also use the missed-event bound in @growing-patterns.
+
+*From spans to probabilities.* A centred system outside the tables entails one extra short equation as just proved. Charge it to one extension of its equation span of dimension $k+1$. Such a span contains fewer than $q^(k+1)$ subspaces of dimension $k$ by counting hyperplanes. This multiplicity is $exp(O(k))$, absorbed in $exp(O(U))$. Hence the first estimate bounds the omitted mass on that side by
+$ q^(k+1) exp(O(U)) B_(k+1)^("eq")(m,n)
+ ≤ q^(k+1) exp(O(U)) n^2 p^n B_k^("eq")(m,n). $
+Here we removed one copy or zero, including when the next loss gives the all-zero table. The same estimate bounds excess incidences on one side. For every listed space with a second witness, adjoin one independent equation from that witness. This counts each first space at most once per extension even when many second witnesses are available. It also suffices to bound the next tail, using the two estimates at the next loss where needed. We keep $k≤c n$ for the conclusion.
+
+On squares each pattern uses at most $2k+1$ positions in its equations. Indeed there are $k$ pivots, at most $k$ other group representatives and one centre. Testing on the two rectangles outside the common positions costs at most $M_k^(2(n-2k-1))$ per pair by @mass. The $exp(O(k log n))$ pairs still give an exponentially small contribution against $M_k^n$ for small $c$. For $k=1,2$ the ordinary list already misses exponentially little by @growing-patterns, and the same intersection and next-tail arguments apply.
+
+Every listed space imposes $k$ independent complex equations, so its matrices belong to the tail. The two estimates and the incidence bounds now give both equivalent probabilities with the stated error. The density of the sampler relative to the original law is the number of witnesses divided by its expectation. The absolute discrepancy identity at the end of the proof of @growing-patterns gives the claimed sampling error since $C_k≥B_k^("eq")$.
+
+=== Evaluating the enlarged sum <center-draw>
+
+Sum over the central row first. Once its histogram is fixed, different groups can be counted separately. This avoids enumerating the strings of length $n$ or the spaces.
+
+For a histogram $h$ of length $n$ on $A$ put
+$ N(h)=frac(n!,product_x h_x !), quad
+ W(h)=product_x mu(x)^(h_x), quad
+ L(h)=sum_(b in cal(R)) product_x mu(b x)^(h_x). $
+Use $0^0=1$. Given the central row of type $h$, let $J$ be a joint histogram for it and another free row. Write $g$ for the second marginal. Let
+$ N(J∣h)=frac(product_x h_x !,product_(x,y) J_(x y) !),
+ quad D(J)=sum_((a,b) in cal(D)) product_(x,y) mu(a x+b y)^(J_(x y)). $
+In this display $x,y$ range over the letters independently. The first factor counts the possible second rows for this particular central row.
+
+On fixed label sets of size $s≥1$ the weights for a central class, a pure group and a mixed group respectively are
+$ C_h (s)&=W(h) L(h)^(s-1), \
+  P(s)&=sum_g N(g) W(g) L(g)^(s-1), \
+  M_h (s)&=sum_(J∣h) N(J∣h) W(g)
+    lr(( (L(g)+D(J))^(s-1)-L(g)^(s-1) )). $
+In the last sum the first marginal is $h$. The least label fixes each free row. Every other label chooses its coefficients independently given the free rows. The difference requires at least one mixed choice.
+
+Use $C_h,P,M_h$ also for their exponential generating functions in $t$, truncated at size $m$. Put $I_h (t)=integral_0^t C_h' (v) M_h (v) dif v$. Then with $u$ marking the number of free rows,
+$ C_k (m,n)=m! [t^m u^(m-k)] exp(t p_0^n+u P)
+  lr((1+sum_h N(h) lr((u^2 I_h+u C_h sum_(j≥2) frac((u M_h)^j,j!))))). $
+The three terms correspond to no mixed group, just one, and at least two. In $I_h$ a central class of size $c$ and a mixed group of size $s$ split their labels in $binom(c+s-1,c-1)$ ways, since the least label must be central. Differentiation and integration supply exactly this factor. The exponential for the other groups forgets their order.
+
+For fixed $A$ there are at most $(n+1)^(|A|^2)$ joint histograms. The truncated products and coefficient extractions thus require only polynomially many operations. For masses with common denominator $B$ one can use integer weights and divide by $B^(m n)$ at the end. Use labelled counts in the products, choosing the group of the least remaining label first for an unordered family. Each description and its array use $O_A (m n+m log m)$ bits. Each individual array weight is at most $B^(m n)$, so the sums also have polynomial bit size.
+
+For sampling, expand the difference in $M_h$ by the number of mixed choices, from one through $s-1$. Follow each sum backwards in proportion to its nonnegative summands. Choose subsets uniformly under the least-label rules, shuffle the central string uniformly within its type, then shuffle the other free rows within each central-letter class according to $J$ for mixed groups. Use independent shuffles of type $g$ in pure groups. Finally draw coefficients with their product weights in $L$ or $D$. This draws each pair of a space and a satisfying array with weight proportional to the array probability. Uniform integers by rejection from random bits give the expected polynomial cost. #h(1fr)$square$
+
+= The fraction captured at the transition <edge-window>
+
+Condition on the rank loss. How often can every pattern in @patterns fail? At a fixed negative margin @edge-thm gives a vanishing probability. A fixed positive margin allows failure with probability tending to one (@pair-loss). Here we resolve the intervening ranks. The answer also measures the effects of changing the rectangle or adding a rare letter.
+
+Use the alphabet, atom bound $p≤1-eta$ and two rank events of @center-thm. An ordinary witness means a pattern in $B_k$, including either orientation on squares. Write $P$ for the probability of the rank event and $R$ for the probability of at least one ordinary witness given that event. Put $tau$ equal to the total mass outside the two heaviest letters. Throughout this section
+$ H=n/k, quad b=log 2, quad d=2^(-H), quad Phi=Phi_n (k)=frac(2 log n,H)-H b+log(4/H)→0. $
+Thus $H tilde.op sqrt(frac(2 log n,b))$. We allow real $k$ to specify a centre and take integer $k$ in probability statements. The ratio $H$ counts columns per lost rank.
+
+#theorem(main: true)[
+  There is a centre $k_*$ depending only on $n$, specified in @edge-formula. With $H_*=n/k_*$ and $w_*=2^(H_*)/(2 b H_*)$ it satisfies
+  $ Phi_n (k_*)=frac(2 b+1/6,H_*)+frac(16,9 H_*^2)+O(H_*^(-3)). $
+  If $(k-k_*)/w_*→x$ in the extended real line, then uniformly over $k<m≤n$ and the allowed weights,
+  $ R ≥ frac(1,1+exp x)-o(1). $
+  For each $eta<1/2$ a suitable sequence of bit laws biased towards 1 attains the bound on squares.
+
+  More precisely, let $x$ be finite and suppose
+  $ Y=frac((n-m)d,H^2)→y, quad Z=k^2 d tau→z, quad 0≤y,z≤infinity. $
+  Then
+  $ R ≥ frac(1,1+exp(x-frac(13 y,6)-frac(8 z,3)))-o(1). $
+  For finite $y,z$ prescribe the masses on all letters except the two heaviest, $a_1,a_2$ in decreasing order. Optimizing their split attains this bound if
+  $ eta<1/2, quad a_1≠0, quad a_1+a_2≠0. $
+  If any of these three conditions fails then $R→1$ for every feasible split. An example attaining the bound uses $lr({0,1,3})$ with mass $tau$ on 3 and 1 heaviest.
+
+  Both assertions hold also for $frac((1+bold(1)_(m=n)) B_k (m,n),P)$ and for one minus the total variation error of the ordinary sampler in @sampling-patterns.
+] <edge-profile>
+
+The window contains a diverging number of ranks. Shifting from $k_*$ to $k_*+w_* log 3$ changes the worst coverage from one half to one quarter, allowing rounding. At the old centre $Phi=0$ the coverage still tends to one. The expansion for $Phi_n (k_*)$ locates the shift, but truncating it does not locate individual ranks in the window.
+
+*Three contributions.* A large class of equal rows can take different common values in different columns. Prescribing the value one costs probability, but lets each remaining pair choose between equality and complementation. Either type of large class must also compete with ordinary patterns in which the loss is divided among many small classes. The best bias for the complementary pairs is just strong enough to suppress this last contribution.
+
+== Computing the centre <edge-formula>
+
+To compute $k_*$ take $f=n-k$. For the proof we allow $f=m-k$, the number of free inputs, whenever $s=k/f→0$. We shall show that only such rectangles can compete. A group with $j$ extra rows has factorial divisor $(j+1)!$. Its generating function and its mean at argument $v$ are
+$ W(v)=sum_(j≥0) frac(v^j,(j+1)!)=frac(exp(v)-1,v), quad M(v)=frac(v W'(v),W(v)). $
+For $a>0$ small let $v=v(a)$ solve $M(v)=a$. Define
+$ C(a)=log(frac(2a,v))-1+frac(log W(v),a)
+  =a/6-a^2/18+O(a^3). $
+Indeed $log W(v)=v/2+v^2/24+O(v^4)$ and $v=2a-frac(2a^2,3)+frac(4a^3,9)+O(a^4)$. These functions extend continuously to zero.
+
+Let $alpha$ measure bias, with $alpha=log f+(H-1)b+o(1)$. We will take $alpha=-n log(c_1/p)$, the cost per pair after the heaviest atom is divided out. Put
+$ alpha_* &= log f+(H-1)b+C(s), \
+  t &= frac(f exp(-alpha),2), quad B=frac(2 alpha,H), quad q=H exp(-B). $
+Thus $t tilde.op q tilde.op d$, since $|log(f/n)|=O(log H)$ and $Phi→0$. For $0≤u≤20d$ set
+$ A(u)=-u-(1-u)log(1-u), quad
+  J_1(u)=H log(1+exp(-B(1-u))), quad J_2(u)=0. $
+For $i=1,2$ put
+#eq[$ P_i (alpha)=max_(0≤u≤20d) lr({A(u)+J_i (u)+u[1+log(frac(i t,u))+C(s u)]}). $] <edge-max>
+
+Here $k u$ measures the loss outside the large class. The term $A$ charges for taking those positions out of the class. Ordinary groups gain $J_1$ by allowing the class to vary. Complementary pairs instead gain the factor two in $i t$. The comparison uses the following log weights divided by $k$, after removing the common factor $Z_0=binom(m,k+1)p^(n(k+1))$.
+
+#table(
+  columns: (1.7fr, 1fr, 1.8fr),
+  align: left,
+  tcell[Contribution], tcell[Log weight per loss], tcell[What fixes the scale],
+  [Dispersed ordinary groups], [$alpha_*-alpha$], [All $f$ groups share the loss],
+  [Ordinary large class], [$P_1(alpha)$], [Its common row can vary],
+  [Prescribed large class], [$P_2(alpha)$], [The other groups can mix],
+)
+
+The table gives the comparison for bits. We give the errors and the changes for additional letters below. Solve near $alpha_*$ for $hat(alpha)$ and put
+#eq[$ alpha_*-hat(alpha)=P_1(hat(alpha)), quad
+   D_f=k(P_2(hat(alpha))-P_1(hat(alpha))). $] <edge-odds>
+Use the unique zero of $D_(n-k)$ in $|Phi|≤H^(-1/2)$ for $k_*$. These equations involve just scalar functions, even though the number of possible row partitions grows rapidly.
+
+== Two slopes and three estimates <edge-slopes>
+
+Write $F_i=A+J_i$. The last term inside @edge-max is
+$ u log(frac(2i s t,v))+frac(log W(v),s), quad v=v(s u). $
+Its partial derivative in $v$ vanishes at this choice. Its derivative in $u$ is therefore $log(frac(2i s t,v))$, strictly decreasing. Since $F''_i=-1+O(d+H^2d)$ on this interval, the maximum is unique, at
+$ v(s u_i)=2i s t exp(F'_i (u_i)), quad u_i tilde.op i t. $
+Indeed the derivative starts positive and is negative at $20d$. Replacing 20 by any larger fixed constant leaves the maximum unchanged. In particular $P_i=O(d)$ and
+$ P'_2=-u_2, quad P'_1=-u_1+partial_alpha J_1(u_1), quad
+  partial_alpha J_1(u_1) tilde.op -frac(2d,H). $
+Thus @edge-odds has a unique solution $hat(alpha)=alpha_*+O(d)$. The log advantage of the third row in the table over the first increases with slope $1+o(1)$ per loss. Its advantage over the second decreases with slope $-d(1+o(1))$. This difference of scales lets us estimate the dispersed contribution less precisely.
+
+By @center-thm and its incidence proof,
+$ frac((1+bold(1)_(m=n))B_k,P)
+   =frac(1+O(exp(-c n)),1+E), quad E=frac(C_k-B_k,B_k). $
+The same estimate holds for $R$. Intersections and the next tail cost $O(B_k exp(-c n))$. For sampling, absence of any witness gives a lower bound $1-R$ on total variation. On arrays in the event with exactly one ordinary witness, conditioning either law gives the same distribution, since the sampler weights by the number of witnesses. The sampler puts all but $O(exp(-c n))$ there, using $j≤2(j-1)$ for $j≥2$ in the incidence bound. Thus its error is $1-R+O(exp(-c n))$.
+
+We shall prove
+#eq[$ E≤exp(D_(n-k)+o(1))+o(1) $] <edge-excess>
+and attain the exponential term with bits. The final additive error allows us to work on any sequence where $E$ stays bounded below by a positive constant. All constants in this section can depend on the fixed alphabet and $eta$. We use repeatedly that $d (log n)^j→0$ and $k d^j→infinity$ for every fixed positive $j$.
+
+== Which laws can compete? <edge-survive>
+
+First work in the notation of @edge-range. Each extra space in $C_k$ reduces injectively, with unchanged mass, to an unlisted span of $k$ equations of support at most three. This follows from the minors and the recognition of mixed groups in @center-thm. Choose one presentation per span.
+
+Apply the fixed savings up to _The remaining spaces_ in @edge-range. In the last case of bounded $v$ there, we need the sequential conclusions about near equality. Given a comparison placement, the number of systems at bounded $v$ is $exp(O(U))$ for $U=k log(exp(1)n/k)=o(n)$. Discard mass ratios per trial below $1-sqrt(U/n)$, at total cost $exp(O(U)-sqrt(n U)) B_k$. We may then use the near-equality conclusions uniformly by taking any sequence of surviving systems. In particular there is a large central class with $R_0+1$ positions, writing $R_0$ for the old $R$. Let $j_0$ be the number of zeros, $K=k-j_0$ and $r=K-R_0$.
+
+*The two preliminary comparisons.* The large-gap case in @ordinary-moment costs $o(B_k)$ since $n omega_k≥c H log(k+1)$. At each fixed $j_0,R_0$ keep only contributions at least $n^(-4)B_k$. Their ratio to the identity sum with the same zeros is at least $n^(-4)$, enough for @edge-balance since $G≥n exp(-O(H))$. Keep only systems with more than $(log n)^2$ mixed groups. Indeed the few-group estimate in @edge-mixed works to this cutoff, since
+$ O((log n)^3+(log n)^2 exp(O(H)))=o(G). $
+Repeat the $n^(-4)$ test. Together these tests discard $O(n^(-2)) B_k$.
+
+Let $delta=-log(1-delta_2)$, $alpha_0=frac(n delta,2)$, $a=n/K$. The first use of the margin in @edge-balance needs only $frac(2 log n,H)≤H b+log H+O(1)$. The second now gives
+$ log(G/Q)=g(a)-frac(2(alpha_0-log n),a)+o(1)≥-o(1), $
+with $g(a)=log a+a b-frac(2 log n,a)$. The first many-group comparison in @edge-mixed gives $G≤2Q+o(Q)$. As $g(a)≥g(H)=2b-o(1)$, we have $frac(2(alpha_0-log n),a)≥b-o(1)$ and $K exp(-alpha_0)→0$. We may therefore charge for pairs in both counts, obtaining
+$ G≤Lambda+o(Q)≤(1+o(1))Q, quad Lambda=frac(K(f-1) S_1^n,2), quad Q=K p^a. $
+Here $S_j=c_j/p^j$. Hence all three quantities are equivalent. Since $g'≥b$ and $alpha_0≤log n+b H+O(1)$, we obtain
+$ a=H+o(1), quad alpha_0=log n+b H+o(H), quad Q tilde.op k d, quad r=O(k d). $
+For the last two statements use $r=O(Q)$, $tau=O(Q/n)$ and $p=1/2+O(tau+delta)$ from @edge-balance. The two heavy letters now have masses $p,p exp(-delta)$, so the two definitions of $tau$ agree.
+
+*Effective bias.* Return to our new notation and use
+$ alpha=-n log S_1=alpha_0+n tau+O(n tau^2+n delta^2). $
+Since $Lambda tilde.op k d$, we have $alpha=log(f-1)+(H-1)b+o(1)$ and $n tau=o(H)$. In particular $k tau=o(1)$ and $exp(-n delta)=o(n^(-2))$.
+
+To see that $k/f→0$, condition on the uniform factors $U_i$ in @ordinary-moment. By Jensen's inequality and the bound there on the $K$th norm of $T_f$ in the competing case,
+$ 1≤norm(frac(1,f) sum_(i=1)^f 2 U_i)_K
+   ≤frac(2 norm(T_f)_K,f S_1^n)≤(1+o(1))(f-1)/f. $
+The norm on the left decreases with sample size by conditioning after deleting one random term. If $f=O(K)$, increase the size to $c floor(K/2)$ for some fixed integer $c$. Take $floor(K/2)$ independent blocks of size $c$. The arithmetic mean dominates the geometric mean of the block averages. Taking the moment of order $2 floor(K/2)$ gives a norm at least $sqrt(1+1/(3c))$, a contradiction. This proves the claimed range of $s$ and $alpha$.
+
+== Counting the three contributions <edge-three>
+
+By @edge-mixed the heaviest letter $a_1$ is unique and nonzero, and $a_1+a_2≠0$ since a mixed group occurs. We can preserve these finitely many nonzero sums when choosing the auxiliary prime. Also $p=(1-tau)/(1+exp(-delta))>1/2$ eventually since $n tau=o(H)$ and $n delta tilde.op 2 log n$. This proves necessity of all three conditions in @edge-profile.
+
+Use units of $Z_0$ throughout this comparison. Write $N$ for the retained extra weight, so
+$ E=N/(B_k/Z_0)+o(1). $
+In the ordinary sum first take just identity groups and no zeros. Define
+$ w(j)=n log S_j+alpha j, quad U(v)=sum_(0≤j≤k/2) exp(w(j)) frac(v^j,(j+1)!). $
+Here and below $j$ counts the extra rows in a group. Ordering the $f$ groups, then distinguishing a group using more than half the loss if one exists, gives the exact contributions
+$ L_0 &= frac((k+1)! exp(-k alpha),f p^n) [v^k] U(v)^f, \
+  L_1 &= sum_(0≤r<k/2) (k+1)_r exp(-r alpha) (S_(k-r)/p)^n [v^r] U(v)^(f-1). $
+Indeed division by $Z_0$ leaves the common factorial $(k+1)!(f-1)!$. Divide by $f!$ in the first case and by $(f-1)!(k-r+1)!$ in the second, apart from the slot factorials in $U$. In particular $B_k/Z_0≥L_0+L_1$.
+
+*Why the third count has twice the argument.* Choose a fixed $c_0≥20$ large enough that the retained terms have $r≤c_0 k d$. We claim
+#eq[$ N≤(1+o(1)) sum_(0≤r≤c_0 k d) (k+1)_r exp(-r alpha) [v^r] U(2v)^(f-1). $] <edge-twice>
+
+At the central input singled out in @edge-mixed every central entry is one of $a_1,a_2$, by near equality. The number $h$ of exceptions to $a_1$ satisfies $h delta=o(1)$ while $R_0 delta→infinity$. Use the least position assigned $a_1$ as input $x$, so that the assignment determines the central coefficients. Each remaining group, with its least position as input $y$, uses only the maps
+$ y, quad ((a_1+a_2)/a_1)x-y. $
+Changing the input within this group simply interchanges the labels if it uses the reflection. Its normalized one-trial weight at $x=a_1$ is at most $S_j$ by Hölder, and at least $(1-tau) exp(-(j+1)delta)=1-o(1)$ by the two heavy letters. Here normalization divides by $p^j$ and $j delta≤c_0 k d delta=o(1)$.
+
+For every other $x$, each mixed group loses a fixed fraction. The reflection can preserve the heavy pair only at $x=a_1$ over the odd field. Since there are more than $(log n)^2$ mixed groups, and the central assignment has mass $p^(R_0+1)exp(-h delta)$, keeping just $x=a_1$ changes the weight by a relative $o(1)$ even after $n$ trials. Summing exceptions costs at most $(1+exp(-n delta))^(R_0+1)=1+o(1)$.
+
+Order the $f-1$ remaining groups, including singletons. After division by $Z_0$ the factorial and zero-row factors outside the slots are
+$ frac((k+1)_(r+j_0),j_0 !) (p_0/p)^(n j_0). $
+Since $p_0/p≤exp(-delta)$, summing over $j_0$ costs at most $exp((k+1)exp(-n delta))=1+o(1)$ times $(k+1)_r$. Each slot allows at most $2^j$ labels. This proves @edge-twice, since a recorded description specifies just one space. In particular the choices of central representative and of $j_0,R_0$ leave no polynomial factor.
+
+== Estimating the two large classes <edge-large>
+
+We prove, with $Z=k^2 d tau$ as in @edge-profile,
+#eq[$ log L_1 &≥k P_1+(2+o(1))Z-o(1), \
+  log N &≤k P_2+o(Z)+o(1). $] <edge-two-bounds>
+When $Z$ is bounded, the first bound is an equality up to $o(1)$. The second is attained to the same log precision as a lower bound on $(C_k-B_k)/Z_0$ for any ordered pair satisfying the conditions of @edge-profile, provided $alpha=log f+(H-1)b+o(1)$ and $Z$ is bounded. This last assertion requires no initial assumption that $E$ is large.
+
+*The common row.* On $r≤c_0 k d$, with $u=r/k$,
+$ n log(S_(k-r)/p)=k J_1(u)+(2+o(1))Z+o(1). $
+Indeed the two largest terms give $n log(1+exp(-delta(k-r+1)))$ with negligible error from the other letters. In $n log(1+exp(v))$ the argument has shifted from $-frac(2 alpha(k-r),n)$ by
+$ 2(k-r)tau+O(delta+k(log n)^2/n^2)=o(1). $
+The derivative throughout this interval is asymptotic to $k d$, giving the formula.
+
+*The cost per slot.* Jensen gives $w(j)≥0$ since $S_j$ is the $j$th moment of $mu(X)/p$ for $X$ of law $mu$. We chose $alpha$ to make $w(1)=w(0)=0$. For $j≥1$ the two heaviest letters give
+$ S_j=(1-tau) exp(-j delta/2)
+  frac(cosh((j+1)delta/2),cosh(delta/2))+O(tau(c tau)^j). $
+Thus $w(j)≤c(j^2(log n)^2/n+j n tau)$ and $w(2)=n tau+O((log n)^2/n)$. In particular for $v=O(s d)$ the series truncated at $c_0 k d$, denoted by $U_0$, satisfies
+$ f log(frac(U_0(v),W(v)))
+  ≤ O(f v^2 ((log n)^2/n+n tau) exp(O(n tau)))=o(1)+o(Z). $
+Use $exp(w)-1≤w exp(w)$ starting at $j=2$, with $k d(log n)^2/n=o(1)$ and $v exp(O(n tau))=o(1)$. In the last equality $f v^2 n tau=O(H s d Z)$ and $n tau=o(H)$.
+
+*A tangent bound with no logarithmic loss.* For $r≤c_0 k d$, Stirling's formula gives
+$ log((k+1)_r/k^r)=k A(u)+O(d+1/k). $
+After taking out the common-row correction, our upper sums for $i=1,2$ are bounded by $exp(o(1))$ times
+$ sum_(r≤c_0 k d) exp(k F_i (r/k))(k exp(-alpha))^r [v^r] U_0(i v)^(f-1). $
+Replace $F_i$ by its tangent at $u_i$. The coefficient sum can now be bounded by evaluating the series at $v_i=v(s u_i)$, since
+$ i k exp(-alpha) exp(F'_i (u_i))=v_i. $
+Its logarithm including the tangent's intercept is at most
+$ k(F_i (u_i)-u_i F'_i (u_i))+f log W(v_i)+o(1)+o(Z)
+  =k P_i+o(1)+o(Z). $
+
+For the matching lower bound use $W$ instead, taking $f-1$ independent slots with probabilities $v_i^j/((j+1)! W(v_i))$. The sum $r$ has mean $k u_i-s u_i$ and variance $(f-1)v_i M'(v_i)=O(k d)$. Thus $r≤20 k d$ with probability tending to one. Replacing the tangent by the true exponent on that interval costs at most $O(bb(E)(r-k u_i)^2/k)=o(1)$ in relative weight, by bounded curvature and $1-exp(-w)≤w$ for $w≥0$. Using $f-1$ slots instead of $f$ contributes $1/W(v_i)=1+O(s d)$. This proves the lower bound for $L_1$.
+
+For the lower bound with $i=2$, prescribe the common row to be $a_1$ throughout. The reflection is available in @center-thm by the two triples $(a_1,a_1,a_2)$ and $(a_1,a_2,a_1)$ with input determinant $a_1(a_2-a_1)≠0$. Choose the $j$ labels independently and fairly. The number of two-row slots using reflection has binomial law with mean of order $k d$. With probability tending to one at least two occur, so recognition in @center-thm gives distinct extra spaces. Leave singletons unrestricted. For $j≥1$ and $h$ reflected labels the normalized one-trial mass is at least
+$ (1-tau) exp(-j delta/2)
+  frac(cosh((j+1-2h)delta/2),cosh(delta/2)). $
+Its log after $n$ trials is at least $-j alpha-O(j (log n)^2/n)$ since $j≥1$. Over $r≤20 k d$ the error is $o(1)$. This gives the lower bound claimed for the extra sum.
+
+== The dispersed count and the effect of rare letters <edge-spread>
+
+For all the competing laws,
+$ log L_0 ≥ k(alpha_*-alpha)-O(log n). $
+To see this, replace $U$ by $W$ truncated at $k/2$. Take $f$ independent slots as in the tangent argument, now at $v_0=v(s)$. Their sum hits $k$ with probability $(1+o(1))/sqrt(2 pi k)$. Indeed each has mean $s$, variance $s+O(s^2)$ and third absolute centred moment $O(s)$. The masses at 0 and 1 bound the characteristic modulus by $exp(-c s theta^2)$ for $|theta|≤pi$. Fourier inversion at $theta=w/sqrt(k)$ gives the Gaussian integral by Taylor expansion and dominated convergence. Truncation costs $o(1/sqrt(k))$ by the factorial tail. Use Stirling and $n log p=-n b+O(log n)$.
+
+For bounded $Z$ one has the more precise formulas
+$ log L_0 &= k(alpha_*-alpha)+L+o(1), \
+  L &= log((k+1)/f)-n log(2p)+f log(frac(U(v_0),W(v_0))). $
+In particular if $Y$ is also bounded, then $d L=frac(2 Z,3)+o(1)$. We give the details since the correction from slots of size three changes the limiting probability.
+
+For $0<v≤3s$ we have
+#eq[$ U(v)-W(v)=frac(v^2,6)(exp(w(2))-1)+O(v^3(n tau+(log n)^2/n)+n^(-10)). $] <edge-triple>
+The same bound on the remainder holds after applying $v dif/(dif v)$ up to three times. Through $j≤n/(log n)^3$, use the preceding bound on $w(j)$, now $o(j)$ since $n tau=O(H/(k d))$. Sum using $exp(w)-1≤w exp(w)$ and the factorials. For larger $j$ use convexity of log moments, extending the moments to positive real orders. Since $w(0)=0$,
+$ w(j)/j≤w(k/2)/(k/2)=alpha-2H b+o(1). $
+Indeed $H exp(-k delta/2)=o(1)$ and $H log(2p)=o(1)$. Even with the moment factors, each term has log divided by $j$ at most $alpha-2H b+1-log j+o(1)≤-H b+O(log log n)$. The remaining $W$ tail is negligible as well.
+
+Use the slot law proportional to the terms of $U(v_0)$. By @edge-triple the total mean changes by
+$ O(f s^2 (n tau+(log n)^2/n)+n^(-9))=o(sqrt(k)), $
+and total variance stays asymptotic to $k$. The third moment and two-atom bounds still apply. Using the same hit probability in $L_0$ and retaining the factors in Stirling gives the formula for $L$. At bounded $Y$ we have $s tilde.op 1/H$. As $v_0 tilde.op 2 s$ and $w(2)=n tau+O((log n)^2/n)$, the only term surviving in $d L$ is
+$ d f v_0^2 n tau/6=(2/3+o(1))H s Z. $
+
+*Finishing the estimate for $L_1$.* For bounded $Z$ we still owe the upper bound above $r=c_0 k d$. For $r<k/2$ the common-row log gain is at most $(1+o(1))k d+epsilon_n r$ with $epsilon_n=o(1)$, since the derivative of $n exp(-delta(k-r))$ is at most $n delta exp(-k delta/2)=o(1)$. Insert $exp(r-c_0 k d)$ above the cutoff. Bounding $(k+1)_r$ by $(k+1)^r$ evaluates the remaining series at $(k+1) exp(-alpha+1+epsilon_n)$. By @edge-triple its log after taking $f-1$ powers is $(exp(1)+o(1))k d$. This proves the upper tail negligible.
+
+*All ordinary labels.* For the same bounded $Z$ and the allowed ordered pair, we have
+$ B_k/Z_0=(1+o(1))(L_0+L_1). $
+Indeed fix a group of size $l=j+1≥2$ with a nonidentity label. In units of $p^l$ its one-trial mass from assignments using a rare letter is $O(tau)$, since one anchor determines all letters. For $a_2≠0$ there is at most one assignment on the heavy pair. A nonidentity multiplier preserving both letters as a set would force $a_2=-a_1$. If an assignment exists it uses $h≥1$ copies of $a_2$, has normalized mass $exp(-h delta)$ and determines the labels. For $a_2=0$ the only such assignment is all zero, with $h=l$.
+
+Since $n tau exp((k+1)delta)=O(H^2/(k d^2))=o(1)$, adding the rare-letter terms to a positive heavy contribution changes its $n$th power by a factor $1+o(1)$. Write $J=|cal(R)|$. Relative to the identity weight the sum over nonidentity labels is at most
+$ (1+o(1))((1+exp(-n delta))^l-1)+J^j (c tau)^n $
+when $a_2≠0$, and at most $(1+o(1)) J^j exp(-l n delta)$ otherwise. Including all groups costs a factor $1+o(1)$ since $sum l≤n$. Finally move $j_0$ zero positions to the first ordered identity group. The factorial ratio is at most $(k+1)^(j_0)/j_0 !$ and $S_j/S_(j+j_0)≤S_1^(-j_0)$ by log convexity. Summing costs at most $exp((k+1)exp(-n delta+alpha))=1+o(1)$, since $p_0/p≤exp(-delta)$. This proves the assertion.
+
+== Optimizing the bias and the rectangle <edge-optimization>
+
+We now combine the estimates. Recall that $N$ counts only the retained extra weight. From @edge-two-bounds and the lower bound on $L_0$,
+$ log frac(N,B_k/Z_0)
+  ≤ k P_2-L_*+o(1)+o(Z), $
+where
+$ L_*=max lr({k P_1+2Z, k(alpha_*-alpha)-O(log n)}). $
+At $alpha≥hat(alpha)$ the first comparison and the slopes in @edge-slopes give at most $D_f-2Z+o(1)+o(Z)$. For $alpha<hat(alpha)$ put $X=k(hat(alpha)-alpha)$. For large $n$ the slopes satisfy $P'_2-P'_1≥-2d$ and $1+P'_2≥1/2$. Thus after subtracting $D_f$ we have the two upper bounds, up to $o(1)+o(Z)$,
+$ 2d X-2Z, quad -X/2+O(log n). $
+Average with weights $1$ and $4d$ to cancel $X$. Restoring the discarded weight gives
+#eq[$ E≤exp(D_f-(2+o(1)) Z+o(1))+o(1). $] <edge-bias>
+
+*Why the square is worst.* Let $h=log f$ vary up to $log(n-k)$. This keeps $s=o(1)$ and $|log(f/n)|=O(log H)$. At fixed $alpha$, the product $s t$ is constant. Differentiating at the maxima, using the vanishing derivatives in $u$ and $v$, gives
+$ partial_h P_i=frac(log W(v(s u_i)),s)=u_i+O(s d^2), quad
+  partial_h alpha_*=frac(log W(v(s)),s)=1-s/6+O(s^2). $
+Consequently $hat(alpha)'=1-s/6+O(s^2+d)$ by @edge-odds, with prime now denoting differentiation in $h$. Hence
+$ frac(1,k) frac(dif D_f,dif h)
+  &= (u_2-u_1)(1-hat(alpha)')-hat(alpha)' partial_alpha J_1(u_1)+O(s d^2) \
+  &= (1+o(1))d(s/6+2/H)>0. $
+This proves @edge-excess. For bounded $Y$ the interval in $h$ has length $(1+o(1))(n-m)/n$. Since $s tilde.op 1/H$ throughout it, integration gives
+#eq[$ D_f=D_(n-k)-frac(13 Y,6)+o(1). $] <edge-rectangle>
+For $Y→infinity$ the decrement diverges by comparison with each fixed large value of $Y$ and monotonicity.
+
+*Where the bias must lie.* Suppose $D_(n-k)$ is bounded. For competition @edge-bias and @edge-rectangle require bounded $Y,Z$. At the localized bias the comparison now reads
+#eq[$ E=frac(exp(k P_2),
+  exp(k P_1+2 Z)+exp(k(alpha_*-alpha)+L))+o(1). $] <edge-comparison>
+Indeed the lower bound from prescribed slots holds without localization once the heavy pair is eligible and $alpha=log f+(H-1)b+o(1)$. The matching upper bound on retained terms applies whenever $E$ stays positive in the limit, and $E$ is bounded by @edge-bias. Along subsequences with $E→0$ the lower bound already forces the quotient to vanish.
+
+Put $a=k d(alpha-hat(alpha))$ and suppose $E$ is bounded away from zero. The two log comparisons in @edge-comparison, by the mean value theorem starting at $hat(alpha)$, are
+$ D_f-(1+o(1))a-2 Z, quad D_f+(1+o(1))a/d-L. $
+Both are bounded below. Indeed the derivatives used here are $P'_2-P'_1 tilde.op -d$ and $1+P'_2 tilde.op 1$ throughout the interval. The first comparison bounds $a$ above. Multiplying the second by $d$ gives $a≥frac(2 Z,3)-o(1)$ since $d L=frac(2 Z,3)+o(1)$. Thus $a$ is bounded and the log ratio against just the large class is
+$ D_f-a-2 Z+o(1)≤D_f-frac(8 Z,3)+o(1). $
+This explains the two costs of rare letters. Besides increasing the gain from a varying common row, they favour three-row slots among the dispersed patterns.
+
+Conversely fix any $epsilon>0$ and choose $a=frac(2 Z,3)+epsilon$. With all rare masses fixed this choice is possible. At $delta=0$ we have $alpha=O(n tau)=o(1)$, and $frac(dif alpha,dif delta) tilde.op n/2$ through $delta=frac(4 log n,n)$ by the two heavy terms in $S_1$. The split is admissible for $eta<1/2$. At this choice the dispersed term divided by the ordinary large-class term tends to zero, with log $(-epsilon+o(1))/d$. Let $epsilon$ decrease to zero to obtain sharpness.
+
+For the unrestricted comparison throughout $Phi→0$, use bits with 1 heaviest and $alpha=hat(alpha)+(log n)^6/k$ on the square. Here $L=O((log n)^2)$ by @edge-triple. The dispersed term is negligible, whereas $k(P_2-P_1)=D_(n-k)+o(1)$. Thus $E≥exp(D_(n-k)+o(1))$ by the prescribed lower sum, also when $D_(n-k)$ diverges.
+
+== From log odds to a number of ranks <edge-ranks>
+
+It remains to evaluate $D_(n-k)$. Set $s=1/(H-1)$ and
+$ T=frac(2 b,H)-frac(2,H) log(1-1/H)+(1-2/H) C(s). $
+We claim
+#eq[$ F(H,Phi):=frac(D_(n-k),k d)
+   =exp(-C(s))(1-exp(T-Phi))+O(H d), $] <edge-smooth>
+with the same error after one derivative in either variable, treating them as independent.
+
+To justify the derivatives put $z=alpha-log f-(H-1)b$, $u=d v$ and
+$ Q=q/d=exp(-Phi+(2 b-2 log(1-1/H)-2 z)/H). $
+Divide the objective in @edge-max by $d$. It becomes
+$ frac(A(d v),d)+v[1+log(i/v)-z+C(s d v)]
+    +bold(1)_(i=1) frac(log(1+d Q exp(lambda v)/H),d/H), $
+where $lambda=d B=lambda_0+2 d z/H$ and
+$ lambda_0=d(H b+log(H/4)+Phi+2 b(1-1/H)+frac(2 log(1-1/H),H)). $
+Treat $1/H,Phi,d,lambda_0$ as independent parameters near zero. The singularities are removable by the power series at zero. At zero parameters and $z=0$ the stationary points $v=i$ have second derivative $-1/i$. Solve first for them, then solve $z=C(s)-d(P_1/d)$ by the implicit function theorem. All three solutions are smooth. Setting just $d=lambda_0=0$ gives $z=C(s)$ and stationary points $i exp(-z)$. The difference of the two maximum values is the main term in @edge-smooth. Restoring $d,lambda_0$ costs $O(H d)$ also after differentiation, by smoothness and the same bounds on their derivatives.
+
+Now $partial_Phi F→1$, $partial_H F→0$, and at fixed $n$ the derivative of $Phi$ in $H$ tends to $-2 b$. As $F=o(1)$,
+$ frac(dif D_(n-k),dif k)=d[(1+b H) F-H(partial_H F+partial_Phi F frac(dif Phi,dif H))] tilde.op 2 b H d. $
+The signs are opposite at $Phi=±H^(-1/2)$ by @edge-smooth, giving a unique zero there. At that zero $Phi=T+O(H d)$. Substituting $C(s)=1/(6H)+1/(9 H^2)+O(H^(-3))$ gives the stated expansion.
+
+The value error in @edge-smooth can grow after multiplication by $k d$. To evaluate the odds we use the derivative from the exact zero in @edge-odds. For bounded $(k-k_*)/w_*$ we have $|H-H_*|=O(1/(k_* d_*))=o(1)$ with $d_*=2^(-H_*)$. Thus $D_(n-k)=(k-k_*)/w_*+o(1)$ by the mean value theorem, and rounding costs $o(1)$. Divergent offsets give the corresponding infinite limits by monotonicity through the window and @edge-smooth outside it. Substitution in @edge-excess, @edge-rectangle and @edge-comparison proves @edge-profile. #h(1fr)$square$
+
 #verification[
   #lean-intro
 
-  *Checked in Lean.* Six statements in #comparison("FiniteLaw", public: true) give the inequality in #cited("JSS")[Conjecture 1.3, numbered 1.2 in preprint v1] for real entries, the rates for the tail and exact corank, and an exponentially small relative gap between them. Four in #comparison("Multiplicative", public: true) cover @denselemma, the strict gap in @mass, the bound outside the dominant events and @main. The last, `multiplicative_asymptotics`, gives one saving for both probabilities at nonuniform weights.
+  *Checked in Lean.* Six statements in #comparison("FiniteLaw", public: true) give the inequality in #cited("JSS")[Conjecture 1.3, numbered 1.2 in preprint v1] for real entries, the fixed-$k$ tail rate and, for laws with at least two atoms, the exact-corank rate and an exponentially small relative gap between the probabilities. The relative gap also covers $k=0$. Four in #comparison("Multiplicative", public: true) cover @denselemma, the strict gap in @mass, the bound outside the dominant events and @main. The last, `multiplicative_asymptotics`, gives one saving for both probabilities at nonuniform weights.
 
   For @moving, #comparison("MovingRate", public: true) gives the tail rate on the closed simplex. On compact sets avoiding laws uniform on their support, #comparison("MovingPatterns", public: true) gives the pattern sum in @moving with error at most $M_k^n exp(-gamma n)$ for both probabilities. #comparison("LawSupport", public: true) proves the limit in @symmetry at a change of support.
 
@@ -1826,7 +2277,7 @@ where $c>0$ may depend on $delta$. Indeed $M_k=c_k=p^s (2+delta^s)$. By log conv
 
   The three statements of #comparison("LawProper") give @extra-rows, @proper and the bound $B_k (m,n)≥M_k^n$ after it. The seven of #comparison("LawBlocks") give the interpretation of $B_k$ as an expected number of labels and the examples in @patterns. The single statement of #comparison("LawSampling") gives the exponentially small total variation bound in @sampling-patterns. On squares `LawProper` and `LawSampling` both require $F_k$, the vanishing of some minor of order $n-k$.
 
-  *Unrestricted squares.* For fixed $k≥2$ the two statements of #comparison("LawSquare", public: true) give both probabilities in @whole and the sampling bound for each, over any field containing $QQ$. Together the ten public comparisons contain 43 statements. The other thirteen comparisons are outside this release.
+  *Unrestricted squares.* For fixed $k≥2$ the two statements of #comparison("LawSquare", public: true) give both probabilities in @whole and the sampling bound for each, over any field containing $QQ$. Together these ten comparisons contain 43 statements.
 
   For $k=1$, #comparison("LawOne") gives a common deletion for all embeddings with ratios bounded by $n^6$ and an estimate on normals taking few values. Its other two statements give the probabilities and sampling bounds assuming `DenominatorEstimate`. This hypothesis concerns integral rectangular tables in a number field with all maximal minors nonzero, near a law uniform on its support. If that support has at least two letters, @whole-count applies locally with $eta=1 slash 4$ and requires only full row rank.
 
@@ -1834,7 +2285,7 @@ where $c>0$ may depend on $delta$. Indeed $M_k=c_k=p^s (2+delta^s)$. By log conv
 
   The three statements of #comparison("LawIntro") concern the introduction. They give the inequality in @conjecture for complex entries. They also show that the error in @main is not uniform near uniform weights (@previous), for the letters zero and one and every $k≥2$.
 
-  *Proved only on paper.* The denominator estimate at $k=1$, the full strength of the auxiliary estimates in @whole-squares, the histogram equivalent at uniform weights for #box[$k≥1$], the limits in @splitting with $P$ equal to half the unrestricted square probability, the growing ranges in @growing-patterns, @fixed-fraction and @edge-thm, and the counterexample in @pair-loss, the probabilities in @coincidence-bound and their refinements below it have written proofs only.
+  *Proved only on paper.* The enlarged pattern theorem @center-thm, the algorithm in @center-draw and the transition law @edge-profile have written proofs. The denominator estimate at $k=1$, the full strength of the auxiliary estimates in @whole-squares, the histogram equivalent at uniform weights for #box[$k≥1$], the limits in @splitting with $P$ equal to half the unrestricted square probability, the growing ranges in @growing-patterns, @fixed-fraction and @edge-thm, and the counterexample in @pair-loss, the probabilities in @coincidence-bound and their refinements below it have written proofs only.
 
   *Steps without separate statements.* In @large to @sumsmall these are @tensorlemma, @weighted, @ranklemma, @nosparse, @liftlemma, @blocklemma, @masklemma, @smoothgeneral, @nocross and @deletelemma. `Review/LawEveryProof` proves versions of each, as does the Lean proof of @main for the unlisted steps of @first.
 
@@ -1851,6 +2302,10 @@ where $c>0$ may depend on $delta$. Indeed $M_k=c_k=p^s (2+delta^s)$. By log conv
   #lean-checks(statements: 104, "FiniteLaw", "Multiplicative", "MovingRate", "MovingPatterns", "LawSupport", "LawHistogram", "LawPairs", "LawExamples", "LawLemmas", "LawSmoothing", "LawEveryCorank", "LawEverySteps", "LawEveryError", "LawProper", "LawSampling", "LawSquare", "LawOne", "LawSplitting", "LawBlocks", "LawIntro", "LawCounts", "LawConstants", "LawScalar")
 ]
 
-#ai-disclosure()
+#ai-disclosure(
+  read: 50, of: 104,
+  written: [The counts for growing $k$ in @growing-patterns, @fixed-fraction, @edge-thm, @center-thm and @edge-profile have written proofs only. So have the counterexample in @pair-loss, the conditional probabilities in @coincidence-bound and the equivalent at uniform weights in terms of histograms.],
+  assumed: [For squares at $k=1$ the Lean versions of @whole and its sampling bound assume the denominator estimate, which is proved only on paper.],
+)
 
 #references()

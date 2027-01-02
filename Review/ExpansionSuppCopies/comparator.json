@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Review.ExpansionSuppCopies.Challenge",
+  "solution_module": "Review.ExpansionSuppCopies.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionSuppCopies.oriented",
+    "FiniteMath.Verification.ExpansionSuppCopies.finite",
+    "FiniteMath.Verification.ExpansionSuppCopies.retained",
+    "FiniteMath.Verification.ExpansionSuppCopies.copies",
+    "FiniteMath.Verification.ExpansionSuppCopies.square",
+    "FiniteMath.Verification.ExpansionSuppCopies.second",
+    "FiniteMath.Verification.ExpansionSuppCopies.conditional"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.BallsSigns.Challenge",
+  "solution_module": "Review.BallsSigns.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsSigns.possible",
+    "FiniteMath.Verification.BallsSigns.one_pattern",
+    "FiniteMath.Verification.BallsSigns.converse",
+    "FiniteMath.Verification.BallsSigns.product"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

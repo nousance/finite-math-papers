@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.BallsNearHalf.Challenge",
+  "solution_module": "Review.BallsNearHalf.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsNearHalf.near_half",
+    "FiniteMath.Verification.BallsNearHalf.odd_order"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

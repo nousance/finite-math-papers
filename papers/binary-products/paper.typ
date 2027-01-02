@@ -43,13 +43,13 @@
   title: "Equality cases for binary scalar products and two-level polytopes",
   short: "Binary scalar products   /   Equality and two-level polytopes",
   category: "Extremal combinatorics",
-  issued: datetime(year: 2026, month: 12, day: 28),
-  version: 1,
+  issued: datetime(year: 2027, month: 1, day: 1),
+  version: 2,
   status: "published",
   keywords: ("binary scalar products", "two-level polytopes", "real rank", "cliques and stable sets"),
   msc: ("05D05", "52B12", "15A03"),
   abstract: [
-    Which sizes can a zero-one matrix of given real rank have if its rows are distinct and its columns are distinct? We give an exact recursion for both sizes by comparing them with cliques and stable sets of one graph. A rank drop of $s$ modulo two leaves room to increase both sizes by $s$. At a maximal pair a threshold graph determines the entries up to signs and permutations, and a triangular minor certifies full rank over every field. We obtain the largest square order and its oscillating leading term. We determine all maximal vertex-facet pairs of two-level polytopes and classify the polytopes attaining them. In large dimensions we bound the product for tables with no split graph completion of the same rank and the vertex-facet product without central symmetry. Both bounds are sharp whenever the standard examples qualify. We give an independent proof of the binary scalar-product bounds conjectured by Kupavskii and Tsarev and proved by Edison Yi for integer levels. We classify equality at every level.
+    Which sizes can a zero-one matrix of given real rank have if its rows are distinct and its columns are distinct? We give an exact recursion for both sizes by comparing them with cliques and stable sets of one graph. A rank drop of $s$ modulo two leaves room to increase both sizes by $s$. At a maximal pair a threshold graph determines the entries up to signs and permutations, and a triangular minor certifies full rank over every field. We obtain the largest square order and its oscillating leading term. We determine all maximal vertex-facet pairs of two-level polytopes and classify the polytopes attaining them. When the dimension exceeds the level by at least 32 we bound the product for tables with no split graph completion of the same rank and the vertex-facet product without central symmetry. Both bounds are sharp whenever the standard examples qualify. We give an independent proof of the binary scalar-product bounds conjectured by Kupavskii and Tsarev and proved by Edison Yi for integer levels. We classify equality at every level.
   ],
 )
 
@@ -153,9 +153,9 @@ The loss estimate for @thmC follows from Yi’s theorem by keeping both factors 
 Here “maximal” means that neither count can be increased without reducing the other. For $d=5$ the maximal pairs $(v,f)$ are $(32,10)$, $(24,12)$, $(20,14)$, $(18,16)$ and their reversals. @tab-maximal lists them for $d<=6$. To ask for the most vertices with at least a given number of facets, see @queries. To maximize the smaller count, see @balance and @fast-balance.
 #note[Lean checks @thmD, the first two statements in #comparison("ProductMaximalPairs", public: true) and the last one in #comparison("ProductExtremalPolytopes", public: true). The finite calculation at the end of @hanner, separate from this check, finds one affine class per maximal pair through dimension 25 and a tie in dimension 26.]
 
-*What remains below equality?* A _split graph_ has a partition into a clique and a stable set. For $s=d+1-k>=128$, suppose the sets in @thmA attain at least five sixths of its bound. After adjoining the origins and passing to signs, their table embeds in the full table of a split graph on $d$ vertices. @near-table bounds the number of stable vertices that can miss a neighbour across the partition. At positive levels @near-obstruction gives the exact product cost of the first missing edge whenever the model is eligible. Under the same size test with $|A| thin |B|>=((3s)/4)2^d$, any table without such a completion embeds in #link(<higher-split>)[one of two exceptional tables], the first available from $k=2$ and the second from $k=3$.
+*What remains below equality?* A _split graph_ has a partition into a clique and a stable set. For $s=d+1-k>=32$, suppose the sets in @thmA attain at least five sixths of its bound. After adjoining the origins and passing to signs, their table embeds in the full table of a split graph on $d$ vertices. @near-table bounds the number of stable vertices that can miss a neighbour across the partition. Its error term is valid for all $s>=34$ and can fail at $s=33$. At positive levels @near-obstruction gives the exact product cost of the first missing edge whenever the model is eligible. Under the same size test with $|A| thin |B|>=((3s)/4)2^d$, any table without such a completion embeds in #link(<higher-split>)[one of two exceptional tables], the first available from $k=2$ and the second from $k=3$.
 
-For $d>=80$ the largest $v f$ without central symmetry is $3(2d-1)2^(d-2)$, attained only by a triangle times a cube up to affine equivalence. Above that value the polytope is affinely equivalent to the Hansen polytope of a split graph (@central-bound). This is the convex hull of the stable set indicators at height one and their negatives. Under the positive-level test of @thmC with $s=d-l>=128$, the #link(<positive-central>)[corresponding bound] is $3s 2^(l-1) (2^s+2l-1)$. We give both possible extremizers. These stability results are proved on paper.
+For $d>=32$ the largest $v f$ without central symmetry is $3(2d-1)2^(d-2)$, attained only by a triangle times a cube up to affine equivalence. Above that value the polytope is affinely equivalent to the Hansen polytope of a split graph (@central-bound). This is the convex hull of the stable set indicators at height one and their negatives. Under the positive-level test of @thmC with $s=d-l>=32$, the #link(<positive-central>)[corresponding bound] is $3s 2^(l-1) (2^s+2l-1)$. We give both possible extremizers. These stability results are proved on paper.
 
 == Previous work on two-level polytopes <previous>
 
@@ -1233,14 +1233,14 @@ For fixed $k$ and large $s$, moving from $M(s,k)$ to $M(s-1,k+1)$ nearly doubles
 Take a reduced $a times b$ sign table of rank $r=s+k$ for integers $s>=1$, $k>=0$. Put $H_j=2^(j-1)$, $P=(a b)/H_r$. Through @near-iteration assume $min(a,b)>(s+1)2^(k-1)$ if $k>0$. Then $P<=F_r (s)=s(1+k slash H_s)$ by @signtable and $k<=s-2$ for $k>0$ by @range. An embedding is inclusion as a submatrix up to signs, permutations and transposition. For a _split completion_ the target is a full split graph table of rank $r$.
 
 #theorem(number: "F", name: "near equality")[
- Suppose $s>=128$ and $P>=(1-epsilon)F_r (s)$ with $0<=epsilon<=1/6$. The table embeds in a split graph table with $q-1$ stable vertices and $n=r-q$ clique vertices, where $q<=s$. Let $t$ count the stable vertices missing at least one neighbour in the clique. Then
+ Let $s>=34$ or $s=32$, and suppose $P>=(1-epsilon)F_r (s)$ with $0<=epsilon<=1/6$. The table embeds in a split graph table with $q-1$ stable vertices and $n=r-q$ clique vertices, where $q<=s$. Let $t$ count the stable vertices missing at least one neighbour in the clique. Then
  $ s-q+t/2 <= s-P+2^(-s slash 2) <= epsilon s+2^(-s slash 2). $
- Up to deleting a fraction at most $2^(-s slash 2)$ of its rows in this orientation, the given table embeds in $M(q,n)$. The common subtable contains a fraction at least $1-epsilon-2^(-s slash 2)$ of each side of $M(q,n)$.
+ Up to deleting a fraction at most $2^(-s slash 2)$ of its rows in this orientation, the given table embeds in $M(q,n)$. The common subtable contains a fraction at least $1-epsilon-2^(-s slash 2)$ of each side of $M(q,n)$. For $s=33$ the table still embeds in such a split graph table with $q<=s$, but the first estimate can fail for every such embedding. So $34$ is the least $s_0$ for which the theorem holds at every $s>=s_0$.
 ] <near-table>
 
 #block(breakable: false)[
 #corollary(number: "F.1", name: "the first obstruction")[
- For $k>=1$ and $s>=128$, every table passing the test that does not embed in $M(s,k)$ satisfies
+ For $k>=1$ and $s>=32$, every table passing the test that does not embed in $M(s,k)$ satisfies
  $ a b <= (s-1/2) 2^k (H_s+k+1). $
  Equality requires the full split table obtained from the join of $s-1$ stable vertices and a $k$-clique by omitting one edge across the partition. It occurs whenever this graph passes the test, in particular whenever $M(s,k)$ does.
 ] <near-obstruction>
@@ -1250,121 +1250,129 @@ For binary products adjoin the origins and apply these statements to the signs. 
 
 == A large family on one side <near-cut>
 
-We prove concentration in @near-iteration.
-
 #named[Concentration.][
- In either range below, after transposition if needed, there is a set of rows of rank $w>=(2s)/3$ containing more than $(2H_w)/3$ types, with
- $ beta=b/2^n>(2(w+1))/3, quad n=r-w. $
- + $k=0$, $s>=48$ and $P>=(2s)/3+5$.
- + $k>=1$, $s>=128$ and
- $ P>=(3s)/4-2+gamma, quad gamma=1/2 sqrt((s+1)2^(k-s-1)). $
- In the second range, squaring the size test and using $k<=s-2$ gives
- $ 4gamma^2 (s+1) = ((s+1)^2 2^(2k-2))/H_r < P <= F_r (s)<s+1. $
- Thus $0<gamma<1/2$ and $P>=(3(s-2))/4$ suffices at positive levels.
+ Let $s>=32$ and $P>=(3(s-2))/4$. After transposition if needed, there is a set of rows of rank $w$ containing more than $(5H_w)/8$ types, with
+ $ beta=b/2^n>P-0.02, quad n=r-w. $
 ] <large-family>
 
-*Counting slots.* The few-column bound after @all-shapes allows $q=w$ or $w+1$ column types on the chosen family. Orient each restriction and complete a row basis by $n$ other rows. Columns in group $i$ and row evaluations have the form
+We prove this in @near-iteration, where the rank falls while $s$ stays fixed. So through that section allow any rank $r<=2s-2$ with $k=r-s$ possibly negative, and require the size test only for $k>0$. Put $T=(3s)/4-2$. In a table with $P>=T$, a set of rows of rank $w$ is a _large family_ if it contains more than $(5H_w)/8$ types and
+$ beta=b/2^n>T-1/4, quad n=r-w. $
+*Counting slots.* The few-column bound after @all-shapes allows $q=w$ or $w+1$ column types on the family. Orient each restriction and complete a row basis by $n$ other rows. Columns in group $i$ and row evaluations have the form
 $ (e_i,u), quad 1<=i<=q, quad u in {plus.minus 1}^n, quad alpha_i+lambda dot u. $
 Here $e_i$ is the restriction in dimension $w$. If $b_i$ of its $2^n$ possible _slots_ $u$ are occupied,
 $ P=(a/H_w) beta, quad beta=sum_i b_i/2^n<=q, quad q-beta=sum_i (1-b_i/2^n). $
-For $k>0$ the test gives $beta>(s+1)2^(w-s-1)$. Hence $w<=s+1$, even $w<=s$ if $q=w$. Rows with $lambda=0$ are _ordinary_, of rank $w$ since they include the chosen family. Others are _exceptional_.
+For $k>0$ the test gives $beta>(s+1)2^(w-s-1)$. Hence $w<=s+1$, even $w<=s$ if $q=w$. Rows with $lambda=0$ are _ordinary_, of rank $w$ since they include the family. Others are _exceptional_.
 
-*One cube calculation.* An affine form giving signs on more than two thirds of a sign cube is a single signed term or a sum of three, the constant counting as a term. Homogenize by taking both orientations with a new sign for the constant. Each coordinate has an edge with both endpoints present, so every nonzero coefficient is a sign. Their number $j$ is odd, and the fraction giving signs is $2 binom(j,(j-1)/2)/2^j$, at most $5/8$ from five on.
+*One cube calculation.* An affine form giving signs on more than five eighths of a sign cube is a single signed term or a sum of three, the constant counting as a term. Homogenize by a new sign for the constant. Each coordinate has an edge with both endpoints present, so every nonzero coefficient is a sign. Their number $j$ is odd, and the fraction giving signs is $2^(1-j) binom(j,(j-1)/2)$, at most $5/8$ from five on.
 
  Thus when $q=w+1$ the extra restriction, linear on the $w$ basis restrictions, must use three terms. After orienting and reordering,
  $ e_1+e_2+e_3+e_4=0. $
  The ordinary capacity is $(3H_w)/4$ with this relation, $H_w$ without.
 
-Some group is over two thirds full. There the constant and the $n$ bits have rank $n+1$ since no proper affine hyperplane contains over half a cube. The few-column bound on the transpose allows at most one further type, hence at most one extra direction $lambda$ up to sign. Such a direction limits _every_ group to three quarters by @cube.
+Since $beta>T-1/4>(5(s+2))/8$, some group is over five eighths full. There the constant and the $n$ bits have rank $n+1$ since no proper affine hyperplane contains over half a cube. The few-column bound on the transpose allows at most one further type, hence at most one extra direction $lambda$ up to sign. Such a direction limits _every_ group to three quarters by @cube.
 
- *Cost of the exceptional rows.* Each nonzero $lambda$ allows at most two shifts per group, just one above half occupancy since $lambda dot u$ varies there. If $h$ groups are at most half full, the exceptional rows number
- $ E<=(n+1)2^h, quad h<=2(q-beta)<2(w+1)/3. $
- Hence $E/H_w<=(n+1)2^(5/3-2s/9)$. For $s>=128$ this is below $eta=1/(100s)$ since $n+1<=2s$. At level zero $n<=s/3$ and $beta<=s+1$, giving $P-beta<=(beta E)/H_w<=49 dot 17/512<2$ from $s=48$ on. Thus $beta>P-2>=(2s)/3+3$. Using $h<=2(w+1-beta)$ and $n+1<=2^n$ gives
- $ E/H_w<=(n+1)2^(w+3-2beta)<=2^(s+3-2beta)<2^(-s/3-3)<eta. $
- The endpoint checks suffice since $(49/48)^2<2^(2/9)$.
+ *Cost of the exceptional rows.* A nonzero $lambda$ allows at most two shifts on a group where $lambda dot u$ is constant, and just one elsewhere. Constancy costs at least half the group. For two of our directions it costs at least three quarters, since their coefficients lie in ${0,plus.minus 1}$ and they are independent. Let $t_1>=t_2$ be the largest numbers of groups on which a direction is constant. Then
+ $ t_1/2+t_2/4<=q-beta, quad E<=2^(t_1)+n 2^(t_2)<=2^(2(q-beta))+n 2^((4(q-beta))/3) $
+ for the number $E$ of exceptional rows, as there are at most $n+1$ directions. Insert $q-beta<q-T+1/4$ and $n<2s$. If $q=w<=s$ then
+ $ E/H_w<2^(w-2T+3/2)+2s dot 2^((w-4T+4)/3)<=2^((11-s)/2)+2s dot 2^(4-(2s)/3)<1/(24s). $
+ If $q=w+1<=s+2$ the last two powers, multiplied by $8$ and $2^(5/3)$, are below $1/100$. The ordinary capacity gives $beta>T/0.76$, and the cruder bound $E<=2s dot 2^(2(q-beta))$ gives $E/H_w<2s dot 2^(s+4-(2T)/0.76)<1/(64s)$. All these bounds decrease even after multiplication by $s$, so it is enough to check $s=32$.
 
- *Two ways to lose a quarter.* Exceptional rows contribute at most $eta beta<0.02$ to $P$. The ordinary words and the slots respectively give
+ Thus $(beta E)/H_w<=(s+2)/(24s)<0.05$ and $beta>P-0.05$. If moreover $P>=T+1/2$, repeat the first estimate with $q-beta<q-P+0.05$. For $q=w$ it becomes $2^(4.1-s/2)+2s dot 2^(3.1-(2s)/3)<1/(64s)$. So for $P>=(3(s-2))/4$ we have
+ $ E<=eta H_w, quad eta=1/(64s), quad beta eta<0.02. $
+ So a large family gives #link(<large-family>)[concentration].
+
+ *Two ways to lose a quarter.* For $P>=(3(s-2))/4$ the ordinary words and the slots respectively give
  $ P<0.02+cases(beta & q=w, (3beta)/4 & q=w+1), quad beta<=cases(q & "single bits only", (3q)/4 & "extra direction"). $
 
  With independent groups and single-bit directions, use @splitgraph with any group above half as base. The full counts are
  $ H_q+sum_l 2^(t_l), quad 2^n (1+sum_i 2^(-d_i)), $
- where $t_l,d_i$ count missing neighbours across the partition at clique vertex $l$ and stable vertex $i$. Indeed a stable set uses at most one clique vertex and conversely. If $t$ stable vertices miss neighbours, the counts are at most $H_q+n 2^t$ and $(q-t/2)2^n$.
+ where $t_l,d_i$ now count missing neighbours across the partition at clique vertex $l$ and stable vertex $i$. Indeed a stable set uses at most one clique vertex and conversely. If $t$ stable vertices miss neighbours, then $P<q-t/2+0.02$ since $E<=eta H_q$.
 
 #proof(of: [@near-table])[
- Since $P>=5s/6>3(s+2)/4+0.02$, #link(<large-family>)[concentration] and the two bounds above exclude both losses. Hence $q=w<=s$ and we have the split representation.
+ Since $P>=(5s)/6>(3(s+2))/4+0.02$, #link(<large-family>)[concentration] and the two bounds above exclude both losses. Hence $q=w<=s$ and we have the split representation. Put $e=sum_l 2^(t_l)/H_q$. Then $a<=(1+e)H_q$ and $beta<=q-t/2$, so
+ $ P<=beta(1+e)<=q-t/2+beta e. $
+ This part of the argument holds for every $s>=32$. The deficit estimate follows from $beta e<=2^(-s slash 2)$, which we now prove for $s!=33$.
 
- We have $t<=2(q-beta)$, so $q-t>=(2s)/3-0.04$. Put
- $ delta=n 2^t/H_q, quad x=a/H_q, quad y=b/(q 2^n). $
- Then $q delta<=4s^2 2^(0.04-(2s)/3)<2^(-s/2)$ by $n<2s$ and $8s^2<2^(s/6)$. The full counts give $x<=1+delta$, $y<=1-t/(2q)$. Thus
- $ (1-epsilon)s<=P=q x y<=q-t/2+q delta, $
- proving the deficit estimate.
+ *The size of $e$.* Nothing is needed at $n=0$. Otherwise $n<=s-6$. We have $E<=eta H_q$ by @near-cut. For $k>0$ combine the size test with $a<=(1+eta)H_q$ to get $(s+1)2^(n-s)<1+eta$. For $k=0$ use $n=s-q<=s/6+0.02$. Order the clique vertices so that $t_1>=t_2>=dots.c$. As $1-2^(-d)=sum_(j<=d) 2^(-j)$, a stable vertex pays at least $2^(-j)$ for each missing neighbour $j$. Hence
+ $ sum_j 2^(-j)t_j<=sum_i (1-2^(-d_i))<=q-beta<q-(5s)/6+0.02. $
+ Put $z_j=t_j+s-q$ and $z=z_1$. As $s-q>=0$ and the weights sum to less than one, $sum_j 2^(-j)z_j<=s/6+0.02$ and $beta<=q-t_1/2<=s-z/2$. The first inequality gives $0<=z<=s/3+0.04$ and, since $z_i>=z_j>=0$ for $i<=j$,
+ $ z_j<=m_j=min(z, floor((s/3+0.04-z)/(1-2^(1-j)))) quad (j>=2). $
+ As $n<=s-6$, we get $2^s beta e<=G_s (z)$ with
+ $ G_s (z)=(2s-z)(2^z+sum_(j=2)^(s-6) 2^(m_j)). $
+ It remains to see that $G_s (z)<2^(s slash 2)$ for all integers $0<=z<=s/3$.
 
- Discard the exceptional rows, at most $delta H_q$, and assign distinct slots in each group of $M(q,n)$ even if columns now agree. Since $x>=1-epsilon$, the fraction discarded is at most $delta/x<=2delta$. The model fractions retained are at least $(x-delta)/(1+delta)$ and $y>=(1-epsilon)/(1+delta)$, both at least $1-epsilon-2delta$.
+ *Finite check.* The proof uses the following integer computation for six values of $s$. Each maximum occurs at $z=floor(s/3)$.
+ #align(center, tbl(7,
+  [$s$],[32],[34],[35],[36],[37],[39],
+  [$max_z G_s (z)$],[56700],[118275],[122543],[247500],[255812],[534560],
+  [$floor(2^(s slash 2))$],[65536],[131072],[185363],[262144],[370727],[741455],
+ ))
+ *All larger $s$.* Replace $(s,z)$ by $(s+6,z+2)$. The quotient defining $m_j$ is unchanged, so each $m_j$ grows by at most two. The six new terms are no larger than the others, and $2s-z$ grows by a factor at most $1+6/s<6/5$. Thus $G$ grows by a factor below $4 dot (31/25) dot (6/5)<8$, while $2^(s slash 2)$ grows by exactly eight. The values $z=0,1$ are clear from $G_s (z)<=4s^2$. The six columns therefore cover $s=32$ and all $s>=34$.
+
+ *The common subtable.* Put $x=a/H_q$ and $y=beta/q$. Then $x<=1+e$, $y<=1$ and $q x y=P>=(1-epsilon)q$. Discard the exceptional rows, at most $e H_q$, and assign distinct slots in each group of $M(q,n)$ even if columns now agree. The fraction discarded is at most $e/x<=2e$. The model fractions retained are at least $(x-e)/(1+e)$, since $n<=e H_q$, and $y>=(1-epsilon)/(1+e)$. Both are at least $1-epsilon-2e$. As $beta>2$ we have $2e<=2^(-s slash 2)$.
 ]
 
+*The exception at $33$.* Let $s=33$, $k=1$ and take the split graph with one clique vertex, $32$ stable vertices and eleven missing edges. Its table has $a=2^32+2^11$, $b=55$ and rank $34$. The size test asks for more than $34$, and
+$ P=55/2 (1+2^(-21))>5/6 dot 33(1+2^(-32)). $
+So the hypothesis holds with $epsilon=1/6$. The deficit estimate would require
+$ q-t/2>=P-2^(-33 slash 2)>55/2, $
+because $55 dot 2^(-22)>2^(-33 slash 2)$. This forces $q>=28$, $t<=2(q-28)$ and $n=34-q<=6$. A split graph with these parameters has at most $33 dot 2^6$ cliques, so our rows would have to index stable sets. There are at most $2^32+2^10$ of those at $q=33$, and at most $2^31+6 dot 2^8$ below. Both numbers are less than $a$, so no embedding satisfies the estimate.
+
 #proof(of: [@near-obstruction])[
- At or above the stated value @near-table applies and forces $q=s$ and $t<=1$. For $t=0$ the split table is $M(s,k)$. For $t=1$ let $z$ be the number of missing neighbours of the one affected vertex. The full dimensions are
+ At or above the stated value $P>s-1/2$ excludes both losses in @near-cut. There $P<q-t/2+0.02$ with $q<=s$ forces $q=s$ and $t<=1$. For $t=0$ the split table is $M(s,k)$. For $t=1$ let $z$ be the number of missing neighbours of the one affected vertex. The full dimensions are
  $ H_s+k+z, quad (s-1+2^(-z)) 2^k. $
  For $z>=2$ their product is strictly below the bound since $k<s$ and $H_s/4>2s^2$. At $z=1$ equality requires every row and column. The graph table is complete by @splitgraph, so cannot embed in a strictly larger table of the same rank. The width still exceeds the threshold and the other side has increased by one.
 ]
 
-*Sharpness.* Removing all the edges from $t$ stable vertices to the same single clique vertex gives full sizes $H_s+k-1+2^t$ and $(s-t/2)2^k$. For $k=1$ and $1<=t<=s/100$, the cost in normalized product is $t/2$ up to an exponentially small error. The change in $q$ costs one per step to the same accuracy on $M(q,r-q)$ for fixed $k$ and $0<=s-q<=s/200$. To attain the missing fraction of model rows in @near-table to first order, drop a prescribed small fraction of the ordinary words of $M(s,1)$ and retain a basis.
+*Sharpness.* Removing $t$ edges at one vertex of the $k$-clique gives sizes $H_s+k-1+2^t$ and $(s-t/2)2^k$. For $k=1$ and $t<=s/100$ it costs $t/2$ in normalized product up to an exponentially small error. For fixed $k$ the tables $M(q,r-q)$ with $s-q<=s/200$ cost $s-q$ to the same accuracy. Dropping a small fraction of the ordinary words of $M(s,1)$ and keeping a basis attains the missing fraction of model rows in @near-table to first order.
 
-== Induction using two projections <near-iteration>
+== Choosing the cheaper of two projections <near-iteration>
 
 #proof(of: [#link(<large-family>)[concentration]])[
- Induct first on rank at level zero, then on $k$ at fixed $s$. Take $a>=b$. In both ranges $P>=(2s)/3+5$, since $3s/4-2>=2s/3+5$ for $s>=128$. If $b<=r+1$, the test gives $k<=1$. Use all rows since $a/H_r>=P/(s+2)>2/3$ and $beta=b>=r$.
+ By @near-cut it is enough to find a large family. We lower the rank, find one there and lift it back. Apart from one density bound that holds for every $s$, the numerical comparisons are tightest at $s=32$.
 
- At $r=s=48$, $b>=r+2$, use @splitgraph since $P>=37>3 dot 49/4$. Level 12 gives $b<=37 dot 2^11$ since $36(1+12/H_36)<37$. The width interval then gives $37<=q<=47$ and $beta>(3(q+1))/4$. Fewer than $q/2$ stable vertices miss neighbours, leaving at least $(37/q)H_q-(48-q)2^(q/2)>2H_q/3$ ordinary rows, necessarily of rank $q$.
+ *Two subsets.* Choose $A$ rows and $B$ columns, of ranks $g$ and $h$ in the whole table, and put $J=g+h-r$. Then
+ $ (A B)/H_r<=max(1,J). $
+ Indeed the common block has rank $l>=max(1,J)$. Chosen rows agreeing on it up to sign are determined by $g-l$ further columns, so there are at most $2^(g-l)$ of them. The same holds for columns with $2^(h-l)$. By level zero $A B<=l H_l 2^(g+h-2l)=l 2^(J-l)H_r$, and $l 2^(-l)$ does not increase over positive integers.
 
- *What must survive a lift.* Keep $A$ types of rank at most $W$, $(2s)/3<=W<=s+3$, and all $B$ opposite types. Their contribution is
- $ P_ast=(A B)/H_r=(A/H_W) beta, quad beta=B/2^(r-W). $
- Count the opposite types in the original table, even if restrictions later coincide. If $P-P_ast<2$, the type bound gives $beta>=P_ast>P-2>(2(W+1))/3$. It remains to show $A>(2H_W)/3$, forcing rank $W$. This too follows if $beta<=s+6$ and $P-P_ast<1$, since $P-1>=(2(s+6))/3$.
+ *One projection.* Let $P>=T$ and $a,b>=r+3$. Choose two columns closest up to sign. Keep their $a_0$ agreement rows and discard their $a_1$ disagreements. Let $x$ restriction types lift twice and $y$ once, and let $p$ be the rank of the half-sums of the doubles. By @lifts
+ $ c=x+y, quad b=2x+y, quad x<=H_p, quad a_1<=H_(r-p). $
+ Put $P'=(a_0 c)/H_(r-1)$, $theta=a_1/a$, $tau=y/b$ and $D=P-P'$. By @split
+ $ D<=(2x a_1)/H_r=P theta(1-tau)<=1, quad D<=b 2^(-p). $
+ Both sizes are at least half the old ones, so the size test passes to level $k-1$. The projected rank is $r-1$. Otherwise $P'<s/2$ by level zero for $k<=1$, and by level $k-1$ at rank $r-2$ with $s-1$ in place of $s$ for $k>=2$, contradicting $P'>=P-1$.
 
- *Projection.* For $b>=r+2$ choose two columns closest up to sign. Keep their $a_0$ agreement rows and discard their $a_1$ disagreements. By minimality distinct columns equal on the agreement rows differ on every discarded row. Thus each restriction type lifts at most twice. Let $x$ lift twice and $y$ once. If the doubles have rank $p$, their half-sums vanish on the discarded rows. By @lifts,
- $ c=x+y, quad b=2x+y, quad 1<=x<=H_p, quad a_1<=H_(r-p). $
- Expanding $a b=2a_0 c+2x a_1-(a_0-a_1)y$ as in @split, put $P'=(a_0 c)/H_(r-1)$, $theta=a_1/a$, $tau=y/b$ and $D=P-P'$. Then
- $ P'=P(1-theta)(1+tau), quad D<=(2x a_1)/H_r=P theta(1-tau)<=1, $
- and $P theta<=b 2^(-p)$. Use level $j=max(0,k-1)$ on the projection. At $k>0$ the inherited test is
- $ min(a_0,c)>=min(a,b)/2>(s+1)2^(k-2). $
- This suffices even at rank $r-2$. Such a rank bound would give $P'<=(s-1)(1+(k-1)/H_(s-1))/2<s/2$ for $k>0$, or $P'<=(s-2)/2$ at zero, contradicting $P'>=P-1$. Thus the projected rank is $r-1$.
+ So the half-differences of the doubles span the line of vectors in the column space vanishing on the agreement rows. The half-sums vanish on the other rows. Hence the $2x$ paired columns have rank $p+1$.
 
- For the lifts back to rank $r$, the table lists the loss from $P$ and the target rank $W$. In the last three lines $w$ is the ordinary rank in the smaller table, and in the middle two $u=H_w/(100(s-1))$ bounds its exceptional types.
- #align(center, tbl((auto,auto,auto,auto),
-   tcell[Input rank and level],tcell[Types kept],tcell[$W$],tcell[Bound on $P-P_ast$],
-   [$(r-1,j)$, $c<=r$],[agreement rows],[$r-1$],[$P theta<1$],
-   [$(r-1,j)$, $c>r$],[ordinary rows],[$w$],[$4u beta/H_w<1$],
-   [$(r-1,j)$, $c>r$],[lifts of ordinary columns],[$w+1$],[$2u beta/H_W<1$],
-   [$(p,0)$, second table],[both lifts of ordinary columns],[$w+1$],[$P tau+3P/(200p)<2$],
- ))
+ If $D>0$, then $x>=2$ by @closest and $theta<=1/3$ by @paired. Thus $tau<theta/(1-theta)<=1/2$ and
+ $ P tau<P theta(1+tau)<=(1+tau)/(1-tau)<=1+4tau, quad tau<1/(P-4). $
 
- *Few restrictions, $c<=r$.* Use all agreement rows, $W=r-1$. Since $b<=2r$ the test gives $k<=2$ and $beta=b/2<=s+2$. The few-column bound gives $a<=5H_r/8$, so $b>=8P/5$. The $c$ restrictions have rank $r-1$, hence
- $ p>=x-1>=8P/5-r-1>=s/15+5, quad P-P_ast=P theta<=b 2^(-p)<1. $
+ *Both projections.* Do the same with rows, writing $D_ast,p_ast,tau_ast$. If both losses are positive, apply the bound for two subsets to the paired rows and paired columns. With $J=p+p_ast+2-r$ we get
+ $ max(1,J)>=P(1-tau)(1-tau_ast)>P-(2P)/(P-4)>=P-3, $
+ since $P>=T>=22$. Hence $J>P-3$ and
+ $ D D_ast<=a b 2^(-p-p_ast)=P 2^(1-J)<P 2^(4-P)<=T 2^(4-T). $
+ So one of the two projections always loses at most $sqrt(T 2^(4-T))$.
 
- *More restrictions, $c>r$.* Suppose the projection meets the product cutoff for $(r-1,j)$. Its parameter $r-1-j$ is $s-1$ at $k=0$ and $s$ otherwise. By @near-cut, $P'<beta'+0.02<=q+0.02<=w+1.02$, where $beta'$ counts occupied slots divided by their number per group. Hence $w>P'-1.02>2s/3$. There are $q<=min(r,s+2)$ groups and at most $u$ exceptional types. Lift according to the ordinary side.
+ *Descent.* Start with rank $r$, $s<=r<=2s-2$, and $P>=T+1/2$. Project at each step in the cheaper direction, until the rank is $s-4$ or one size is at most $r+2$. This takes at most $s+2$ steps. The total loss is below $1/2$ since $(s+2)sqrt(T 2^(4-T))<0.32$ at $s=32$ and then decreases. Hence $P>=T$ throughout.
 
- *Lifting rows.* Keep the ordinary rows, $W=w$. Each of the $q$ restrictions has at most $2^(r-w)$ extensions, so $beta<=q$. Since $c>r>=q$, two projected columns agree up to sign off the exceptional rows. If $a_1>3u$, the support argument of @lost preserves all $b$ columns while lowering rank at cost at most $(a_1+3u)/2$. Since $a_1<=a/2$ and $a>(2H_w)/3$, a fraction above $3/4-3/(100(s-1))>1/2$ survives. Both sizes therefore pass the same halved test when required. Level $j$ at rank at most $r-1$ would give
- $ s+1>2P(3/4-3/(100(s-1)))>3P/2-1>s+1. $
- Hence $a_1<=3u$ and the loss is at most $(4u beta)/H_w<1$.
+ *The last table has a large family.* Let $a>=b$. If $b<=r+2$, the test gives $r<=s+1$. Take all rows, so that $w=r$, $beta=b>=P$ and $a/H_r>=T/(s+3)>5/8$.
 
- *Lifting columns.* Take all lifts of ordinary columns, of rank at most $W=w+1$ by the restriction kernel. Each of the $q$ row groups has size at most $L=2^(r-W)$. Read ordinary columns in both orientations on $w$ independent groups. Vary two coordinates outside the possible relation. By density some square contains three words, projectively distinct since other coordinates are fixed. They differ only on these two groups.
+ Otherwise $r=s-4$ and $P>=T>(3(r+1))/4$. By @splitgraph the table lies in a split graph table with $q+n=r$, $n>=1$ and $(3(q+1))/4<beta<=q$. This clears level $n$, so $n<=q-2$ and $T<=q(1+n/H_q)<q+1$. Hence $q>(3s)/4-3$ and $n<s/4-1$. At most $2(q-beta)<(q-3)/2$ stable vertices miss neighbours. So at most $n 2^((q-3)/2)$ rows use a clique vertex, and they contribute at most $q n 2^(-(q+1)/2)<0.08$ to $P$. For the other rows $beta>T-0.08$, and their density exceeds $(T-0.08)/(s-5)>3/4$, so they have rank $q$.
 
- Lift the three arbitrarily. Each pair has distance at least $a_1$, while each nonconstant row contributes two to the sum of distances. Thus $3a_1<=4L+2a_1$, so $beta=a/L<=q+4<=s+6$. Missing at most $2u$ columns costs at most $(2u beta)/H_W<1$.
+ *Lifting.* Suppose the projection of size $a_0 times c$ and rank $r-1$ has a large family. By @near-cut let $w<=s+1$ be its rank, $q<=s+2$ the number of groups and $u<=H_w/(24s)$ the number of exceptional types. The ordinary side may be the rows or the columns.
 
- *When the projection falls short.* The rank and size tests hold, so failure means
- $ P'<cases(frac(2(s-1),3)+5 quad & k=0, frac(2s,3)+5 quad & k=1, frac(3s,4)-2+gamma/sqrt(2) quad & k>=2). $
- In particular $D>0$. Then @closest gives $x>=2$ and @paired gives $theta<=1/3$. Thus $tau<theta/(1-theta)<=1/2$ and $P tau<P theta(1+tau)<=(1+tau)/(1-tau)<=1+4tau$. Hence $P tau<P/(P-4)<=37/33<1.2$. For the second table of @paired this gives
- $ p >= (m x)/H_p >= (2a_0 x)/H_r=P-P tau-P theta(1-tau)>P-2.2. $
+ *Ordinary rows.* The family keeps its rank and its types. Each restriction has at most $2^(r-w)$ extensions, so $beta=b/2^(r-w)<=q$. We need only $beta>T-1/4$. In the last two cases a _group_ consists of the original columns that agree up to sign on the ordinary rows. There are at most $q$ of these groups.
 
- At level zero failure requires $D>2/3$, yet $D<=sqrt(s H_s)2^(-p)<sqrt(s)2^(-s/6-3.3)<2/3$. At $k=1$ already $P'>=P-1>=3s/4-3>2s/3+5$. Thus $k>=2$ and $gamma$ falls by a factor $sqrt(2)$, giving
- $ gamma/4<(1-1/sqrt(2))gamma<D<=b 2^(-p)<=2gamma 2^(s-p), $
- since $b<=sqrt((s+1)H_r)$. Hence $p<=s+2$ and $(m x)/H_p>P-2.2>=(3s)/4-4.2>=2p/3+5$.
+ _Case 1, $c=q$._ Here $c/2^(r-1-w)>T-1/4>q/2$ gives $w=r-1$ and $beta=b/2$. If $r>=s+2$, the test gives $beta>s+1$. If $r<=s+1$, the few-column bound reads $P<=(b/2)(1+2^(r-b))$. From $b>=r+3$ it gives $b>=(16T)/9>r+6$, and then $b>=(256T)/129>r+0.48s-5$. Thus $P-beta<=(s+2)2^(5-0.48s)<0.03$.
 
- Since $p>P-2.2>=3s/4-4.2>48$, we may apply level-zero concentration to this rank-$p$ table without a size test. By @near-cut its ordinary rank satisfies $w>(3s)/4-5.22>0.7s$. Its ordinary types must be columns. Otherwise $x<=(w+1)2^(p-w)$ and
- $ D<=x/H_p<=(w+1)2^(1-w)<2^(-s/2-3)<=gamma/4 $
- by $w<=p<=s+2$ and $s+3<2^(s/5-4)$.
+ _Case 2, $c>q$ and some group has three original columns._ Orient them to agree on the ordinary rows. By minimality their mutual distances sum to at least $3a_1$. They sum to at most $2(u+a_1)$, so $a_1<=2u$. Then $a<=H_w+3u$ and $beta>=P-(3u beta)/H_w>T-0.15$.
 
- Take both lifts of each ordinary column. The common half-difference adds one rank, giving $W=w+1$ and more than $2H_W/3$ types. Singles cost $P tau$. At most $H_w/(100p)$ of the $x>(2H_w)/3$ doubles are exceptional, so $P-P_ast<=P tau+(3P)/(200p)<2$.
+ _Case 3, $c>q$ and every group has at most two original columns._ Then $c<=b<=2q$. If $w=r-1$, each group would have just one slot in the projection, so $c<=q$. Hence $w<=r-2$, and $c/2^(r-1-w)>T-1/4>q/2$ gives $w=r-2$ and $c>2T-1/2$. Since $c-q>s/2-7$, at least six groups contain two projected types. Two original columns in such a group agree on the ordinary rows after orientation and have distance at least $a_1$, so they agree on at most $u$ discarded rows. Outside $6u$ discarded rows all six sums vanish. On the ordinary rows these sums are twice six group vectors, of rank at least five. The remaining discarded rows thus have rank at most $r-5=w-3$ and number at most $H_w/8$. Hence
+ $ P=(a b)/(4H_w)<=(9/8+7/(24s))(s+2)/2<T, $
+ a contradiction.
+
+ *Ordinary columns.* Take all their lifts, of rank at most $W=w+1$ since restriction kills one dimension. At most $2u$ columns are left out. Each of the $q$ groups of agreement rows has at most $L=2^(r-W)$ members. Put $beta=a/L$. Read the ordinary columns in both orientations as words on $w$ independent groups, and vary two coordinates outside the possible relation. By density some square contains three of the words, projectively distinct since other coordinates are fixed. Lift them arbitrarily. On the agreement rows they differ only in two groups. Each row contributes at most two to the sum of the three distances, so $3a_1<=4L+2a_1$ and $beta<=q+4<=s+6$.
+
+ Now pair the words along one of these coordinates. If no pair had more than two lifts in all, there would be at most $H_w$ lifts up to sign, and $P<=(1/2+1/(24s))(s+6)<T$. So some pair has three lifts. On the agreement rows they differ only in one group, whence $3a_1<=2L+2a_1$ and $beta<=q+2$. At $w=s+1$ the test would give $beta>2(s+1)$. Thus $w<=s$ and $beta<=s+3$. The columns left out contribute at most $(u beta)/H_w<0.05$ to $P$. The lifts therefore have density above $(T-0.05)/(s+3)>5/8$, hence rank $W$, and $beta>T-0.05$. They form a large family.
 ]
 
 *What can occur at three quarters or above?* For $j=3,4$ and $n>=j-1$ define a table $N_j (s,n)$. The columns are
@@ -1373,7 +1381,7 @@ $ (e_i,z), quad 1<=i<=s, quad z in {plus.minus 1}^(n+1), quad
 The rows read all sign words on the $s$ groups up to sign and the $n+1$ coordinates of $z$. In rank $s+n$ the sizes are $H_s+n+1$ and $(3s 2^n)/4$. Indeed dropping the last of the $j$ constrained bits leaves three quarters of each cube, and the other bits together with the words have full rank.
 
 #named[The sharp obstruction at higher levels.][
- Suppose $s>=128$ and $P>=(3s)/4$, retaining the size test if $k>=1$. Either the table embeds in the full table of a split graph on $r-1$ vertices with at most $s-1$ in its stable part, or it embeds in one of the $N_j (s,k)$ defined above. For $k>=2$ the maximum product among tables that do not embed in any split graph table of rank $r$ is
+ Suppose $s>=32$ and $P>=(3s)/4$, retaining the size test if $k>=1$. Either the table embeds in the full table of a split graph on $r-1$ vertices with at most $s-1$ in its stable part, or it embeds in one of the $N_j (s,k)$ defined above. For $k>=2$ the maximum product among tables that do not embed in any split graph table of rank $r$ is
  $ 3s 2^(k-2) (H_s+k+1) $
  whenever the example passes the test. Only the full tables $N_3 (s,k)$ and, for $k>=3$, $N_4 (s,k)$ attain it. Eligibility of $M(s,k)$ suffices. For $k=0,1$ the sharp bound is @nonsplit, whose example in rank $s+1$ clears the level-one test.
 ] <higher-split>
@@ -1385,7 +1393,7 @@ The rows read all sign words on the $s$ groups up to sign and the $n+1$ coordina
 
  *Absorbing the relation.* Put them first and orient the four as $e_1,-e_2,-e_3,e_4$. Both pairs have the same difference $e_1+e_2=-e_3-e_4$. Their midpoints, half this difference and the other directions form a basis. The half-difference gives an extra bit, taking values $plus.minus 1$ on the two pairs and zero elsewhere. Replace each fixed zero by one, subtracting its coefficient from that group's shift. The first merged group is full in all $n+1$ bits. Thus @cube and @splitgraph apply with $q-2<=s$ independent groups.
 
- *An extra direction.* Here $(3s)/4-0.02<beta<=(3q)/4$ and $q<=s$, forcing $q=s$ and $n=k$. The total shortfall from three quarters is less than $0.02$, so each group exceeds two thirds. By @near-cut the extra row uses three signed terms on each. The bit coefficients are common, so either two bits occur with shift $plus.minus 1$ everywhere, or three with zero shift. Orient each group for positive shift when present. Reversing bits if needed and including the extra row as a bit gives $N_3 (q,n)$ or $N_4 (q,n)$ as a completion.
+ *An extra direction.* Here $(3s)/4-0.02<beta<=(3q)/4$ and $q<=s$, forcing $q=s$ and $n=k$. The total shortfall from three quarters is less than $0.02$, so each group is over five eighths full. By @near-cut the extra row uses three signed terms on each. The bit coefficients are common, so either two bits occur with shift $plus.minus 1$ everywhere, or three with zero shift. Orient each group for positive shift when present. Reversing bits if needed and including the extra row as a bit gives $N_3 (q,n)$ or $N_4 (q,n)$ as a completion.
 
  *Sharpness.* Each example is complete. A new column must read one group up to sign on the full ordinary words by @cube, and every admissible bit choice occurs. The $k+1$ exceptional directions with their unique shifts exhaust the allowance of @near-cut. The last constrained bit uses at least two others. The width clears the test since $(3s)/4>(s+1)/2$, and the other count exceeds the model’s by one.
 
@@ -1440,29 +1448,29 @@ Put $W=(v f)/2^(d+1)$. Write $D_j$ for the $j$-cube, with $D_0$ a point, $C_s$ f
 $ B_s="conv"{(e_i,1),(e_i,-1),(-e_i,-1):1<=i<=s}. $
 
 #named[Positive levels.][
- Let a two-level $d$-polytope satisfy $min(v,f)>(s+1)2^l$ for an integer $l>=1$ with $s=d-l>=128$. If the polytope lacks central symmetry, then
+ Let a two-level $d$-polytope satisfy $min(v,f)>(s+1)2^l$ for an integer $l>=1$ with $s=d-l>=32$. If the polytope lacks central symmetry, then
  $ v f <= 3s 2^(l-1) (2H_s+2l-1). $
  Equality requires $B_s times D_(l-1)$ or, when $l>=2$, $C_s times Delta_2 times D_(l-2)$ up to affine equivalence. Each attains the bound under the size test exactly when the model of @thmC is eligible.
 
  At or above this product every centrally symmetric example is affinely equivalent to the Hansen polytope of a split graph or has table $N_j (s,l)$ on antipodal pairs, up to signs, permutations and transposition. These exceptions occur for $j=3,4$ with $j<=l+1$. Each gives product $3s 2^l (H_s+l+1)$ in both orientations when eligible.
 ] <positive-central>
 
-Both noncentral examples come from the suspension construction of Fiorini, Fisikopoulos and Macchia #cited("FFM")[#link(ffm+"#page=3")[p.~287] and #link(ffm+"#page=9")[Proposition~11]]. Take $Q=C_s times D_(l-1)$ and form the convex hull of $Q times {0}$ and $R times {1}$ for a facet $R$ of $Q$. Taking the facet $sum_i x_i=1$ of $C_s$ gives $B_s times D_(l-1)$ after rescaling the height. For $l>=2$ a facet from the cube gives $C_s times Delta_2 times D_(l-2)$. Since $Q$ is sequentially Hanner, Proposition~11 applies. The suspension is two-level and every lateral facet meets the base in a facet. Each base facet has one lateral extension, obtained by tilting its supporting plane to touch the top. The base has $s 2^l$ vertices and $2^s+2l-2$ facets. Each facet contains half the vertices by central symmetry and two levels, so the suspension adds $s 2^(l-1)$ vertices and one facet.
+Both noncentral examples come from the suspension construction of Fiorini, Fisikopoulos and Macchia #cited("FFM")[#link(ffm+"#page=3")[p.~287] and #link(ffm+"#page=9")[Proposition~11]]. Take $Q=C_s times D_(l-1)$ and form the convex hull of $Q times {0}$ and $R times {1}$ for a facet $R$ of $Q$. Taking the facet $sum_i x_i=1$ of $C_s$ gives $B_s times D_(l-1)$ after rescaling the height. For $l>=2$ a facet from the cube gives $C_s times Delta_2 times D_(l-2)$. Since $Q$ is sequentially Hanner, Proposition~11 shows that both polytopes are two-level. We count their vertices and facets in @triangle-product.
 
 We prove the bound and the converse with @central-bound in @triangle-product.
 
 #block(breakable: false)[
 #corollary(number: "F.3", name: "near equality for polytopes")[
- Let a two-level $d$-polytope pass the test of @thmC with $s=d-l>=128$. Suppose
+ Let a two-level $d$-polytope pass the test of @thmC with $s=d-l>=32$. Suppose
  $ v f >= 5/6 dot 4s(H_s+l)2^l. $
- Then the polytope is centrally symmetric and affinely equivalent to the Hansen polytope of a split graph. The conclusion of @near-table applies to its full table of antipodal pairs with $k=l$ and $P=(v f)/2^(d+1)$. In particular for $l>=1$ the largest possible product outside the equality list is at most
+ Then the polytope is centrally symmetric and affinely equivalent to the Hansen polytope of a split graph. For $s!=33$ the conclusion of @near-table applies to its full table of antipodal pairs with $k=l$ and $P=(v f)/2^(d+1)$. In particular for $l>=1$ the largest possible product outside the equality list is at most
  $ 4(s-1/2)2^l (H_s+l+1), $
  attained just by the graph in @near-obstruction and its polar when eligible.
 ] <near-poly>
 ]
 
 #proof[
- At positive levels #link(<positive-central>)[the preceding bound] applies and even its exceptional centrally symmetric products are smaller. At level zero use @central-bound. The complete sign table on antipodal pairs now satisfies @near-table. By completeness, embedding in $M(s,l)$ means equality. The proposed bound is above the relative cutoff, so @near-obstruction gives the graph. Transposition gives its polar by #cited("FHSZ")[#link(fhsz+"#page=2")[Lemma~2.4]].
+ At positive levels #link(<positive-central>)[the preceding bound] applies and even its exceptional centrally symmetric products are smaller. At level zero use @central-bound. For $s!=33$ the complete sign table on antipodal pairs now satisfies @near-table. By completeness, embedding in $M(s,l)$ means equality. The proposed bound is above the relative cutoff, so @near-obstruction gives the graph. Transposition gives its polar by #cited("FHSZ")[#link(fhsz+"#page=2")[Lemma~2.4]].
 ]
 
 == A sharp product threshold for central symmetry <central-threshold>
@@ -1470,27 +1478,31 @@ We prove the bound and the converse with @central-bound in @triangle-product.
 Here the smaller count is unrestricted.
 
 #theorem(number: "G")[
- For $d>=80$ a two-level $d$-polytope with
+ For $d>=32$ a two-level $d$-polytope with
  $ v f >= 3(2d-1)2^(d-2) $
  is either affinely equivalent to a triangle times a $(d-2)$-cube, with equality, or is a Hansen polytope of a split graph up to affine equivalence. In the second case its number of nonempty faces is $3^d+16j$ for an integer $j>=0$, with $j=0$ just in the sequentially Hanner case.
 ] <central-bound>
 
 Thus the displayed number is the exact maximum among two-level polytopes without central symmetry. The face count once we know the graph is due to Freij et al. #cited("FHSZ")[#link(fhsz+"#page=8")[Corollary~4.8]], using their #link(fhsz+"#page=3")[Theorem~3.3 and its proof] for the threshold graphs. The triangle product has only $7 dot 3^(d-2)$ nonempty faces.
 
-For any suspension over a nonempty proper face of a sequentially Hanner base with $V$ vertices and $F$ facets, the count above gives $v<=3V/2$, $f=F+1$. Thus by #cited("KW")[#link(kw+"#page=2")[Theorem~2]] we have $v f<=frac(3,2)(V F+V)<=frac(3,2)((d-1)2^d+2^(d-1))=3(2d-1)2^(d-2)$ for $d>=2$. Equality requires a cube as base by @previous and a facet as the top, giving a triangle times a cube. This covers every noncentral example with a cubical facet by Fiorini, Fisikopoulos and Macchia #cited("FFM")[#link(ffm+"#page=9")[Proposition~11] and #link(ffm+"#page=10")[Proposition~12]].
+For Hansen polytopes of nonempty cographs, Parker #cited("ParkH")[lines 34–49] gives the lower bound $3^d$ with equality exactly for threshold graphs. Grenfell #cited("Gren")[#link("https://hexagonmath.org/pdf/2612.10266v1#page=1")[Theorems~1–2]] proves the bound for Hansen polytopes of arbitrary independence systems. Equality requires the stable sets of a threshold graph. In dimension at least five the smallest positive excess is 16. His classification of that case includes the example in @nonhanner-bound.
+
+*Suspensions in every dimension.* For $d>=2$ take the suspension of Fiorini, Fisikopoulos and Macchia over a nonempty proper face of a sequentially Hanner base with $V$ vertices and $F$ facets. The top lies in a facet and so has at most $V/2$ vertices, by central symmetry and two levels. Every lateral facet meets the base in a facet, and each base facet has just one lateral extension. Indeed, for a base $Q$ and a face $R$ write $Q_y,R_y$ for the faces where $y$ is largest. A nonzero $y$ gives a lateral facet exactly when the directions of $Q_y$ and $R_y$ together span a hyperplane. By induction on the two Hanner steps $Q_y$ is then a facet. For a prism treat the two factors separately. For a bipyramid use the central symmetry of the smaller base and that its facet normals take only two opposite values on its vertices. Thus $v<=(3V)/2$, $f=F+1$, and by #cited("KW")[#link(kw+"#page=2")[Theorem~2]]
+$ v f<=3/2 (V F+V)<=3/2 ((d-1)2^d+2^(d-1))=3(2d-1)2^(d-2). $
+Equality requires a cube as base by @previous and a facet as the top, giving a triangle times a cube. By #cited("FFM")[#link(ffm+"#page=9")[Proposition~11] and #link(ffm+"#page=10")[Proposition~12]] this covers every two-level polytope without central symmetry that has a cube as a facet.
 
 == The two shapes at level zero <three-cuts>
 
 Put $J_r=(3/4)(r-3/2)$. For the augmented table of rank $r=d+1$ the hypothesis of @central-bound gives $P>=J_r$. The classification by one large family leaves very few slots unaccounted for in the dependent case.
 
 #lemma(number: "G.1")[
- Let $r>=80$, $a>=b$, and $P=(a b)/H_r>=J_r$ for a reduced sign table of rank $r$. In the orientation shown it admits the coordinates of @near-pivot in one of the following forms.
+ Let $r>=32$, $a>=b$, and $P=(a b)/H_r>=J_r$ for a reduced sign table of rank $r$. In the orientation shown it admits the coordinates of @near-pivot in one of the following forms.
  + The groups are independent, $q+n=r$, $q>=0.68r$, $t<=q/2+2$, and the table embeds in a split graph with $q-1$ stable vertices and $n$ clique vertices.
  + There is one four-term dependence, $q+n=r+1$, and $n=0,1,2$. The numbers of vacant slots $q 2^n-b$ are at most $0,3,2$ respectively.
 ] <quarter-cut>
 
 #proof[
- Use #link(<large-family>)[concentration] with $s=r$. Its ordinary rank $w$ satisfies $q>=beta>=J_r-0.02$, so $w>=0.70r$. The ordinary rows alone outnumber the at most $q 2^(r-w)$ columns, since $(2H_w)/3>(r+1)2^(0.30r)$. This fixes the orientation.
+ Use #link(<large-family>)[concentration] with $s=r$. For independent groups $w=q>=beta>J_r-0.02$. With the dependence $beta>r-1.53$ by @near-cut and $w=q-1$. In both cases $w>=0.70r$. The ordinary rows alone outnumber the at most $q 2^(r-w)$ columns, since $(5H_w)/8>(r+1)2^(0.30r)$. This fixes the orientation.
 
  For independent groups $beta>(3q)/4$ if $n>=2$, excluding an extra direction by @near-cut. For $n<=1$ only single bits are possible. Thus @splitgraph gives the embedding. Also $t<=2(q-beta)<=q/2+2$ if $n>=1$, and $t=0$ otherwise.
 
@@ -1501,7 +1513,7 @@ Put $J_r=(3/4)(r-3/2)$. For the augmented table of rank $r=d+1$ the hypothesis o
 
 #block(breakable: false)[
 #corollary(number: "G.2", name: "sharp split completion")[
- For $r>=80$, among reduced sign tables of rank $r$ that do not embed in a split graph table of the same rank, the maximum product is
+ For $r>=32$, among reduced sign tables of rank $r$ that do not embed in a split graph table of the same rank, the maximum product is
  $ (2r-3)(3 dot 2^(r-4)+3). $
  The only extremizer is the table of a star with $r-4$ leaves together with a disjoint edge, up to signs, permutations and transposition. At $P>=J_r$ the tables without a split completion are exactly those obtained from this example by dropping at most three rows indexed by stable sets avoiding the star centre.
 ] <nonsplit>
@@ -1521,6 +1533,8 @@ Put $J_r=(3/4)(r-3/2)$. For the augmented table of rank $r=d+1$ the hypothesis o
  Even after deleting three or fewer ordinary rows, each choice on the edge leaves over three quarters of the leaf cube. These rows still span each original affine hull, preserving rank and distinctions. By @cube any new sign column would extend to the full graph table, impossible by completeness. A complete extension could only add rows, necessarily restoring that graph table. Thus no split completion exists.
 ]
 
+Some lower limit on $r$ is needed here. At $r=11$ two disjoint edges with six isolated vertices give the product $13 dot 576=7488$, above $7353$. In a split graph on ten vertices with $13$ cliques the two edges meet, which leaves $640$ stable sets. By completeness an embedding of a full graph table at equal rank would use every row and column.
+
 == The exceptional polytopes at every level <triangle-product>
 
 #proof(of: [#link(<positive-central>)[the positive-level assertion] and @central-bound])[
@@ -1535,12 +1549,9 @@ Put $J_r=(3/4)(r-3/2)$. For the augmented table of rank $r=d+1$ the hypothesis o
 
  *Without a centre.* The constant test of @near-pivot gives rank $r=d+1$ and
  $ P=v(u_0+1)/2^d>=W, quad W=(v f)/2^(d+1). $
- For $l=0$ we have $P>=J_r$ and apply @quarter-cut. For $l>=1$ apply #link(<large-family>)[concentration] at level $l-1$ with parameter $s+2$. We have
- #block(breakable: false)[
- $ min(v,u_0+1) &>=min(v,f)/2>(s+1)2^(l-1)>(s+3)2^(l-2), \
- P &>=frac(3s,4)>frac(2(s+2),3)+5. $
- ]
- At $l=1$ the second line clears the level-zero cutoff. At $l>=2$ the positive-level cutoff is at most $3((s+2)-2)/4$. Thus $q<=s+4$, $E<=eta H_w$ with $eta<=1/(100s)$ and $beta>(3sigma)/4-0.02$. A relation forces $beta>sigma-0.03>(3q)/4$ by @near-cut, excluding an extra direction.
+ For $l=0$ we have $P>=J_r$ and apply @quarter-cut. For $l>=1$ apply #link(<large-family>)[concentration] at level $l-1$ with parameter $s+2$. Indeed
+ $ min(v,u_0+1)>=min(v,f)/2>(s+1)2^(l-1)>(s+3)2^(l-2), $
+ and $P>=(3s)/4$ is exactly the cutoff $(3((s+2)-2))/4$. Thus $q<=s+4$, $E<=eta H_w$ with $eta<=1/(64s)$ and $beta>(3sigma)/4-0.02$. A relation forces $beta>sigma-0.03>(3q)/4$ by @near-cut, excluding an extra direction.
 
  *Counting paired tests.* Add one facet per paired test to the $u_0$ directions. We show
  $ W<=(5/8+eta)(q+1)<(3sigma)/4 $
@@ -1564,15 +1575,14 @@ Put $J_r=(3/4)(r-3/2)$. For the augmented table of rank $r=d+1$ the hypothesis o
 ]
 
 #corollary(number: "G.3", name: "excluding Hanner polytopes")[
- For $d>=80$ the maximum of $v f$ among two-level polytopes outside the sequentially Hanner class is
+ For $d>=32$ the maximum of $v f$ among two-level polytopes outside the sequentially Hanner class is
  $ (d-3)(2^(d+1)+64). $
  It is unchanged on excluding all Hanner polytopes. Up to affine equivalence and polarity the unique extremizer is the Hansen polytope from a $2$-clique and $d-3$ stable vertices with all cross edges except two disjoint ones. It has $3^d+16$ nonempty faces.
 ] <nonhanner-bound>
 
 #proof[
- The claimed value is above the threshold of @central-bound. For a polytope reaching it use the complete table on antipodal pairs, of normalized product at least $d-3$. A side of size $d$ would give the cube or cross-polytope by completeness. Otherwise use @quarter-cut. The dependent case would give $P<=(3/4+1/(100d))(d+1)$, too small. With $q-1$ stable vertices and $n=d-q$ clique vertices, $q>=0.68d$ and $t<=q/2+2$, the split counts give
- $ d-3 <= P <= (q-t/2)(1+n 2^t/H_q) < q-t/2+0.01. $
- Here $q n 2^t/H_q<=d^2 2^(3-0.34d)<0.01$ from $d=80$ on.
+ The claimed value is above the threshold of @central-bound. For a polytope reaching it use the complete table on antipodal pairs, of normalized product at least $d-3$. A side of size $d$ would give the cube or cross-polytope by completeness. Otherwise use @quarter-cut. The dependent case would give $P<=(3(d+1))/4+0.02$, too small. With $q-1$ stable vertices and $n=d-q$ clique vertices @near-cut gives
+ $ d-3 <= P < q-t/2+0.02. $
  A threshold graph gives a sequentially Hanner polytope by @hanner. Thus two stable vertices must have incomparable neighbourhoods in the clique. Indeed, if all are nested, either some stable vertex is isolated or a member of the smallest neighbourhood is universal, and deletion preserves nesting. Hence $n,t>=2$, forcing $n=t=2$. Incomparability forces exactly two disjoint missing edges. Conversely these four endpoints induce a path on four vertices, so the graph is not threshold. Its counts are $H_(d-2)+4$ and $4(d-3)$, giving the claimed product after doubling both. For the Hanner criterion and face count use #cited("FHSZ")[#link(fhsz+"#page=3")[Theorem~3.3] and #link(fhsz+"#page=10")[Corollary~4.10]], taking their appended threshold graph to be edgeless.
 ]
 
@@ -2136,7 +2146,7 @@ Six more are about @all-equality, @quotas and @filter.
 
 The three comparisons about @quotas share `ProductQuotaProof`. The other three use `ProductParityGraphsProof`, `ProductReconstructionProof` and `ProductCompleteProof`. The earlier comparisons use `BinaryProductProof`. Separate files contain #lean-proof("ClosestPair")[the first cut], #lean-proof("Fibre")[the fibre estimate], #lean-proof("Hierarchy")[the hierarchy], #lean-proof("EqualityExclude")[the non-strict comparisons] and #lean-proof("Classification")[the reconstruction]. The five files with names beginning `Polytope` contain the geometry of @polytopes. Those beginning `LevelOne`, `Origin` and `Direction` belong to the comparisons with these words in their names. Those beginning `More` belong to `ProductZero`, `ProductStrict`, `ProductGraphs` and `ProductFurther`, and those beginning `Front` to the six comparisons about @thmD and to `ProductSizes`, `ProductSizeEquality` and `ProductOrders`. The files `FrontCommon` and `FrontCover` contain the shared-edge estimate and the simultaneous increase. For @nextproduct see `SpectrumRunner.lean`, `SpectrumWitness.lean` and `SpectrumUnique.lean`, for the labels in @entrywise `SpectrumRealize.lean`, and for @repetitions `LongWeight.lean`, `LongCounts.lean` and `SixCounts.lean`. The public repository has only the proof files of the comparisons with a link.
 
-*Proved only on paper.* Theorems @near-table[] and @central-bound[] and the accompanying lemmas and corollaries from @near-products through @nonhanner-bound have no Lean comparison. They use the earlier completion in @splitgraph. The counts for the triangle times a cube already follow from `models` in `ProductDirections`. The sharp threshold and uniqueness in @central-bound are proved here.
+*Proved only on paper.* Theorems @near-table[] and @central-bound[] and the accompanying lemmas and corollaries from @near-products through @nonhanner-bound have no Lean comparison. They use the earlier completion in @splitgraph, and the proof of @near-table uses a finite integer check. The counts for the triangle times a cube already follow from `models` in `ProductDirections`. The sharp threshold and uniqueness in @central-bound are proved here.
 
 The #link(<fixed-coordinate>)[fixed-coordinate bound] and the direct proof joining the halves in @intro have no Lean comparison. There is no separate comparison for completeness of arbitrary graph tables in @splitgraph, the width estimates in #link(<common-deletion>)[common deletion] or the example at the cutoff for $|F|$ in @nextproduct.
 
@@ -2148,21 +2158,16 @@ For the classification in @all-equality, Lean uses the existence of an isolated 
 
 *Differences.* The size tests are doubled to avoid a negative natural exponent. In `ProductEquality` and `ProductZero` both signs of each row and column are present, and a pair of bijections must preserve every entry. Passing between this formulation and independent changes of orientation is valid since the tables are reduced. The proof of @thmC in Lean takes the normals of the facets as the extreme points of the dual body. At equality it passes to the centre of symmetry, where the vertices and normals form one table with both signs, so it does not choose a facet. `ProductTightPairs` allows any linear coordinates on the hyperplane $W$ of @firstcut. It numbers the vertices of $G$ and those of $G'$ from zero, so the vertex $l$ of $G'$ is the vertex $l+1$ of $G$. The bound for $m<=4$ in @notriangle includes $m=0$, where both sets are ${0}$. The proofs of @maximal and @extremal in Lean work with functions with values zero and one on the points of $A$ in place of the vectors in $B$. For the bound in @thmD the triangle comes from combinations of the functions of the facets with nonnegative coefficients, without a flag of faces. At the end of the proof of @apex one linear map takes the place of the images in $W slash E$. The programs in `ProductReconstruction`, `ProductQuotas` and `ProductShortList` are functions defined in the statement files. The operation bounds use the costs assigned there. For instance, `ProductQuotas` counts a list lookup as one operation. The Python programs below are separate implementations.
 
-*Computed.* No numbered result of this paper rests on a computation outside Lean. The rank-six upper bound in @partition uses the finite calculation in @twelve. The bound of twenty in @twenty uses this input. The example in @sixteen uses a separate finite check of the printed charges and masks. The #release-file("papers/binary-products/enumeration/arguments/BasicCensus.md")[accompanying notes] give a second census over the reals. The remarks on dimension five in @previous and @notriangle use the list of Pullagurla. The general bound of `ProductSizes` also covers that dimension independently of the list. The finite check printed in @hanner tests when the two last steps first agree. The program `unique_threshold_graphs.py` checks the same conclusion by keeping all construction words at maximal pairs through $m=25$.
+*Computed.* The proof of @near-table uses the integer check displayed there at six values of $s$. The program `near_equality.py` repeats it, tests the numerical estimates of @near-cut and @near-iteration through $s=400$ and verifies the exception at $s=33$. Apart from @near-table, and the sentence of @near-poly that applies it, no numbered result of this paper rests on a computation outside Lean. The rank-six upper bound in @partition uses the finite calculation in @twelve. The bound of twenty in @twenty uses this input. The example in @sixteen uses a separate finite check of the printed charges and masks. The #release-file("papers/binary-products/enumeration/arguments/BasicCensus.md")[accompanying notes] give a second census over the reals. The remarks on dimension five in @previous and @notriangle use the list of Pullagurla. The general bound of `ProductSizes` also covers that dimension independently of the list. The finite check printed in @hanner tests when the two last steps first agree. The program `unique_threshold_graphs.py` checks the same conclusion by keeping all construction words at maximal pairs through $m=25$.
 
-The program `parity_witness.py` computes the two graphs, the rank in @common-edges and the graph after the replacements. Its tests include a separate elimination by odd pivots and division by two. The program `threshold_table.py` recovers signs, labels and a graph from a maximal table. A separate option finds the integer basis of @parity-apex without using the graph. For ranks one to four `test_threshold_table.py --census` fixes a parity basis of rows, enumerates spanning sets of column labels, and tests the additional rows for membership in the rational span of the basis. It checks the basis, reconstructs and compares every entry at each maximal shape up to transposition and permutations. Equality of the two ranks, proved above, justifies this basis choice. No part of @all-sizes uses the enumeration. The program `frontier.py` implements @query-prop, @all-orders and @short-list. Its tests compare the outputs with all graphs through five vertices, all threshold words through fourteen vertices at the maximal pairs, and the original recursion over all quotas through eleven vertices. They also build vertices and facet normals in dimensions through seven. The proofs in @quotas are independent of these tests. The program `complete_table.py` expands a table to a complete one and reconstructs it from the list and upper triangle in @filter. Its tests supply examples of both tests. The proof of @complete-count is independent of these computations.
-
-Four more programs with exact integer arithmetic test @thmD and its proof.
-- `test_two_orders.py` draws 1,000 random pairs of sets with a triangle in each dimension from one to seven. It checks @twoorders, @trianglebound and @cut for all of them, Lemmas @tightcut[] and @completepair[] for the tight ones, and @thresholdtable for those whose sizes are an element of $cal(F)_m$. In dimension seven 152 of the 1,000 pairs are tight, and 102 have sizes in $cal(F)_7$. They reach 12 of its 34 elements.
-- `test_threshold_tables.py` checks Lemmas @fullytight[] to @removeapex[] and @apex. It takes the sign tables of all threshold graphs on $m<=7$ vertices with a pair in $cal(F)_m$, with random origins and chains. It goes through the second half of the proof of @apex step by step, with @exchange, @coset, the second triangle and @counts.
-- `test_graphs.py` checks @graphpairs and @compress on all 1,253 graphs with at most seven vertices, up to isomorphism, and the bounds of @explicitbound on all elements of $cal(F)_m$ for $m<=30$.
-- `compare_polytope_lists.py` compares @thmD with the #link(lists)[lists of all two-level polytopes] of dimension three to eight on the page of Marco Macchia. The largest list has 1,378,453 polytopes. The maximal pairs are those of @thmD, and just one polytope of the list has each of them. The program does not check that the lists are complete.
-
-None of these programs tests @largeside, parts (b) to (d) of @standard by themselves, or that the polytopes at the maximal pairs are sequentially Hanner. The programs are in #release-file("scripts/binary_products/README.md")[`scripts/binary_products`], with their commands and outputs in the README there.
+The other programs test results proved above, and no proof uses them. `parity_witness.py` and `threshold_table.py` compute the graphs of @all-pairs and @all-equality, `frontier.py` implements @query-prop, @all-orders and @short-list, and `complete_table.py` the encoding in @filter. Three more test @maximal and @extremal on random pairs and small graphs. `compare_polytope_lists.py` finds the maximal pairs of @thmD in the #link(lists)[lists of all two-level polytopes] of dimension three to eight, each with just one polytope. It does not check that the lists are complete. The #release-file("scripts/binary_products/README.md")[README of the programs] has commands, outputs and what no program tests.
 
 #lean-checks(statements: 173, "ProductSizeEquality", "ProductOrders", "ProductSizes", "ProductEnvelope", "BinaryProducts", "ProductEquality", "ProductZero", "ProductOrigin", "ProductPolytopes", "ProductFaces", "ProductDirections", "ProductStrict", "ProductBasic", "ProductBasicSharp", "ProductSplit", "ProductDeletion", "ProductFurther", "ProductSpectrum", "ProductCounts", "ProductPopulation", "ProductGraphs", "ProductClasses", "ProductLevelOne", "ProductMaximalPairs", "ProductExtremalPolytopes", "ProductTrianglePairs", "ProductStandardSets", "ProductTightPairs", "ProductThresholdTable", "ProductParityGraphs", "ProductReconstruction", "ProductQuotas", "ProductOscillation", "ProductShortList", "ProductComplete")
 ]
 
-#ai-disclosure()
+#ai-disclosure(
+  read: 26, of: 173,
+  written: [Theorems @near-table[] and @central-bound[], on tables near equality and on two-level polytopes with a large product, have written proofs only. So have the lemmas and corollaries that accompany them. The proof of @near-table also uses an integer computation outside Lean.],
+)
 
 #references()

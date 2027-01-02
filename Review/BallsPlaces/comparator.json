@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.BallsPlaces.Challenge",
+  "solution_module": "Review.BallsPlaces.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsPlaces.rectangles",
+    "FiniteMath.Verification.BallsPlaces.three_places",
+    "FiniteMath.Verification.BallsPlaces.fourth_place"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

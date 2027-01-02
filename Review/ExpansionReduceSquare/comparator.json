@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Review.ExpansionReduceSquare.Challenge",
+  "solution_module": "Review.ExpansionReduceSquare.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionReduceSquare.span_cost",
+    "FiniteMath.Verification.ExpansionReduceSquare.short_unlisted",
+    "FiniteMath.Verification.ExpansionReduceSquare.short_listed",
+    "FiniteMath.Verification.ExpansionReduceSquare.short_case",
+    "FiniteMath.Verification.ExpansionReduceSquare.right_normal",
+    "FiniteMath.Verification.ExpansionReduceSquare.no_normal",
+    "FiniteMath.Verification.ExpansionReduceSquare.long_case",
+    "FiniteMath.Verification.ExpansionReduceSquare.square_residual",
+    "FiniteMath.Verification.ExpansionReduceSquare.witness_mass",
+    "FiniteMath.Verification.ExpansionReduceSquare.same_side",
+    "FiniteMath.Verification.ExpansionReduceSquare.listed_count",
+    "FiniteMath.Verification.ExpansionReduceSquare.opposite_sides",
+    "FiniteMath.Verification.ExpansionReduceSquare.bonferroni",
+    "FiniteMath.Verification.ExpansionReduceSquare.next_defect",
+    "FiniteMath.Verification.ExpansionReduceSquare.reduction"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

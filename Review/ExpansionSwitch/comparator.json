@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.ExpansionSwitch.Challenge",
+  "solution_module": "Review.ExpansionSwitch.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionSwitch.exchange",
+    "FiniteMath.Verification.ExpansionSwitch.one_step",
+    "FiniteMath.Verification.ExpansionSwitch.many_steps"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

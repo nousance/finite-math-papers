@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.BallsConditional.Challenge",
+  "solution_module": "Review.BallsConditional.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsConditional.conditional_normal"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

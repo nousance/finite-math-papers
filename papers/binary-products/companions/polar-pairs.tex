@@ -1,0 +1,544 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{microtype}
+\usepackage[a4paper,textwidth=153mm,top=26mm,bottom=27mm,headheight=23pt,headsep=10mm,footskip=14mm]{geometry}
+\usepackage{booktabs,xcolor,tikz,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{162837}
+\definecolor{ocean}{HTML}{005E66}
+\definecolor{amber}{HTML}{9D381C}
+\definecolor{wash}{HTML}{E7F3F1}
+\definecolor{cool}{HTML}{AED9D6}
+\definecolor{warm}{HTML}{F2C5AF}
+\definecolor{light}{HTML}{C3CFD3}
+\hypersetup{colorlinks=true,urlcolor=ocean,linkcolor=ocean,citecolor=ocean,
+  pdftitle={Lattice points on both sides of polarity},pdfauthor={},
+  pdfsubject={Experimental research on ternary matrices and polar lattice counts}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\setlength\parskip{.52em plus .06em}
+\setlength\parindent{0pt}
+\setlength\abovedisplayskip{8pt plus 2pt minus 2pt}
+\setlength\belowdisplayskip{8pt plus 2pt minus 2pt}
+\setlength\abovedisplayshortskip{4pt}
+\setlength\belowdisplayshortskip{5pt}
+\setlength\emergencystretch{1em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{ocean} FINITE MATHEMATICS \quad\textcolor{ink}{/}\quad RESEARCH PREPRINT}
+\fancyhead[R]{\small\sffamily\bfseries\color{amber}EXPERIMENTAL AI PRODUCTION}
+\fancyfoot[L]{\small\sffamily\color{ink} Lattice points on both sides of polarity}
+\fancyfoot[R]{\small\sffamily\color{ink} \thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{light}\leaders\hrule height .65pt\hfill}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{21}{24}\selectfont #1\par}\vspace{.55em}}
+\newcommand{\subhead}[1]{\par\vspace{.27em}{\large\sffamily\bfseries\color{ocean}#1\par}\vspace{-.12em}}
+\newcommand{\partmark}[1]{{\sffamily\bfseries\small\color{ocean} #1\par}\vspace{.18em}}
+\newcommand{\result}[1]{\par\smallskip\begingroup\setlength\fboxsep{10pt}\noindent
+  \colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep}\color{ink}#1\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\note}[1]{\vfill{\color{light}\hrule height .7pt}\vspace{.55em}
+  {\small #1\par}}
+\newcommand{\paper}[2]{\href{https://arxiv.org/pdf/#1}{#2}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+
+\newcommand{\src}[2]{\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/binary-products/companions/#1}{#2}}
+\newcommand{\lean}[1]{\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/FiniteMath/Extensions/#1.lean}{\texttt{#1.lean}}}
+\begin{document}
+\color{ink}
+\phantomsection\pdfbookmark[1]{The product problem}{start}
+{\sffamily\bfseries\fontsize{27}{30}\selectfont
+Lattice points on both sides\\[1pt]of polarity\par}
+\vspace{.6em}
+{\large A ternary matrix bound and the effect of translating the alphabet\par}
+\vspace{1.1em}
+
+The cube $[-1,1]^r$ contains $3^r$ points of $\Z^r$. Its polar, the ball
+$\sum_i|x_i|\le1$, contains just the origin and the $2r$ signed coordinate
+vectors of that lattice. Can a more balanced pair have a larger product?
+
+In dimensions two and three it can. In high dimension any gain over the
+cube tends to zero as a fraction of its product.
+
+\subhead{The two spanning conditions}
+Let $K=-K$ be a convex body in $\R^r$ and let $\Lambda$ be a full lattice.
+Use the ordinary polar and the dual lattice
+\[
+ K^\circ=\{y:\pair{x}{y}\le 1\text{ for all }x\in K\},\qquad
+ \Lambda^*=\{y:\pair{x}{y}\in\Z\text{ for all }x\in\Lambda\}.
+\]
+Require that $X=K\cap\Lambda$ and $Y=K^\circ\cap\Lambda^*$ both span $\R^r$.
+Let $P_r$ maximise $\card X\card Y$ over these bodies and lattices.
+
+\result{\textbf{Theorem 1.}\quad For every positive integer $r$,
+\[
+ (2r+1)3^r \ \le\ P_r\ \le\
+      \left(2r+\frac{1+\sqrt{1+8r}}{2}\right)3^r .
+\]
+In particular $P_r\sim 2r\,3^r$. The same maximum occurs for the product
+of the numbers of distinct rows and distinct columns of a real rank-$r$
+matrix with entries in $\{-1,0,1\}$.}
+
+The lower bound is the cube calculation. Without the requirement on
+$Y$, dilating the cube would make the product unbounded. The upper
+bound uses a different feature of the example. Every scalar product of an
+$x\in X$ with a $y\in Y$ is one of just three integers. These three values
+represent all the residues modulo three.
+
+\subhead{Changing the interval}
+For a fixed odd prime $q$, put $j=(q-1)/2$. On replacing $K^\circ$ by
+$jK^\circ$ the corresponding maximum is asymptotic to $2r\,q^r$.
+For matrices, changing the allowed entries from $[-j,j]\cap\Z$ to
+$\{0,\ldots,q-1\}$ halves the leading term. The proof on pages 4--6
+explains the role of opposite pairs of labels.
+
+\note{\textbf{Scope.} No human authorship, responsibility or sign-off is asserted.
+The explicit ternary inequalities and the matching cube construction have
+\src{polar.md}{Lean proofs}. The other alphabet results and the finite
+searches have separate written arguments and code.}
+
+\newpage
+\phantomsection\pdfbookmark[1]{A three-value Fourier argument}{fourier}
+\partmark{01\quad THE TERNARY INEQUALITY}
+\titleline{A character table sees both counts}
+
+Let $M$ be a ternary matrix with real rank $r$ and rank $h$ over $\F_3$.
+Remove duplicate rows and columns, leaving $a$ rows and $b$ columns.
+Neither rank changes. We prove the upper bound of Theorem 1 with
+$3^h$ in place of $3^r$. This strengthens the estimate whenever rank drops
+on reduction. Indeed $h\le r$, by lifting a nonzero minor.
+
+\subhead{One norm bound}
+Factor $M$ modulo three as scalar products in $\F_3^h$. The labels on
+each side are distinct because reduction distinguishes the three entries.
+Let $\omega=\exp(2\pi i/3)$ and set
+\[
+               F=(\omega^{M_{ij}})_{i,j}, \qquad N=3^h .
+\]
+The matrix $F$ is a submatrix of the character table
+$(\omega^{x\cdot y})_{x,y\in\F_3^h}$. Its full rows are mutually orthogonal,
+of squared length $N$. Thus $\|F\|_{\op}\le\sqrt N$. The same bound holds
+for its conjugate and hence for its imaginary part.
+
+\subhead{Two readings of the same matrix}
+Let $e$ be the number of nonzero entries of $M$. The key identity is
+$\operatorname{Im}F=(\sqrt3/2)M$. This is an equality over the reals.
+The sum of squared singular values is at most the rank times the largest
+squared singular value. Consequently
+\begin{equation}
+       \tfrac34 e=\|\operatorname{Im}F\|_{\mathrm F}^2\le rN .
+       \label{eq:norm}
+\end{equation}
+The real part is $1$ at each zero and $-1/2$ elsewhere. Apply the original
+norm bound to the two all-ones vectors to get
+\begin{equation}
+                      |ab-\tfrac32 e|\le\sqrt{Nab}.
+       \label{eq:mean}
+\end{equation}
+Combining \eqref{eq:norm} and \eqref{eq:mean} gives $w-\sqrt w\le2r$
+for $w=ab/N$. Solving this quadratic in $\sqrt w$ proves the claim.
+
+\subhead{Why the two maxima coincide}
+For the sets $X,Y$ on page 1, integrality, symmetry and polarity give the
+three entries. Both sets span, so the pairing table has rank $r$ and every
+label is distinguished.
+
+Conversely, take any real rank factorisation $M_{ij}=x_i\cdot y_j$ in
+dimension $r$. Let $\Lambda$ be the integer span of the $x_i$. It has full
+rank and is discrete since it lies in the lattice dual to the integer span
+of any $r$ independent $y_j$. Set $K=\operatorname{conv}\{\pm x_i\}$.
+Then $Y$ contains every $y_j$, and $X$ every $x_i$. Thus the geometric
+maximum is at least the matrix maximum, proving equality. \hfill$\square$
+
+\note{\textbf{Lean.} \lean{Ternary} proves the matrix bound, using the real
+functions $2\operatorname{Re}(\omega^t)$ and $2\operatorname{Im}(\omega^t)/\sqrt3$.
+\lean{Polar} proves the geometric upper bound and finiteness.
+\lean{PolarCube} proves the two spanning properties and lower bound.
+The reverse construction in the last paragraph is a written proof.}
+
+\newpage
+\phantomsection\pdfbookmark[1]{A finite exception}{examples}
+\partmark{02\quad FINITE DIMENSIONS}
+\titleline{A hexagon beats the square}
+
+Inside the square remove the two corners $(1,-1)$ and $(-1,1)$ and
+take the convex hull of the remaining lattice points. This adds the
+inequality $|x_1-x_2|\le1$. The polar gains precisely the two lattice
+points $\pm(1,-1)$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.03cm,y=1.03cm]
+ \foreach \a/\lab in {0/{Body},3.45/{Polar},7.45/{Body},10.90/{Polar}}{
+   \node[font=\small\sffamily\bfseries,text=ink] at (\a,1.50) {\lab};
+ }
+ \draw[light] (5.45,-2.30)--(5.45,1.72);
+ \foreach \a/\col/\fillcol/\poly in {
+  0/ocean/cool/{(-1,-1)--(1,-1)--(1,1)--(-1,1)},
+  3.45/amber/warm/{(-1,0)--(0,-1)--(1,0)--(0,1)},
+  7.45/ocean/cool/{(-1,-1)--(0,-1)--(1,0)--(1,1)--(0,1)--(-1,0)},
+  10.90/amber/warm/{(-1,0)--(-1,1)--(0,1)--(1,0)--(1,-1)--(0,-1)}}{
+   \begin{scope}[shift={(\a,0)}]
+     \fill[\fillcol] \poly--cycle;
+     \draw[light,very thin] (-1.19,-1.19) grid[step=1.03cm] (1.19,1.19);
+     \draw[\col,line width=1.1pt] \poly--cycle;
+   \end{scope}
+ }
+ \foreach \a in {0,3.45,7.45,10.90}{
+   \foreach \px/\py in {0/0,-1/0,1/0,0/-1,0/1}
+     \fill[ink] (\a+\px,\py) circle (2.2pt);
+ }
+ \foreach \px in {-1,1}{
+    \foreach \py in {-1,1}\fill[ink] (\px,\py) circle (2.2pt);
+    \fill[ink] (7.45+\px,\px) circle (2.2pt);
+    \fill[ink] (10.90+\px,-\px) circle (2.2pt);
+ }
+ \foreach \a in {1.725,9.175}\node[text=ink] at (\a,0) {$\longleftrightarrow$};
+ \node[font=\large,text=ink] at (1.725,-1.77) {$9\times 5=45$};
+ \node[font=\large,text=ocean] at (9.175,-1.77) {$7\times 7=\mathbf{49}$};
+\end{tikzpicture}
+\end{center}
+\subhead{Exact maxima by enumeration}
+At rank four the cube wins. The searches identify opposite labels while
+generating the sets and count both signs in the final sizes.
+
+\begin{center}
+\begin{tabular}{ccrr}
+\toprule
+Rank & Maximising sizes up to exchange & Maximum & Cube pair\\
+\midrule
+1 & $3,\ 3$ & 9 & 9\\
+2 & $7,\ 7$ & 49 & 45\\
+3 & $13,\ 15$ & 195 & 189\\
+4 & $9,\ 81$ & 729 & 729\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subhead{Why the search is finite}
+At an optimum both label sets contain zero and are closed under
+negation, since any missing such vector can be adjoined. Choose $r$
+independent rows. The columns are now labelled by ternary words of
+length $r$. Fix $r$ independent column labels. Every possible row is a
+linear form determined by its ternary answers on those labels.
+
+Each additional column excludes some candidate rows.
+Enumerate the intersections of the remaining sets, starting with the
+whole candidate list. For each intersection restore all compatible
+columns. Every maximal table occurs, since at an optimum each side
+already contains all compatible labels. The rank remains $r$ because the
+original independent rows and columns are retained.
+
+\note{\textbf{Reproduction.} \src{tests/closures.py}{\texttt{closures.py}}
+uses signed permutations of the chosen row coordinates. At rank four
+it covers 72,780 column bases in 517 orbits and tests 1,217,750 intersections
+with repetitions across bases.
+\src{tests/polar.py}{\texttt{polar.py}} independently tries all spanning
+column sets up to sign through rank three.}
+
+\newpage
+\phantomsection\pdfbookmark[1]{Lines of frequencies}{lines}
+\partmark{03\quad A PRIME NUMBER OF VALUES}
+\titleline{Counting independent frequencies}
+
+Fix an odd prime $q=2j+1$. We work with either interval in the following
+statement. Throughout, the error constant may depend on $q$.
+
+\result{\textbf{Theorem 2.}\quad For real rank $r$, the maximum product of
+the numbers of distinct rows and distinct columns is
+\[
+ \begin{cases}
+ (2r+O_q(\sqrt r))q^r & \text{on }\{-j,\ldots,j\},\\
+ (r+O_q(\sqrt r))q^r  & \text{on }\{0,\ldots,q-1\}.
+ \end{cases}
+\]
+The first maximum also governs $|K\cap\Lambda|\,|jK^\circ\cap\Lambda^*|$
+with both point sets spanning.}
+
+The geometric correspondence is the one on page 2 with the bound $j$
+on each scalar product. For the matrix lower bounds start with all $q^r$
+words of length $r$ as rows, adjoin a zero column, and in the centred case
+also adjoin the negatives of the original columns.
+
+\subhead{A projection estimate}
+Let $g$ send a residue to its representative in the chosen interval, and
+put $g_0=g-\mathbb E g$ for uniform expectation. Factor a matrix without
+repetitions modulo $q$ as in the ternary case, with rank $h\le r$. Its
+entries are $g(x\cdot y)$ for $x\in X$, $y\in Y$ in $\F_q^h$. Put
+$a=|X|$, $b=|Y|$, $N=q^h$.
+
+On each line through zero meeting $X$ away from zero, take the span
+of the functions $y\mapsto g_0(x\cdot y)$ from the nonzero labels there.
+Use uniform probability on the \emph{whole} space of $N$ points.
+Two distinct lines give orthogonal spaces because two nonproportional
+linear forms are independent. Take an orthonormal basis on each line.
+If $D$ functions result, then
+\begin{equation}
+                       Db\le(r+1)N+O_q(\sqrt{aNb}).
+ \label{eq:proj}
+\end{equation}
+
+Indeed the basis arrays have squared row length $N$ under counting
+measure. Restricting to $Y$ gives rank at most $r+1$ since every function
+is a combination of centred rows. Thus the total squared length on $Y$
+is at most $(r+1)N$. For a basis function on the line through $v$, its
+squared modulus is a function of $v\cdot y$. The Fourier expansion of that
+one-variable function has constant coefficient one and every coefficient
+has modulus at most one, by nonnegativity. Nonzero frequencies lie on
+the given line, which supplies at most $q-1$ functions. The total deviation
+from $Db$ is therefore bounded by
+\[
+  (q-1)\sum_{w}\left|\sum_{y\in Y} e^{2\pi i\,w\cdot y/q}\right|
+     \le (q-1)\sqrt{(q-1)aNb},
+\]
+summing over nonzero frequencies on the chosen lines and using
+orthogonality. This proves \eqref{eq:proj}.
+
+Each occupied line supplies at least one function, so $D\ge(a-1)/(q-1)$.
+Divide \eqref{eq:proj} by $N$ and use $b\le N$. This gives a quadratic
+inequality for $\sqrt{ab/N}$, hence $ab=O_q((r+1)N)$. In particular
+the error in \eqref{eq:proj} is now $O_q(\sqrt{r+1}\,N)$.
+To sharpen the coefficient we need to know how many functions on
+each line are independent.
+
+\newpage
+\phantomsection\pdfbookmark[1]{Complete cycles}{centred}
+\partmark{04\quad THE CENTRED INTERVAL}
+\titleline{When doubling closes a cycle}
+
+Write $[z]$ for the least nonnegative representative of $z$. On nonzero
+residues $u(z)=[z]-q/2$ is odd. Its dilates $u(tz)$, one for each pair of
+opposite multipliers $t$, are linearly independent. Indeed each odd
+multiplicative character has nonzero Fourier coefficient in $u$ by
+the character formula on page 7. Averaging translates against such
+a character gives that character up to a nonzero scalar. The odd
+subspace thus spanned has dimension $(q-1)/2$.
+
+The centred representative is $c(z)=[2z]-[z]$. Its dilates on nonzero
+residues are differences of the preceding basis functions, allowing
+signs. Add any missing opposite rows and columns and zero to the
+table, and remove repetitions. This preserves rank and can only
+increase the product. The label sets are now closed under negation.
+
+\subhead{The obstruction on one line}
+Let $m$ be the order of 2 modulo $q$. If $m$ is even, doubling until
+$2^{m/2}=-1$ gives a telescoping sum of differences equal to $-2u(z)$.
+Thus the centred dilates are independent up to sign. In this case
+$D\ge(a-1)/2$ in \eqref{eq:proj} and the bound follows.
+
+If $m$ is odd, orient each orbit of pairs consistently under doubling.
+Its $m$ differences sum to zero, but every proper subset is independent.
+For instance at $q=7$, $c(z)+c(2z)+c(4z)=0$. Let $X_c,Y_c$ consist
+of the nonzero labels belonging to complete orbits on their respective
+sides, retaining both signs. We claim $|X_c|\,|Y_c|=O_q(q^r)$.
+
+\subhead{The cost of complete cycles on both sides}
+Suppose both sets are nonempty. On the selected submatrix $T$ let $s$
+and $d$ be the real and modular ranks. Permuting columns by doubling
+also permutes the rows since $c(x\cdot(2y))=c((2x)\cdot y)$. This
+permutes the generators of the integer row lattice. The characteristic
+polynomial on this rank-$s$ lattice is integral and reciprocal up to sign,
+since the operator on the real span is orthogonal.
+
+Reducing the lattice modulo $q$ maps it onto the modular row space.
+On this quotient of dimension $d$ the action is the scalar 2.
+Thus $(z-2)^d$ divides the characteristic polynomial modulo $q$.
+By reciprocity so does $(z-2^{-1})^d$. These factors are coprime
+since odd order requires $q>3$. Hence $d\le s/2$.
+
+By \eqref{eq:proj} the two distinct line counts of $T$ have product
+$O_q((s+1)q^{s/2})$. Restoring multiplicities costs at most $q^{r-s}$
+by the lemma below, giving the claim. If $ab\ge r q^r$, one side now
+loses at most an $O_q(r^{-1/2})$ fraction on removing its complete cycles.
+Use that side for the rows in \eqref{eq:proj}, keeping the same ambient
+space. Each surviving nonzero pair contributes one independent
+function. For example, deleting on the row side gives
+\[
+ (a-|X_c|-1)b/2\le (r+1)q^r+O_q(\sqrt{r+1}\,q^r).
+\]
+Here the surviving labels need not span the original group. The projection
+estimate still holds there because line orthogonality uses the whole
+group. Restoring the deleted fraction gives $ab\le(2r+O_q(\sqrt r))q^r$.
+
+\note{\textbf{The first exceptional prime.} For $q=7$, the submatrix with
+both label sets $\{1,2,4\}$ has rows $(1,2,-3)$, $(2,-3,1)$ and $(-3,1,2)$.
+They sum to zero. Its real rank is two and its rank modulo seven is one,
+attaining the ratio $d/s=1/2$ in the proof.}
+
+\newpage
+\phantomsection\pdfbookmark[1]{The nonnegative interval}{unsigned}
+\partmark{05\quad THE NONNEGATIVE INTERVAL}
+\titleline{What changes under translation?}
+
+\textbf{Multiplicity lemma.} In a table of real rank $r$ on $q$ letters with
+distinct rows and columns, take a submatrix $T$ of real rank $s$. If the
+numbers of distinct rows and columns of $T$ have product $P$, the
+product of its actual dimensions is at most $Pq^{r-s}$.
+
+\emph{Proof.} Let $u$ be the rank of the selected rows on all columns,
+and $v$ the rank of the selected columns on all rows. Restriction to the
+chosen columns on the full row space has kernel dimension $r-v$.
+Thus $u-s\le r-v$. A fibre of equal rows lies in a translate of a space
+of dimension $u-s$, and so contains at most $q^{u-s}$ full rows by
+projection. The analogous column bound is $q^{v-s}$. Multiply. \hfill$\square$
+
+\subhead{Opposite labels}
+On $\{0,\ldots,q-1\}$ take the label sets of page 4 with no repetitions.
+Let $X_*,Y_*$ be the nonzero labels whose opposites are present.
+We prove $|X_*|\,|Y_*|=O_q(q^r)$. This will finish the argument as on
+page 5. Removing paired labels on one side leaves one independent
+function per nonzero label, since the odd parts of the least-residue
+functions are the independent dilates of $u$. Thus \eqref{eq:proj}
+gives $ab\le(r+O_q(\sqrt r))q^r$.
+
+Suppose both selected sets are nonempty. Let $s,d$ denote the two
+ranks of their submatrix $T$. Negating the column labels acts on the
+integer row lattice by an involution. The projection of each row on
+the positive eigenspace is $q/2$ times its nonzero indicator, since
+$[z]+[-z]=q$ for $z\ne0$ and vanishes at zero. Write $v$ for the rank
+of the matrix of these indicators. The characteristic polynomial is
+$(z-1)^v(z+1)^{s-v}$. On the modular row quotient the action is $-1$.
+It follows that $d\le s-v$.
+
+\subhead{Few supports or a loss of rank}
+By the multiplicity lemma it suffices to bound the product $a'b'$ of
+the distinct line counts of $T$ by $O_q(q^s)$. If $v\ge\log_q(s+1)$,
+the coarse estimate after \eqref{eq:proj} gives this at once.
+
+Otherwise suppose $a'b'\ge q^s$ and transpose to have $a'\ge q^{s/2}$.
+The indicator rows have just two letters, so projection to $v$ independent
+coordinates gives at most $2^v$ distinct supports. In the reduced table take
+at least $a'/2^v$ rows of the same support. Their rank $k$ is at least
+$s/2-v\log_q 2\ge s/3$ for large $s$. Discard all-zero columns there.
+The remaining entries lie in $\{1,\ldots,q-1\}$. For the $b_0$ distinct
+remaining columns the estimate on page 7 gives
+\[
+       (a'/2^v)b_0\le C_q(k+1)(q-1)^k .
+\]
+Since $b'\le(b_0+1)q^{s-k}$ by projection, $a'b'/q^s$ is bounded by
+$2^{v+1}C_q(k+1)(1-1/q)^k$, which tends to zero. Bounded $s$ is
+immediate. This proves Theorem 2. \hfill$\square$
+
+\subhead{A consequence for random matrices}
+Choose entries independently and uniformly on either interval of
+Theorem 2. For an $m$ by $n$ matrix $A$ with $m\le n$, $r\to\infty$
+and $r^{q+1}=o(m)$, the \hyperlink{complete-tables}{complete table argument}
+gives, in natural logarithms,
+\[
+   \log\Pr(\rank A\le r)=-n(m-r)\log q + m\log(gr)+o(m).
+\]
+Here $g=2$ in the centred case and $g=1$ in the nonnegative case.
+Thus moving the interval changes the logarithm by $m\log 2+o(m)$.
+The same estimate holds at exact rank.
+
+\newpage
+\phantomsection\pdfbookmark[1]{Auxiliary estimates and sources}{sources}
+\partmark{06\quad AUXILIARY ESTIMATES AND SOURCES}
+\titleline{Two facts used in the prime argument}
+
+\subhead{An interval of any length}
+For a reduced integer matrix $M$ of rank $r$ on $l\ge2$ consecutive
+integers, including composite $l$, we have $ab=O_l((r+1)l^r)$.
+Let $G$ be the group generated by its rows modulo $l$. The integer row
+lattice has rank $r$, so $N=|G|\le l^r$. The array of phases
+$\exp(2\pi i M_{xy}/l)$ is a submatrix of the character table of $G$.
+Its row labels and its column characters are distinct because the entries
+are distinct modulo $l$ whenever they differ. Its operator norm is at
+most $\sqrt N$.
+
+Subtract the interval midpoint from each entry, obtaining $U$ of rank
+at most $r+1$. This only rotates the phase array by a common scalar.
+For some $C_l>0$, at every allowed centred value $u$,
+\[
+                 \cos(2\pi u/l)+C_l u\sin(2\pi u/l)\ge1 .
+\]
+Indeed $u\sin(2\pi u/l)>0$ when $0<|u|<l/2$. Sum this inequality.
+Test the real part against all ones. For the imaginary part use the
+singular value decomposition of $U$ and Cauchy--Schwarz. This gives
+\[
+     ab\le \sqrt{Nab}+C_l\sqrt{(r+1)N}\,\|U\|_{\mathrm F}.
+\]
+Now $\|U\|_{\mathrm F}\le(l-1)\sqrt{ab}/2$ proves the bound.
+
+\subhead{The odd character coefficient}
+For an odd multiplicative character $\chi$ modulo the prime $q$,
+$\sum_{a=1}^{q-1}a\chi(a)\ne0$. It is a nonzero multiple of
+$L(1,\overline{\chi})$ by the primitive character formula
+\href{https://people.math.harvard.edu/~elkies/M259.02/l1x.pdf\#page=2}{in
+Elkies, \emph{Formulas for $L(1,\chi)$}, (3)}. For real $\chi$ the sum
+is already odd, since $q\equiv3\bmod4$. For a nonreal character, a zero
+at 1 would occur for its conjugate too. For real $\sigma>1$ the product
+of $L(\sigma,\psi)$ over all characters is at least one, by expanding
+the logarithm of the Euler product and using orthogonality at prime
+powers. The principal factor is $O(1/(\sigma-1))$. All other factors and
+their derivatives are bounded near 1 by summation by parts, using
+bounded partial sums of the periodic coefficients. Two zeros would make
+the product tend to zero, a contradiction.
+
+\subhead{Related bounds}
+\paper{2008.07153v1}{Kupavskii and Weltge, \emph{Binary scalar products},
+Theorem~1}, give $(r+1)2^r$ for spanning sets with pairings in $\{0,1\}$.
+In Theorem~1 here each interior lattice point of $K$ pairs to zero
+with all of $Y$ by integrality, hence is zero by spanning. Thus
+$\operatorname{conv} X$ is a centrally symmetric canonical Fano polytope,
+as is $\operatorname{conv} Y$ by duality.
+\href{https://arxiv.org/pdf/math/0405448\#page=29}{Nill, \emph{Gorenstein
+toric Fano varieties}, Theorem~6.4}, bounds each count by $3^r$
+and treats reflexive equality. Our joint bound concerns point counts
+and implies no bound on the continuous Mahler product.
+
+\note{For the exact finite maxima through rank six, see the
+\src{finite.md}{enumeration} accompanying \src{grid-products.pdf}{the grid paper}.}
+
+\newpage
+\phantomsection\pdfbookmark[1]{Counting matrices of low rank}{probability}
+\hypertarget{complete-tables}{}\partmark{07\quad FROM PRODUCTS TO PROBABILITY}
+\titleline{Why a shift changes the probability}
+
+Here is the proof of the probability estimate following Theorem~2.
+Fix the alphabet $S$ of size $q$ there. If the matrix has rank $k>0$,
+choose a nonsingular $k$ by $k$ submatrix $B$ and retain the row and
+column labels given by restriction to its coordinates. A row label $x$
+and a column label $y$ meet in the entry $xB^{-1}y$.
+
+\subhead{Describing a complete table}
+Add all row labels in $S^k$ compatible with the original columns, then
+all column labels compatible with the enlarged row set. Each excluded
+row still fails on an original column. The two sets now determine each
+other. As in the encoding argument of
+\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/corank/paper.pdf}{Paper~1}, a short
+list of columns suffices. With $B$ fixed, choose a basis from the
+polynomials
+\[
+                P_y(x)=\prod_{t\in S}(xB^{-1}y-t)
+\]
+as $y$ runs over the enlarged column set. These polynomials have degree
+at most $q$. Their span has dimension at most $\binom{k+q}q$. Record
+the chosen labels and pad the list by repetitions. The common zeros
+in $S^k$ give exactly the enlarged row set. Thus there are at most
+$q^{k^2+k\binom{k+q}q}$ descriptions, counting $B$ too.
+
+\subhead{Two bounds on the count}
+For a table with $a$ row and $b$ column labels, repeating labels gives at
+most $a^m b^n$ matrices. Since $n\ge m$ and $b\le q^k$, Theorem~2 gives
+\[
+        (ab)^m b^{n-m}\le q^{nk}\big(gk+C_q\sqrt{k+1}\big)^m .
+\]
+Sum over the descriptions for $1\le k\le r$ and include the zero matrix.
+The extra logarithmic cost $O_q(r^{q+1}+\log r)$ is $o(m)$.
+
+For a lower bound take the first $r$ rows independent. By projection,
+at least a fraction $1-\sum_{i<r}q^{i-n}$ of the $q^{rn}$ choices work.
+Each remaining row can be zero or one of the first $r$ rows, with either
+sign on the centred interval. This gives $(gr+1)^{m-r}$ distinct
+extensions of exact rank $r$ per choice. Their logarithmic contribution
+is $m\log(gr)+O(r\log r+m/r)$. Dividing both counts by $q^{mn}$ proves
+the two claims. \hfill$\square$
+
+\note{The estimate controls the logarithm up to $o(m)$. The proof gives
+no vanishing relative error for the probability itself.}
+\end{document}

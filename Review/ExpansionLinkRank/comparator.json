@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Review.ExpansionLinkRank.Challenge",
+  "solution_module": "Review.ExpansionLinkRank.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionLinkRank.full_rows",
+    "FiniteMath.Verification.ExpansionLinkRank.full_values",
+    "FiniteMath.Verification.ExpansionLinkRank.finite_table",
+    "FiniteMath.Verification.ExpansionLinkRank.unique_side",
+    "FiniteMath.Verification.ExpansionLinkRank.four_by_four",
+    "FiniteMath.Verification.ExpansionLinkRank.witnesses_below_four",
+    "FiniteMath.Verification.ExpansionLinkRank.five_example",
+    "FiniteMath.Verification.ExpansionLinkRank.six_example",
+    "FiniteMath.Verification.ExpansionLinkRank.reduced_counts",
+    "FiniteMath.Verification.ExpansionLinkRank.blocks_growth",
+    "FiniteMath.Verification.ExpansionLinkRank.sector_growth"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

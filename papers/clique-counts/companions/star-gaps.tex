@@ -1,0 +1,1022 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,microtype}
+\usepackage[a4paper,textwidth=155mm,top=25mm,bottom=26mm,headheight=23pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{booktabs,xcolor,tikz,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{162837}
+\definecolor{ocean}{HTML}{164A77}
+\definecolor{amber}{HTML}{9B371C}
+\definecolor{wash}{HTML}{EBF3FA}
+\definecolor{cool}{HTML}{ADCFEF}
+\definecolor{warm}{HTML}{F3C6AC}
+\definecolor{light}{HTML}{C1CFD7}
+\hypersetup{colorlinks=true,urlcolor=ocean,linkcolor=ocean,citecolor=ocean,
+    pdftitle={The first two gaps below a power of two},
+    pdfauthor={},pdfsubject={Experimental research in combinatorics}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{ocean}RESEARCH PREPRINT \quad\textcolor{ink}{/}\quad 1 JAN 2027}
+\fancyhead[R]{\small\sffamily\bfseries\color{amber}EXPERIMENTAL AI PRODUCTION}
+\fancyfoot[L]{\small\sffamily\color{ink}The first two gaps below a power of two}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{light}\leaders\hrule height .65pt\hfill}}
+\setlength\parskip{.28em plus .08em minus .06em}
+\setlength\parindent{1.25em}
+\setlength\emergencystretch{1.2em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{V}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\entry}[1]{\par\smallskip\noindent{\bfseries\color{ocean}#1.}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{10pt}\noindent
+  \colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep}\color{ink}#1\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\sourcecredit}{\par\smallskip{\footnotesize\color{ink}
+This experimental manuscript and its arguments were produced with AI.
+No human authorship, responsibility for the claims or independent
+endorsement is asserted. The results await independent review.}\par}
+\begin{document}
+\noindent{\small\sffamily\bfseries\color{ocean}COMBINATORICS \quad / \quad INDEPENDENT SETS AND FINITE ORDERS}
+\par\medskip
+{\raggedright\LARGE\bfseries
+The first two gaps below a power of two\par}
+\sourcecredit
+\bigskip
+\noindent
+A graph on ten vertices can have 255 independent sets. Can a much
+larger graph come closer, in proportion, to one quarter from below?
+We determine the two largest independence probabilities strictly below
+each $2^{-k}$, $k\ge1$, and all graphs attaining the larger one.
+The extremal graph is a union of stars with successively doubled leaf
+counts, up to isolated vertices. The probabilities also give the first
+two values below the same thresholds for formulas with at most two
+literals per clause.
+
+The number $2^m-1$ has $m$ consecutive ones in binary. We prove that
+the least number of points of a topology with this many open sets is
+$m+(1+o(1))\log m$, where logarithms are binary. The same estimate
+holds for antichains in finite orders and independent sets in graphs.
+When $m$ is a power of two, the gap theorem proves optimality of the
+construction of Ragnarsson and Tenner.
+
+\panel{\noindent
+\begin{minipage}[c]{.49\linewidth}
+\centering
+\begin{tikzpicture}[x=9mm,y=8mm,line cap=round]
+\foreach \x/\d/\c in {0/1/3,1.55/2/5,4/4/17}{
+  \foreach \i in {1,...,\d}{
+    \draw[thick,ocean] (\x,1.55)--({\x+(\i-.5-.5*\d)*.65},.4);
+    \filldraw[fill=white,draw=ocean,thick] ({\x+(\i-.5-.5*\d)*.65},.4) circle(2.6pt);
+  }
+  \fill[amber] (\x,1.55) circle(3.3pt);
+  \node[font=\small] at (\x,-.27) {$\c$};
+}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.47\linewidth}
+{\small\textbf{The last count below one quarter.}
+There are $3\cdot 5\cdot17=255$ choices on these ten vertices.
+The center of each star can be taken alone, or omitted to free every leaf.}
+\end{minipage}}
+
+\medskip
+\noindent
+For a finite simple graph $G$ on $n$ vertices write $I(G)$ for its
+number of independent sets, including the empty set, and put
+$p(G)=2^{-n}I(G)$. A star of width $d$ has $d$ leaves and one center.
+Let $T_k$ consist of disjoint stars of widths $1,2,4,\ldots,2^k$.
+\begin{theorem}\label{thm:gap}
+For every integer $k\ge1$, in decreasing order the first two
+distinct values of $p(G)$ strictly below $2^{-k}$ are
+\[
+     2^{-k}(1-2^{-4h}),\qquad 2^{-k}(1-2^{-3h}),
+     \qquad h=2^{k-1}.
+\]
+The first is attained exactly by $T_k$ with any number of isolated
+vertices. At $k=0$ the largest value below one is $3/4$, attained
+only by one edge with isolated vertices.
+\end{theorem}
+
+\section{Two consequences and the approach}\label{s:intro}
+
+Both endpoints have short constructions. The graph $T_k$ has $k+4h$
+vertices and
+\[
+   I(T_k)=\prod_{j=0}^{k}(1+2^{2^j})=2^{4h}-1.
+\]
+Start instead with $T_{k-1}$, add $h$ isolated vertices and then a
+vertex joined to these $h$ and to the entire width-$h$ star.
+Splitting on the last vertex gives
+$2^h(2^{2h}-1)+(2^h-1)=2^{3h}-1$ on $k+3h$ vertices.
+The question is why there are no closer examples in arbitrary dimension.
+
+\entry{Satisfaction probabilities}
+An edge prohibits choosing both endpoints. Thus a graph gives a
+conjunction of clauses of width two. The positive probabilities for
+all 2-CNF formulas are exactly the graph probabilities
+(Section~\ref{s:clauses}). Theorem~\ref{thm:gap} therefore gives the
+spectral gap $2^{-k-2^{k+1}}$ immediately to the left of $2^{-k}$,
+and also the next probability.
+For example the top pair below $1/4$ is $255/1024$, $63/256$. At the larger extremum all solution sets again come
+from the stars, up to flipping individual bits.
+
+\entry{Counting objects with a prescribed size}
+Set $A(m)=2^m-1$. Let $g(m)$ be the least number of vertices for
+exactly $A(m)$ independent sets, and $t(m)$ the least number of points
+for exactly $A(m)$ antichains in a finite partially ordered set.
+Then $g(m)\le t(m)$ by joining comparable pairs.
+The latter minimum is also the least number of points of a topology
+with $A(m)$ open sets. Indeed, in a finite topology put $x\le y$ if
+every open set containing $y$ contains $x$. The principal down-sets
+are open by finite intersection, so the open sets are exactly the
+down-sets. Identifying equivalent points gives an order with as many
+ideals. Conversely the ideals of any finite order form a topology,
+and sending an ideal to its maximal elements is a bijection to
+antichains. See also \cite[Section 2]{RT}.
+
+\begin{theorem}\label{thm:cost}
+For $m\ge2$,
+\[
+        m+\ceil{\log m}-1\ \le\ g(m)\ \le\ t(m).
+\]
+Both minima equal this lower bound at $m=2^j$ and at
+$m=3\cdot2^{j-1}$, $j\ge1$. If $3\cdot2^{j-1}<m<2^{j+1}$,
+both exceed the lower bound. As $m\longrightarrow\infty$,
+\begin{align*}
+   g(m)&\le m+\log m+(1+o(1))\frac{\log m}{\log\log m},\\
+   t(m)&=m+(1+o(1))\log m .
+\end{align*}
+\end{theorem}
+
+\begin{proof}[Lower bounds and the two equalities]
+We need at least $m$ vertices. With $m+k$ vertices the normalized
+probability $2^kp$ equals $1-2^{-m}$. Theorem~\ref{thm:gap} forces
+$m\le 2^{k+1}$ and excludes $3\cdot 2^{k-1}<m<2^{k+1}$ for $k\ge1$.
+Both constructions above are comparability graphs. Put each star's
+center below its leaves. For the second construction put the last
+vertex below just the specified vertices. The cases $m=2,3$ are
+included. The general upper bounds are proved in
+Sections~\ref{s:graphcost} and~\ref{s:ideals}.
+\end{proof}
+
+\entry{Prior work}
+For orders, Stanley \cite[Theorem 1 and Fig.~1, p.~75]{Sta}
+already gives both values at $k=1$, with two orders at $15/32$
+up to isolated points. They orient the two-leaf star in opposite
+directions and have a separate edge. After removing isolates, suppose there
+are at least two components. Unless the graph consists of two edges,
+Jou \cite[proof of Lemma 2.1(iii), p.~2013]{Jou} bounds the
+probability by $15/32$ using the two-leaf star and edge. Li
+\cite[Lemma 2.3 and Table~1, pp.~6--7]{Li} lists both values and
+the unique graph at $15/32$ up to isolates. His proof for
+comparability graphs applies to all graphs.
+
+Tantau proved that the satisfaction probabilities of bounded-width
+clauses have a positive gap below every positive threshold
+\cite[Theorem 1.1]{Tan}, gave general quantitative bounds
+\cite[Theorem 2.15]{TanA} and exhibited the disjoint edge
+and two-leaf star giving the gap $1/32$ below $1/2$ for width two
+\cite[pp.~2:11--2:12 and Section 5]{Tan}. For graphs these questions
+belong to the theory of independence densities of Balister, Bollob\'as
+and Gunderson \cite{BBG}. Zha's more general treatment of spectra
+gives effective ordinal positions and inverse indexing at rational
+bias \cite[Theorem 4]{Zha}. Our result gives explicit first and
+second values for an infinite family of thresholds, together with
+rigidity at the first value.
+
+Erd\H{o}s and Ern\'e \cite[pp.~236--237]{EE} used binary weight to
+bound the range of clique counts. Their Table~1 records the missing
+count 127 on nine vertices, used below. The general range and its
+initial interval are studied in \cite{KN,NPS,Counts,Sections}.
+The constructions here address a particular family of targets.
+Ragnarsson and Tenner \cite[Section 5, Fig.~4]{RT} already use
+successive doubling for the target $A(2^j)$, including the example of
+65535 antichains on 19 points. Their procedure of adjoining points to
+an order using a prescribed ideal is essential here. They also discuss
+addition chains and earlier work of Vollert
+\cite[Section 6]{RT}. Our graph upper bound realizes the arithmetic
+of Brauer's star chains \cite{Brauer}. We make no priority claim
+for this step. The obstacle for orders is that successive ideal
+choices must remain available.
+
+\entry{Why two different arguments}
+A large number of leaves makes a star behave almost like one forced
+bit. The small probability of choosing the center determines which
+densities can occur just \emph{below} a power of two. We find groups
+of vertices that behave this way even in a graph with no visible
+stars. The cost of each group in vertices is a convex function of
+its contribution to the log probability. This forces a genuine star
+at the first step for any possible exception. Repeating until we
+reach an extremal union of stars leaves a question of binary weight.
+
+The construction for orders turns this around. A long string of
+ones can be doubled at a cost of just one extra point beyond the
+new digits. To reach an arbitrary length we prepare a nested family
+of ideals. Inserting zeros in the \emph{lengths} of the strings lets
+us change those lengths while keeping the nesting.
+
+\section{Extracting stars from a probability bound}\label{s:blocks}
+
+Remove isolated vertices throughout the graph argument. For a
+set $A$ of vertices let
+\[
+  L(A)=\{v:N(v)\subseteq A\},
+\]
+where $N(v)$ is the open neighborhood. If possible, choose a
+nonempty $A$ maximizing $\rho=|L(A)|/|A|$ with $\rho>1$.
+This is the unweighted bottleneck decomposition of Wu and Zhang
+\cite{WZ} for resource exchange, with the ratio inverted
+\cite[Section 2.1]{CDQY}. Indeed maximizing
+$|S|/|N(S)|$ gives the same maximum, by passing from $S$ to
+$A=N(S)$ or from $A$ to $S=L(A)$. We allow ties and stop at one.
+We need the following counting consequences.
+
+\begin{lemma}\label{lem:block}
+Write $a=|A|$, $L=L(A)$. The sets $A,L$ are disjoint and $L$
+is independent. Removing them leaves a graph $R$ without isolated
+vertices, and
+\begin{equation}\label{eq:peel}
+   2^{-a}p(R)\le p(G)\le 2^{-a}p(R)(1+2^{-\rho})^a.
+\end{equation}
+The successive ratios cannot increase. If the procedure stops with
+$r$ vertices, their graph has independence probability at most
+$(3/4)^{r/2}$.
+\end{lemma}
+\begin{proof}
+If $B=A\cap L$ is nonempty, the vertices of $L\setminus B$ have
+no neighbors in $B$. Removing $B$ from $A$ would therefore improve
+the ratio. Here $A=B$ is impossible since it would leave the nonempty
+set $L\setminus A$ isolated. Now $L$ is independent. Each remaining
+vertex has a neighbor outside $A$, which cannot belong to $L$.
+
+Each $D\subseteq A$ has at least $\rho |D|$ neighbors in $L$,
+since the others belong to $L(A\setminus D)$. This holds also for
+$D=A$ as $L(\varnothing)=\varnothing$. Choosing no vertex of $A$
+gives the lower bound. For the upper bound, a choice $D$ forces the
+absence of its neighbors in $L$ and still requires independence in
+$R$. Sum $2^{-a}p(R)2^{-\rho|D|}$ over $D$. For monotonicity, a
+choice of higher ratio in $R$ could be adjoined to $A$, retaining
+all of $L$ and gaining all its own corresponding vertices.
+
+In the terminal graph, $S\subseteq L(N(S))$ gives
+$|S|\le |N(S)|$ for all $S$. By Hall's theorem applied to two copies
+of its vertices there is a permutation taking every vertex to a
+neighbor. Keep only the edges of its cycles. A cycle of length
+$j\ge2$ (an edge if $j=2$) has
+$\operatorname{tr}(M^j)$ independent sets, for
+$M=\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$,
+by summing over the two states at each successive vertex.
+The sum of the $j$th powers of the two eigenvalues is at most
+$(\operatorname{tr}M^2)^{j/2}=3^{j/2}$ by taking absolute values and
+comparing norms. Multiply over the cycles.
+\end{proof}
+
+Put $x(d)=\log(1+2^{-d})$, $u=x(1)$ and
+$\lambda=(1-u)/2=\tfrac12\log(4/3)$. Write down $x(\rho)$ once
+for each vertex of $A$ at each step. This gives a nondecreasing
+list $x_1,x_2,\ldots$ of numbers in $(0,u]$. We may pad it at the
+right by copies of $u$. Let $X_j$ denote prefix sums, $X_0=0$.
+An actual step with $a$ vertices in $A$ gives a block of $a$ equal
+entries. A singleton block means a center with $\rho$ actual leaves,
+possibly also adjacent to vertices in the residual graph.
+
+\begin{lemma}\label{lem:compare}
+Suppose $p(G)\ge 2^{-C}$. At any block endpoint $j$, the residual
+probability $p_j$ satisfies
+\begin{equation}\label{eq:prefix}
+    2^{j-C-X_j}\le p_j \le 2^jp(G).
+\end{equation}
+If a nondecreasing list $y$ in $(0,u]$ has prefix sums $Y_j\le X_j$
+at each block endpoint, then
+\begin{equation}\label{eq:vertices}
+  n\le C/\lambda+\sum_j G(y_j),\qquad
+  G(x)=\max\{0,F(x)\},\qquad
+  F(x)=1-\log(2^x-1)-\frac{1-x}{\lambda}.
+\end{equation}
+Use equal list lengths, padding as necessary.
+\end{lemma}
+\begin{proof}
+Iterate \eqref{eq:peel} to get \eqref{eq:prefix}. If the last
+actual endpoint is $m$ (zero for no steps), then
+$r\le (C+X_m-m)/\lambda$ by the terminal bound. Each entry
+$x=x(\rho)$ accounts for $1+\rho=1-\log(2^x-1)$ vertices on
+average over its block. Thus $n\le C/\lambda+\sum_j F(x_j)$.
+Padding is harmless since $F(u)=0$.
+
+The inequality $Y_j\le X_j$ extends between endpoints by convexity
+of the interpolated $Y$ and linearity of $X$ on a block. It persists
+during padding. The function $F$ is convex, with derivative
+$1/\lambda-1-1/(2^x-1)$. It need not decrease throughout, which is
+why we take the positive part $G$. This is convex and nonincreasing
+since $G(u)=0$ is its minimum. For each $t$,
+\[
+  \sum_j(t-x_j)_+ =\max_{j\ge0}(jt-X_j)
+     \le \max_{j\ge0}(jt-Y_j)=\sum_j(t-y_j)_+ ,
+\]
+taking indices only through the common length. Interpolate $G$ on
+the finite set of arguments, extending flat to the right. Its
+successive slope increases give a representation by a constant plus
+a nonnegative combination of these functions $(t-x)_+$. This proves
+\eqref{eq:vertices}.
+\end{proof}
+
+We will use that $F(x(3))=F(u)=0$, so $G$ vanishes on $[x(3),u]$.
+For $d\ge4$ we have $F(x(d))\ge5-1/\lambda>0$. The cost of
+replacing $F$ by $G$ at $x(2)$ is
+\begin{equation}\label{eq:round}
+    \delta=\frac{\log(8/5)}{\lambda}-3<\frac13,
+\end{equation}
+since $(8/5)^3<(4/3)^5$. Keeping this loss below a whole vertex will
+let us round down.
+
+\section{Forcing a singleton block}\label{s:peel}
+
+Write $P_i(G)=2^ip(G)$. We prove both assertions about the top
+values by the same induction. Suppose that for all $0\le j<i$ the
+largest $P_j$ strictly below one is $1-2^{-2^{j+1}}$. This hypothesis
+will hold each time we apply the following lemma.
+
+\begin{lemma}\label{lem:peel}
+Let $i\ge2$, $w=2^i$, $H=w/2$, and suppose an isolate-free graph on
+$n$ vertices satisfies
+\[
+  1-2^{-w-1}<P_i(G)<1,\qquad n>i+3w/2.
+\]
+For $i=2$ require also $n\ge10$. Then the first block is a singleton
+with $d$ leaves, where
+\[
+     H<d\le w,\qquad n\le i+w+d .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $t=2^{-H}$ and $C=i-\log(1-t^2/2)$. We may compare our list
+with the following nondecreasing list in which the widths halve from $H$ to 1.
+\begin{equation}\label{eq:list}
+    \alpha=\log\frac{1-t^2/2}{1-t^2},\quad
+    x(H),\ x(H/2),\ \ldots,\ x(1),\ u,\ u,\ldots
+\end{equation}
+Indeed, for a positive block endpoint $j\le i$ we have
+$2^{i-j}p_j\le P_i(G)<1$ by \eqref{eq:prefix}. Using the inductive
+bound and \eqref{eq:prefix} again gives
+\[
+     X_j\ \ge\ \log\frac{1-t^2/2}{1-2^{-2^{i-j+1}}}.
+\]
+This is the corresponding prefix in \eqref{eq:list}, by
+$(1-z)(1+z)=1-z^2$. The prefix at $i+1$ equals $i+1-C$, and later
+prefixes are at most $j-C$. Now use $p_j\le1$. As in
+Lemma~\ref{lem:compare}, these comparisons hold also between
+endpoints and after padding. In particular
+$x_1\ge\alpha>x(w+1)$.
+
+\entry{The second entry for $H\ge4$}
+We claim $x_2\ge x(H)$. Otherwise the first two entries both come
+from actual blocks of ratios larger than $H$. Position two must end
+a block, since with three such entries their first three factors
+would have product less than
+\[
+       (1+t)^3 < 1+\sqrt t < (1-t^2/2)/(1-\sqrt t).
+\]
+Here $t\le1/16$ and $3+3t+t^2<4$. This contradicts the third prefix.
+For two singleton blocks the first two factors give at most
+$(1+t/2)^2$ by integrality. For one block of size two, each control
+has at least $H+1$ neighbors in $L$, and together they have at
+least $2H+1$. Thus the four choices of the controls in the proof
+of \eqref{eq:peel} give an upper factor of $1+t+t^2/2$ after the
+$2^{-2}$ is removed. Both upper factors are strictly below
+$(1-t^2/2)/(1-t)$, the required factor at the second endpoint.
+
+\entry{Charging the first block}
+If $x_1\ge x(H)$ set $d=H$ for the moment. Otherwise the first
+block is a singleton and we take its integer ratio $d$, with
+$H<d\le w$. In either case we can use the first entries
+\[
+     x(d),\quad x(H),\quad v=x(H/2)-D,\qquad D=x(d)-\alpha\ge0,
+\]
+leaving the rest of \eqref{eq:list} unchanged. The first two
+prefix bounds hold entry by entry, and subsequent prefixes are
+unchanged. The list stays sorted since $(1+t)^2\le1+\sqrt t$.
+
+Let $r=-\log(2^v-1)$. Before replacing $F$ by $G$ the right side
+of \eqref{eq:vertices} for this list is
+\[
+             i+w+d+r-H/2.
+\]
+Indeed the first $i+1$ entries sum to $i+1-C$, canceling $C/\lambda$,
+and the widths after $d$ would sum to $2H-1$ if $r$ were $H/2$.
+For $H\ge8$ the only cost of replacing $F$ by $G$ is $\delta$,
+and
+\[
+   0\le r-H/2\le\log\frac{1+t}{1-\sqrt t}<\tfrac12 ,
+\]
+using $2^v\ge(1+\sqrt t)/(1+t)$.
+For $H=4$ the same inequality on $2^v$ gives
+$2\le r\le\log(17/3)<3$. Here $G(v)=0$ and the excess of the
+bound over $i+w+d$ is $\delta+D/\lambda<1$, since
+$D\le\log(17/16)<1/10$ and $\lambda>1/5$.
+Integer rounding gives $n\le i+w+d$ in both cases.
+The hypothesis on $n$ rules out $d=H$.
+
+\entry{The case $H=2$}
+Now $C=\log(128/31)$. If $x_1\ge x(3)$ then all $G$ terms vanish
+and $n\le C/\lambda<10$, impossible. A block with two or more
+entries below $x(3)$ is excluded at the start since
+$(31/32)/(3/4)>(9/8)^2$. Thus the first block is a singleton
+of ratio four. The same second prefix forces $x_2\ge x(3)$.
+Only the first entry contributes, giving
+$n\le5+(C-1+x(4))/\lambda<11$, as required.
+\end{proof}
+
+\section{The two gaps and the extremal graph}\label{s:gaps}
+
+For an integer $a\ge0$ let $\wt(a)$ be the number of ones in its
+binary expansion. Addition cannot increase the sum of the weights,
+and a multiplication by $1+2^j$ can at most double the weight.
+The following abrupt decrease explains the second endpoint.
+
+\begin{lemma}\label{lem:weight}
+For $w=2^i$, $i\ge1$, the graph $T_{i-1}$ has $2^w-1$ independent
+sets, of binary weight $w$. Every proper induced subgraph has an
+independent-set count of weight at most $w/2$.
+\end{lemma}
+\begin{proof}
+If a whole star ceases to have any edge, there are at most $i-1$
+nontrivial factors. Any isolated vertices only shift digits.
+Otherwise let $j$ be the first width shortened and let $v<j$ be
+its new width. The product through this factor is
+\[
+   (2^j-1)(1+2^v)=2^{j+v}+(2^j-2^v-1).
+\]
+The low $j$ bits have just one zero, so this product has weight
+$j$. The remaining factors can multiply the weight by at most
+$w/(2j)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
+Take out isolated vertices. With $k=0$ a single edge costs a
+quarter of the probability and any second edge lowers it strictly.
+Suppose $k=1$ and $7/16<p<1/2$. Here is the part of
+\cite[Lemma 2.3]{Li} we need. If deleting a vertex of degree at
+least three leaves an edge, splitting on that vertex gives
+$p\le(3/4+1/8)/2=7/16$. Otherwise such a vertex gives a star,
+with $p>1/2$. Thus all components are paths or cycles. Three or more
+components give at most $(3/4)^3$. With two components, one must
+be an edge since $(5/8)^2<7/16$. The other must be a path on
+three vertices, since two disjoint edges give $9/16$ and any
+other possibility contains a triangle or a four-vertex path,
+each of probability $1/2$. This gives $T_1$, of probability $(3/4)(5/8)=15/32$.
+A single component on at least five vertices contains a five-vertex
+path, of probability $13/32$. On at most four vertices no multiple
+of $1/16$ lies in the open interval.
+
+Suppose now $k\ge2$ and use the theorem for smaller indices.
+Put $h=2^{k-1}$ and assume
+\begin{equation}\label{eq:interval}
+        1-2^{-3h}<P_k(G)<1 .
+\end{equation}
+The integer $I(G)$ is strictly between $2^{n-k}-2^{n-k-3h}$ and
+$2^{n-k}$. Therefore
+\begin{equation}\label{eq:weight}
+         n\ge k+3h+1,\qquad \wt(I(G))>3h.
+\end{equation}
+Indeed the sum of the largest $3h$ binary places below the upper
+endpoint is exactly the excluded lower endpoint. At $k=2$ the case
+$n=9$ would require 127 independent sets, ruled out below.
+
+\entry{Reaching a union of stars}
+We follow singleton blocks until the residual graph at some lower
+index $j$ equals $T_j$. Removing the singleton and its $d$ leaves
+at index $i$ gives
+\begin{equation}\label{eq:advance}
+   \frac{P_i(G_i)}{1+2^{-d}}\ \le\ P_{i-1}(G_{i-1})\ \le\
+       P_i(G_i)<1,\qquad G_k=G .
+\end{equation}
+The new graph has no isolated vertices. We explain why this
+procedure reaches the indicated target.
+
+Apply Lemma~\ref{lem:peel} at $i=k$ with $w=2h$. If
+$d\ge3h/2$, the new normalized probability exceeds
+$(1-2^{-3h})/(1+2^{-3h/2})=1-2^{-3h/2}$, so by induction the new
+graph is $T_{k-1}$. This includes $k=2$. Otherwise $k\ge3$,
+$h+1\le d\le3h/2-1$, and the next graph satisfies both inequalities
+in \eqref{eq:invariant} at $i=k-1$.
+\begin{equation}\label{eq:invariant}
+   P_i(G_i)>1-2^{-w-1},\qquad
+   |V(G_i)|\ge i+3w/2+2,\qquad w=2^i .
+\end{equation}
+For the first use \eqref{eq:advance} and $3h>2h+2$, and for the
+second subtract $d+1$ from the bound in \eqref{eq:weight}.
+
+While \eqref{eq:invariant} holds with $i\ge2$, apply
+Lemma~\ref{lem:peel} again. The vertex bound now gives
+$d\ge w/2+2$. If $d\ge3w/4+1$, \eqref{eq:advance} gives
+$P_{i-1}>1-2^{-3w/4}$ and induction applies. If $d\le3w/4$,
+both inequalities of \eqref{eq:invariant} pass to the next index.
+For the probability, the loss is at most
+$2^{-w-1}+2^{-w/2-2}<2^{-w/2-1}$, and the vertex surplus of two
+is preserved. At $i=2$ we have $d=4$, so the procedure terminates.
+
+\entry{Returning through the blocks}
+If $G$ is not $T_k$, there is a step from $G_i\ne T_i$ to
+$G_{i-1}=T_{i-1}$. The center at this step must have a neighbor in
+$T_{i-1}$. Otherwise $P_i=(1+2^{-d})(1-2^{-w})<1$ would force
+$d\ge w$, and $d\le w$ would give $G_i=T_i$.
+
+Split on the subset chosen among the $k-i$ earlier centers.
+With the current center absent, the remaining part of $T_{i-1}$
+contributes a count of weight at most $w$. With it present the
+subgraph is proper and the weight is at most $w/2$.
+Every leaf removed in the process had neighbors only among its own
+and earlier centers, so all leaf choices merely shift these counts
+by powers of two. An impossible choice contributes zero. Thus
+\[
+       \wt(I(G))\le 2^{k-i}(w+w/2)=3h ,
+\]
+contradicting \eqref{eq:weight}. This proves the assertion in the
+strict interval. The two constructions in Section~\ref{s:intro}
+give both claimed values.
+\end{proof}
+
+\entry{The nine-vertex exception}
+For completeness we give the argument of \cite[Section 10.1]{Sections}
+for the exclusion in \cite[Table 1]{EE}. A graph with 127 independent
+sets is connected by primality. Keep a minimal set of edges meeting
+every vertex. Each edge has a degree-one endpoint, so the components
+are stars. At maximum degree at most three, the only partitions of
+nine into parts from two to four giving at least 127 sets are
+$4+3+2$ and $3+2+2+2$, both giving 135. In the first, an edge
+connecting the four-vertex star to another component must use a
+leaf, and forbids at least $4\cdot1\cdot3=12$ choices. In the
+second, any connecting edge forbids at least nine.
+
+Otherwise split on a vertex of degree at least four. The count $A$
+on the other eight vertices and the count $B$ on its at most four
+nonneighbors sum to 127, so $111\le A\le126$. The eight-vertex
+graph has maximum degree at most three. Indeed deleting a vertex
+of degree at least four would leave an edge since $A<128$, giving
+$A\le3\cdot2^5+2^3=104$. Six or more nonisolated vertices would
+give $A\le108$ by the star bound. To see this, for star components
+of sizes two, three and four the probabilities are $3/4,5/8,9/16$.
+Three components suffice, and two covering at least six vertices
+give at most $(3/4)(9/16)$. Thus $8\mid A$, leaving $B=7$ or 15.
+With an edge the count on at most four vertices is at most 12,
+and on at most three vertices at most six. So $B=7$ on four vertices.
+Restricting to those four gives $A\le 2^4 B=112$, contrary to $A=120$.
+
+\section{Equality for clauses of width two}\label{s:clauses}
+
+\begin{corollary}\label{cor:cnf}
+The two probabilities in Theorem~\ref{thm:gap} are also the first
+two below $2^{-k}$ among 2-CNF formulas. At the larger probability
+one can complement variables so that the satisfying assignments are
+exactly the independent sets of $T_k$ with free extra bits.
+\end{corollary}
+\begin{proof}
+We recall the count reduction from \cite[Section 12.1]{Sections},
+using the bijection in \cite[Lemma 2.6]{Row}. For a related
+count-preservation assertion see \cite[Theorem 1]{Lus}.
+
+Complement individual bits in a satisfiable formula to make zero a
+solution. Remove variables fixed at zero and identify variables equal
+in every solution. On the remaining classes write $u\le v$ when
+choosing $v$ forces $u$, where choosing means setting to one.
+This is an order. Two classes are incompatible when no solution
+chooses both, a property inherited upwards in each argument.
+The solutions are precisely the ideals without incompatible pairs.
+Indeed each original clause forces a zero, gives an implication,
+forbids a pair, or is redundant under the identifications. Join
+comparable or incompatible classes. The maximal elements of each
+of the indicated ideals form an independent set. Conversely the
+ideal generated by an independent set contains no incompatible
+pair. Otherwise two generating classes would be incompatible, or a
+single class could never be chosen. The maps are inverse.
+
+For each variable lost, append a disjoint triangle to the graph,
+multiplying its probability by $1/2$ as required
+\cite[proof of Proposition 11]{BBG}. In the extremal case
+Theorem~\ref{thm:gap} rules out all such triangles.
+Each star edge now forbids exactly one of the four pairs of bit
+values. Zero is allowed, each variable can be one, and equality
+of two distinct variables has been excluded. Nonedges allow all
+four pairs. If two leaves forbade different values of the center,
+putting both leaves at their respective forbidden-pair values would
+be impossible, contrary to their nonadjacency. Thus at each center
+all forbidden values agree. Flips at that center and at the leaves
+make every prohibition a pair of ones. As every clause has width at
+most two, these projections describe the entire solution set.
+\end{proof}
+
+\section{Producing a run of ones}\label{s:graphcost}
+
+The identity behind both upper bounds in Theorem~\ref{thm:cost} is
+\begin{equation}\label{eq:concat}
+           A(r+s)=2^s A(r)+A(s).
+\end{equation}
+For graphs suppose that our current graph has count $A(r)$ and
+contains an induced subgraph of count $A(s)$. Add $s$ independent
+vertices and a new center adjacent to these and to exactly the old
+vertices outside the subgraph. Splitting on the center implements
+\eqref{eq:concat} and preserves all earlier graphs as induced
+subgraphs.
+
+\begin{proof}[Graph upper bound in Theorem~\ref{thm:cost}]
+Start at exponent one with the empty graph. Each operation adds one
+vertex more than the increase of the exponent. We may use any star
+addition chain for $m$, in which each new exponent adds a previously
+reached exponent to the current one, allowing doubling. This is
+Brauer's construction for the exponent and his identity for numbers
+of the form $2^m-1$ \cite[pp.~738--739]{Brauer}, with an induced
+subgraph supplying the earlier value.
+
+Write $n=\floor{\log m}$ and
+$b=\floor{\log n-2\log\log n}$ for large $m$. Start by reaching the
+leading $b+1$ bits of $m$ as an integer, in unit steps. Read the
+rest in blocks of $b$ bits, with the last possibly shorter. Double
+once per bit and add each nonzero block value, available since all
+integers through $2^b-1$ were reached. The operation count is at
+most $2^{b+1}+n+\ceil{n/b}=n+(1+o(1))n/\log n$, as required.
+\end{proof}
+
+\entry{Another exact family, even at height two}
+The lower bound in Theorem~\ref{thm:cost} is also attained by both
+minima when $m=4\cdot2^a+2^j$, $0\le j\le a$. Here is a bipartite
+construction. Call one side centers and the other leaves, allowing
+a leaf to have several neighbors. Take three special centers $U,V,W$
+and two leaves with neighborhoods $\{U\}$ and $\{V,W\}$. They give
+15 independent sets. With two further leaves on $\{U,V\}$ and
+$\{U,W\}$ they give 31. Indeed summing over the sets of omitted
+centers in order
+$\varnothing,U,V,W,UV,UW,VW,UVW$ gives
+$1+2+1+1+4+4+2+16$.
+
+Add centers numbered $0,\ldots,a-1$. Join both further leaves also
+to all numbered centers of index below $a-j$. Give center $i$ a
+set of private leaves of size
+\[
+    4\cdot2^i+
+    \begin{cases}2^{i-(a-j)}&i\ge a-j,\\0&i<a-j.\end{cases}
+\]
+Write $x$ for the integer whose set bits are the omitted numbered
+centers, and $f(x)=4x+\floor{x/2^{a-j}}$. The private leaves give
+$2^{f(x)}$ choices. The two further leaves are available to the
+special configuration just when the low $a-j$ bits of $x$ are
+all one, that is, when $f(x+1)-f(x)=5$ instead of four. Thus the
+contribution is $2^{f(x+1)}-2^{f(x)}$, telescoping to $2^m-1$.
+The graph has $m-1$ leaves and $a+3=\ceil{\log m}$ centers.
+Orienting all edges from centers to leaves gives the order.
+
+\section{Nested ideals for arbitrary exponents}\label{s:ideals}
+
+For the order version of \eqref{eq:concat}, suppose our current
+order has $A(r)$ antichains and an ideal $J$ with $A(s)$ antichains.
+Add $s$ points incomparable with each other and the old order.
+Place a new center below these points and below the complement of
+$J$ in the old order, incomparable with $J$. This is transitive
+since the complement is an up-set. Antichains omitting the center
+give $2^s A(r)$ choices and those containing it give $A(s)$.
+
+This operation preserves every ideal contained in $J$. A larger
+ideal may cease to be an ideal, so the argument for arbitrary graphs
+does not directly carry over. We need the exponents to be available
+in a certain order.
+
+\entry{Three operations}
+Begin with the empty order, of exponent one. Each operation below
+costs one point beyond the increase of the exponent.
+\begin{itemize}
+\item Double the exponent by a disjoint star, using the entire old
+order for $J$.
+\item Add one by adjoining a fresh point and a universal top above
+that point and the old order. This preserves all old ideals.
+The dual operation, using a universal bottom, has the same count.
+\item Add $s$ using the ideal $J$ above. If the ideals for all
+later additions are nested inside $J$, they remain available.
+\end{itemize}
+
+\begin{lemma}\label{lem:insert}
+Suppose a list of positive integers $c_1,\ldots,c_l$ has the property
+that the binary expansion of each is obtained from the preceding one
+by inserting zeros after the leading one, in any positions. Let the
+longest length be $C$. For $\floor{\log(Y+1)}\ge C+1$ we can
+construct an order of exponent $Y$ in $O(\log Y)$ operations,
+containing nested ideals of exponents $c_1,\ldots,c_l$ in that order.
+\end{lemma}
+\begin{proof}
+For a binary word starting with one, begin at exponent one.
+For each further bit double with a disjoint star, then for a one
+perform a unit increase with a universal bottom.
+Inserting zeros adds doubling steps. Retain every matched star with
+its center and the original number of leaves, and every universal
+bottom with its fresh point. Matched stars have enough leaves since
+the prefixes of the longer expansion dominate the corresponding
+old prefixes. A discarded star creates no predecessor of a retained
+point, and no universal bottom is discarded. Thus the retained order
+is an ideal and has the original relations. Taking initial segments
+of the leaf sets realizes all the embeddings compatibly.
+
+To finish at $Y$, read the binary expansion of $Y+1$, starting
+with its first two bits as the value of $r+1$. This starts the
+exponent $r$ at one or two. Each later bit changes it to $2r+a$
+with $a\in\{1,2\}$. Use the last $C-1$ doubling steps for the
+longest word. For each one after its leading bit, make one of the
+available unit steps a bottom operation. Use universal tops for all extra units,
+including any initial step from one to two. These tops and their
+fresh points may be omitted from the ideals. The matched stars are
+again large enough and the argument above applies.
+\end{proof}
+
+For example, the words $11$, $101$, $1001$ give exponents $3,5,9$.
+Each has one unit step after its last doubling. The order at exponent
+nine has a nested copy of each of the other two, using that last
+unit step and successively shorter parts of the final star.
+
+\subsection{The arithmetic problem}
+
+Put $n=\floor{\log m}$. We aim for $n+o(n)$ operations.
+For large $n$ set
+\[
+ b=\floor{\tfrac12\log n},\quad d=\ceil{\sqrt b},\quad
+ N=\ceil{3n/b},\quad R=n-10N,\quad
+ \mathcal D=\{0,d,2d,\ldots\}\cap[0,R).
+\]
+
+\begin{lemma}\label{lem:arithmetic}
+There are positive integers $c_i$ for $i\in\mathcal D$, of at most
+$4N$ bits and related by zero insertions in increasing order of $i$,
+such that
+\begin{equation}\label{eq:target}
+   m=2^R Y+\underbrace{\sum_{i\in\mathcal D}2^i c_i}_{S}+E,
+\end{equation}
+where $\log Y=10N+O(1)$ and $E$ is a sum of $o(n)$ powers of two
+with exponents in $[0,R]$, repetitions allowed.
+\end{lemma}
+
+\begin{proof}[Order upper bound in Theorem~\ref{thm:cost}, given Lemma~\ref{lem:arithmetic}]
+Prepare the nested ideals inside the order for $Y$ by
+Lemma~\ref{lem:insert}. Read \eqref{eq:target} from the high end
+with $R$ doublings. At position $i$ (with $i$ doublings left), add
+$c_i$ if called for, and use one universal top operation per term
+$2^i$ in $E$. We use the largest ideal first. The ideals for all
+remaining positions are therefore present at every step.
+This takes
+\[
+             O(N)+R+O(n/d)+o(n)=n+o(n)
+\]
+operations, giving $m-1+n+o(n)$ points.
+\end{proof}
+
+\subsection{Choosing the inserted zeros}
+
+Here is the main difficulty in \eqref{eq:target}. Changing $c_i$
+also changes all later words if we want nesting. We will place a
+copy of every $b$-bit word in the initial string and choose where
+to insert a zero. The effect on a block of $b$ bits will be the
+chosen word times an odd number with few nonzero digits. This
+allows enough choices that two insertions can match a block up to
+a small number of bit corrections.
+
+\entry{One edit}
+Start each $c_i$ at the same string, a leading one followed by
+the concatenation of all $2^b$ words of length $b$ in numerical
+order, including leading zeros. The first half of the list occupies
+the more significant positions. The words themselves will remain
+intact. An edit chooses one such word $w$ and an index $i$ and
+inserts a zero immediately to its right in every $c_j$ with $j\ge i$.
+We make at most two edits per full block, hence at most $2n/b\le N$
+edits. Thus the length of each string is at most
+$1+b2^b+N\le4N$ and the strings remain nested.
+
+Let $f_j(w)$ be $j$ plus the number of bits to the right of $w$ in
+$c_j$ before the edit. Consecutive values increase by at least $d$.
+If $P_j$ is the prefix of $c_j$ through $w$, interpreted as an
+integer, the change of $S$ is
+\[
+    \Delta S=\sum_{j\ge i}2^{f_j(w)}P_j,\qquad
+    \frac{\Delta S}{2^{f_i(w)}}\equiv w M\pmod {2^b},
+    \quad M=\sum_{j\ge i}2^{f_j(w)-f_i(w)} .
+\]
+All sums over indices here and below use $\mathcal D$.
+The last congruence holds because each prefix ends in $w$.
+Modulo $2^b$ the odd multiplier $M$ has at most $1+b/d$ ones.
+Thus there are at most $2^{O((b/d)\log b)}$ possible multipliers,
+by recording the positions of these ones.
+
+\entry{Which blocks can be reached}
+Initialize $E$ to the least nonnegative residue of $m-S$ modulo
+$2^{4N}$, expanded into powers of two.
+Process the ensuing full blocks $[L,L+b)$ below $R$ in increasing
+order, starting at $L=4N$. At a block we call a word available if
+some $f_i(w)$ belongs to $[L,L+2d)$. An edit using this index
+leaves all bits below $L$ unchanged. If fewer than half the words
+in either half of the list are available, pay for this block
+directly by the at most $b$ powers in the required residue.
+We always compute the residue from the \emph{current} integer
+$m-S-E$, divided by $2^L$ and taken modulo $2^b$.
+
+\begin{lemma}\label{lem:misses}
+There are at most $4N/d$ blocks paid for directly in this way.
+\end{lemma}
+\begin{proof}
+For a fixed word, $f_0(w)<4N$ throughout and the last grid index
+is at least $R-d$. Since $b>3d$, a missing window $[L,L+2d)$
+lies inside a jump of the sequence $f_j(w)$.
+
+A miss persists to the final sequence. A later edit at a word $w'$
+can increase $f_j(w)$ only by inserting to the right of $w$,
+possibly next to $w$ itself. At an affected index the old value of
+$f_j(w)$ is at least the alignment $f_i(w')$ used for that edit,
+hence at least the start of its block. Thus nothing below the
+missed window can move into it, and values beyond it never decrease.
+
+A final jump of size $d+a$ skipping $q\ge1$ such windows satisfies
+\[
+               d+a\ge (q-1)b+2d+1 ,
+\]
+so $qd\le a$. For one word the sum of all the excesses $a$ is at
+most $N$, by telescoping the numbers of bits to its right. Each
+word misses at most $N/d$ windows. Each block paid for directly
+has at least $2^{b-2}$ missing words. Double counting proves the claim.
+\end{proof}
+
+\entry{Two sets of changes}
+Consider any remaining block. In each half of the list a common
+alignment $f_i(w)=L+e$ with $0\le e<2d$ occurs for at least
+$2^b/(8d)$ words. The changes, in units of $2^L$ modulo $2^b$,
+are $2^e wM$. With $M$ fixed, a given result comes from at most
+$2^e$ words since $M$ is odd. Thus each half provides a set of at
+least
+\[
+          2^{b-q}\ \text{distinct residues},\qquad
+          q=O\big(d+(b/d)\log b\big)=O(\sqrt b\log b).
+\]
+The two sets can be used together. Make the edit from the more
+significant half first. It does not change the offsets of any word
+in the other half, and the prefix through each such word still ends
+in that word. The two precomputed changes therefore add modulo
+$2^{L+b}$.
+
+\subsection{Paying for the remaining bits}
+
+\begin{lemma}\label{lem:pay}
+Let two sets of residues modulo $2^b$ each have size at least
+$2^{b-q}$ with $q=O(\sqrt b\log b)$. Every residue is the sum of
+one member from each set and $O(b^{7/8}(\log b)^{1/4})$ powers
+of two, counted with multiplicity.
+\end{lemma}
+\begin{proof}
+For a uniform $b$-bit string let $D$ be its least Hamming distance
+to a given set. Changing one bit changes $D$ by at most one.
+The bounded differences estimate gives either one-sided deviation
+of size $s$ from its mean probability at most $\exp(-2s^2/b)$.
+Indeed, revealing the bits successively, each change in conditional
+mean has two equiprobable opposite values of magnitude at most
+$1/2$. The conditional exponential moment at $z$ is bounded by
+$\cosh(z/2)\le\exp(z^2/8)$. Iterate and take $|z|=4s/b$ with the
+appropriate sign.
+
+Since $\Pr(D=0)\ge2^{-q}$ we have
+$\E D\le\sqrt{bq\ln(2)/2}$. Consequently with probability at least
+$3/4$ the distance is at most an integer
+$h=O(\sqrt{b(q+1)})=O(b^{3/4}\sqrt{\log b})$.
+For any target $T$, take $U$ uniform modulo $2^b$. Both $U$ and
+$T-U$ are uniform, so some choice lies within $h$ bit changes of
+the respective sets in both coordinates. Thus $T$ is the sum of two
+available residues and at most $2h$ \emph{signed} powers of two,
+at most two at any one position.
+
+To make all terms positive, partition the $b$ bits into consecutive
+intervals of length at most $p=\ceil{\sqrt{b/(h+1)}}$, using
+$\ceil{b/p}$ intervals. Reserve two copies of $2^v$ for each
+interval $[u,v)$, and apply the preceding argument with this full
+reserve subtracted from the target. The signed errors in $[u,v)$
+have absolute sum below $2\cdot2^v$. Together with their reserve
+they give a nonnegative multiple of $2^u$ below $2^{v+2}$, hence
+at most $p+2$ powers by binary expansion. Intervals without errors
+need just their reserve. Drop any terms at or above $2^b$.
+In total we need
+$O(b/p+hp+1)=O(\sqrt{b(h+1)})$ powers, as claimed.
+\end{proof}
+
+\begin{proof}[Completion of Lemma~\ref{lem:arithmetic}]
+Apply Lemma~\ref{lem:pay} to each block reached in both halves,
+make the two edits, and record the positive corrections in $E$
+with their exponents increased by $L$. Each step matches through
+bit $L+b-1$. Recomputing the next residue from $m-S-E$ accounts
+for carries. Pay for a final incomplete block directly.
+
+The number of powers in $E$ is at most
+\[
+     4N+b+4Nb/d+O\big(n b^{-1/8}(\log b)^{1/4}\big)=o(n).
+\]
+Now $m-S-E$ is divisible by $2^R$. We have
+$S<2^{R+4N}$, $E\le o(n)2^R$, and $2^{R+10N}\le m<2^{R+10N+1}$.
+Thus the quotient $Y$ is positive and $\log Y=10N+O(1)$.
+This proves all the assertions of the lemma.
+\end{proof}
+
+\entry{Finding the order}
+Try the eligible pairs of edits at each regular block and
+minimize the binary weight of the remaining residue. This meets
+Lemma~\ref{lem:pay} since carrying only reduces the number of terms.
+With $2^b\le\sqrt n$ words, at most $n$ indices and $O(n)$-bit
+integers, the operation list with sizes and nested embeddings takes
+polynomial time in $n$ to specify. Writing out the order takes
+polynomial time in $m$.
+
+\entry{What remains}
+Writing $n=\floor{\log m}$, the construction gives the more explicit
+bound
+\[
+ t(m)\le m+n+
+ O\left(\frac{n(\log\log n)^{1/4}}{(\log n)^{1/8}}\right).
+\]
+Can the error be reduced to $O(n/\log n)$, as for general graphs?
+For the height-two orders of Section~\ref{s:graphcost} even a
+uniform $m+(1+o(1))\log m$ bound for all $m$ would be of interest.
+Theorem~\ref{thm:gap} leaves open the classification of the graphs
+attaining its second value, and the location of subsequent gaps.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{.22em}\setlength{\parsep}{0pt}
+\bibitem{BBG}
+P. Balister, B. Bollob\'as and K. Gunderson,
+\href{https://arxiv.org/abs/1505.08044v2}{Positive independence densities
+of finite rank countable hypergraphs are achieved by finite hypergraphs}.
+\bibitem{Brauer}
+A. Brauer, \href{https://wwwhomes.uni-bielefeld.de/achim/Brauer_on_addition_chains_1939.pdf}{On addition chains}.
+\emph{Bull.\ Amer.\ Math.\ Soc.} 45 (1939), 736--739.
+\bibitem{CDQY}
+Y. Cheng, X. Deng, Q. Qi and X. Yan,
+\href{https://ijcai.org/proceedings/2016/0034.pdf}{Truthfulness of a
+proportional sharing mechanism in resource exchange}. IJCAI 2016, 187--193.
+\bibitem{EE}
+P. Erd\H{o}s and M. Ern\'e,
+\href{https://www.renyi.hu/~p_erdos/1986-02.pdf}{Clique numbers of
+graphs}. \emph{Discrete Math.} 59 (1986), 235--242.
+\bibitem{Jou}
+M.-J. Jou, \href{https://doi.org/10.11650/tjm.17.2013.2309}{Connected
+graphs with a large number of independent sets}.
+\emph{Taiwanese J. Math.} 17 (2013), 2011--2017.
+\bibitem{KN}
+B. Kov\'acs and Z. L. Nagy,
+\href{https://arxiv.org/abs/2505.24794v2}{Cardinalities of the total
+number of independent sets}.
+\bibitem{Li}
+L. Li, \href{https://hexagonmath.org/2612.04266v1}{An asymptotic
+expansion for the number of labelled partial orders}.
+Hexagon 2612.04266v1 (2026).
+\bibitem{Lus}
+K. D. Lushnikov,
+\href{https://www.mathnet.ru/eng/pdma691}{On the number of solutions
+of systems of Boolean equations consisting of rank 2 clauses and
+arising in the method of consequences for solving Boolean equations
+systems}. \emph{Prikl.\ Diskr.\ Mat.\ Suppl.} 18 (2025), in Russian.
+\bibitem{NPS}
+M. Neve, A. Pokrovskiy and A. Shapiro,
+\href{https://arxiv.org/abs/2609.21739v1}{Range of clique counts in graphs}.
+\bibitem{RT}
+K. Ragnarsson and B. E. Tenner,
+\href{https://arxiv.org/abs/0802.2550v4}{Obtainable sizes of topologies
+on finite sets}. Section numbers refer to the preprint.
+\bibitem{Row}
+R. Rowlands, \href{https://arxiv.org/abs/2004.12517v1}{Relating
+CAT(0) cubical complexes and flag simplicial complexes}.
+\bibitem{Sta}
+R. P. Stanley, \href{https://math.mit.edu/~rstan/pubs/pubfiles/3.pdf}{On
+the number of open sets of finite topologies}.
+\emph{J. Combin. Theory} 10 (1971), 74--79.
+\bibitem{Tan}
+T. Tantau, \href{https://doi.org/10.4230/LIPIcs.CCC.2022.2}{On the
+satisfaction probability of $k$-CNF formulas}. CCC 2022, article 2.
+\bibitem{TanA}
+T. Tantau, \href{https://arxiv.org/abs/2201.08895v4}{On the satisfaction
+probability of $k$-CNF formulas}, expanded version.
+\bibitem{WZ}
+F. Wu and L. Zhang,
+\href{https://doi.org/10.1145/1250790.1250844}{Proportional response
+dynamics leads to market equilibrium}. STOC 2007, 354--363.
+\bibitem{Zha}
+C. Zha, \href{https://hexagonmath.org/2612.02931v1}{Two independent-set
+spectra of hypergraphs. Ordinal structure and sharp bounds}.
+\bibitem{Counts}
+\href{https://github.com/nousance/finite-math-papers/blob/2f24f5de289336da1430b8dee77b6e3e5fa1b320/papers/clique-counts/paper.typ}{How many clique counts are possible?}
+Version 1, 28 December 2026.
+\bibitem{Sections}
+\href{https://github.com/nousance/finite-math-papers/blob/2f24f5de289336da1430b8dee77b6e3e5fa1b320/papers/cube-sections/paper.typ}{How many different sizes can a cube section have?}
+Version 1, 28 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,623 @@
+% Editable pdfLaTeX export. The Typst manuscript is the authoritative text.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,textwidth=166mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{booktabs,array,graphicx,enumitem,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{21,52,65}
+\definecolor{lagoon}{RGB}{0,89,96}
+\definecolor{notice}{RGB}{120,41,9}
+\definecolor{paperwash}{RGB}{255,240,217}
+\newcommand{\FMnotice}[2]{%
+  \begingroup
+  \setlength{\fboxsep}{7pt}%
+  \noindent\colorbox{paperwash}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \sffamily\raggedright
+      {\color{notice}\bfseries\large #1\par}%
+      {\color{ink}\small #2\par}%
+    }%
+  }\par
+  \endgroup
+}
+\usepackage[unicode,pdfencoding=auto,colorlinks,linkcolor=lagoon,urlcolor=lagoon,
+  bookmarksopen=true,bookmarksopenlevel=0]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.41em plus .08em minus .04em}
+\setlength{\emergencystretch}{7.5em}
+\tolerance=1250
+\setlist{itemsep=.12em,topsep=.45em,leftmargin=1.95em,parsep=.14em}
+\setlist[enumerate]{label=\arabic*.}
+\setlist[itemize]{label=\textbullet}
+\renewcommand{\arraystretch}{1.16}
+\setcounter{MaxMatrixCols}{40}
+\setcounter{secnumdepth}{-1}
+\raggedbottom
+\frenchspacing
+\clubpenalty=6000
+\widowpenalty=6000
+\displaywidowpenalty=6000
+\newsavebox{\FMbox}
+\newcommand{\FMfit}[3]{%
+  \sbox{\FMbox}{#3}%
+  \ifdim\wd\FMbox>#2\relax
+    \typeout{FM fit #1 from \the\wd\FMbox\space to \the\dimexpr#2\relax}%
+    \resizebox{#2}{!}{\usebox{\FMbox}}%
+  \else\usebox{\FMbox}\fi}
+\newcommand{\FMdisplay}[3]{%
+  \FMfit{display #1}{\dimexpr\linewidth-#2\relax}{$\displaystyle #3$}}
+\DeclareRobustCommand{\FMtarget}[1]{\hypertarget{#1}{}}
+\newcommand{\FMcode}[1]{{\small\ttfamily #1}}
+\newenvironment{fmstatement}
+  {\par\addvspace{.8em}\begingroup\setlength{\parskip}{.35em}\noindent}
+  {\par\endgroup\addvspace{.65em}}
+\newcommand{\FMreference}[1]{%
+  \par
+  % Let a long citation key widen its own hanging indent. Measure the
+  % anchor with the label and insert that box just once.
+  \sbox{\FMbox}{\small\color{lagoon}\bfseries #1\hspace{.65em}}%
+  \hangindent=3.6em\relax
+  \ifdim\wd\FMbox>\hangindent \hangindent=\wd\FMbox\fi
+  \hangafter=1\relax
+  \makebox[\hangindent][l]{\usebox{\FMbox}}\ignorespaces}
+\hypersetup{pdftitle={What makes a dense random regular digraph singular?},pdfauthor={David Remahl}}
+
+\begin{document}
+\FMnotice{EXPERIMENTAL AI PRODUCTION}{Not peer reviewed. Check the arguments before relying on them.}
+\smallskip
+{\sffamily\color{lagoon}\small Probability and combinatorics\hfill Preprint \textperiodcentered{} Version 1 \textperiodcentered{} 2027-01-01\par}
+\vspace{1.15em}
+{\LARGE\bfseries\color{ink}\raggedright What makes a dense random regular digraph singular?\par}
+\smallskip
+{\large David Remahl, Nousance \textperiodcentered{} \href{mailto:david@remahl.se}{david@remahl.se}\par}
+\medskip
+{\small\textbf{Abstract.}\enspace Choose a uniform directed graph on $n$ labelled vertices with every in-degree and out-degree equal to $d$, allowing loops. For $\frac{n}{6} \leq d \leq 5\frac{n}{6}$ its adjacency matrix is singular with probability asymptotic to $n\left( {n - 1} \right)\left( {e^{- 1} + \mathbf{1}\left\lbrack {2d = n} \right\rbrack e} \right)/\binom{n}{d}$. The contribution without two equal or complementary rows or columns is exponentially smaller. For $0 < p = \frac{d}{n} < 1$ the equivalent holds whenever $3p\left( {1 - p} \right)\log 3 \geq H(p)$, with $H$ binary entropy in nats, and extends a further distance of order $\sqrt{n\log n}$ in the degree. We fix all but three rows and count the possible null lines in a plane.\par}
+{\footnotesize\textbf{Keywords}\quad random regular digraphs \textperiodcentered{} singularity probability \textperiodcentered{} fixed margins \textperiodcentered{} integer relations\par}
+{\footnotesize \textbf{MSC 2020}\quad 60B20 \textperiodcentered{} 05C80 \textperiodcentered{} 15B52 \textperiodcentered{} 05C50\par}
+{\footnotesize Text and figures: \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0} \textperiodcentered{} Source code: \href{https://opensource.org/license/mit}{MIT}\par}
+{\color{lagoon}\hrule height .55pt}
+
+\section[1 Introduction]{1\enspace{}Introduction}
+
+Suppose $n \geq 4$ is even and each vertex sends and receives exactly $\frac{n}{2}$ edges. Two vertices with the same outgoing neighbors make the adjacency matrix singular. So do two vertices with opposite lists, each vertex occurring in exactly one list. An opposite pair sums to the ones vector, also $\frac{2}{n}$ times the sum of all rows. Both accidents can happen with incoming edges too. Do these four possibilities explain almost all singularity? We show that they do. One consequence is a jump. Increase the common degree by one and opposite lists become impossible. The probability of singularity drops by a factor tending to $1 + e^{2}$, about $8.39$ (\hyperlink{jump}{\S{}6.2}).
+
+Choose $X$ uniformly among binary $n \times n$ matrices with every line sum equal to $d$. Let $D = n - \operatorname{rank}X$ over $\mathbb{R}$. Two rows or two columns are \emph{linked} if equal or complementary. Put $p = \frac{d}{n}$, $s = p\left( {1 - p} \right)$ and
+
+\begin{equation*}
+\FMdisplay{21}{0pt}{H = H(p) = - p\log p - \left( {1 - p} \right)\log\left( {1 - p} \right),\quad\mu = 3s\log 3.}
+\end{equation*}
+
+\begin{fmstatement}
+\FMtarget{main}\textbf{\color{ink}Theorem 1.1.}\enspace For any fixed $\nu > 0$, uniformly over $0 < p < 1$ with $\mu - H \geq \nu$,
+
+\begin{equation*}
+\FMtarget{answer}\FMdisplay{25}{3.9em}{\Pr\left( {D \geq 1} \right) \sim \Pr\left( {D = 1} \right) \sim \frac{n\left( {n - 1} \right)}{\binom{n}{d}}\left( {e^{- 1} + \mathbf{1}\left\lbrack {2d = n} \right\rbrack e} \right)} \tag*{(1)}
+\end{equation*}
+
+as $n\rightarrow\infty$. For some $c = c(\nu) > 0$ and all large $n$,
+
+\begin{equation*}
+\FMtarget{nolink}\FMdisplay{29}{3.9em}{\Pr\left( {D \geq 1\ \text{and no link}} \right) \leq e^{- nH - cn}.} \tag*{(2)}
+\end{equation*}
+In particular both statements hold uniformly for $\frac{1}{6} \leq p \leq \frac{5}{6}$.
+\end{fmstatement}
+
+\textbf{What this does not say.} The strict surplus gives the exponential error in \hyperlink{nolink}{(2)}. At both endpoints and a little beyond, \hyperlink{endpoint-theorem}{Theorem A.1} gives \hyperlink{answer}{(1)} with a weaker bound on singularity without a link. The leading factor remains open at fixed densities with $\mu < H$. Forbidding loops gives the same equivalent with a small relative correction (\hyperlink{loops}{Corollary 6.2}). No numerical cutoff is supplied. At $n = 4$, $d = 2$ the expression on the right of \hyperlink{answer}{(1)} exceeds six.
+
+\subsection[1.1 Relation to Paper 8]{\FMtarget{prior}1.1\enspace{}Relation to Paper 8}
+
+Jain, Sah and Sawhney \hyperlink{ref-JSS4}{[JSS4, Theorem 1.1]} proved exponential decay for singularity and pointed out the obstruction from identical rows. Liang, Yu and Yu \hyperlink{ref-LYY}{[LYY, Theorem 1.1]} gave an exponential bound for every corank. Paper 8, \emph{The singularity probability of dense random regular digraphs}, gives $- nH + O_{\eta}\left( {\log n} \right)$ for the logarithm when $\eta \leq p \leq 1 - \eta$. Its Theorem A.1 also gives \hyperlink{answer}{(1)} throughout the range considered here and in a wider band at the endpoints. We give the three-row argument using only the earlier sections of Paper 8. In the strict interior it gives the exponential saving in \hyperlink{nolink}{(2)}. At the endpoints \hyperlink{endpoint-theorem}{Theorem A.1} uses a pair and then a third row, whereas Paper 8 chooses triples jointly.
+
+For the proof fix $0 < \eta \leq \frac{1}{2}$ with $\eta \leq p \leq 1 - \eta$. The condition of \hyperlink{main}{Theorem 1.1} implies this for some $\eta = \eta(\nu)$. Call an event \emph{negligible} if its probability is at most $e^{- nH - cn}$ for some fixed $c > 0$ and all large $n$. Such bounds survive polynomial unions after decreasing $c$. Put
+
+\begin{equation*}
+\FMdisplay{43}{0pt}{Z = X - p\mathbf{1}\mathbf{1}^{\top},\quad\mathcal{E} = \left\{ {D = 1\ \text{and every minor of order}\ n - 2\ \text{of}\ Z\ \text{is nonzero}} \right\}.}
+\end{equation*}
+
+\textbf{Why this event?} Paper 8, Theorem 1.1 at deficiency two, makes $D \geq 2$ negligible. With $D = 1$ a vanishing minor of order $n - 2$ puts some $e_{i} - e_{j}$ in the centered row or column space, as explained after its Theorem 14.1. This gives the sparse vector condition of Lemma 14.2 there. Thus $D = 1$ with a vanishing minor and no link is negligible. A link forces a vanishing minor for $n \geq 4$, by taking both linked rows or columns. Theorem 14.1 and \S{}14.2 of Paper 8 give \hyperlink{answer}{(1)} for the part with a vanishing minor. To prove \hyperlink{main}{Theorem 1.1} it remains to show $\Pr(\mathcal{E})$ is negligible.
+
+\subsection[1.2 Outline of the proof]{1.2\enspace{}Outline of the proof}
+
+Expose all but three rows. For each column with one or two ones still to place there are three choices. On $\mathcal{E}$ outside a negligible event the mixed columns give at least $\exp\left( {\left( {\mu - \varepsilon} \right)n} \right)$ regular completions for any fixed $\varepsilon > 0$. The loss is affordable for $\varepsilon < \nu$ (\hyperlink{surplus}{Figure~1}). For a suitable triple only $e^{o{(n)}}$ completions survive our tests.
+
+There are two reasons for this small number. The right null vectors all lie in one plane. If two of their lines differ, an integer calculation keeps the lines apart. If the lines coincide, typically the three rows differ only by a permutation. We give the plane argument first in \hyperlink{plane}{\S{}2} and finish the count in \hyperlink{count}{\S{}3}. It costs a common divisor of two differences. We show how to choose the rows to keep this cost small in \hyperlink{arithmetic}{\S{}4}, using a concentration bound proved in \hyperlink{atom}{\S{}5}. The consequences for degree changes and loops are in \hyperlink{effects}{\S{}6}. At the endpoints, we gain extra choices by selecting rows with more disagreements than usual (\hyperlink{endpoints}{Appendix~A}).
+
+\par\addvspace{.6em}\noindent\begin{minipage}{\linewidth}
+\FMtarget{surplus}\includegraphics[width=\linewidth]{regular-squares-diagram-1.pdf}
+\par\smallskip{\small \textbf{Figure 1.} The surplus in the exponent from three rows. Wherever the curve is positive the count gives a strict saving. The shaded interval is a convenient range with a uniform saving (\hyperlink{interval}{Proposition 6.1}).\par}
+\end{minipage}\par\addvspace{.6em}
+
+\section[2 How many null lines can occur?]{\FMtarget{plane}2\enspace{}How many null lines can occur?}
+
+On $\mathcal{E}$ the centered matrix $Z$ has rank $n - 2$, since centering removes just the constant direction. The kernel of $Z^{\top}$ is spanned by the constants and an integer vector $a$ with
+
+\begin{equation*}
+\FMdisplay{63}{0pt}{X^{\top}a\ \text{constant},\quad\gcd\left\{ {a_{i} - a_{j}:i,j \leq n} \right\} = 1.}
+\end{equation*}
+
+To obtain $a$, take a nonzero column of the adjugate of $X^{\top}$, translate one entry to zero and divide by the gcd. The differences are unique up to a common sign, by Bézout\textquoteright{}s identity. All entries are distinct. Otherwise a nonconstant relation translated to vanish at two positions would contradict the independence of the other $n - 2$ centered rows.
+
+Define $b$ the same way on the right. Let $\operatorname{diam}(a)$ be the largest absolute difference. Both diameters are at most $e^{2n\log n}$ by the cofactor formula and Hadamard\textquoteright{}s inequality. Transpose if needed so that $\operatorname{diam}(a) \geq \operatorname{diam}(b)$.
+
+We use the following elementary bound. For a matrix of rank two, it replaces a count of angles by a count of slopes.
+
+\begin{fmstatement}
+\FMtarget{slopes}\textbf{\color{ink}Lemma 2.1.}\enspace Let $R$ be a real matrix of order $m$ and rank at most two, with zero diagonal. If $\left| R_{ij} \right| \leq M$ for an integer $M \geq 1$, and $\left| {R_{ij}R_{ji}} \right| \geq 1$ whenever $i \neq j$, then $m \leq 4M + 2$.
+\end{fmstatement}
+
+\emph{Proof.}~ For $m \geq 2$ the principal minors of order two are nonzero, so the column space has dimension two. In any basis of that space choose columns $u,v$ maximizing the absolute determinant. Write column $i$ as $\alpha_{i}u + \beta_{i}v$. Replacing either basis column shows $\max\left( {\left| \alpha_{i} \right|,\left| \beta_{i} \right|} \right) \leq 1$.
+
+If $\left| \alpha_{i} \right| \geq \left| \beta_{i} \right|$ use the slope $t_{i} = \beta_{i}/\alpha_{i}$ in $\left\lbrack {- 1,1} \right\rbrack$. For two such indices the zero diagonal gives
+
+\begin{equation*}
+\FMdisplay{86}{0pt}{R_{ij} = \alpha_{j}\left( {t_{j} - t_{i}} \right)v_{i},\quad R_{ji} = \alpha_{i}\left( {t_{i} - t_{j}} \right)v_{j}.}
+\end{equation*}
+
+Hence $1 \leq M^{2}\left| {t_{j} - t_{i}} \right|^{2}$ for distinct indices. At most $2M + 1$ slopes fit. Interchange $u,v$ to count the rest. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\begin{fmstatement}
+\FMtarget{lines}\textbf{\color{ink}Proposition 2.2.}\enspace Fix three ordered positions $i,j,k$ and all rows outside them. Consider completions in $\mathcal{E}$ satisfying
+
+\begin{equation*}
+\FMdisplay{93}{3.9em}{\left| {a_{i} - a_{j}} \right| = \operatorname{diam}(a) \geq \operatorname{diam}(b),\quad g = \gcd\left( {\left| {a_{i} - a_{j}} \right|,\left| {a_{i} - a_{k}} \right|} \right) \leq G} \tag*{(3)}
+\end{equation*}
+for a fixed positive integer $G$. At most $4Gn^{2} + 2$ different right null lines of $X$ occur.
+\end{fmstatement}
+
+\emph{Proof.}~ \textbf{One plane.} Take one completion per line. For each completion use the integral representative
+
+\begin{equation*}
+\FMdisplay{97}{0pt}{z = nb - \left( {\sum\limits_{l}b_{l}} \right)\mathbf{1},\quad Xz = 0,\quad\left\| z \right\|_{\infty} \leq n\operatorname{diam}(b).}
+\end{equation*}
+
+The $n - 3$ fixed centered rows are independent and have sum zero within each row. Their orthogonal complement inside $\mathbf{1}^{\perp}$ is a plane containing every $z$.
+
+\textbf{Three integers.} Let $X'$ be a different representative and use primes for its quantities. The vector $Xz'$ vanishes off the three marked positions. Its entries $x,y,w$ there are integers, at least one nonzero since the lines differ. They satisfy
+
+\begin{equation*}
+\FMdisplay{104}{0pt}{x + y + w = 0,\quad a_{i}x + a_{j}y + a_{k}w = 0}
+\end{equation*}
+
+by the column sums and the constant image of $a$. Consequently
+
+\begin{equation*}
+\FMdisplay{106}{0pt}{\left( {a_{i} - a_{k}} \right)w = - \left( {a_{i} - a_{j}} \right)y.}
+\end{equation*}
+
+Thus $w \neq 0$ and $a_{i} - a_{j}$ divides $gw$. In particular
+
+\begin{equation*}
+\FMtarget{integer-gap}\FMdisplay{110}{3.9em}{\frac{\operatorname{diam}(a)}{G} \leq |w| \leq n^{2}\operatorname{diam}\left( a' \right).} \tag*{(4)}
+\end{equation*}
+
+The upper bound follows from the entries of $z'$. The lower bound uses the gap of the table doing the multiplication, the upper bound that of the vector being multiplied.
+
+\textbf{One matrix.} Put $R_{XX'} = G\left( {Xz'} \right)_{k}/\operatorname{diam}\left( a' \right)$, also for $X = X'$. This has zero diagonal and rank at most two, since its columns are evaluations of the same family of linear functionals on vectors in the plane. All entries have magnitude at most $Gn^{2}$. For $X \neq X'$ the two lower bounds in \hyperlink{integer-gap}{(4)}, one in each direction, give $\left| {R_{XX'}R_{X'X}} \right| \geq 1$ by cancellation of the diameters. Apply \hyperlink{slopes}{Lemma 2.1}. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\section[3 Counting the completions]{\FMtarget{count}3\enspace{}Counting the completions}
+
+The plane argument counts lines. We next show that outside a negligible event at most six completions give the same line. The tool is a test for a short list of prescribed vectors. We give the deduction from Paper 8 so the test can also be applied to rows selected after seeing $X$.
+
+\subsection[3.1 A test for lists of vectors]{3.1\enspace{}A test for lists of vectors}
+
+\begin{fmstatement}
+\FMtarget{list-test}\textbf{\color{ink}Lemma 3.1.}\enspace Fix an integer $j \geq 1$ and $\varepsilon > 0$. Prescribe at most $\exp\left( {\left( {jH - \varepsilon} \right)n} \right)$ lists, each of $j$ independent rational vectors of sum zero. It is negligible that $\mathcal{E}$ holds and the centered row space contains a whole list. The same holds for the column space.
+\end{fmstatement}
+
+\emph{Proof.}~ We give the column proof. On $\mathcal{E}$ both parities of $a$ occur more than $\left\lfloor n^{1/4} \right\rfloor$ times outside a negligible event. See \textquotedblleft{}What remains for squares\textquotedblright{} in the proof of Lemma 14.2 of Paper 8. It treats the full relation space on each side. A short parity word forces a link outside the error before any sparse-vector assumption is imposed.
+
+Translate and divide by an odd entry to normalize $a$ at two positions to $0,1$. Its entries now have odd denominators. When a list lies in the column space, its common orthogonal space has dimension $n - j$ and contains the normalized vector and the constants. Hence prescribing the two coordinates gives two independent equations. The solutions with odd denominators are a translate of the odd-denominator points of a rational space of dimension $n - j - 2$. By the coordinate choice in Lemma 4.1 of Paper 8 these give at most $g^{n - j - 2}$ reductions modulo any power of two $g$.
+
+Apply Lemma B in \S{}14.1 of Paper 8 with $n$ rows and final modulus $G_{\ast} = 2^{\lfloor{{({1 - \delta})}nH/\log 2}\rfloor}$. At earlier precisions allow all normalized arrays. At the last take the union over the prescribed lists. Every array admits at most $n$ constant targets, since the sum of the targets is fixed modulo the current modulus by the row sums. Conditioning on the margins using Lemma 3.1 there, the probability is at most
+
+\begin{equation*}
+\FMdisplay{136}{0pt}{e^{o{(n)}}\left( {\exp\left( {\left( {jH - \varepsilon} \right)n} \right)G_{\ast}^{- j - 1} + e^{- \omega{(n)}}} \right).}
+\end{equation*}
+
+This includes the polynomial choices of pivots. Take $\left( {j + 1} \right)\delta\log 2 < \frac{\varepsilon}{2}$. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\begin{fmstatement}
+\FMtarget{patterns}\textbf{\color{ink}Lemma 3.2.}\enspace Fix $h$ and $\gamma > 0$. Outside a negligible event on $\mathcal{E}$, any $h$ distinct rows or any $h$ distinct columns have every pattern frequency within $\gamma$ of its independent Bernoulli value. For any three row positions, fixing the other rows and the right null line leaves just permutations of the three rows.
+\end{fmstatement}
+
+\emph{Proof.}~ At any fixed length $j$ the number of ordered lists of weight-$d$ binary vectors with some atypical pattern is at most
+
+\begin{equation*}
+\FMdisplay{147}{0pt}{2^{j + 1}\exp\left( {\left( {jH - 2\gamma^{2}} \right)n} \right).}
+\end{equation*}
+
+Indeed every such list has independent-entry probability $e^{- jnH}$, and Hoeffding\textquoteright{}s inequality applies to the count of each pattern. Center each vector. By \hyperlink{list-test}{Lemma 3.1} this excludes all atypical lists with independent centered vectors in the row space of $Z$, and likewise on the column side. For the actual rows and columns independence follows from the minor condition.
+
+For the final claim use this test at lengths three and four and tolerance less than $\frac{\eta^{4}}{2}$. Consider another completion with the same right line. Every replacement row after centering lies in the original centered row space, since it is orthogonal to the constants and the given line. It has to be zero before centering wherever the old triple is $000$, by the column sums. Thus it cannot extend the old centered triple to an independent list of length four. Such a list would exhibit the pattern $0001$.
+
+Before centering, the new row is therefore an affine function of the old three bits. All eight old patterns occur. The function takes $000$ to zero and $111$ to one, and each unit vector to zero or one. It must select exactly one of the three inputs. Looking at the singleton patterns shows each input is used once. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\textbf{Why exclude atypical lists?} Fix all but rows $1,3,14$ in the order-14 example of Paper 8, Proposition 14.3. The original triple exhibits all eight bit patterns. Yet among $4\, 653$ regular completions there are $18$ in $\mathcal{E}$ with its right null line. They form three different triples up to permutation. The example illustrates why we test patterns also on a possible fourth row.
+
+\subsection[3.2 The remaining arithmetic input]{3.2\enspace{}The remaining arithmetic input}
+
+Write $g_{ijk}$ for the greatest common divisor of $\left| {a_{i} - a_{j}} \right|$ and $\left| {a_{i} - a_{k}} \right|$. To control the number of lines, we need to choose $k$ with small $g_{ijk}$ after fixing $i,j$.
+
+\begin{fmstatement}
+\FMtarget{selection}\textbf{\color{ink}Lemma 3.3.}\enspace On $\mathcal{E}$ outside a negligible event, for every pair $i \neq j$ all but $O\left( {\sqrt{n}\left( {\log n} \right)^{21}} \right)$ positions $k$ distinct from both satisfy
+
+\begin{equation*}
+\FMtarget{third}\FMdisplay{170}{3.9em}{\log g_{ijk} \leq \sqrt{n}.} \tag*{(5)}
+\end{equation*}
+The same holds on the right.
+\end{fmstatement}
+
+We prove \hyperlink{selection}{Lemma 3.3} in \hyperlink{arithmetic}{\S{}4}. For now we need just one third row for a pair attaining the diameter. In \hyperlink{endpoints}{Appendix~A} we will need many choices.
+
+\emph{Proof of \hyperlink{main}{Theorem 1.1} assuming \hyperlink{selection}{Lemma 3.3}.}~ Put the larger diameter on the left. Mark two rows attaining it and any $k$ satisfying \hyperlink{third}{(5)}. For each of at most $2n^{3}$ choices fix the other rows. Count \emph{all} regular completions if any survive.
+
+\par\medskip\noindent\begingroup\small\centering
+\setlength{\tabcolsep}{5pt}
+\FMfit{table 1}{\linewidth}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Ones needed} & \textbf{Possible entries in the three rows} & \textbf{Choices} \\
+\midrule
+0 or 3 & \FMcode{000} or \FMcode{111}, respectively & 1 \\
+1 & \FMcode{100}, \FMcode{010}, \FMcode{001} & 3 \\
+2 & \FMcode{011}, \FMcode{101}, \FMcode{110} & 3 \\
+\bottomrule
+\end{tabular}%
+}\par\endgroup\medskip
+
+By \hyperlink{patterns}{Lemma 3.2} at least $\left( {3s - 2\gamma} \right)n$ columns are mixed, since $1 - p^{3} - \left( {1 - p} \right)^{3} = 3s$. Let their number be $w$. Before imposing row sums we have $3^{w}$ choices. There are at most $\left( {n + 1} \right)^{2}$ row-sum triples because the total is fixed. Equal row sums maximize the count by the balancing argument of Lemma 3.1 of Paper 8. Thus at least $3^{w}/\left( {n + 1} \right)^{2}$ completions are regular.
+
+Among them \hyperlink{lines}{Proposition 2.2} with $G = \left\lceil e^{\sqrt{n}} \right\rceil$ and \hyperlink{patterns}{Lemma 3.2} give at most $6\left( {4Gn^{2} + 2} \right)$ surviving completions. They have conditional probability at most
+
+\begin{equation*}
+\FMdisplay{181}{0pt}{6\left( {4Gn^{2} + 2} \right)\left( {n + 1} \right)^{2}3^{- w} \leq \exp\left( {- n\left( {\mu - 2\gamma\log 3} \right) + o(n)} \right)}
+\end{equation*}
+
+since all regular completions are equally likely. Take $2\gamma\log 3 < \frac{\nu}{2}$, then average and sum over the marked positions and orientations. This makes $\mathcal{E}$ negligible, as needed in \hyperlink{prior}{\S{}1.1}. The explicit interval follows from \hyperlink{interval}{Proposition 6.1} below. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\section[4 Choosing the third row]{\FMtarget{arithmetic}4\enspace{}Choosing the third row}
+
+Fix a pair $i,j$. A prime power dividing $a_{i} - a_{j}$ contributes to the common divisor only if $a_{k}$ lies in the same residue class too. Small classes catch few choices of $k$. Large classes are rarer as the modulus grows. The key is to bound their \emph{total} cost across primes, even when they contain different positions.
+
+Write $l = \log n$, $A = n/l^{10}$ and $\kappa = \eta/8$. Let $\Pr_{p}$ denote the independent Bernoulli law of parameter $p$. By Lemma 3.1 of Paper 8, for $m \leq n$ tending to infinity the probability of any prescribed margins on an $m \times n$ table is at most $B(m)e^{o{(n)}}$, where
+
+\begin{equation*}
+\FMdisplay{197}{0pt}{B(m) = \left( {2\pi sm} \right)^{- \frac{n}{2}}\left( {2\pi sn} \right)^{- \frac{m}{2}}.}
+\end{equation*}
+
+Regularity of the square has probability $B(n)e^{o{(n)}} = n^{- n}e^{O{(n)}}$. Conditioning on it gives the uniform regular law.
+
+\subsection[4.1 One bound for a new column]{\FMtarget{concentration}4.1\enspace{}One bound for a new column}
+
+For residues $v_{1},\ldots,v_{n}$ modulo $q$ put
+
+\begin{equation*}
+\FMtarget{energy}\FMdisplay{201}{3.9em}{T(v) = \max\limits_{1 \leq b \leq n}\frac{1}{q}\sum\limits_{z\operatorname{mod}q}\exp\left( {- \kappa\sum\limits_{i}\left\| {z\left( {v_{i} - v_{b}} \right)/q} \right\|^{2}} \right).} \tag*{(6)}
+\end{equation*}
+
+Here $\left\| x \right\|$ is distance to the nearest integer. Translating all entries by one residue preserves $T$.
+
+Under $\Pr_{p}$ the probability of any prescribed inner product of a column with $v$ modulo $q$ is at most $T(v)$. Indeed
+
+\begin{equation*}
+\FMdisplay{208}{0pt}{\left| {1 - p + pe^{2\pi ix}} \right| \leq e^{- 8s{\| x\|}^{2}}}
+\end{equation*}
+
+by squaring and using $\left| {\sin\left( {\pi x} \right)} \right| \geq 2\left\| x \right\|$. At frequency $z$ put $S = \sum_{i}\left\| {zv_{i}/q} \right\|^{2}$. By the triangle inequality the mean over $b$ of the squared-distance sums in \hyperlink{energy}{(6)} is at most $4S$. By convexity their mean exponential with coefficient $- \kappa$ dominates $e^{- 4\kappa S}$. Average over $z$ and use Fourier inversion.
+
+\begin{fmstatement}
+\FMtarget{atom-lemma}\textbf{\color{ink}Lemma 4.1.}\enspace On $\mathcal{E}$ outside a negligible event, simultaneously for every integer $q \geq 2$,
+
+\begin{equation*}
+\FMtarget{anti}\FMdisplay{219}{3.9em}{T\left( {a\operatorname{mod}q} \right) \leq \max\left( {2/q,e^{- 2A}} \right).} \tag*{(7)}
+\end{equation*}
+\end{fmstatement}
+
+We prove this in \hyperlink{atom}{\S{}5}. In particular for $q \leq e^{2A}$ each column costs at most $2/q$ for a given array passing \hyperlink{anti}{(7)}. For primes above $e^{A}$ we use the bound $2e^{- A}$ and limit the prime choices by exposing some columns first.
+
+\subsection[4.2 The price of large classes]{\FMtarget{large}4.2\enspace{}The price of large classes}
+
+For a size threshold $r \geq 2$ let $Q_{P}(r)$ be the largest power of the prime $P$ for which some residue class of $a$ contains at least $r$ positions. Use $Q_{P}(r) = 1$ if no positive power qualifies. All $a_{i}$ are distinct, so these maxima exist and only finitely many exceed one. Set
+
+\begin{equation*}
+\FMdisplay{231}{0pt}{r_{0} = \left\lceil l^{20} \right\rceil,\quad V_{r} = nl^{8}/r.}
+\end{equation*}
+
+\begin{fmstatement}
+\FMtarget{crowding}\textbf{\color{ink}Proposition 4.2.}\enspace Outside a negligible event on $\mathcal{E}$, for $r = r_{0},2r_{0},4r_{0},\ldots \leq n$,
+
+\begin{equation*}
+\FMtarget{product}\FMdisplay{234}{3.9em}{\sum\limits_{P}\log Q_{P}(r) \leq V_{r}\left( {1 + \log V_{r}} \right).} \tag*{(8)}
+\end{equation*}
+\end{fmstatement}
+
+\emph{Proof of \hyperlink{selection}{Lemma 3.3} assuming \hyperlink{crowding}{Proposition 4.2}.}~ Fix $N = \left| {a_{i} - a_{j}} \right| > 0$. Expand $\log\gcd\left( {N,\left| {a_{i} - a_{k}} \right|} \right)$ as a sum of $\log P$ over the common prime powers. Sum next over $k \neq i,j$.
+
+Powers whose class at $a_{i}$ contains fewer than $r_{0}$ positions cost at most $r_{0}\log N \leq 2r_{0}n\log n$ in total. Those with class size in $\left\lbrack {r,2r} \right)$ cost at most $2r\sum_{P}\log Q_{P}(r)$, since each such power divides the corresponding maximum. Summing \hyperlink{product}{(8)} over the size bands gives
+
+\begin{equation*}
+\FMdisplay{244}{0pt}{\sum\limits_{k \in {\lbrack n\rbrack} \smallsetminus {\{{i,j}\}}}\log\gcd\left( {N,\left| {a_{i} - a_{k}} \right|} \right) = O\left( {nl^{21}} \right).}
+\end{equation*}
+
+Divide by $\sqrt{n}$ to obtain \hyperlink{third}{(5)}. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\subsection[4.3 Bounding the product]{\FMtarget{exposure}4.3\enspace{}Bounding the product}
+
+We use one elementary determinant fact here and again in \hyperlink{encode}{\S{}5.3}. If an integer square matrix $U$ has nonzero determinant $D$, its kernel modulo $q$ has size at most $|D|$. Indeed $x\operatorname{mod}q\mapsto Ux/q\operatorname{mod}U{\mathbb{Z}}^{m}$ embeds it into ${\mathbb{Z}}^{m}/U{\mathbb{Z}}^{m}$, a group of order $|D|$ for a matrix of size $m$. Hence the rank deficit modulo a prime $P$ is at most $\log|D|/\log P$.
+
+\emph{Proof of \hyperlink{crowding}{Proposition 4.2} assuming \hyperlink{atom-lemma}{Lemma 4.1}.}~ \textbf{Primes above $e^{A}$.} We first exclude even one such prime with a class of size $r_{0}$. Choose $r_{0}$ positions in the class. Translate $a$ modulo $P$ to vanish on them. The result is nonzero by primitivity and annihilates all differences of columns.
+
+Expose a base column and $n - r_{0}$ others. We may choose them so their differences from the base have nonzero determinant on the other $n - r_{0}$ rows. Indeed those centered rows are independent, and column differences span the centered column space because the mean of the columns is $p\mathbf{1}$. Sum over the positions chosen before each exposure. After it consider only prime divisors of this determinant. There are $O\left( {n\log n} \right)$, and for $P > e^{A}$ the rank deficit is $O\left( {n\log n/A} \right) = o\left( r_{0} \right)$.
+
+Keep the space over ${\mathbb{F}}_{P}$ of vectors vanishing on the chosen positions and annihilating the exposed differences. Expose the remaining $r_{0} - 1$ columns one by one under $\Pr_{p}$. The dimension can drop at most $o\left( r_{0} \right)$ times. Before each column choose by a fixed rule a nonzero vector $v$ in the space with $T(v) \leq 2e^{- A}$. Discard this history if none exists. On a surviving table the true translate qualifies by \hyperlink{anti}{(7)}. If the dimension stays the same, the chosen vector must annihilate the next difference, costing at most $2e^{- A}$ by \hyperlink{concentration}{\S{}4.1}. Thus even allowing $2^{r_{0}}$ sets of drop times, we pay $e^{- \mathrm{\Omega}{({Ar_{0}})}}$. This absorbs all choices and division by the probability of regularity. The earlier failure of \hyperlink{anti}{(7)} was charged separately.
+
+\textbf{Combining the smaller primes.} Fix $r$ and write $V = V_{r}$. The maxima below $V$ cost at most $V\log V$. If the rest have log product at least $V$, form $q$ from them, stopping as soon as $\log q \geq V$. Start each new prime with its least power at least $V$, then add single factors up to the maximum. Each step costs at most $A$ in the logarithm, since $P \leq e^{A}$ and if $P < V$ the first power is below $V^{2}$. Thus $V \leq \log q \leq 2A$.
+
+Each distinct prime in $q$ gives a prime power factor of size at least $V$ and a choice of $r$ positions equal modulo that factor. The number of position choices is at most
+
+\begin{equation*}
+\FMdisplay{293}{0pt}{\binom{n}{r}^{\log q/\log V} \leq q^{r{({1 - 1/l})}}}
+\end{equation*}
+
+since $\log\left( {en/r} \right) \leq \left( {1 - 1/l} \right)\log V$ eventually. For fixed sets the Chinese remainder theorem gives at most $q^{n - r + 1}$ arrays. For each passing \hyperlink{anti}{(7)}, all $n$ independent columns hit a given constant target at cost at most $\left( {2/q} \right)^{n}$. Allow $q$ targets. Summing over all $q \geq e^{V}$ in the range above and conditioning on regularity gives at most
+
+\begin{equation*}
+\FMdisplay{300}{0pt}{e^{O{({n\log n})}}\sum\limits_{q \geq e^{V}}q^{2 - r/l} \leq e^{- \mathrm{\Omega}{({rV/l})}},}
+\end{equation*}
+
+since $rV = nl^{8}$. This proves \hyperlink{product}{(8)} simultaneously over the size bands. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\section[5 If a modular sum is too concentrated]{\FMtarget{atom}5\enspace{}If a modular sum is too concentrated}
+
+To prove \hyperlink{atom-lemma}{Lemma 4.1} we describe a violating array from a short list of its entries. We expose enough columns to identify the list and the modulus. The remaining columns pay for the description through their congruences.
+
+\subsection[5.1 Two consequences of spread]{\FMtarget{spread}5.1\enspace{}Two consequences of spread}
+
+Fix $\alpha > 0$ so small that $\alpha\log 3 < H(\eta)$. Outside a negligible event on $\mathcal{E}$, distinct equal-sized subsets of the first $\left\lfloor {\alpha n} \right\rfloor$ entries of $a$ have different sums. Indeed a collision gives a nonzero ternary vector of sum zero orthogonal to $a$, hence in the column space of $Z$. Apply \hyperlink{list-test}{Lemma 3.1} with $j = 1$ to the at most $3^{\lfloor{\alpha n}\rfloor}$ possible differences.
+
+Also each residue modulo each prime misses at least $l^{8}$ positions of $a$. For $P = 2$ use the parity bound in the proof of \hyperlink{list-test}{Lemma 3.1}. Otherwise subtracting a common residue gives a nonzero constant-image relation modulo an odd prime $P$, supported on $h \leq l^{8}$ rows. For each fixed bounded $h$ this is impossible by \hyperlink{patterns}{Lemma 3.2} with small enough tolerance. The zero pattern and every singleton pattern occur. For the other $h$, some $h$ differences from one column give a nonsingular square on these rows by centered independence. Its determinant is divisible by $P$, so $P \leq e^{O{({h\log n})}}$. Even enumerating all supports, primes, coefficients and targets costs $e^{O{({h^{2}\log n})}} = e^{o{(n)}}$.
+
+For each guess, the independent-entry probability per column is at most
+
+\begin{equation*}
+\FMdisplay{323}{0pt}{\frac{1}{P}\sum\limits_{z\operatorname{mod}P}\left| {1 - p + pe^{2\pi iz/P}} \right|^{h} \leq \frac{1}{P} + \frac{C_{\eta}}{\sqrt{h}}.}
+\end{equation*}
+
+Indeed apply Fourier inversion and Hölder, since each nonzero coefficient permutes residues. Bound the terms off zero by the Gaussian estimate in \hyperlink{concentration}{\S{}4.1} and sum by comparison with its integral. For $h$ above a fixed threshold this is at most $\frac{5}{12}$. Choose this threshold for the bounded case above. After exposing these rows, the remaining margins cost at most $B\left( {n - h} \right)e^{o{(n)}}$. Since $B\left( {n - h} \right)/B(n) = e^{o{(n)}}$ and $H \leq \log 2$, the conditional probability after all choices is negligible.
+
+\subsection[5.2 The short list]{5.2\enspace{}The short list}
+
+Suppose \hyperlink{anti}{(7)} fails. Translate $a$ by subtracting the maximizing $a_{b}$ in \hyperlink{energy}{(6)} and call the residues $v$. Write
+
+\begin{equation*}
+\FMdisplay{332}{0pt}{E_{I}(z) = \sum\limits_{i \in I}\left\| {zv_{i}/q} \right\|^{2},\quad E = E_{\lbrack n\rbrack},\quad T = T(v) = \frac{1}{q}\sum\limits_{z}e^{- \kappa E{(z)}}.}
+\end{equation*}
+
+We have $qT > 2$ and $T > e^{- 2A}$. We seek a small set $I$ whose random sums can reproduce almost all the entries of $v$.
+
+Let the $\xi_{i}$ be independent, each the difference of two independent Bernoulli bits of mean $\frac{1}{4}$. Put $S_{I} = \sum_{i \in I}\xi_{i}v_{i}$ modulo $q$. Its return probability is
+
+\begin{equation*}
+\FMdisplay{341}{0pt}{P(I) = \Pr\left( {S_{I} = 0} \right) = \frac{1}{q}\sum\limits_{z\operatorname{mod}q}\prod\limits_{i \in I}\left( {1 - \frac{3}{4}\sin^{2}\left( {\pi zv_{i}/q} \right)} \right).}
+\end{equation*}
+
+Each factor lies between $e^{- C{\|{zv_{i}/q}\|}^{2}}$ and one for an absolute $C$. This positive lower bound is why we chose biased bits.
+
+Start with $I$ empty. Call an unused position $i \neq b$ bad if $P\left( {I \cup \left\{ i \right\}} \right) < 13P(I)/16$. While there are more than $n/l^{4}$ bad positions, add one to $I$ as follows. Weight the frequencies proportionally to $e^{- \kappa E{(z)}}$. Minimize the mean increase of $E_{I}(z)/E(z)$ under these weights, taking $0/0 = 0$. All available increases sum to at most one, so the mean ratio through $\left\lceil {20A} \right\rceil$ additions is $O\left( {Al^{4}/n} \right) = O\left( l^{- 6} \right)$. By Markov\textquoteright{}s inequality at least nine tenths of the weight satisfies
+
+\begin{equation*}
+\FMdisplay{354}{0pt}{E_{I}(z) \leq l^{- 4}E(z).}
+\end{equation*}
+
+\textbf{Why this stops quickly.} We claim that throughout these steps $P(I) \geq clT$ for an absolute $c > 0$ and all sufficiently large $n$ depending on $\eta$. If at least a tenth of the weight satisfies the ratio bound and $E > l$, the products there gain a factor at least $e^{\kappa l/2}$ over $e^{- \kappa E{(z)}}$, which suffices.
+
+Otherwise let $S$ be the symmetric set satisfying the ratio bound and $E \leq l$. It contains zero and has size at least $0.8qT > 1$. Put $j = \left\lfloor l \right\rfloor$. We claim that the set $jS$ of sums of $j$ members has size at least $j|S|/4$.
+
+Indeed $\sqrt{E}$ is subadditive, so all elements of $jS$ have energy at most $l^{3}$. Thus $jS$ contains no nonzero subgroup. Otherwise it contains a group of prime order $P$ dividing $q$. Each $v_{i}$ nonzero modulo $P$ contributes at least $\frac{1}{16}$ to the mean energy on that group. The mean squared distance on the grid of size $P$ is $\frac{1 - P^{- 2}}{12}$ for odd $P$ and $\frac{1}{8}$ for two. By \hyperlink{spread}{\S{}5.1} there are at least $l^{8}$ such entries, a contradiction. In the group generated by $S$, take a shortest path from zero to a point at distance greater than $j$ using steps in $S$. Translates of $S$ at every third vertex through distance $j - 1$ are disjoint inside $jS$.
+
+On $jS$ we also have $E_{I} \leq j^{2}l^{- 3} \leq 1/l$. Thus every product there is at least $\frac{1}{2}$, proving the claim. We cannot make $\left\lceil {20A} \right\rceil$ additions since $\left( {13/16} \right)^{20A} < e^{- 2A}$. At every remaining good position symmetry gives
+
+\begin{equation*}
+\FMtarget{hit}\FMdisplay{394}{3.9em}{\frac{5}{8}P(I) + \frac{3}{8}\Pr\left( {S_{I} = v_{i}} \right) = P\left( {I \cup \left\{ i \right\}} \right) \geq \frac{13}{16}P(I),\quad\Pr\left( {S_{I} = v_{i}} \right) \geq P(I)/2.} \tag*{(9)}
+\end{equation*}
+
+\subsection[5.3 From a description to a probability]{\FMtarget{encode}5.3\enspace{}From a description to a probability}
+
+\textbf{One random description.} List the positions in $I$ and the remaining bad positions, $m = O\left( {n/l^{4}} \right)$ in all. For each choice of these indices and $b$, draw an integer matrix $F$ of size $n \times m$ independently of $X$. Put the identity on the listed rows and zero at $b$. On each of the $M = n - m - 1$ remaining rows independently use copies of the $\xi_{i}$ on $I$, with zeros elsewhere. Let $z$ be the list of the true residues. Decreasing $c$ if necessary, \hyperlink{hit}{(9)} gives
+
+\begin{equation*}
+\FMtarget{success}\FMdisplay{407}{3.9em}{\Pr_{F}\left( {Fz = v\ \text{modulo}\ q} \right) \geq \left( {clT} \right)^{M}.} \tag*{(10)}
+\end{equation*}
+
+\textbf{The first $m + 1$ columns.} Let $Y$ have as rows the transposed differences of the columns of $X$ from its first column. Then $YF$ has rational rank $m$. Otherwise for some nonzero $u$ we have $Fu \in \ker Y = \operatorname{span}\left\{ {\mathbf{1},a} \right\}$. The identity and zero rows make $Fu$ nonconstant. But the subsets of size $\left\lfloor {\alpha n/2} \right\rfloor$ among the first $\left\lfloor {\alpha n} \right\rfloor$ rows of $F$ have at most $\left( {2n + 1} \right)^{m} = e^{o{(n)}}$ different sums, fewer than the number of subsets. A collision after multiplication by $u$ contradicts \hyperlink{spread}{\S{}5.1}.
+
+Fix $F$ and the indices. Expose the first column of $X$ and $m$ further columns giving a nonsingular square $U$ of $YF$, summing over the choices of positions. On success $Uz = 0$ modulo $q$. Primitivity gives $v$ additive order $q$, so $z$ has order $q$ too. Hence $q$ divides $\det U$ by the adjugate identity. Since entries have magnitude at most $n$, \hyperlink{exposure}{\S{}4.3} leaves at most $e^{O{({m\log n})}}$ choices of $q,z$ together. The first column fixes the target. Retain only guesses $v = Fz$ with $T = T(v) > e^{- 2A}$.
+
+\textbf{The other $M$ columns.} For each guess we must impose the line sums and one congruence per column. We show that under $\Pr_{p}$ the conditional cost is at most
+
+\begin{equation*}
+\FMdisplay{441}{0pt}{qn\left( {C_{\eta}/\sqrt{n}} \right)^{M + n - 1}T^{M}.}
+\end{equation*}
+
+For row phases $y$ on the unit torus, column phase $u$ and residue $z'$ put
+
+\begin{equation*}
+\FMdisplay{445}{0pt}{S_{z'}(u) = \sum\limits_{i}\left\| {y_{i} + u + z'v_{i}/q} \right\|^{2},\quad D_{z'} = \min\limits_{u}S_{z'}(u),\quad D_{\ast} = \min\limits_{z'}D_{z'}.}
+\end{equation*}
+
+Fourier inversion and the estimate in \hyperlink{concentration}{\S{}4.1} give the upper bound
+
+\begin{equation*}
+\FMdisplay{446}{0pt}{\int_{y}\left( {\frac{1}{q}\sum\limits_{z'}\int_{u}e^{- 32\kappa S_{z'}{(u)}}\, du} \right)^{M}\, dy}
+\end{equation*}
+
+since $8s \geq 32\kappa$. Split one column\textquoteright{}s integrand into three factors.
+
+\begin{enumerate}
+\item Integrating $e^{- 8\kappa S_{z'}{(u)}}$ in $u$ costs at most $C_{\eta}/\sqrt{n}$ by Hölder applied to the $n$ translated factors.
+\item Bound the next factor by $e^{- 16\kappa D_{z'}}$. Its mean over $z'$ is at most $T$. Indeed subtract the phases attaining $D_{\ast}$ from those attaining $D_{z'}$. For the difference frequency, the mean over anchors of the energy in \hyperlink{energy}{(6)} is at most $4 \cdot 2\left( {D_{z'} + D_{\ast}} \right) \leq 16D_{z'}$ by the triangle inequality. Apply convexity as in \hyperlink{concentration}{\S{}4.1}.
+\item The last factor is at most $e^{- 8\kappa D_{\ast}}$. After taking the $M$th power, its integral over $y$ is at most $q{n\left( {C_{\eta}/\sqrt{n}} \right)}^{n - 1}$. Sum over the minimizing frequency and an index whose shifted phase has squared norm at most the mean. Squared distances from that phase sum to at most $4D_{\ast}$. Integrate the $n - 1$ independent differences and use $M \geq \frac{n}{2}$.
+\end{enumerate}
+
+\textbf{Cancellation.} After division by the regularity probability, the cost is at most $e^{O_{\eta}{(n)}}T^{M}$, including all choices since $m\log n = o(n)$. Weight each guess by $\left( {clT} \right)^{- M}$ and average over $F$. On each violating table passing \hyperlink{spread}{\S{}5.1}, choose just one witness before drawing $F$. Its expected contribution is at least one by \hyperlink{success}{(10)}. In the upper bound the powers of $T$ cancel. This leaves $e^{O_{\eta}{(n)}}l^{- n + o{(n)}} = e^{- \omega{(n)}}$. Adding the negligible exclusions in \hyperlink{spread}{\S{}5.1} proves \hyperlink{atom-lemma}{Lemma 4.1}.
+
+\section[6 The density range and two consequences]{\FMtarget{effects}6\enspace{}The density range and two consequences}
+
+\subsection[6.1 Where three rows suffice]{6.1\enspace{}Where three rows suffice}
+
+\begin{fmstatement}
+\FMtarget{interval}\textbf{\color{ink}Proposition 6.1.}\enspace The inequality $\mu > H$ holds on a single interval $\left( {p_{\ast},1 - p_{\ast}} \right)$ with $0 < p_{\ast} < \frac{1}{6}$. In particular the gap has a positive minimum on $\left\lbrack {\frac{1}{6},\frac{5}{6}} \right\rbrack$.
+\end{fmstatement}
+
+\emph{Proof.}~ Put $x = \left| {2p - 1} \right|$. Integration of the power series of $\log\left( \frac{1 + x}{1 - x} \right)$ gives
+
+\begin{equation*}
+\FMdisplay{478}{0pt}{H = \log 2 - \sum\limits_{j \geq 1}\frac{x^{2j}}{2j\left( {2j - 1} \right)}.}
+\end{equation*}
+
+At $x = 1$ the sum is $\log 2$. Thus
+
+\begin{equation*}
+\FMdisplay{481}{0pt}{H/s = 4\sum\limits_{j \geq 1}\frac{1 + x^{2} + \ldots + x^{2j - 2}}{2j\left( {2j - 1} \right)}.}
+\end{equation*}
+
+This increases strictly from $4\log 2$ to infinity. At $p = \frac{1}{6}$ we have
+
+\begin{equation*}
+\FMdisplay{484}{0pt}{12\left( {\mu - H} \right) = \log\left( {5^{10}/\left( {2^{12} \cdot 3^{7}} \right)} \right) > 0.}
+\end{equation*}
+~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+At the two zeros of the surplus there is a smaller gain from choosing an unusual triple (\hyperlink{endpoints}{Appendix~A}). At lower densities the fraction of mixed columns is too small. Even allowing every one of their three choices gives only $\exp\left( {\left( {\mu + o(1)} \right)n} \right)$ completions for triples with frequencies tending to the product law. At a fixed $p$ with $\mu < H$ we need an additional saving. Even if we allow \textbf{every} change preserving the margins and of rank at most two, the number of choices at a uniform table is still $\exp\left( {\left( {\mu + o(1)} \right)n} \right)$ with high probability. This comparison follows from Theorem 1.1 of \emph{Rank distance in regular binary matrices}. It concerns typical tables and supplies no upper bound on the singularity event.
+
+\subsection[6.2 Moving the degree by one]{\FMtarget{jump}6.2\enspace{}Moving the degree by one}
+
+Let $n$ be even and write $S_{d}$ for the probability of singularity. Since $\binom{n}{n/2 + 1}/\binom{n}{n/2}\rightarrow 1$, \hyperlink{main}{Theorem 1.1} gives
+
+\begin{equation*}
+\FMdisplay{493}{0pt}{\frac{S_{\frac{n}{2} + 1}}{S_{\frac{n}{2}}}\rightarrow\frac{1}{1 + e^{2}}.}
+\end{equation*}
+
+The same holds for a decrease by one. At degree $\frac{n}{2}$ the conditional probability of a complementary pair given singularity tends to $e^{2}/\left( {1 + e^{2}} \right)$. The probability of an equal pair tends to $1/\left( {1 + e^{2}} \right)$. This follows from the two pair probabilities and the negligible intersections in Proposition 10.1 and \S{}14.2 of Paper 8.
+
+\subsection[6.3 Forbidding loops]{6.3\enspace{}Forbidding loops}
+
+\begin{fmstatement}
+\FMtarget{loops}\textbf{\color{ink}Corollary 6.2.}\enspace In the range of \hyperlink{main}{Theorem 1.1} let $F$ be either $D \geq 1$ or $D = 1$. With $Z_{0}$ the event of a zero diagonal,
+
+\begin{equation*}
+\FMdisplay{501}{0pt}{\frac{\Pr\left( F\  \middle| \ Z_{0} \right)}{\Pr(F)} = 1 + \frac{1}{2n^{2}}\left( \frac{d}{n - d} \right)^{2} + o_{\nu}\left( n^{- 2} \right).}
+\end{equation*}
+\end{fmstatement}
+
+\emph{Proof.}~ Let $F'$ be $F$ restricted to a vanishing centered minor of order $n - 2$. By \hyperlink{nolink}{(2)} the remaining part is negligible. It is invariant under column permutations, so by Proposition 13.1 of Paper 8 its probability increases by at most a polynomial factor upon conditioning on $Z_{0}$. This still leaves it exponentially small relative to $\Pr(F)$ by \hyperlink{answer}{(1)}. Thus it suffices to apply Theorem 1.3 of \emph{Forbidding loops in a dense regular digraph} to $F'$, with prescribed-symbol density $1 - p$. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+This is a correction to the ratio of the actual probabilities. The relative error in \hyperlink{answer}{(1)} alone could hide a term of this size.
+
+\section[A The endpoints and a little beyond]{\FMtarget{endpoints}A\enspace{}The endpoints and a little beyond}
+
+At either endpoint in \hyperlink{interval}{Proposition 6.1} the logarithm of the typical number of completions has leading term $nH$. We look for a pair with extra disagreements and a third row far from both. The gain pays for the common divisor in \hyperlink{lines}{Proposition 2.2}.
+
+\begin{fmstatement}
+\FMtarget{endpoint-theorem}\textbf{\color{ink}Theorem A.1.}\enspace Put $R = \sqrt{n\log n}$. Fix $0 < t < 2\sqrt{2}$ and $\eta > 0$. Uniformly for $\eta \leq p \leq 1 - \eta$ with
+
+\begin{equation*}
+\FMdisplay{515}{0pt}{H - \mu \leq ts\left( {\log 3} \right)R/n,}
+\end{equation*}
+
+the equivalent \hyperlink{answer}{(1)} holds and, for some $c > 0$ and all large $n$,
+
+\begin{equation*}
+\FMdisplay{518}{0pt}{\Pr\left( {D \geq 1\ \text{and no link}} \right) \leq e^{- nH - cR}.}
+\end{equation*}
+The conclusion of \hyperlink{loops}{Corollary 6.2} holds too, with error uniform for fixed $\eta,t$.
+\end{fmstatement}
+
+Thus the degree interval $\left\lbrack {p_{\ast}n,\left( {1 - p_{\ast}} \right)n} \right\rbrack$ can be extended by $CR$ at each end whenever
+
+\begin{equation*}
+\FMdisplay{522}{0pt}{0 < C < C_{\ast} = \frac{2\sqrt{2}p_{\ast}\left( {1 - p_{\ast}} \right)\log 3}{3\left( {1 - 2p_{\ast}} \right)\log 3 - \log\left( {\left( {1 - p_{\ast}} \right)/p_{\ast}} \right)}.}
+\end{equation*}
+
+Indeed use Taylor\textquoteright{}s formula at $p_{\ast}$ and symmetry. The series in \hyperlink{interval}{Proposition 6.1} gives a positive derivative. Numerically $p_{\ast} \approx 0.15433$ and $C_{\ast} \approx 0.70224$. This is a sufficient condition.
+
+As in \hyperlink{arithmetic}{\S{}4} work on $\mathcal{E}$ outside negligible events, in either orientation.
+
+\subsection[A.1 Finding rows far apart]{\FMtarget{far-rows}A.1\enspace{}Finding rows far apart}
+
+Put $h = \left\lfloor {n/l^{2}} \right\rfloor$. For $z > 0$ call two rows far if they disagree in at least $2sn + 2zsR$ entries and their centered correlation $\rho = \left\langle {Z_{i},Z_{j}} \right\rangle/\left( {sn} \right)$ has magnitude at most $l^{- 2}$. Each row has at most $l^{6}$ others violating the correlation bound. Under $\Pr_{p}$, given a row of weight $d$, each such partner costs $e^{- \mathrm{\Omega}{({n/l^{4}})}}$ by Hoeffding\textquoteright{}s inequality. The product for $\left\lceil l^{6} \right\rceil$ partners absorbs all choices and conditioning on regularity.
+
+For $b \in \left\{ {1,2} \right\}$ take $h$ disjoint groups of $b$ rows each, with the correlation bound within each group. Let $\pi_{z}$ be the standard normal tail at $z\sqrt{l}$, of order $n^{- z^{2}/2}/\sqrt{l}$. For fixed $0 < z < \sqrt{2/b}$ we claim that all but at most $\frac{n}{4}$ of the other rows are far from every member of at least $h\pi_{z}^{b}/2$ groups.
+
+\textbf{One fresh row.} Fix the grouped rows. Impose the preceding correlation counts and the conclusion of \hyperlink{patterns}{Lemma 3.2} for up to four rows only among these rows, at tolerance below $\eta^{4}/2$. A fresh uniform row of weight $d$ is far from each of $j \leq 4$ specified rows with probability $\left( {1 + o(1)} \right)\pi_{z}^{j}$ whenever their mutual correlations obey the bound.
+
+To verify this relative estimate, split positions by the $2^{j}$ bit patterns, of proportions $\alpha_{c}$ bounded below. The probability of fresh counts $r_{c} = pn\alpha_{c} + \sqrt{n}x_{c}$ is
+
+\begin{equation*}
+\FMdisplay{553}{0pt}{\frac{\prod_{c}\binom{n\alpha_{c}}{r_{c}}}{\binom{n}{d}},\quad\sum\limits_{c}x_{c} = 0.}
+\end{equation*}
+
+On $\left| x_{c} \right| \leq C\sqrt{l}$ Stirling\textquoteright{}s formula gives the centered Gaussian density in all but the last coordinate times cell volume, with relative error $O_{C}\left( {l^{3/2}/\sqrt{n}} \right)$. The approximating Gaussian on $\sum_{c}x_{c} = 0$ has covariance $s\left( {\operatorname{diag}(\alpha) - \alpha\alpha^{\top}} \right)$, writing $\alpha = \left( \alpha_{c} \right)_{c}$. Thus the overlaps, centered at $p^{2}n$ and divided by $s\sqrt{n}$, have unit variances and the indicated correlations in the Gaussian approximation. We need each value at most $- z\sqrt{l}$, and the correlation cutoff on the fresh row holds throughout the box. On this box the projected Gaussian density differs from the product by a factor $e^{O_{C}{(l^{- 1})}}$. One cell moves each standardized overlap by $O_{\eta}\left( n^{- \frac{1}{2}} \right)$, changing each normal tail by a relative $O_{\eta,z}\left( \sqrt{\frac{l}{n}} \right)$. Both discarded tails are $o\left( \pi_{z}^{4} \right)$ for large fixed $C$, by Gaussian tails and Hoeffding\textquoteright{}s inequality for independent bits conditioned on weight $d$ at cost $O\left( \sqrt{n} \right)$.
+
+\textbf{All choices of groups.} Count the groups hit by the fresh row. Only $O\left( {hl^{6}} \right)$ ordered pairs of groups can violate the mutual correlation bound. Use a single group\textquoteright{}s probability for their joint probability. Thus the variance is
+
+\begin{equation*}
+\FMdisplay{570}{0pt}{o\left( {h^{2}\pi_{z}^{2b}} \right) + O\left( {hl^{6}\pi_{z}^{b}} \right) = o\left( {h^{2}\pi_{z}^{2b}} \right).}
+\end{equation*}
+
+By Chebyshev the chance of missing the required count is $o(1)$. Under $\Pr_{p}$ expose the grouped rows and then $m = \left\lfloor \frac{n}{4} \right\rfloor$ more specified rows. Missing the count and having weight $d$ costs $\left( {o(1)/\sqrt{n}} \right)^{m}$ on these rows. By \hyperlink{arithmetic}{\S{}4} the remaining margin factor satisfies $n^{- \frac{m}{2}}B\left( {n - bh - m} \right)/B(n) = e^{O{(n)}}$. This proves the claim even over the $e^{O{(n)}}$ choices of positions and groups.
+
+\subsection[A.2 Keeping a large coefficient difference]{\FMtarget{large-difference}A.2\enspace{}Keeping a large coefficient difference}
+
+Sort $a$ and set aside $2h$ positions at each end. The middle range is at least $n^{- 5}\operatorname{diam}(a)$. Otherwise translate by a median and divide by an entry of largest absolute value. On the $4h$ extreme positions this gives coefficients with one pivot equal to one, others bounded by one. Against each centered column their sum of products has magnitude at most $2n^{- 4}$ by $Z^{\top}a = 0$. Round the coefficients to mesh $n^{- 5}$, allowing error up to $n^{- 3}$ in the sums.
+
+For fixed positions and rounded coefficients, this restriction determines each pivot bit given the others. If at most one other coefficient has magnitude at least $n^{- 2}$, the remaining ones together contribute at most $\frac{1}{n}$. The pivot is then constant or a function of a single bit, impossible by weight and absence of links. With two such coefficients, fix all other nonpivot bits in a column. The two bits give at least three values separated by at least $n^{- 2}$, by flipping them in increasing order of contribution. Only two intervals of length $2n^{- 3}$ can work, one per pivot bit. Hence under $\Pr_{p}$ the nonpivot rows cost at most $\left( {1 - \eta^{2}} \right)^{n}$, and the prescribed pivot row of weight $d$ costs $e^{- nH}$. This is negligible since the positions, grid and margin ratio $B\left( {n - 4h} \right)/B(n)$ cost $e^{O{({h\log n})}} = e^{o{(n)}}$.
+
+\emph{Proof of \hyperlink{endpoint-theorem}{Theorem A.1}.}~ Transpose as in \hyperlink{plane}{\S{}2}. Choose $0 < u < \sqrt{2}$ and $0 < v < 1/\sqrt{2}$ with $u + 2v > t$. One set of $2h$ extremes is separated from the opposite half by at least $\operatorname{diam}(a)/\left( {2n^{5}} \right)$, by comparison with the median. Choose $h$ disjoint far pairs between them at threshold $u$. At each step apply \hyperlink{far-rows}{Appendix~A.1} to $h$ unused singletons on the extreme side. More than $\frac{n}{4}$ choices remain opposite.
+
+Apply \hyperlink{far-rows}{Appendix~A.1} again to these pairs at threshold $v$. At least $\frac{n}{2}$ further rows each give at least $h\pi_{v}^{2}/2$ triples. Since $n\pi_{v}^{2}$ grows faster than $\sqrt{n}l^{21}$, \hyperlink{selection}{Lemma 3.3} excludes at most $O\left( {h\sqrt{n}l^{21}} \right)$ of these triples. Thus at least one has $\log g_{ijk} \leq \sqrt{n}$. Each mixed column gives two disagreements, so $w \geq 3sn + \left( {u + 2v} \right)sR$.
+
+In \hyperlink{integer-gap}{(4)} take $G = \left\lceil e^{\sqrt{n}} \right\rceil$. The smaller gap loses a factor $2n^{5}$. Multiply the matrix in \hyperlink{lines}{Proposition 2.2} by this factor to restore the product bound in \hyperlink{slopes}{Lemma 2.1}. Thus \hyperlink{count}{\S{}3} gives probability at most
+
+\begin{equation*}
+\FMdisplay{615}{0pt}{\exp\left( {- \mu n - \left( {u + 2v} \right)s\left( {\log 3} \right)R + O\left( \sqrt{n} \right)} \right)}
+\end{equation*}
+
+after all positions and orientations. Apply \hyperlink{prior}{\S{}1.1} and the proof of \hyperlink{loops}{Corollary 6.2}. The slack $u + 2v - t$ absorbs the errors and any polynomial factor. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\section[Verification]{Verification}
+
+Each Lean comparison named here is a folder in \FMcode{Review}. Its file \FMcode{Challenge.lean} states the results and imports only Mathlib, \FMcode{Solution.lean} proves them, and \FMcode{comparator.json} lists the statements to compare.
+
+\textbf{Checked in Lean.} In \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/RegularTriples/Challenge.lean}{\FMcode{RegularTriples}}, \FMcode{plane\_bound} proves \hyperlink{slopes}{Lemma 2.1}. The integer calculation in \hyperlink{integer-gap}{(4)} is \FMcode{three\_residuals}. The passage from the residuals to the count in \hyperlink{lines}{Proposition 2.2} is \FMcode{completion\_bound}. The statement \FMcode{triple\_bound} gives the bound for a family of integer tables with common exterior rows. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/SquaresLines/Challenge.lean}{\FMcode{SquaresLines}} proves \hyperlink{lines}{Proposition 2.2}, with the common plane and the bound on $z$. The two integer vectors of each table are part of its hypotheses. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/SquaresRange/Challenge.lean}{\FMcode{SquaresRange}} proves \hyperlink{interval}{Proposition 6.1}.
+
+\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/SquaresVectors/Challenge.lean}{\FMcode{SquaresVectors}} proves that the two integer vectors before \hyperlink{slopes}{Lemma 2.1} exist, with their uniqueness and the bound on their differences. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/SquaresList/Challenge.lean}{\FMcode{SquaresList}} proves \hyperlink{list-test}{Lemma 3.1} and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/SquaresPatterns/Challenge.lean}{\FMcode{SquaresPatterns}} proves both parts of \hyperlink{patterns}{Lemma 3.2}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/SquaresPrior/Challenge.lean}{\FMcode{SquaresPrior}} proves the steps in \hyperlink{prior}{\S{}1.1} that lead from the event $\mathcal{E}$ to \hyperlink{answer}{(1)}. Its last two statements assume the bound for $\mathcal{E}$, and the last also assumes the enumeration \hyperlink{ref-CGM}{[CGM, Theorem 1]}, as the hypothesis \FMcode{DenseEnumeration} of Paper 8. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/SquaresAtoms/Challenge.lean}{\FMcode{SquaresAtoms}}, \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/SquaresSums/Challenge.lean}{\FMcode{SquaresSums}} and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/SquaresKernel/Challenge.lean}{\FMcode{SquaresKernel}} prove the first bound in \hyperlink{concentration}{\S{}4.1}, the first consequence in \hyperlink{spread}{\S{}5.1} and the determinant bound in \hyperlink{exposure}{\S{}4.3}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/SquaresClasses/Challenge.lean}{\FMcode{SquaresClasses}} proves the second consequence in \hyperlink{spread}{\S{}5.1}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/SquaresAtomLemma/Challenge.lean}{\FMcode{SquaresAtomLemma}} proves \hyperlink{atom-lemma}{Lemma 4.1}, \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/SquaresCrowding/Challenge.lean}{\FMcode{SquaresCrowding}} proves the proposition in \hyperlink{large}{\S{}4.2} and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/SquaresSelection/Challenge.lean}{\FMcode{SquaresSelection}} proves \hyperlink{selection}{Lemma 3.3}, all three without a hypothesis. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/SquaresMiddle/Challenge.lean}{\FMcode{SquaresMiddle}} proves the first claim in \hyperlink{large-difference}{Appendix~A.2}.
+
+\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/SquaresMain/Challenge.lean}{\FMcode{SquaresMain}} proves \hyperlink{main}{Theorem 1.1} in all its parts, and that the event $\mathcal{E}$ is negligible. Only \hyperlink{answer}{(1)} uses \FMcode{DenseEnumeration}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/SquaresJump/Challenge.lean}{\FMcode{SquaresJump}} proves the limits in \hyperlink{jump}{\S{}6.2} under the same hypothesis.
+
+\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/SquaresEndpoints/Challenge.lean}{\FMcode{SquaresEndpoints}} proves \hyperlink{endpoint-theorem}{Theorem A.1} except its last sentence, and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/SquaresExtension/Challenge.lean}{\FMcode{SquaresExtension}} the extension of the interval by $C_{\ast}$ after it. Their asymptotic equivalents use \FMcode{DenseEnumeration}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/SquaresLoops/Challenge.lean}{\FMcode{SquaresLoops}} proves \hyperlink{loops}{Corollary 6.2} and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/SquaresEndpointLoops/Challenge.lean}{\FMcode{SquaresEndpointLoops}} the last sentence of \hyperlink{endpoint-theorem}{Theorem A.1}. These two also assume the Hanson\textendash{}Wright inequality for fair signs, as the hypothesis \FMcode{HansonWrightStatement} of the diagonal companion.
+
+\textbf{Proved only on paper.} Every numbered result is in Lean. The decimals of $p_{\ast}$ and $C_{\ast}$ are not. The claim of \hyperlink{far-rows}{Appendix~A.1} and displays inside the proofs have no statement of their own. Paper 8 uses Canfield, Greenhill and McKay \hyperlink{ref-CGM}{[CGM, Theorem 1]} for margins and pairs. Only the loop correction needs the diagonal companion.
+
+\textbf{Differences.} The Lean proof of \hyperlink{main}{Theorem 1.1} needs only a third row with $\gcd \leq e^{\varepsilon n}$ for a small $\varepsilon$, which is weaker than \hyperlink{selection}{Lemma 3.3}. It uses neither the matrix nor the integral over row phases in \hyperlink{encode}{\S{}5.3}. The Lean proof of \hyperlink{atom-lemma}{Lemma 4.1} follows \hyperlink{encode}{\S{}5.3}, with a finite sum in place of the integral. The proof for \hyperlink{far-rows}{Appendix~A.1} uses tilted rows and a second moment in place of the local limit theorem. The statement \FMcode{triple\_bound} takes the common plane as a factorization and assumes $\left| z_{l} \right| \leq H_{0}\left| {a_{i} - a_{j}} \right|$ at each coordinate. Its upper bound is $4GnH_{0} + 2$. Here $H_{0} = n$ in \hyperlink{lines}{Proposition 2.2} and $H_{0} = 2n^{6}$ in \hyperlink{endpoints}{Appendix~A}. Only the third marked row needs a bound on its entries.
+
+\textbf{Computed.} The file \FMcode{test\_square\_case.py} gives the exact count after \hyperlink{patterns}{Lemma 3.2}. In \hyperlink{endpoints}{Appendix~A}, \FMcode{square\_window.py} bounds $p_{\ast}$ and $C_{\ast}$ by rational arithmetic.
+
+\textbf{Checks.} The 21 comparisons have 46 statements in all. With Lean and Mathlib 4.37.0, Comparator matched every statement with its proof, and three kernels accepted the proofs: Lean\textquoteright{}s own, NanoDa and con-ron. The proofs use no axioms other than \FMcode{propext}, \FMcode{Quot.sound} and \FMcode{Classical.choice}. The runs were made on an existing build and without Comparator\textquoteright{}s inner sandbox, which the container does not allow. They do not show that a statement says what the paper claims.
+
+\section[AI disclosure]{AI disclosure}
+
+Large language models contributed ideas, drafted and checked proofs, and wrote code and text. Errors may remain in the arguments or in the translation of mathematical claims into formal statements. This paper has not been peer reviewed.
+
+\section[References]{References}
+
+\FMreference{\FMtarget{ref-CGM}[CGM]} E. R. Canfield, C. Greenhill and B. D. McKay. \href{https://arxiv.org/abs/math/0606496v2}{\emph{Asymptotic enumeration of dense 0-1 matrices with specified line sums}}. \emph{J. Combin. Theory Ser. A} \textbf{115} (2008), 32\textendash{}66. The numbering is that of arXiv:math/0606496v2.
+
+\FMreference{\FMtarget{ref-JSS4}[JSS4]} V. Jain, A. Sah and M. Sawhney. \href{https://doi.org/10.1093/imrn/rnab247}{\emph{The smallest singular value of dense random regular digraphs}}. \emph{Int. Math. Res. Not.} \textbf{2022}, no. 24, 19300\textendash{}19334. \href{https://arxiv.org/abs/2008.04755v1}{Preprint}, whose numbering is used here.
+
+\FMreference{\FMtarget{ref-LYY}[LYY]} H. Liang, K. Yu and T. Yu. \href{https://arxiv.org/abs/2610.06788v1}{\emph{Large corank of dense random regular digraphs}}. arXiv:2610.06788v1 (2026).
+\end{document}

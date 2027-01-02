@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Review.ExpansionTermsBits.Challenge",
+  "solution_module": "Review.ExpansionTermsBits.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionTermsBits.border",
+    "FiniteMath.Verification.ExpansionTermsBits.three_terms",
+    "FiniteMath.Verification.ExpansionTermsBits.three_terms_exact",
+    "FiniteMath.Verification.ExpansionTermsBits.corank_two",
+    "FiniteMath.Verification.ExpansionTermsBits.terms_two"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

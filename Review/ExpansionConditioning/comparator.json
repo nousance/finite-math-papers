@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Review.ExpansionConditioning.Challenge",
+  "solution_module": "Review.ExpansionConditioning.Solution",
+  "theorem_names": [
+    "FiniteMath.Boundary.Verification.Conditioning.positive",
+    "FiniteMath.Boundary.Verification.Conditioning.selected_distribution",
+    "FiniteMath.Boundary.Verification.Conditioning.interior_pairs",
+    "FiniteMath.Boundary.Verification.Conditioning.matching_error",
+    "FiniteMath.Boundary.Verification.Conditioning.two_pairs",
+    "FiniteMath.Boundary.Verification.Conditioning.missing_limit"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.BallsLeaders.Challenge",
+  "solution_module": "Review.BallsLeaders.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsLeaders.three_largest",
+    "FiniteMath.Verification.BallsLeaders.first_limit",
+    "FiniteMath.Verification.BallsLeaders.second_limit",
+    "FiniteMath.Verification.BallsLeaders.any_rectangle"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

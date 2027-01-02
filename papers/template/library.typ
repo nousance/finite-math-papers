@@ -55,6 +55,12 @@
     url: "https://doi.org/10.1007/s002220000053",
     source: [_Invent. Math._ *140* (2000), 303–325. #link("https://arxiv.org/abs/alg-geom/9703037v3")[Preprint], whose numbering is used here.],
   ),
+  AIJI: (
+    authors: [Anwar A. Irmatov],
+    title: [Singularity of $lr({±1})$-matrices and asymptotics of the number of threshold functions],
+    url: "https://arxiv.org/abs/2004.03400v3",
+    source: [arXiv:2004.03400v3 (2021). #link("https://arxiv.org/abs/2004.03400v1")[First version] (2020).],
+  ),
   Akm: (
     authors: [S. Akmal],
     title: "Parameterized Relaxations for Circuits and Graphs",
@@ -139,6 +145,12 @@
     url: "https://doi.org/10.1016/j.ejc.2014.03.001",
     source: [_European J. Combin._ *40* (2014), 124–136. #link("https://arxiv.org/abs/1308.2837v1")[Preprint], whose numbering is used here.],
   ),
+  BCCT: (
+    authors: [Jonathan Bennett, Anthony Carbery, Michael Christ and Terence Tao],
+    title: "The Brascamp–Lieb inequalities: finiteness, structure and extremals",
+    url: "https://doi.org/10.1007/s00039-007-0619-6",
+    source: [_Geom. Funct. Anal._ *17* (2008), 1343–1415. #link("https://arxiv.org/abs/math/0505065v3")[Preprint].],
+  ),
   BCD: (
     authors: [Francesco Bastianelli, Renza Cortini and Pietro De Poi],
     title: "The gonality theorem of Noether for hypersurfaces",
@@ -168,6 +180,12 @@
     title: "New bounds for matching vector families",
     url: "https://doi.org/10.1145/2488608.2488713",
     source: [_Proc. 45th ACM STOC_ (2013), 823–832.],
+  ),
+  BEK: (
+    authors: [T. Brysiewicz, H. Eble and L. Kühne],
+    title: "Computing Characteristic Polynomials of Hyperplane Arrangements with Symmetries",
+    url: "https://doi.org/10.1007/s00454-023-00557-2",
+    source: [_Discrete Comput. Geom._ *70* (2023), 1356–1377. #link("https://arxiv.org/pdf/2105.14542v3")[Preprint], whose numbering is used here.],
   ),
   BF: (
     authors: [Adam Bohn, Yuri Faenza, Samuel Fiorini, Vissarion Fisikopoulos, Marco Macchia and Kanstantsin Pashkovich],
@@ -229,6 +247,12 @@
     url: "https://doi.org/10.1016/0097-3165(86)90113-5",
     source: [_J. Combin. Theory Ser. A_ *41* (1986), 32–49.],
   ),
+  BMS: (
+    authors: [Yann Bugeaud, Maurice Mignotte and Samir Siksek],
+    title: "Classical and modular approaches to exponential Diophantine equations I. Fibonacci and Lucas perfect powers",
+    url: "https://doi.org/10.4007/annals.2006.163.969",
+    source: [_Ann. of Math._ *163* (2006), 969–1018. #link("https://annals.math.princeton.edu/wp-content/uploads/annals-v163-n3-p05.pdf")[PDF].],
+  ),
   BNR: (
     authors: [Afonso Bandeira, Jonathan Niles-Weed and Philippe Rigollet],
     title: "Optimal rates of estimation for multi-reference alignment",
@@ -265,6 +289,12 @@
     url: "https://doi.org/10.1007/bf01193547",
     source: [_Arch. Math._ *64* (1995), 26–32.],
   ),
+  Buk: (
+    authors: [B. Bukh],
+    title: "Ranks of matrices with few distinct entries",
+    url: "https://doi.org/10.1007/s11856-017-1586-8",
+    source: [Israel J. Math. 222 (2017), 165–200. #link("https://arxiv.org/pdf/1508.00145v5")[Preprint with the numbering used here].],
+  ),
   BV: (
     authors: [E. Bombieri and J. Vaaler],
     title: "On Siegel’s lemma",
@@ -276,6 +306,12 @@
     title: "On the singularity probability of discrete random matrices",
     url: "https://arxiv.org/abs/0905.0461v1",
     source: [_J. Funct. Anal._ *258* (2010), 559–603.],
+  ),
+  BW: (
+    authors: [A. Baker and G. Wüstholz],
+    title: "Logarithmic forms and group varieties",
+    url: "https://doi.org/10.1515/crll.1993.442.19",
+    source: [_J. Reine Angew. Math._ *442* (1993), 19–62. #link("https://assets.cambridge.org/97805218/07999/excerpt/9780521807999_excerpt.pdf#page=6")[Statement in G. Wüstholz, §5, pp. 5–6].],
   ),
   BZGS: (
     authors: [Christine Berkesch Zamaere, Stephen Griffeth and Steven V Sam],
@@ -337,6 +373,12 @@
     url: "https://doi.org/10.1090/jams/1042",
     source: [_J. Amer. Math. Soc._ *38* (2025), no. 1, 179–224.],
   ),
+  CoDa: (
+    authors: [OpenAI Codex and Cinna Davis],
+    title: "Bukh’s conjecture on quadratic growth for matrices with few distinct entries",
+    url: "https://github.com/1337isnot1337/solved-conjectures/blob/ae6a6773bf8adf959f0c0c1d259c8d3033445189/results/bukh-primitive-relations/PROOF.md",
+    source: [Written proof, 27 December 2026, in the GitHub repository _solved-conjectures_.],
+  ),
   Coo: (
     authors: [N. A. Cook],
     title: "On the singularity of adjacency matrices for random regular digraphs",
@@ -360,6 +402,12 @@
     title: "Extremal graphs for homomorphisms",
     url: "https://doi.org/10.1002/jgt.20530",
     source: [_J. Graph Theory_ *67* (2011), 261–284.],
+  ),
+  CS: (
+    authors: [Zachary Chroman and Mihir Singhal],
+    title: "Computations associated with the resonance arrangement",
+    url: "https://arxiv.org/abs/2106.09940",
+    source: [arXiv:2106.09940v2 (2021).],
   ),
   CooD: (
     authors: [N. A. Cook],
@@ -415,6 +463,12 @@
     url: "https://arxiv.org/abs/2112.09352v3",
     source: [_Discrete Analysis_ 2023:13.],
   ),
+  DGLE: (
+    authors: [D. Doron and J. Goodman],
+    title: "Low-Error Extractors",
+    url: "https://arxiv.org/abs/2612.49346v1",
+    source: [arXiv:2612.49346v1, submitted 30 December 2026.],
+  ),
   DHC: (
     authors: [S. Datta, S. Howard and D. Cochran],
     title: "Geometry of the Welch bounds",
@@ -426,6 +480,12 @@
     title: "The multidimensional truncated moment problem: Carathéodory numbers from Hilbert functions",
     url: "https://doi.org/10.1007/s00208-021-02166-x",
     source: [_Math. Ann._ *380* (2021), 267–291. #link("https://arxiv.org/abs/1903.00598v3")[Preprint], whose numbering is used here.],
+  ),
+  DaKu: (
+    authors: [A. B. Dainiak and A. D. Kurnosov],
+    title: "On an extremal inverse problem in graph theory",
+    url: "https://doi.org/10.1134/S1990478915020027",
+    source: [_J. Appl. Ind. Math._ *9* (2015), 157–164. The page cited is that of the #link("https://www.mathnet.ru/eng/da804")[Russian original].],
   ),
   DKW: (
     authors: [Jan Draisma, Gregor Kemper and David Wehlau],
@@ -439,11 +499,29 @@
     url: "https://proceedings.mlr.press/v134/de21b.html",
     source: [_Proc. 34th Conference on Learning Theory_, PMLR *134* (2021), 1429–1466. #link("https://arxiv.org/abs/1811.01216v1")[Earlier version].],
   ),
+  dSPL: (
+    authors: [C. de Seguins Pazzis],
+    title: "Large spaces of symmetric or alternating matrices with bounded rank",
+    url: "https://arxiv.org/abs/1603.08560v2",
+    source: [arXiv:1603.08560v2, revised 17 July 2016. #link("https://doi.org/10.1016/j.laa.2016.07.005")[Journal version].],
+  ),
+  Erc: (
+    authors: [E. Ercan],
+    title: "Polynomial least singular value bounds for random regular digraphs and spectral limits of weighted lifts",
+    url: "https://doi.org/10.5281/zenodo.25819871",
+    source: [Zenodo preprint, 31 December 2026.],
+  ),
   GM: (
     authors: [C. Greenhill and B. D. McKay],
     title: "Random dense bipartite graphs and directed graphs with specified degrees",
     url: "https://doi.org/10.1002/rsa.20273",
     source: [_Random Structures Algorithms_ *35* (2009), 222–249. #link("https://arxiv.org/abs/math/0701600v5")[Preprint], whose numbering is used here.],
+  ),
+  Gren: (
+    authors: [Mack Grenfell],
+    title: [Kalai’s $3^d$ conjecture for Hansen polytopes],
+    url: "https://hexagonmath.org/pdf/2612.10266v1",
+    source: [Hexagon preprint 2612.10266v1, posted 28 December 2026.],
   ),
   HC: (
     authors: [H. He and G. Cheng],
@@ -451,11 +529,35 @@
     url: "https://arxiv.org/abs/2611.32090v1",
     source: [arXiv:2611.32090v1 (2026).],
   ),
+  Jou: (
+    authors: [M.-J. Jou],
+    title: "Connected graphs with a large number of independent sets",
+    url: "https://doi.org/10.11650/tjm.17.2013.2309",
+    source: [_Taiwanese J. Math._ *17* (2013), 2011–2017.],
+  ),
   JS: (
     authors: [Srikanth Jagabathula and Devavrat Shah],
     title: "Inferring rankings using constrained sensing",
     url: "https://arxiv.org/abs/0910.0895v3",
     source: [arXiv:0910.0895v3 (2011).],
+  ),
+  Kan: (
+    authors: [Shigeo Kaneko],
+    title: "When does one extra bit suffice? Reconstruction from low-order binary marginals up to permutation",
+    url: "https://doi.org/10.5281/zenodo.25471574",
+    source: [Zenodo, 21 December 2026. #link("https://zenodo.org/records/25471574/files/One_extra_bit.pdf")[PDF].],
+  ),
+  KoiNine: (
+    authors: [Akihiro Koide],
+    title: "Exact Boundary Layers for Integer Two-Level Sections of the Nine-Cube",
+    url: "https://doi.org/10.6084/m9.figshare.34012974.v2",
+    source: [Preprint, figshare, version 2 (2026).],
+  ),
+  Lav: (
+    authors: [Y. Lavi],
+    title: "The Maximum Permanent of a Stochastic Matrix of Bounded Rank",
+    url: "https://arxiv.org/pdf/2609.27911v1",
+    source: [arXiv:2609.27911v1 (2026).],
   ),
   LSYKR: (
     authors: [Yuhan Liu, Ananda Theertha Suresh, Felix Yu, Sanjiv Kumar and Michael Riley],
@@ -504,6 +606,12 @@
     title: "The sharp singularity rate for biased symmetric sign matrices",
     url: "https://github.com/openai/math/tree/main/preprints/The-sharp-singularity-rate-for-biased-symmetric-sign-matrices-October-4-2026",
     source: [Manuscript, 4 October 2026. Unrefereed.],
+  ),
+  ParkH: (
+    authors: [Jeremy P Parker],
+    title: "Three Sharp Bounds for Hansen Polytopes of Cographs",
+    url: "https://github.com/jeremypparker/mahler-hansen-cograph/blob/c7639c5060f40d69b613bcbd637b1750f27b7e3f/Solution.lean#L34-L49",
+    source: [Palomar PALOMAR-2026-08-24-000004, version 2, 10 September 2026.],
   ),
   Pou: (
     authors: [B. Pouly],
@@ -673,6 +781,12 @@
     url: "https://doi.org/10.1090/proc/13821",
     source: [_Proc. Amer. Math. Soc._ *146* (2018), 1031–1045. #link("https://arxiv.org/abs/1602.06732v3")[Preprint], whose numbering is used here.],
   ),
+  FVY: (
+    authors: [A. Fazeli, A. Vardy and E. Yaakobi],
+    title: "Generalized Sphere Packing Bound",
+    url: "https://arxiv.org/abs/1401.6496v1",
+    source: [arXiv:1401.6496v1 (2014).],
+  ),
   G: (
     authors: [S. Gong],
     title: "The Spielman–Teng bound with the optimal exponential rate",
@@ -714,6 +828,12 @@
     title: "Rank and order of graphs: a Seidel matrix approach",
     url: "https://arxiv.org/abs/2611.38892v1",
     source: [arXiv:2611.38892v1 (2026).],
+  ),
+  Ghs: (
+    authors: [Sidharth Ghoshal],
+    title: "For a hyper cube of dimension N what number of its vertices can be covered by intersection with a hyperplane",
+    url: "https://math.stackexchange.com/questions/3924501/for-a-hyper-cube-of-dimension-n-what-number-of-its-vertices-can-be-covered-by-in",
+    source: [Mathematics Stack Exchange, 27 November 2020.],
   ),
   GJ: (
     authors: [C. Groenland and T. Johnston],
@@ -763,6 +883,12 @@
     url: "https://doi.org/10.1007/s00493-005-0018-2",
     source: [_Combinatorica_ *25* (2005), 307–326. #link("https://arxiv.org/pdf/math/0304183v2")[Preprint], whose numbering is used here.],
   ),
+  Gri: (
+    authors: [V. Grigoryants],
+    title: "The Resonance Arrangement in Dimensions Ten and Eleven",
+    url: "https://arxiv.org/abs/2612.20979",
+    source: [arXiv:2612.20979v1 (2026).],
+  ),
   Gro: (
     authors: [C. Groenland],
     title: "Structure for algorithms, graph reconstruction and hypercube intersections",
@@ -786,6 +912,12 @@
     title: "On the weights of Boolean functions representable by 2-CNF or 3-CNF",
     url: "https://m.mathnet.ru/eng/mvk242",
     source: [_Mat. Vopr. Kriptogr._ *9* (2018), no. 1, 5–26. In Russian.],
+  ),
+  Gur: (
+    authors: [L. Gurvits],
+    title: "Van der Waerden/Schrijver-Valiant like conjectures and stable (aka hyperbolic) homogeneous polynomials: one theorem for all",
+    url: "https://arxiv.org/abs/0711.3496",
+    source: [arXiv:0711.3496.],
   ),
   H75: (
     authors: [G. Halász],
@@ -889,6 +1021,12 @@
     url: "https://doi.org/10.1016/j.acha.2024.101631",
     source: [_Appl. Comput. Harmon. Anal._ *70* (2024), 101631. #link("https://arxiv.org/abs/2112.09743v2")[Preprint], whose numbering is used here.],
   ),
+  HosF: (
+    authors: [Farzan Ahmed Hossain],
+    title: "Lean formalization of quadratic growth from a primitive linear relation",
+    url: "https://github.com/1337isnot1337/solved-conjectures/blob/fb56e23f313c186bcc94de11abc9482ebf0a48b1/results/bukh-primitive-relations/FORMALIZATION.md",
+    source: [Lean proof, 28 December 2026, in the GitHub repository _solved-conjectures_.],
+  ),
   HSW: (
     authors: [X. Hu, Z. Song and X. Wu],
     title: "Sharp singularity asymptotics for discrete random matrices",
@@ -925,6 +1063,12 @@
     url: "https://arxiv.org/abs/2405.05082v1",
     source: [arXiv:2405.05082v1 (2024).],
   ),
+  IK: (
+    authors: [L. Ilinca and J. Kahn],
+    title: "Asymptotics of the Upper Matching Conjecture",
+    url: "https://arxiv.org/abs/1205.4342",
+    source: [arXiv:1205.4342 (2012).],
+  ),
   IndK: (
     authors: [Emil Indzhev and Stefan Kiefer],
     title: "On complementing unambiguous automata and graphs with many cliques and cocliques",
@@ -948,6 +1092,12 @@
     title: "Random Permutation Matrices Form a Basis with High Probability",
     url: "https://arxiv.org/pdf/2609.05581v2",
     source: [arXiv:2609.05581v2 (2026).],
+  ),
+  Jan: (
+    authors: [S. Janson],
+    title: "New versions of Suen’s correlation inequality",
+    url: "https://onlinelibrary.wiley.com/doi/abs/10.1002/%28SICI%291098-2418%28199810/12%2913%3A3/4%3C467%3A%3AAID-RSA15%3E3.0.CO%3B2-W",
+    source: [_Random Structures Algorithms_ *13* (1998), 467–483.],
   ),
   JK: (
     authors: [T. Juškevičius and V. Kurauskas],
@@ -1099,6 +1249,12 @@
     url: "https://doi.org/10.1016/j.ejc.2026.104376",
     source: [_European J. Combin._ *135* (2026), 104376. #link("https://arxiv.org/pdf/2404.17933v1")[Preprint].],
   ),
+  KTT: (
+    authors: [H. Kamiya, A. Takemura and H. Terao],
+    title: "Ranking patterns of unfolding models of codimension one",
+    url: "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/46876/AAM47-2_379-400.pdf",
+    source: [_Adv. in Appl. Math._ *47* (2011), 379–400.],
+  ),
   Kon: (
     authors: [Aryeh Kontorovich],
     title: "On the tensorization of the variational distance",
@@ -1110,6 +1266,12 @@
     title: "TV homogenization inequalities",
     url: "https://arxiv.org/abs/2601.04079v3",
     source: [arXiv:2601.04079v3 (2026).],
+  ),
+  Kuh: (
+    authors: [L. Kühne],
+    title: "The Universality of the Resonance Arrangement and Its Betti Numbers",
+    url: "https://doi.org/10.1007/s00493-023-00006-x",
+    source: [_Combinatorica_ *43* (2023), 277–298. #link("https://arxiv.org/pdf/2008.10553")[Preprint].],
   ),
   KW: (
     authors: [Andrey Kupavskii and Stefan Weltge],
@@ -1345,6 +1507,18 @@
     url: "https://doi.org/10.1214/22-AOS2185",
     source: [_Ann. Statist._ *50* (2022), 2231–2255. #link("https://arxiv.org/abs/2009.06784v2")[Preprint], whose numbering is used here.],
   ),
+  MWW: (
+    authors: [M. Madiman, L. Wang and J. O. Woo],
+    title: "Majorization and Rényi entropy inequalities via Sperner theory",
+    url: "https://arxiv.org/pdf/1712.00913v3",
+    source: [arXiv:1712.00913v3 (2018), whose numbering is used here.],
+  ),
+  MZ: (
+    authors: [F. Manners and E. Zhu],
+    title: "Counting perfect matchings in dense regular bipartite graphs",
+    url: "https://cse.ucsd.edu/research/freddie-manners-theory-seminar",
+    source: [Seminar abstract, talk by F. Manners, UC San Diego, 1 June 2026.],
+  ),
   Nag: (
     authors: [Z. L. Nagy],
     title: "Small Boolean Sections in Alon–Füredi Covers",
@@ -1513,6 +1687,12 @@
     url: "https://doi.org/10.1016/0024-3795(88)90028-6",
     source: [_Linear Algebra Appl._ *106* (1988), 195–208.],
   ),
+  PSh: (
+    authors: [Michal Parnas and Adi Shraibman],
+    title: "A study of the binary and Boolean rank of matrices with small constant real rank",
+    url: "https://doi.org/10.1016/j.dam.2026.02.014",
+    source: [_Discrete Appl. Math._ *386* (2026), 264–278. #link("https://arxiv.org/pdf/2507.05824v2#page=10")[Preprint] (2025), whose numbering is used here.],
+  ),
   Pra: (
     authors: [J. Prajapati],
     title: "Positive discrepancy and the denominators of binary matrices",
@@ -1525,12 +1705,17 @@
     url: "https://doi.org/10.5281/zenodo.24889045",
     source: [Zenodo, v1 (2026). #link("https://zenodo.org/records/24889045/files/parnas-shraibman-real-rank-5.pdf")[PDF].],
   ),
+  Rad: (
+    authors: [J. Radhakrishnan],
+    title: "An entropy proof of Bregman’s theorem",
+    url: "https://doi.org/10.1006/jcta.1996.2727",
+    source: [_J. Combin. Theory Ser. A_ *77* (1997), 161–164.],
+  ),
   RB: (
     authors: [D. Remahl],
     title: "Beyond singularity: the uniform exponential rate for corank tails of random sign matrices",
-    preprint: (slug: "corank", version: 2),
-    url: none,
-    source: [Companion paper, version 2 (2026).],
+    url: "https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/corank/paper.pdf",
+    source: [Paper 1, version 3 (2027).],
   ),
   QV: (
     authors: [Mingda Qiao and Gregory Valiant],
@@ -1541,15 +1726,14 @@
   R10: (
     authors: [D. Remahl],
     title: "Identifying mixtures when the lost labels change from group to group",
-    preprint: (slug: "changing-blocks", version: 1),
-    url: none,
-    source: [Companion paper, unpublished manuscript (2026).],
+    url: "https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/changing-blocks/paper.pdf",
+    source: [Paper 10, version 2 (2027).],
   ),
   RE: (
     authors: [D. Remahl],
     title: "A finite expansion for rank deficiency with rare zeros and biased signs",
-    url: none,
-    source: [Companion paper, unpublished manuscript (2026).],
+    url: "https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/expansion/companions/supplement.pdf",
+    source: [Companion to Paper 4, version 1 (2027).],
   ),
   Rea: (
     authors: [Michael J. Reale],
@@ -1566,16 +1750,14 @@
   RF: (
     authors: [D. Remahl],
     title: "Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured by Jain, Sah and Sawhney",
-    preprint: (slug: "finite-laws", version: 2),
-    url: none,
-    source: [Companion paper, version 2 (2026).],
+    url: "https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/finite-laws/paper.pdf",
+    source: [Paper 2, version 3 (2027).],
   ),
   RG: (
     authors: [D. Remahl],
     title: "A strict exponential gap for sign matrix singularity and a finite expansion for corank",
-    preprint: (slug: "expansion", version: 1),
-    url: none,
-    source: [Companion paper, unpublished manuscript (2026).],
+    url: "https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/expansion/paper.pdf",
+    source: [Paper 4, version 2 (2027).],
   ),
   Rie: (
     authors: [Cordian Riener],
@@ -1586,9 +1768,8 @@
   RL: (
     authors: [D. Remahl],
     title: "Sharp group sizes for identifying mixtures with lost labels",
-    preprint: (slug: "lost-labels", version: 1),
-    url: none,
-    source: [Companion paper, unpublished manuscript (2026).],
+    url: "https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/lost-labels/paper.pdf",
+    source: [Paper 9, version 2 (2027).],
   ),
   Ros: (
     authors: [Shahriyar Roshan Zamir],
@@ -1605,15 +1786,20 @@
   RR: (
     authors: [D. Remahl],
     title: "A uniform rank expansion for rectangular sign matrices",
-    url: none,
-    source: [Companion paper, unpublished manuscript (2026).],
+    url: "https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/expansion/companions/rectangles.pdf",
+    source: [Companion to Paper 4, version 1 (2027).],
+  ),
+  RY: (
+    authors: [F. Rakhmonov and C. H. Yip],
+    title: "Low-rank matrices with three prescribed off-diagonal values over 𝔽ₚ",
+    url: "https://arxiv.org/abs/2610.39908v2",
+    source: [arXiv:2610.39908v2.],
   ),
   RS: (
     authors: [D. Remahl],
     title: "A sharp comparison for fair signs and lazy walks",
-    preprint: (slug: "lazy-walks", version: 1),
-    url: none,
-    source: [Companion paper, unpublished manuscript (2026).],
+    url: "https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/lazy-walks/paper.pdf",
+    source: [Paper 3, version 2 (2027).],
   ),
   RSc: (
     authors: [C. Reiher and T. Schoen],
@@ -1624,8 +1810,14 @@
   RS2: (
     authors: [D. Remahl],
     title: "The second term in the singularity probability of a random sign matrix",
-    url: none,
-    source: [Companion paper, unpublished manuscript (2026).],
+    url: "https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/expansion/companions/second-term.pdf",
+    source: [Companion to Paper 4, version 1 (2027).],
+  ),
+  RSR: (
+    authors: [D. Remahl],
+    title: "Low-rank symmetric 0/1 matrices: the exponential count",
+    url: "https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/symmetric-rank/paper.pdf",
+    source: [Paper 11, version 4 (2027).],
   ),
   RSS: (
     authors: [Yuval Rabani, Leonard J. Schulman and Chaitanya Swamy],
@@ -1651,11 +1843,23 @@
     url: "https://doi.org/10.1214/24-AOP1695",
     source: [_Ann. Probab._ *52* (2024), 1992–2018. #link("https://arxiv.org/abs/2304.09055v2")[Preprint].],
   ),
+  RV: (
+    authors: [M. Rudelson and R. Vershynin],
+    title: "Hanson-Wright inequality and sub-gaussian concentration",
+    url: "https://arxiv.org/abs/1306.2872",
+    source: [arXiv:1306.2872 (2013).],
+  ),
   RW: (
     authors: [D. Remahl],
     title: "Which relations explain a rank deficiency?",
-    url: none,
-    source: [Companion note, unpublished manuscript (2026).],
+    url: "https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/expansion/companions/connections.pdf",
+    source: [Companion to Papers 1–4, version 1 (2027).],
+  ),
+  RZ: (
+    authors: [I. Rodionov and M. Zhukovskii],
+    title: "The distribution of the maximum number of common neighbors in the random graph",
+    url: "https://arxiv.org/abs/1804.04430v4",
+    source: [arXiv:1804.04430v4 (2022).],
   ),
   S: (
     authors: [Unpublished research note],
@@ -1746,6 +1950,12 @@
     title: "On the satisfaction probability of k-CNF formulas",
     url: "https://arxiv.org/abs/2201.08895v4",
     source: [arXiv:2201.08895v4, versions 1 to 4 (2022–2024). Version 4 is titled “On the satisfaction probabilities of k-CNF formulas”. Each citation names its version.],
+  ),
+  TanP: (
+    authors: [Kotaro Tanzawa],
+    title: "Second moments of five-atomic measures from unmatched scalar projections",
+    url: "https://doi.org/10.5281/zenodo.25816200",
+    source: [Zenodo, literature revision 04 (2026).],
   ),
   Tar01: (
     authors: [A. V. Tarasov],
@@ -1939,6 +2149,12 @@
     url: "https://arxiv.org/abs/2609.29756v2",
     source: [arXiv:2609.29756v2 (2026).],
   ),
+  XuCap: (
+    authors: [Jin Xu],
+    title: "Complete Subset Sums with Bounded Multiplicity",
+    url: "https://doi.org/10.5281/zenodo.25606881",
+    source: [Preprint, Zenodo, version 2 (24 December 2026).],
+  ),
   Yan: (
     authors: [E. Yan],
     title: "Universality for Cokernels of Dedekind Domain Valued Random Matrices",
@@ -1963,6 +2179,12 @@
     url: "https://github.com/edisonymy/boolean-matrix-rank-gap/releases/tag/v1",
     source: [Release v1 of 23 December 2026 on GitHub. Also on Zenodo, #link("https://doi.org/10.5281/zenodo.25573175")[doi:10.5281/zenodo.25573175].],
   ),
+  YLiu: (
+    authors: [Yi Liu],
+    title: "Replication counts for estimating a distribution of means",
+    url: "https://arxiv.org/abs/2612.50815v1",
+    source: [arXiv:2612.50815v1 (2026).],
+  ),
   Yng: (
     authors: [Neal E. Young],
     title: "K-medians, facility location, and the Chernoff-Wald bound",
@@ -1974,6 +2196,12 @@
     title: "Lectures on 0/1-Polytopes",
     url: "https://doi.org/10.1007/978-3-0348-8438-9_1",
     source: [In _Polytopes — Combinatorics and Computation_, DMV Seminar 29, Birkhäuser, 2000, 1–41. #link("https://arxiv.org/pdf/math/9909177v1")[Preprint].],
+  ),
+  ZB: (
+    authors: [N. K. Zuev and M. V. Bludov],
+    title: "Asymptotic of Betti numbers of the resonance arrangement",
+    url: "https://arxiv.org/abs/2611.41486",
+    source: [arXiv:2611.41486v1 (2026).],
   ),
   ZC: (
     authors: [J. Zhang and Q. Cheng],

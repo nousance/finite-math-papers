@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Review.BallsFinitePattern.Challenge",
+  "solution_module": "Review.BallsFinitePattern.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsFinitePattern.finite_sum",
+    "FiniteMath.Verification.BallsFinitePattern.average",
+    "FiniteMath.Verification.BallsFinitePattern.marks",
+    "FiniteMath.Verification.BallsFinitePattern.radius_one",
+    "FiniteMath.Verification.BallsFinitePattern.one_square",
+    "FiniteMath.Verification.BallsFinitePattern.two_squares"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

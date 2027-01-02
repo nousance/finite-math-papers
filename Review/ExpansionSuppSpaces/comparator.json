@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Review.ExpansionSuppSpaces.Challenge",
+  "solution_module": "Review.ExpansionSuppSpaces.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionSuppSpaces.fraction",
+    "FiniteMath.Verification.ExpansionSuppSpaces.successful",
+    "FiniteMath.Verification.ExpansionSuppSpaces.flips",
+    "FiniteMath.Verification.ExpansionSuppSpaces.halves",
+    "FiniteMath.Verification.ExpansionSuppSpaces.sections",
+    "FiniteMath.Verification.ExpansionSuppSpaces.lifts",
+    "FiniteMath.Verification.ExpansionSuppSpaces.sizes",
+    "FiniteMath.Verification.ExpansionSuppSpaces.correspondence",
+    "FiniteMath.Verification.ExpansionSuppSpaces.formula",
+    "FiniteMath.Verification.ExpansionSuppSpaces.pairs",
+    "FiniteMath.Verification.ExpansionSuppSpaces.occurring",
+    "FiniteMath.Verification.ExpansionSuppSpaces.cutoff",
+    "FiniteMath.Verification.ExpansionSuppSpaces.varying",
+    "FiniteMath.Verification.ExpansionSuppSpaces.uncountable"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

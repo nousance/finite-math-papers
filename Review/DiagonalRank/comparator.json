@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.DiagonalRank.Challenge",
+  "solution_module": "Review.DiagonalRank.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.DiagonalRank.rank_blocks",
+    "FiniteMath.Verification.DiagonalRank.half_density"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

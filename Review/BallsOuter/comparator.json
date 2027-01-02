@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.BallsOuter.Challenge",
+  "solution_module": "Review.BallsOuter.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsOuter.outer_cases",
+    "FiniteMath.Verification.BallsOuter.half_density",
+    "FiniteMath.Verification.BallsOuter.sharp_for_small_degree"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

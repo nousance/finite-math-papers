@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Review.DiagonalIdentities.Challenge",
+  "solution_module": "Review.DiagonalIdentities.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.DiagonalIdentities.column_permutation",
+    "FiniteMath.Verification.DiagonalIdentities.permute",
+    "FiniteMath.Verification.DiagonalIdentities.tau_two",
+    "FiniteMath.Verification.DiagonalIdentities.tau_four",
+    "FiniteMath.Verification.DiagonalIdentities.intersections",
+    "FiniteMath.Verification.DiagonalIdentities.triple_identity"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.DiagonalTwo.Challenge",
+  "solution_module": "Review.DiagonalTwo.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.DiagonalTwo.rank_two"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

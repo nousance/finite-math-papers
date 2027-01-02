@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.DiagonalUpper.Challenge",
+  "solution_module": "Review.DiagonalUpper.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.DiagonalUpper.upper",
+    "FiniteMath.Verification.DiagonalUpper.equality",
+    "FiniteMath.Verification.DiagonalUpper.equality_integral"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -19,14 +19,14 @@
   title: "Low-rank symmetric 0/1 matrices: the exponential count",
   short: "Low-rank symmetric matrices",
   category: "Random matrices · Paper 11",
-  issued: datetime(year: 2026, month: 12, day: 28),
+  issued: datetime(year: 2027, month: 1, day: 1),
   status: "published",
-  version: 3,
+  version: 4,
   number-equations: true,
   keywords: ("symmetric rank", "random graphs", "rational naming", "matroid intersection", "Meshulam's theorem"),
   msc: ("15B52", "05A16", "60B20", "15A03", "11B30"),
   abstract: [
-    Two families give the leading exponent for labelled graphs with real adjacency rank at most $t$. In one, every edge lies inside a set of $t$ vertices. In the other, every edge meets a set of $floor(t/2)$ vertices. We prove that the logarithm of the count in bits is $max(t^2/2,n t/2-t^2/8)+O(frac(n t,log_2 (t+2)))$ uniformly for $2≤t≤n$, also for exact rank and with a free diagonal. A strict saving for pivots at intermediate levels of the column bound separates two typical structures even where the exponents agree. Near $t/n=4/5$ a test on the rank of a large principal block gives both parts of the count to the same accuracy. With $t$ fixed across successive orders, the odds of passing this test increase by a factor $2^(t/2+O(t slash log t))$ per added vertex near the crossing. We also treat fixed Bernoulli bias.
+    Two families give the leading exponent for labelled graphs with real adjacency rank at most $t$. In one, every edge lies inside a set of $t$ vertices. In the other, every edge meets a set of $floor(t/2)$ vertices. We prove that the logarithm of the count in bits is $max(t^2/2,n t/2-t^2/8)+O(frac(n t,log_2 (t+2)))$ uniformly for $2≤t≤n$, also for exact rank and with a free diagonal. A strict saving for pivots at intermediate levels of the column bound separates two typical structures even where the exponents agree. Near $t/n=4/5$ a test on the rank of a large principal block gives both parts of the count to the same accuracy. With $t$ fixed across successive orders, the odds of passing this test increase by a factor $2^(t/2+O(t slash log t))$ per added vertex near the crossing. At fixed order, using a recent entropy bound, we control the switch outside a band of $O(n^(1/3) (log_2 n)^(4/3))$ ranks about the first reversal of the odds. We also treat fixed Bernoulli bias.
   ],
 )
 
@@ -47,7 +47,7 @@ $ F(n,t)=max(F_0(n,t),F_1(n,t)). $ <formula>
 ] <main>
 
 #caveats[
-  The finite examples count only the two families. We give an admissible exponent $beta=1/5000$ in @qr-rectangle. The implicit constants and the size threshold remain unevaluated. A small error in the exponent can mean a large factor in the count. The bounds on transition width in @adjacent and @width-rank leave the general location and mixture at the crossing open.
+  The finite examples count only the two families. We give an admissible exponent $beta=1/5000$ in @qr-rectangle. The implicit constants and the size threshold remain unevaluated. A small error in the exponent can mean a large factor in the count. The bounds on transition width in @adjacent and @width-rank leave the general location and mixture at the crossing open. The strongest fair-weight width bound uses a preprint, as specified in @fixed-density.
 ]
 
 For a uniform graph or a uniform symmetric binary matrix, @main gives $-log_2 pr(rk≤n-k)=min(n k-k^2/2,(n+k)^2/8)+o(n^2)$. In particular, losing a tenth of the rank costs $0.095n^2+o(n^2)$ bits. The diagonal changes the number of independent bits by $n$, absorbed by this error. @exact-lower treats ranks zero and one separately.
@@ -82,7 +82,7 @@ The spaces themselves cost bits. We replace each by a _name_ from a short list, 
 #block(breakable: false)[
 *What happens where the branches meet?* Test whether some $n-floor(t/2)$ vertices induce a block of rank at most $n/10$. For $t/n$ in a fixed neighborhood of $4/5$, the logarithmic count passing the test is $F_1(n,t)+O(n^2/T_t)$, and that failing it is $F_0(n,t)+O(n^2/T_t)$. Both estimates hold even for the less frequent outcome (@sharp-odds). Thus the change of dominance lies within $O(n slash log_2 n)$ ranks of $4n/5$.
 
-*How fast do the counts switch?* Hold $t$ fixed and add one vertex. Near the crossing, the log count of matrices failing the test changes by only $O(t/T_t)$ bits. The count passing it gains $t/2+O(t/T_t)$ bits. So at most one integer order here can give each part a share above $2^(-t/5)$. In @adjacent we prove this by deleting and extending matrices in each part. Holding $n$ fixed, @width-rank controls the odds outside a band of $O(n^(1-beta))$ ranks at fair weights, without assuming monotonicity at each step. At unequal weights we can say more. For a zero diagonal and fixed $0<p<1/2$, @parity-graph gives a multiplicative estimate on the small principal rank side. Odd exact ranks there are exponentially less likely than the cumulative event.
+*How fast do the counts switch?* Hold $t$ fixed and add one vertex. Near the crossing, the log count of matrices failing the test changes by only $O(t/T_t)$ bits. The count passing it gains $t/2+O(t/T_t)$ bits. So at most one integer order here can give each part a share above $2^(-t/5)$. In @adjacent we prove this by deleting and extending matrices in each part. Holding $n$ fixed, @width-rank controls the odds outside a band of $O(n^(1-beta))$ ranks at fair weights, without assuming monotonicity at each step. With the entropy estimate of #cited("Bla")[Theorem 1.5], this band narrows to $O(n^(1/3) T_n^(4/3))$ ranks about the first reversal of the odds. The location of that reversal relative to $4n/5$ is less precise. At unequal weights we can say more. For a zero diagonal and fixed $0<p<1/2$, @parity-graph gives a multiplicative estimate on the small principal rank side. Odd exact ranks there are exponentially less likely than the cumulative event.
 
 At exact rank $t$ in this neighborhood the test separates two ways to complete a nonsingular principal block of order $t$. Typically, conditional on passing the test, there are $2^(t(n-t)/2+O(n^2/T_t))$ ways to complete the block at rank $t$. Conditional on failing, there are at most $2^(O(n^2/T_t))$. The conclusions hold for every choice of block in the sampled matrix. @sharp-structures also treats cumulative ranks and fixed Bernoulli bias. @sharp-tails-theorem shows how the cost of an unusually large minimum block rank changes with the bias.
 ]
@@ -109,7 +109,7 @@ Han #cited("Han")[preprint v2, Theorems 1.1 and 1.3] bounds $pr(rank<=n-k)$ by $
 
 For fixed density and a sufficiently large prime, @weighted also follows from approximate duality as stated by Hunter, Milojević, Sudakov and Tomon #cited("HMST")[Theorem 3.7]. The binary result of Ben-Sasson, Lovett and Ron-Zewi #cited("BLR") and the extension to general primes by Bhowmick, Dvir and Lovett #cited("BDL") assumed polynomial Freiman–Ruzsa. The bounded-torsion theorem of Gowers, Green, Manners and Tao #cited("GGMT") now supplies this input.
 
-Doron and Goodman #cited("DG") announced rapid mixing under addition for spread sets in $FF_2^n$. Blackthorn #cited("Bla")[#link("https://hexagonmath.org/pdf/2612.03597v1")[§1.3]] credits them with using quotient entropies and dense cosets to control bias by mixing. Theorems 1.2 and 1.5 of that preprint sharpen the two-sets and mixing bounds, as explained after @weighted and @qr-character. Published inputs suffice for a positive exponent. For the numerical choice in @qr-rectangle we use the covering bound of Liao #cited("Liao")[Theorem 2]. Our improvement in the counting error comes from the choice of levels and names.
+Doron and Goodman #cited("DG") announced rapid mixing under addition for spread sets in $FF_2^n$. Blackthorn #cited("Bla")[#link("https://hexagonmath.org/pdf/2612.03597v1")[§1.3]] credits them with using quotient entropies and dense cosets to control bias by mixing. The December preprint of Doron and Goodman #cited("DGLE")[Corollary 7.66 and §8] proves collision growth for finite abelian groups of bounded exponent and applies mixing to approximate duality. Blackthorn’s Theorems 1.2 and 1.5 sharpen the two-sets and mixing bounds, as explained after @weighted and @qr-character. We use Blackthorn’s Theorem 1.5 in @marked-rectangle. Tracking the same rows across successive digits and charging parity failures to the increase in marked density give a loss of $O(sqrt(s) log_2 s)$ bits per side at fixed density. Published inputs suffice for a positive exponent. For the numerical choice in @qr-rectangle we use the covering bound of Liao #cited("Liao")[Theorem 2]. Our improvement in the counting error comes from the choice of levels and names.
 
 *Naming.* The low-height cover of #cited("OAI") also gives quantitative universal naming. At the same loss in subset size, our catalogue uses fewer bits and allows more excess dimension (@name-comparison). It has logarithmic size $O(s^2 omega_s)$ with $omega_s=sqrt(frac(log_2 (2 T_s),T_s))$. For the sharper counting error, one list bound charges the smaller of dimension and deficiency.
 
@@ -155,7 +155,7 @@ We use Meshulam’s bound #cited("Mes")[Theorem 1] over $RR$. De Seguins Pazzis 
   For $0≤2a≤n$, a linear space of real symmetric $n times n$ matrices whose members all have rank at most $2a$ has dimension at most $max(binom(2a+1, 2), binom(a+1,2) + a(n-a))$. The two standard constructions are all matrices supported on a $2a times 2a$ principal block and all matrices vanishing on an $(n-a) times (n-a)$ principal block. They have the two displayed dimensions, respectively, and the larger attains the bound.
 ] <meshulam>
 
-With $t = 2a$ the two terms are $t^2 slash 2 + O(t)$ and $t n slash 2 - t^2 slash 8 + O(t) = 3 t^2 slash 8 + k t slash 2 + O(t)$, as in @formula. They coincide at $5a=2n-1$ #cited("dSP")[Remark 1.2]. The graphs in @lower give binary points of these spaces. Could one cover the whole rank class by few such spaces?
+With $t = 2a$ the two terms are $t^2 slash 2 + O(t)$ and $t n slash 2 - t^2 slash 8 + O(t) = 3 t^2 slash 8 + k t slash 2 + O(t)$, as in @formula. They coincide at $5a=2n-1$ #cited("dSP")[Remark 1.2]. For $2≤2a<n$, de Seguins Pazzis #cited("dSPL")[Theorem 1.3] also proves that above a second dimension threshold every such linear space is contained, up to congruence, in one of these two spaces. Congruence need not preserve binary entries. The graphs in @lower give binary points of the two standard spaces. Could one cover the whole rank class by few such spaces?
 
 #lemma(name: "linear containers")[
   Let $cal(L)$ be a family of affine subspaces of real symmetric $n times n$ matrices, and suppose every symmetric 0/1 matrix of rank at most $t$ lies in a member of $cal(L)$. Then $log_2 N(n, <= t) <= log_2 |cal(L)| + max_(L in cal(L)) dim L$. If the members of $cal(L)$ consist of matrices of rank at most $t'$, the last term is at most Meshulam's bound for rank $t'$ #cited("dSP")[Theorems 1.2, 1.4].
@@ -559,7 +559,11 @@ The next lemma pays only a polynomial in the modulus. It invokes bounded-torsion
 ]
 
 #remark[
-  For $q=p^k≥2$ and any quotient $H$ of $G$, the image $X_H$ has each atom of mass at most $2^(-d/K)$ for $d=dim(H slash p H)$. Since the $d$ cyclic factors give $|H|≤q^d$, $H_2 (X_H)≥(log_2|H|)/(K log_2 q)$. Thus at $s=K log_2 q$, Blackthorn’s minimum of $log_2 |ker(G→H)|+s H_2 (X_H)$ over quotients equals $log_2 |G|$. By #cited("Bla")[Theorem 1.5], $q^(O(1))s log_2 (2/theta)$ copies suffice for collision entropy at least $(1-theta)log_2|G|$. This gives linear dependence on $K$, logarithmic on $1/theta$ and an absolute exponent on $q$.
+  For $q=p^k≥2$ and any quotient $H$ of $G$, the image $X_H$ has each atom of mass at most $2^(-d/K)$ for $d=dim(H slash p H)$. Since the $d$ cyclic factors give $|H|≤q^d$, $H_2 (X_H)≥(log_2|H|)/(K log_2 q)$. Put $s=K log_2 q$ and $v=log_2 |G|$.
+
+  For $v>0$, $0<theta<1$ and fixed $q$, Doron and Goodman #cited("DGLE")[Corollary 7.66, p. 100] already give collision entropy at least $(1-theta)v$ in $(2s/theta)^(O_q (1))$ copies. Take their scale $r=theta v$, entropy threshold $r/s$ and error $g=r/s$. The deficit is then at most $(r-r/s)+g=r$. The quotient estimate above gives the required spread, and the bound on the number of doublings is $O_q (log_2 (2s/theta))$. If $r/s$ is too small, take independent direct products first. The spread bound modulo $p$ persists by projecting each affine flat onto one factor and bounding the parallel fibres in the others, since the codimensions add. Collision entropy scales by the number of factors. The signs of the independent summands do not affect it, by Parseval.
+
+  Blackthorn’s minimum of $log_2 |ker(G→H)|+s H_2 (X_H)$ over quotients equals $log_2 |G|$. By #cited("Bla")[Theorem 1.5], $q^(O(1))s log_2 (2/theta)$ copies suffice for collision entropy at least $(1-theta)log_2|G|$. This gives linear dependence on $K$, logarithmic on $1/theta$ and an absolute exponent on $q$. For the corresponding count of large Fourier coefficients, even with a common complex weight of modulus at most one, see #cited("Bla")[Lemma 8.2, pp. 13–14].
 ]
 
 == An exact rational rectangle <qr-rectangle-section>
@@ -663,6 +667,55 @@ We use two operations on a rational table $C$ of rank $r$ with some zeros marked
 For the pivot application $C(x,y)=x^T U^(-1)y-c$, with invertible binary $U$, binary labels $x,y$, and $c in {0,1}$, the hypotheses follow from
 $ det mat(U,Q;P^T,c bold(1)bold(1)^T)=(-1)^r det U det C[I,J], $ <qr-bordered-height>
 where $P,Q$ collect the selected $r$ labels. A nonzero minor has $r<=s+1$, and Hadamard bounds numerator and denominator by $(s+2)^(O(s))$. Only rational invertibility is used. On the exact rectangle, double differencing gives $D_(X')^T U^(-1)D_(Y')=0$ over $QQ$.
+
+== A sharper rectangle when the density is fixed <fixed-density>
+
+We give a second argument for the digits. It uses Blackthorn's mixing theorem #cited("Bla")[Theorem 1.5, p. 3]. The proof of @qr-rectangle above and the proof of @main are independent of this input.
+
+#theorem(name: "keeping the marked zeros")[
+  #set math.equation(numbering: none)
+  Under the rank and minor bounds of @qr-rectangle, let the marked density be at least $delta$ with $0<delta≤1$. We can keep a rectangle of rational zeros with marked density at least $delta/2$ and bit loss on each side at most
+  $ O_A (delta^(-C_1) sqrt(s) log_2(s+2)) $
+  for an absolute constant $C_1$. Here $s≥1$ and there is no lower cutoff on $delta$.
+] <marked-rectangle>
+
+#proof[
+  #set math.equation(numbering: none)
+  There are two costs that we pay across all digits. On the row side we keep a module inside the span of the *original* rows. Each expensive restriction reduces this module. On the column side we group tests by their characters on the current rows. A character far from constant can cost many bits to specify. In this case moving to the next digit increases the density of marks.
+
+  Use $p=2$, $R=ZZ_((2))$, $M=A s log_2 (s+2)$ and $K=sqrt(s)$. Set $L=ceil(K)$ and $b=delta/(64L)$. As before apply @truncation at $epsilon=delta/16$, then for $i=-L,dots,L-1$ make the integral table $2^(-i)C$ even. The final rational table has rank at most $M/L$ since an invertible minor of order $h$ then has valuation between $h L$ and $M$. Apply @fewgen to a rank factorization at the same $epsilon$. The two end operations each cost $O_A (delta^(-2) sqrt(s) log_2(s+2))$ bits per side and lose at most $delta/8$ of marked density. Each digit below loses at most $2b$, so the current density $a$ is always at least $delta/2$.
+
+  *Choosing rows.* Fix the least $q=2^k≥12/delta$. At digit $i$, label a surviving row by its entries in $2^(-i)C$ on the current columns, reduced modulo $q$. For a row set $P$ let $H(P)$ be the group generated by its labels. This is the image of the $R$-module $Lambda(P)$ generated by the unscaled rows on all original columns. Reduction after scaling is well-defined on the current columns by integrality. Thus $ell(H(P))≤k r$, where $ell(H)=log_2|H|$ and $r≤A s$ is the original rank.
+
+  Write $X_i$ for the row set at the start of the digit. Start with all remaining rows. For the uniform label law on the current piece with group $H$, if some proper subgroup $B$ has mass greater than $2^(-l/(k K))$ for $l=ell(H)-ell(B)$, restrict to it. Each step decreases $ell(H)$ by at least $l$. When no such step applies, remove that piece and restart on the remainder until at most a fraction $b$ of the rows remain. By averaging some finished piece $P$ has marked density at least $a-b$. It has row fraction at least
+  $ b 2^(-lambda_i/(k K)), quad lambda_i=ell(H(X_i))-ell(H(P)). $
+  Indeed even the last piece starts with more than a fraction $b$ of $X_i$, and all groups along its extraction are nested.
+
+  *Why the row costs add up.* We claim $sum_i lambda_i≤2M+k r$. Follow the nested sets of rows actually retained, including other row restrictions between the choices of pieces. For a step from $U$ to $V subset.eq U$ let the rational rank drop by $h$. Set aside $h$ actual rows of $U$ independent modulo the span of $V$ to make up the rank. At a piece selection these rows can restore at most $k h$ bits of image order modulo $q$. Thus the log index in $Lambda(U)$ of $Lambda(V)$ extended by these rows is at least $lambda_i-k h$. For other restrictions use just nonnegativity.
+
+  Use the rows set aside only in computing indices. If $D$ is the set of earlier ones and $D'$ those just chosen, the rational span of $D$ meets the span of $U$ only at zero. Thus
+  $ [Lambda(U union D):Lambda(V union D' union D)]=[Lambda(U):Lambda(V union D')]. $
+  The modules on the left are nested through the whole procedure and have full original rank. Project onto a fixed set of $r$ columns independent on the initial row space. A basis of each module can be chosen among its generating rows. Indeed choose a nonzero projected determinant of least valuation. Cramer's rule puts every coefficient in $R$. The log index between two such modules is the increase in the valuation of their basis determinants, by diagonal reduction over $R$ (a factor $2^j$ gives index $2^j$). The first and last determinants are original minors and their valuations lie in $[-M,M]$. Summing the indices in logarithms and using $sum h≤r$ proves the claim. Rank zero needs no restriction.
+
+  *Choosing columns.* Let $H=H(P)$ and let $Z$ be the label of a uniform row of $P$. In a quotient of $H$ of log order $v$, each atom has mass at most $2^(-(v-k)/(k K))$. Indeed adjoining a coset representative to the subgroup increases its log order by at most $k$. Apply the stopping rule to this larger subgroup, with the trivial bound if it is all of $H$. Collision entropy is at least minus the log of the largest atom. Thus the minimum in #cited("Bla")[Theorem 1.5] for one law at parameter $k K$ is at least $ell(H)-k$. Since this minimum is at most $ell(H)$, tolerance $1/(2+ell(H))$ costs at most one bit. For independent copies take
+  $ m=ceil(q^(C_0) k K log_2(C_0 (2+k r))), quad H_2 (Z_1+dots+Z_m)≥ell(H)-k-1 $
+  with $C_0$ the absolute constant in the cited bound. This one $m$ works for every digit. By Parseval for the sum of $m$ independent copies,
+  $ sum_(chi in hat(H)) abs(bb(E) chi(Z))^(2m) ≤ 2^(k+1). $
+
+  Omit for now columns whose marked density on $P$ is less than $delta/4$. For any other column $y$ let $t$ be the fraction of odd tests on $P$. For each such $y$ choose a frequency $j in {1,dots,q-1}$ and a character $chi(z)=exp(2pi iota j z_y/q)$ on $H$, where $iota^2=-1$. Write $u=abs(bb(E) chi(Z))$.
+  + If $t≤1/4$, take $j=q/2$, giving $u=1-2t$.
+  + Otherwise $pr(Z_y=0)≥delta/4$ since marked entries are zero. By Fourier inversion some nonzero $j$ gives $u≥(q delta/4-1)/(q-1)≥delta/8$.
+
+  Hence $-log_2 u=O(t log_2(8/delta))$ in both cases. Group the columns by $(j,chi)$. In a group the parity vector on $P$ is common since $j(z_y-z_(y'))=0 mod q$ forces the difference even. In particular $t$ is common. Discard groups of column fraction less than
+  $ b u^(2m) slash (q 2^(k+1)), $
+  measured against all current columns. By the sum above they cost at most $b$ in total. Some remaining group has density at least $a-2b$ on $P$. Otherwise, since the omitted columns have density below $delta/4≤a-2b$, the average would be less than $a-b$.
+
+  *Paying for the characters.* Keep this group and just the $1-t$ fraction of $P$ on which the common parity is zero. All its marks survive. The next density is at least
+  $ (a-2b)/(1-t) ≥ a-2b+delta t/4. $
+  In particular the row fraction $1-t$ is at least $a-2b≥delta/4$. Since density never exceeds one, summing the gains gives $sum_i t_i≤4/delta+1/4$, where $t_i$ is the chosen fraction at digit $i$.
+
+  Put $J=log_2((s+2)/delta)$. The total row loss is $O(L J+(2M+k r)/(k K))$ bits. The column loss is $O(L J+m log_2(8/delta) sum_i t_i)$ bits. Since $q<24/delta$ and $r≤A s$, both bounds fit the assertion on increasing the absolute exponent. The final marked density is at least $delta-delta/4-4L b>delta/2$.
+]
 
 // ---------------------------------------------------------------- 7
 = Counting pivots from compatible columns <qr-route>
@@ -973,7 +1026,35 @@ Projection and orthogonality give $h_*≤s/2$. To get comparable dimensions from
   Since $h_*<j_p (U)+1$, @sharp-lists gives the first bound. Apply @sharp-level-cost at $p'=p$ for the second and at $p'=1/2$ for the last assertion.
 ]
 
-This completes @main. In @edge-choices the two ways of choosing edges gave the lower bound. We now know why no intermediate allocation of bits between $U$ and $Z$ can improve its leading term. We next ask how often we see each structure.
+This completes @main. In @edge-choices the two ways of choosing edges gave the lower bound. We now know why no intermediate allocation of bits between $U$ and $Z$ can improve its leading term. We trace the savings through one example before asking how often each structure occurs.
+
+=== Following the cost through both borders <border-example>
+
+#[
+  #set math.equation(numbering: none)
+  *A pivot where both strips and the word list occur.* Use fair weights. Take $s=10u$ with $u$ even. Let $U$ interchange the ends of $5u$ disjoint edges. On the first ends take coordinate cubes $P,Q$ of dimension $s/4$ meeting in $u$ coordinates. Number those common coordinates first, then the private coordinates of each cube. Use increasing coordinate order for every coordinate basis.
+
+  Each cube is intrinsically spread by projection. The inverse $U^(-1)=U$ pairs them to zero. In @deficiency-projection we have $J=0$, zero residual and $D_0=emptyset$. Projection forgets the free coordinates and the inverse image of zero names each direction exactly. Shorten both bases to $a=2u$. The projected left and right kernels in @structure are supported on the mates of the two prefixes. Take the common mates as $T''$, the two private sets as $Delta_2,Delta_1$ and $A=Delta_2$. Then $kappa=2u$, $R=delta=u$, $g_0=7u$, $e=2u$ and $p_0=10u$.
+
+  In @thm-G the two strip bounds are $f_2=2u$, $f_1=7u$. The cross block is zero. Each actual word on $G_0$ is a unit vector at the mate of its index and the mutual tests vanish. The quadratic costs for the common block, strips, two squares and words are
+  $ ((49/2)+9+1+5) u^2=79u^2/2. $
+  This checks the encoding. We cannot charge just $s/4$ per exterior column. The two smaller cubes do not maximize the level, since the whole cube on the first ends witnesses $j=s/2$.
+
+  *How much do all shortened cases cost at the crossing?* Return to an arbitrary pivot with a maximizing pair at $j>0$ and $s/5<d<3s/10$. Thus $a=floor(s/5)$. Use $epsilon=1/600$, $Z=min(2d,s-2j)$. On a side of dimension $v$ the kernel in @deficiency-projection has dimension $v-|D_0|$ and the image on differences has dimension $|D_0|+a'$ with $a'≤epsilon Z/2$. Pullback therefore adds just $a'$ directions before sampling. Sampling adds at most $epsilon Z/2$ more. Both lists together cost at most $2epsilon Z s+O(s^2/T_s)$ bits. The prescribed prefixes still have dimension at most $epsilon Z$ each modulo the true directions. The pairing has rank at most $2epsilon Z$, giving $a-2epsilon Z≤kappa≤a$ by Schur complementation.
+
+  Use the four charges above, now bounding the strips by $delta(g_0+e)$. The $6^s$ labels cost $O(s)$ bits. For the last charge @qr-affine-maps keeps all $g_0$ coordinates in each map. At a heavy step fix labels, weights and one value as in @weighted-lists. The retained density is at least $s^(-beta)$, so the two ends and all digits in @qr-rectangle cost $O(s^(1-beta))$ bits on each side. Double differences and projection give $p_0/2+O(s^(1-beta))$ per heavy word. The $O(s/T_s)$ light steps cost $O(s)$ each. The total list charge is therefore $R p_0/2+O(s^2/T_s)$, also for $R=0$.
+
+  In @S-formula with $d$ replaced by $a$ the coefficient of $delta$ is at least $s-5a≥0$ since $e≤2a$ and $delta≤kappa≤a$. Thus $2S≥(a-2epsilon Z)(s-a)$. After charging the two names and using @sharp-lists for the exterior columns, the saving below $s^2/2+j(n-5s/4)$ is at least
+  $ 2s^2/25-j s/4-3epsilon Z s≥(2/25-3/40-3/1000)s^2=s^2/500 $
+  up to $O(n s/T_s)$, since $j≤d$ and $Z≤2d$.
+
+  At $n=5t/4$ the two leading counts agree. For every $s≤t$ and $j≤s/2$,
+  $ F(n,t)-(s^2/2+j(n-5s/4))
+    =(t-s)((t+s)/2-5j/4)≥3(t^2-s^2)/16. $
+  Adding the saving $s^2/500$ gives at least $t^2/500$. Since $s/T_s$ increases and summing over positions, dimensions, ranks and levels costs $O(n)$ bits, all shortened cases together cost at most
+  $ F(n,t)-t^2/500+O(n t/T_t). $
+  This leaves the competition between the two endpoints open.
+]
 
 // ---------------------------------------------------------------- 8
 = Biased symmetric Bernoulli matrices <biased-section>
@@ -1052,7 +1133,7 @@ The error divided by $n^2$ tends to zero uniformly for $n>=t->infinity$. Choosin
 #remark[
   There is a secondary estimate for $p>1/2$ in the hollow model for $2<=t<=n$ with either rank relation, also at $t=1$ for cumulative rank.
   $ I_p (n,t)=M log_2 (1/p)+(n^2/(2t))log_2 (p/(1-p))+O_p (n t). $
-  A graph of rank at most $t$ has no $(t+1)$-clique. Its complement therefore has independence number at most $t$. If the complement has degrees $d_i$ and $z$ edges, a random ordering gives an independent set of expected size $sum_i (1+d_i)^(-1)>=n^2/(n+2z)$, so $z>=n^2/(2t)-n/2$. Each allowed graph has probability at most $p^M ((1-p)/p)^z$, and recording a principal pivot and its cross entries gives at most $2^(O(n t))$ graphs. In the other direction, one balanced complete $t$-partite graph has at most $t/8$ additional missing edges beyond that bound and has rank $t$ when $t>=2$. This determines the secondary term for $t=o(sqrt(n))$. Its coefficient at $t asymp sqrt(n)$ remains open.
+  For $t≥2$, Akbari, Cameron and Khosrovshahi #cited("ACK")[Proposition 17] already identify the balanced complete $t$-partite graph as an edge maximizer at rank $t$. We give a degree argument that will also control the row counts in @unequal-sharp. A graph of rank at most $t$ has no $(t+1)$-clique. Its complement therefore has independence number at most $t$. If the complement has degrees $d_i$ and $z$ edges, a random ordering gives an independent set of expected size $sum_i (1+d_i)^(-1)>=n^2/(n+2z)$, so $z>=n^2/(2t)-n/2$. Each allowed graph has probability at most $p^M ((1-p)/p)^z$, and recording a principal pivot and its cross entries gives at most $2^(O(n t))$ graphs. In the other direction, one balanced complete $t$-partite graph has at most $t/8$ additional missing edges beyond that bound and has rank $t$ when $t>=2$. This determines the secondary term for $t=o(sqrt(n))$. Its coefficient at $t asymp sqrt(n)$ remains open.
 
   In particular at $t=floor(n^(1/3))$ the excess over $log_2 (1/p)(M-F(n,t))$ has order $n^(5/3)$, whereas $n t$ has order $n^(4/3)$. This explains the different errors in @biased-rate. For a single upper bound one may take the reverse error to be $O_p (n^(3/2)+n^2/t)$ throughout. Use this remark for $t≤sqrt(n)$, where $F(n,t)≤n t≤n^(3/2)$, and the choice $h=sqrt(n)+O(1)$ above for larger $t$.
 ]
@@ -1221,7 +1302,7 @@ In the free pivot alternative with $p≠1/2$, fix all entries outside a pivot an
   The constant $c>0$ and the implicit constants may depend on $p$ and the interval.
 ] <small-branch>
 
-The proof will also let us improve the estimate at unequal bias in @unequal-sharp.
+For the improvement to $O((n T_n)^(4/3))$ at fair weights see @small-fixed. The proof will also let us improve the estimate at unequal bias in @unequal-sharp.
 
 Start with a principal square of the required order and minimum rank $r$. Either a small part of it witnesses that the rank resists deletion, or deleting $floor(r/2)$ positions reduces the rank to at most $r/8$. In the first case we save on the witness. In the second we save on the entries needed to return to the required order.
 
@@ -1378,6 +1459,36 @@ Start with a principal square of the required order and minimum rank $r$. Either
   For $0≤x≤R$ sum only over $x≤r≤R$, retaining $-c x^2$, and divide by the same lower bound. Add the conditional tail above $R$, at most $b^(-alpha R^2/2)$. Reducing $c$ to at most $alpha/2$ covers this tail and the range $R≤x≤n$. For $x>n$ the event is empty.
 ]
 
+=== The gain at fixed density <small-fixed>
+
+#[
+  #set math.equation(numbering: none)
+  At fair weights put $B_n=(n T_n)^(2/3)$. We can replace $n^(2-beta)$ in both conclusions of @small-branch by
+  $ B_n^2=(n log_2(n+2))^(4/3). $
+  This uses @marked-rectangle. There are two changes in the accounting. Measure the complexity of the tests at the rank $r$ of the minimizing square. Use a small _constant_ acceptance threshold, paid for by the saving in $r^2$.
+
+  Keep the initial cutoff $R=ceil(C_0 n/sqrt(T_n))$ and the tail estimate above it. The cut to $B_n$ will come only after the count. For $r≤R$ use the reduction or witness and all steps up to @small-extra unchanged. In particular $d,z,v,D,q_0=O(r)$ with constants fixed independently of the new threshold. When $s=0$ use the original projection bound. Bounded $r$ costs an extra $O(n)$ as before.
+
+  Fix a large constant $J_*$ and put $eta=2^(-J_*)$. In @weighted-incidence at this density the log error at scale $S$ is $O_(J_*) (sqrt(S) log_2(S+2))$. Indeed the same choice of labels and weights leaves one value at density at least $eta/4$. Apply @marked-rectangle to the shifted table and project as in @weighted-lists.
+
+  *Ordinary rows.* Apply this at each heavy step with $S=ceil(C r)$, for a sufficiently large fixed $C$, since the pairing matrix $K$ is binary of order $s≤r$. The possible heavy rows cost at most $s/2+O_(J_*) (sqrt(r) T_r)$ each. For the single list of all remaining ordinary rows the light choices in @list-recurrence cost at most $s+s^2/J_*$. The patterns cost $O(n)$.
+
+  *Extra tests.* When $D>0$ the record now has at most $1+(log_2 D+q_0)/J_*$ entries. Including positions, its cost is $O(n T_n+r^2/J_*)$ with constant independent of $J_*$. There are still $D$ unrecorded test positions available. For $w>s/2$ apply the same incidence bound at scale $S$ separately at each such position. There is only one row label in that application and there are $D$ column labels. The padded maps and the matrix formed from $V[J_0,:]$ have bounded integer entries and dimensions $O(r)$, so @qr-controlled applies at this scale. The $D$ rows and columns now cost at most
+  $ D(q_0+1-w)+D w+O_(J_*) (D sqrt(r) T_r)
+    ≤ D s+O(r v+n)+O_(J_*) (D sqrt(r) T_r). $
+  If $w≤s/2$ use the original allowance.
+
+  *Absorbing both errors.* The square on the witness or reduction positions still costs its stated allowance with error $O(n+r^2/T_n)$. The remaining charges and the cancellation of the middle squares are unchanged. Thus the upper bound at rank parameter $r$ is
+  $ F_1(n,t)-c r^2 + O(n T_n+r^2/T_n+r^2/J_*)+O_(J_*) (n sqrt(r) T_n). $
+  Here $c$ and the first implicit constant are independent of $J_*$. Choose $J_*$ and then $n$ large enough to absorb the two quadratic errors in $c r^2/2$. Since $B_n^(3/2)=n T_n$, writing $r=x B_n$ bounds the last error by $c r^2/4+O(B_n^2)$.
+
+  For the lower bound at fair weights use the second construction in @exact-lower. It has log count at least $F_1(n,t)-O(n)$ even for exact rank, and its large principal square has rank at most three, allowing for the triangle. Hence it lies in part one near the crossing. Free diagonal normalization costs only $n$ more bits. Summing as at the end of @small-branch gives both assertions, retaining the original tail for $x≥R$.
+
+  *One side of the location bound.* At fair weights the first construction in @exact-lower has $F_0-O(n)$ bits. As in @sharp-bases, any competing square meets its pivot on at least $t-floor(t/2)$ vertices. By @pivot-nullity the excluded pivots cost a fraction $2^(-Omega(n^2))$ of all hollow $t$-blocks. Thus part zero retains $F_0-O(n)$ bits, and in the neighborhood of @sharp-odds
+  $ log_2 frac(pr(cal(H)),pr(rk A diamond t,cal(E)_0)) ≤ -5t(t-4n/5)/8+O(B_n^2). $
+  In particular the first rank $tau_n$ of @width-rank is at most $4n/5+O(n^(1/3) T_n^(4/3))$. The lower estimate $4n/5-O(n/T_n)$ is unchanged.
+]
+
 == Unequal weights <unequal-sharp>
 
 #theorem(name: "second term for the small principal rank")[
@@ -1499,6 +1610,29 @@ Indeed the first construction loses $t h+D(n-t)^2/(2h)+O_p (n)$ from $F_0$. By @
   Finally @sharp-odds gives $g_t (n)=(n-5t/4)t/2+O_p (t^2/T_t)$, hence opposite signs beyond a sufficiently large multiple of $t/T_t$ on either side. Every interpolated slope is $t/2+O_p (t/T_t)>2t/5$. This proves uniqueness and the formula by summing from the zero. Both probabilities can exceed $b^(-t/5)$ only for $|g_t (n)|<t/5$, an interval containing at most one integer order.
 ]
 
+=== A more precise increment in part one <precise-step>
+
+#[
+  #set math.equation(numbering: none)
+  In @adjacent the log increment of $W_1$ is $t/2+O_p (B)$, where
+  $ B=cases(
+      (n T_n)^(2/3) & p=1/2,
+      sqrt(n) & "zero diagonal and" p>1/2,
+      1 & "otherwise".
+    ) $
+  Only the fair case here uses @marked-rectangle. This improves the estimate for one part. The uncertainty about the zero of the log odds still includes the error from part zero.
+
+  Write $h=floor(t/2)$. By @small-fixed or @unequal-branch we have $L(W_1)≥F_1-O_p (n B)$ and can retain at least nine tenths of the weight with a minimizing square $C$ of order $n-h$ and rank $r=O_p (B)$. Denote the joining rectangle by $X$ and the remaining $h$ positions by hubs. Put $d=h+r-rk [C,X]$. At unequal weights let $Z$ count atypical strict upper entries of $C$, and at fair weights set $Z=0$.
+
+  Specify positions, basis rows of $C$, the hub square and the rows of $X$ on a row basis $I$ of $[C,X]$. Listing basis subsets in increasing order costs $O(n)$ bits. There are $2^(O_p (n B))$ choices for $C$, each with weight at most $((1-q)/q)^Z$. For every remaining row, fixing its $C$ portion leaves an affine slice of dimension $h-d$ by projection of the row space onto the first $n-h$ coordinates. Thus its weight costs at most $h-d$ in logarithms. There are $N=n-h-|I|≥n-2h-r=Omega(n)$ such rows. At fixed $d,Z$ the log weight is at most
+  $ F_1+O_p (n B)-N d-L(q/(1-q)) Z. $
+  We can therefore retain more than half the weight with $d=O_p (B)$ and $Z=O_p (n B)$.
+
+  For deletion, fix the greedy pivot positions $P$ and pivot values as in @adjacent. At most $d$ hubs are exterior since the pivot columns restricted to the square positions span dimension $r+h-d$ and its own columns supply at most $r$. For the completion sum give the square positions and a basis of the restrictions of its columns to the pivot rows in the square, at cost $O_p (n B)$. Each exterior square column on $P$ now costs at most $h+r$ by projection. Each exterior hub costs at most $n$. Thus with $R=n-|P|$, the completion log is at most $R h+O_p (n B)$. The same projection inequality in @adjacent gives the upper increment since $R=Omega(n)$.
+
+  For extension repeat the sum over the $N$ remaining rows with their actual slice weights $w_j$. The total deficit $sum_j (h-L(w_j))$ is $O_p (n B)$ outside negligible weight by the same comparison with the lower bound. As $Z=O_p (n B)$, one row has both deficit and, at unequal weights, atypical count $O_p (B)$. Choose such a row deterministically. Duplication with any hub word in its slice as in @adjacent gives the lower increment.
+]
+
 == Matching costs for failure of the rank bounds <sharp-tails>
 
 For the stated exceptional probability both rank scales are necessary. Define
@@ -1573,7 +1707,7 @@ since there are at most $2^n$ choices each of the block and the switching set.
   $
   For $t$ in this same neighborhood with $d=|t-tau_n|≥C_p w_n$, the conditional probability given the rank event of $cal(E)_0$ below $tau_n$ or $cal(E)_1$ above $tau_n$ is at most $b^(-a_p n d)$. Here $C_p,a_p$ are positive constants. For $P_j=pr_p (rk A diamond j)$, some $r=tau_n+O_p (w_n)$ satisfies
   $ frac(P_(r-1) P_(r+1),P_r^2)≥b^(a_p n/w_n). $
-  At fair weights this is the same ratio for the counts.
+  At fair weights this is the same ratio for the counts. With @marked-rectangle, all conclusions also hold with $w_n=n^(1/3) T_n^(4/3)$ at fair weights.
 ] <width-rank>
 
 #proof[
@@ -1587,7 +1721,7 @@ since there are at most $2^n$ choices each of the block and the switching set.
     a_0(t+l)-a_0(t)&≥n l/2-O_p (n+l n/T_n), \
     a_1(t+l)-a_1(t)&≤(n/2-t/4)l+O_p (n w_n+l sqrt(n)).
   $
-  The second bound follows from @small-branch at fair weights and @unequal-branch otherwise. The quadratic difference is $(n/2-t/4)l-l^2/8$ and the additional dense term changes by $O_p (l sqrt(n))$. Thus $g_(t+l)(n)≤g_t (n)-c n l$ for $l≥C w_n$. Use @sharp-odds to locate $tau_n$ and compare with $tau_n$ on the right and $tau_n-1$ on the left, increasing $C$ if necessary.
+  The second bound follows from @small-branch at fair weights and @unequal-branch otherwise. For the sharper fair-weight assertion use @small-fixed instead, since $n w_n=(n T_n)^(4/3)$ for the smaller choice of $w_n$. The quadratic difference is $(n/2-t/4)l-l^2/8$ and the additional dense term changes by $O_p (l sqrt(n))$. Thus $g_(t+l)(n)≤g_t (n)-c n l$ for $l≥C w_n$. Use @sharp-odds to locate $tau_n$ and compare with $tau_n$ on the right and $tau_n-1$ on the left, increasing $C$ if necessary.
 
   Put $a(t)=L(P_t)+M$, $j=tau_n-1$ and $h=ceil(C w_n)$. Then $a(j)≤a_1(j)+O_p (1)$ and $a_0(j+1)≥a_1(j+1)≥a_1(j)-O_p (n w_n)$ by the same branch estimates. For large $C$ the two increment bounds starting at $j+1$ and $j-h$ give
   $ a(j+h)+a(j-h)-2a(j)≥n h/10. $
@@ -2318,13 +2452,18 @@ Let $tau→0$ after $t→infinity$ for uniform $o(n t)$ error or after $n→infi
 
   *Proved only on paper.* The general converse between the two naming requirements, @all-sums, the simultaneous reductions in @cor-adaptive and the prescribed-prime forms of @prop-adaptive and @witness have written proofs only. The strict savings in @thm-M, @cor-M and @chord have no separate comparison. The alternatives @sharp-structures down to $u=1/T_t$, the separate branch estimates in @sharp-odds, @sharp-tails-theorem and the refinements in @unequal-branch, @parity-graph, @adjacent and @width-rank use the sharper error in @main and @biased-rate. These refinements and the estimates for the last two ranks in @biased-section have written proofs only. The general vector-space formulation of @fewgen and the small-rank estimate in @previous also have written proofs. In @grid-proof we use specialization and restriction of scalars. The Lean argument for @alphabet-extension instead encodes the letters by binary words.
 
-  The power saving and the conditional upper bound for $D_1$ in @small-branch have written proofs only.
+  The power saving and the conditional upper bound for $D_1$ in @small-branch have written proofs only. So do @marked-rectangle and the sharper bounds in @small-fixed, @precise-step and @width-rank. Only the sharper fair-weight versions of these counting and width estimates use @marked-rectangle.
 
   *Computed.* The opening counts are $binom(t,2)$ and $binom(a,2)+a(n-a)$ for $n=100$, $t=60,90$ and $a=t/2$. The following examples in `code/scripts` use exact arithmetic for ranks, counts and probabilities. The tests for #release-file("papers/symmetric-rank/code/scripts/principal_blocks.py")[`principal_blocks.py`] check principal determinants through order four, sign identities through order five and small cases of the simultaneous restrictions and coordinate change. Those for `cube_hosts.py` check every nonempty subset of the three-cube and a separate calculation of the minimum common slack. The program returns $2^epsilon=9/8$ for the pair following @two-flat. For @expose-rank, `exact_mass.py` computes finite lower bounds and rounds the displayed logarithms. Its tests enumerate all free entries of the two constructions through order five at $p=1/3,3/5$ for both diagonal conventions. None of the estimates relies on these tests.
 
   #lean-checks(statements: 148, "SymmetricLower", "SymmetricPositions", "SymmCountPivot", "SymmCountStructure", "SymmCountEncoding", "SymmCountCollision", "SymmCountMixing", "SymmCountCharacter", "SymmCountSampling", "SymmCountRectangle", "SymmCountControl", "SymmCountMain", "SymmSharpRate", "SymmCountNaming", "SymmCountRecovery", "SymmNamingPeeling", "SymmNamingBox", "SymmNamingGrowth", "SymmFirstSpaces", "SymmFirstBound", "SymmFirstCount", "SymmPrimeSpread", "SymmPrimeShort", "SymmPrimeSampling", "SymmBiasExpose", "SymmBiasTemplates", "SymmBiasSigns", "SymmBiasLog", "SymmBlockArrays", "SymmNameImplications", "SymmNameFlats", "SymmNameSeam", "SymmNameAtlas", "SymmNameSharp", "SymmPrimeRectangle", "SymmPrimeCatalogue", "SymmDeduction", "SymmBiasRate", "SymmBlockRank", "SymmDiagonal", "SymmFixedSpace", "SymmFixedNaming", "SymmNullity", "SymmSeparation", "SymmNameCore", "SymmNameHosts", "SymmNameForms", "SymmGridCount", "SymmGridLaws", "SymmTextAttain", "SymmTextBlocks", "SymmTextPivots", "SymmTextFail", "SymmTextFew")
 ]
 
-#ai-disclosure()
+#ai-disclosure(
+  read: 23, of: 148,
+  written: [The estimates near the crossing in @sharp-odds, @sharp-tails-theorem, @adjacent and @width-rank, the alternatives in @sharp-structures at their full range and the power saving in @small-branch have written proofs only.],
+  assumed: [The sharper rectangle in @fixed-density uses the preprint #cited("Bla")[Theorem 1.5]. The root Lean proof of the main count assumes the covering theorem of Gowers, Green, Manners and Tao #cited("GGMT")[Theorem 1.1]. A separate Lean project supplies this input from the PFR project and proves the quantitative bounds of @main and @biased-rate without that hypothesis. Other statements assume the theorems named in Verification. The project’s full search for earlier work is not complete for this paper.],
+  open: [The attribution, acknowledgements and funding of this paper also await the author’s confirmation.],
+)
 
-#references(tag: release)
+#references()

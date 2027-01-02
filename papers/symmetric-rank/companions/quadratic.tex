@@ -1,0 +1,406 @@
+% Editable pdfLaTeX export. The Typst manuscript is the authoritative text.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,textwidth=166mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{booktabs,array,graphicx,enumitem,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{21,52,65}
+\definecolor{lagoon}{RGB}{0,89,96}
+\definecolor{notice}{RGB}{120,41,9}
+\definecolor{paperwash}{RGB}{255,240,217}
+\newcommand{\FMnotice}[2]{%
+  \begingroup
+  \setlength{\fboxsep}{7pt}%
+  \noindent\colorbox{paperwash}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \sffamily\raggedright
+      {\color{notice}\bfseries\large #1\par}%
+      {\color{ink}\small #2\par}%
+    }%
+  }\par
+  \endgroup
+}
+\usepackage[unicode,pdfencoding=auto,colorlinks,linkcolor=lagoon,urlcolor=lagoon,
+  bookmarksopen=true,bookmarksopenlevel=0]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.41em plus .08em minus .04em}
+\setlength{\emergencystretch}{7.5em}
+\tolerance=1250
+\setlist{itemsep=.12em,topsep=.45em,leftmargin=1.95em,parsep=.14em}
+\setlist[enumerate]{label=\arabic*.}
+\setlist[itemize]{label=\textbullet}
+\renewcommand{\arraystretch}{1.16}
+\setcounter{MaxMatrixCols}{40}
+\setcounter{secnumdepth}{-1}
+\raggedbottom
+\frenchspacing
+\clubpenalty=6000
+\widowpenalty=6000
+\displaywidowpenalty=6000
+\newsavebox{\FMbox}
+\newcommand{\FMfit}[3]{%
+  \sbox{\FMbox}{#3}%
+  \ifdim\wd\FMbox>#2\relax
+    \typeout{FM fit #1 from \the\wd\FMbox\space to \the\dimexpr#2\relax}%
+    \resizebox{#2}{!}{\usebox{\FMbox}}%
+  \else\usebox{\FMbox}\fi}
+\newcommand{\FMdisplay}[3]{%
+  \FMfit{display #1}{\dimexpr\linewidth-#2\relax}{$\displaystyle #3$}}
+\DeclareRobustCommand{\FMtarget}[1]{\hypertarget{#1}{}}
+\newcommand{\FMcode}[1]{{\small\ttfamily #1}}
+\newenvironment{fmstatement}
+  {\par\addvspace{.8em}\begingroup\setlength{\parskip}{.35em}\noindent}
+  {\par\endgroup\addvspace{.65em}}
+\newcommand{\FMreference}[1]{%
+  \par
+  % Let a long citation key widen its own hanging indent. Measure the
+  % anchor with the label and insert that box just once.
+  \sbox{\FMbox}{\small\color{lagoon}\bfseries #1\hspace{.65em}}%
+  \hangindent=3.6em\relax
+  \ifdim\wd\FMbox>\hangindent \hangindent=\wd\FMbox\fi
+  \hangafter=1\relax
+  \makebox[\hangindent][l]{\usebox{\FMbox}}\ignorespaces}
+\hypersetup{pdftitle={A square-root rank bound for prescribed off-diagonal entries},pdfauthor={David Remahl}}
+
+\begin{document}
+\FMnotice{EXPERIMENTAL AI PRODUCTION}{Not peer reviewed. Check the arguments before relying on them.}
+\smallskip
+{\sffamily\color{lagoon}\small Extremal combinatorics\hfill Preprint \textperiodcentered{} Version 4 \textperiodcentered{} 2027-01-01\par}
+\vspace{1.15em}
+{\LARGE\bfseries\color{ink}\raggedright A square-root rank bound for prescribed off-diagonal entries\par}
+\smallskip
+{\large David Remahl, Nousance \textperiodcentered{} \href{mailto:david@remahl.se}{david@remahl.se}\par}
+\medskip
+{\small\textbf{Abstract.}\enspace Bukh conjectured that a primitive integer relation on a finite set $L$ suffices to construct zero-diagonal matrices of order $\mathrm{\Omega}_{L}\left( r^{2} \right)$ and rank at most $r$, with all off-diagonal entries in $L$. OpenAI Codex and Davis published a proof on 27 December 2026, over every field and with symmetric matrices. Hossain published a Lean proof the next day. We give a proof by a different construction, which also yields the same rank bound for alternating matrices if $L$ is prescribed above the diagonal. It uses ordered sequences of affine functions. At the first position where two sequences differ, at most one agreement between evaluations can change the entry.\par}
+{\footnotesize\textbf{Keywords}\quad matrix rank \textperiodcentered{} few distinct entries \textperiodcentered{} primitive linear relation \textperiodcentered{} alternating matrices\par}
+{\footnotesize \textbf{MSC 2020}\quad 05B30 \textperiodcentered{} 15A03 \textperiodcentered{} 05D05\par}
+{\footnotesize Text and figures: \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0} \textperiodcentered{} Source code: \href{https://opensource.org/license/mit}{MIT}\par}
+{\color{lagoon}\hrule height .55pt}
+
+\section[1 Introduction]{1\enspace{}Introduction}
+
+Choose three real numbers $1$, $\sqrt{2}$ and $a = \frac{1 + 2\sqrt{2}}{4}$. How large can a symmetric matrix be if its rank is at most $r$, its diagonal vanishes and each remaining entry must be one of these three numbers? The answer is $\mathrm{\Theta}\left( r^{2} \right)$. Our construction uses $- 1 - 2\sqrt{2} + 4a = 0$. Its integer coefficients sum to one. In this example the two minus signs are unavoidable. We show how to handle any number of them.
+
+Let $L$ be a finite subset of a field $K$. Following Bukh \hyperlink{ref-Buk}{[Buk]}, a \emph{primitive linear relation} on $L$ consists of integers $z_{l}$ satisfying
+
+\begin{equation*}
+\FMtarget{primitive}\FMdisplay{16}{3.9em}{\sum\limits_{l \in L}z_{l} = 1\ \text{in}\ {\mathbb{Z}},\quad\sum\limits_{l \in L}z_{l}l = 0\ \text{in}\ K.} \tag*{(1)}
+\end{equation*}
+
+A matrix is \emph{hollow} if its diagonal is zero. Prescribe its entries above the diagonal in $L$. Choose either symmetric reflection $A_{ji} = A_{ij}$ or alternating reflection $A_{ji} = - A_{ij}$.
+
+\begin{fmstatement}
+\FMtarget{main}\textbf{\color{ink}Theorem 1.1.}\enspace If \hyperlink{primitive}{(1)} holds, there is a constant $C$ such that for every $n \geq 1$ and either reflection one can construct an allowed hollow matrix $A$ of order $n$ with
+
+\begin{equation*}
+\FMtarget{rank}\FMdisplay{24}{3.9em}{\left( {\operatorname{rank}_{K}A} \right)^{2} \leq Cn.} \tag*{(2)}
+\end{equation*}
+If \hyperlink{primitive}{(1)} fails, every such matrix satisfies $n \leq |L|\operatorname{rank}_{K}A + 1$.
+\end{fmstatement}
+
+\textbf{What this does not say.} The constant can depend on the relation. In the alternating case the entries below the diagonal lie in $- L$. The two reflections coincide in characteristic two. If $0 \in L$ the zero matrix suffices. Even without zero, some sets allow orders much larger than quadratic.
+
+\subsection[1.1 Previous work and Bukh\textquoteright{}s conjecture]{\FMtarget{previous}1.1\enspace{}Previous work and Bukh\textquoteright{}s conjecture}
+
+Let $N\left( {r,L} \right)$ be the supremum of the orders of hollow matrices of rank at most $r$ with \emph{every} off-diagonal entry in $L$. No symmetry is required. Bukh \hyperlink{ref-Buk}{[Buk, }\href{https://arxiv.org/pdf/1508.00145v5\#page=5}{Theorem 3}] proved that a primitive relation gives $N\left( {r,L} \right) = \mathrm{\Omega}_{L}\left( r^{3/2} \right)$ and that otherwise $N\left( {r,L} \right) = O_{L}(r)$. He conjectured immediately afterwards that the exponent $\frac{3}{2}$ could always be replaced by two.
+
+OpenAI Codex and Davis \hyperlink{ref-CoDa}{[CoDa]} published a proof of this conjecture on 27 December 2026. From a primitive relation over any field they construct symmetric hollow matrices of every order $n$ with rank $O_{L}\left( \sqrt{n} \right)$ and all off-diagonal entries in $L$. Hossain \hyperlink{ref-HosF}{[HosF]} published a Lean proof of this on 28 December 2026. It also proves that $n \leq |L|r + 1$ for every hollow matrix of rank at most $r$ when \hyperlink{primitive}{(1)} fails, without assuming symmetry. These results cover both directions of \hyperlink{main}{Theorem 1.1} for symmetric matrices. For the alternating rule the upper entries lie in $L$ and the lower entries in $- L$, so Bukh\textquoteright{}s condition on \emph{all} off-diagonal entries need not hold. The symmetric rule gives the following corollary, Bukh\textquoteright{}s conjecture.
+
+\begin{fmstatement}
+\FMtarget{bukh}\textbf{\color{ink}Corollary 1.2.}\enspace If \hyperlink{primitive}{(1)} holds, $N\left( {r,L} \right) \geq c_{L}r^{2}$ for all sufficiently large $r$, with $c_{L} > 0$. Symmetric matrices suffice.
+\end{fmstatement}
+
+\emph{Proof.}~ Take $C \geq 1$ in \hyperlink{main}{Theorem 1.1} and use the symmetric rule at $n = \left\lfloor {r^{2}/C} \right\rfloor$. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+Bukh\textquoteright{}s \hyperlink{ref-Buk}{[Buk, }\href{https://arxiv.org/pdf/1508.00145v5\#page=15}{Theorem 22}] already gives a quadratic lower bound when \hyperlink{primitive}{(1)} has at most one negative coefficient. Among sets admitting \hyperlink{primitive}{(1)} this covers two-letter sets and, by his Corollary 24 and scaling, rational sets. It also covers positive characteristic for the symmetric conclusion. In characteristic $p$ add multiples of $p$ to make all coefficients but one nonnegative and subtract the total added from the remaining coefficient.
+
+Bukh \hyperlink{ref-Buk}{[Buk, }\href{https://arxiv.org/pdf/1508.00145v5\#page=23}{\S{}7, pp. 23\textendash{}24}] also gives a quadratic construction for $\left\{ {x + y,3x,3y} \right\}$, with coefficients $\left( {3, - 1, - 1} \right)$. In our opening example, rational independence of $1,\sqrt{2}$ forces the first two coefficients to be $- z_{a}/4$ and $- z_{a}/2$. The only possibility is $\left( {- 1, - 2,4} \right)$.
+
+For triples admitting \hyperlink{primitive}{(1)}, Bukh \hyperlink{ref-Buk}{[Buk, }\href{https://arxiv.org/pdf/1508.00145v5\#page=17}{Theorem 26}] gives exponent $\frac{5}{3}$ in general. Rakhmonov and Yip \hyperlink{ref-RY}{[RY]} obtain the stronger exponent three for triples in a prime field and also give certain integer examples with cubic growth.
+
+\textbf{How the two proofs differ.} Codex and Davis index a first matrix by binary cubic forms over finite fields of characteristic five. They then change its diagonal by Kronecker products, weighted by small tables of labels. We compare sequences of affine functions at the first position where they differ. The alternating rule, the dependence on the length of the relation in \hyperlink{uniform}{Proposition 3.2} and the bound in \hyperlink{cover}{Proposition 5.1} are not in \hyperlink{ref-CoDa}{[CoDa]} or \hyperlink{ref-HosF}{[HosF]}. \href{https://github.com/1337isnot1337/solved-conjectures/blob/ae6a6773bf8adf959f0c0c1d259c8d3033445189/results/bukh-primitive-relations/README.md}{Their summary page} and \hyperlink{ref-HosF}{[HosF]} also show that the exponent two is sharp for a set of four letters, $\left\{ {x,y,z,2\left( {x + y + z} \right)/7} \right\}$ with indeterminates $x,y,z$ over $\mathbb{Q}$.
+
+\subsection[1.2 Outline of the proof]{1.2\enspace{}Outline of the proof}
+
+At a single position there are $q^{2}$ labels but each evaluation has just $q$ values. In \hyperlink{construction}{\S{}2} two tests for each signed difference of letters determine an entry. The first differing position supplies a fixed letter, with at most one possible correction. In \hyperlink{size}{\S{}3} we count the distinct rows of the matrices defined by the tests and choose the sizes of the label sets. The product of the evaluation ranges is of order $\sqrt{n}$.
+
+For the converse in \hyperlink{necessity}{\S{}4}, we encode the letters on a basis of rows and find an integer dependence among the encoded columns. In \hyperlink{examples}{\S{}5} we work out the opening example and show why no uniform improvement in the exponent is possible.
+
+\section[2 Two tests for a signed difference]{\FMtarget{construction}2\enspace{}Two tests for a signed difference}
+
+Assume \hyperlink{primitive}{(1)} and $0 \notin L$. Fix a letter $a \in L$. By subtracting $a$ from the letters in the second sum of \hyperlink{primitive}{(1)} and using the first sum, we get
+
+\begin{equation*}
+\FMtarget{signed}\FMdisplay{65}{3.9em}{a = \sum\limits_{j = 1}^{w}\varepsilon_{j}\lambda_{j},\quad\lambda_{j} = l_{j} - a,\quad l_{j} \in L,\quad\varepsilon_{j} \in \left\{ {- 1,1} \right\}.} \tag*{(3)}
+\end{equation*}
+
+For each $l \neq a$ use $\left| z_{l} \right|$ copies of $l - a$ with sign opposite to $z_{l}$. Thus $w = \sum_{l \neq a}\left| z_{l} \right| \geq 1$.
+
+\subsection[2.1 Labels and evaluations]{2.1\enspace{}Labels and evaluations}
+
+Take prime powers $q_{1},\ldots,q_{k}$ satisfying $q_{i} \geq 2w\left( {k - i} \right)$. At position $i$ the labels are the $q_{i}^{2}$ affine functions
+
+\begin{equation*}
+\FMdisplay{75}{0pt}{z\mapsto u + vz\quad\left( {u,v \in {\mathbb{F}}_{q_{i}}} \right).}
+\end{equation*}
+
+The auxiliary fields need have no relation to $K$. Order the labels at each position in any way. Our row and column indices are all words of $k$ labels, in lexicographic order.
+
+Fix an earlier position $i$. For every $t > i$ and $1 \leq j \leq w$ reserve \emph{two} evaluation points, marked $+$ and $-$. Use different points for all $2w\left( {k - i} \right)$ reservations at $i$. Compare two words $x,y$ by evaluating $x_{i},y_{i}$ at these points.
+
+\begin{fmstatement}
+\FMtarget{one-match}\textbf{\color{ink}Lemma 2.1.}\enspace If $x_{i} = y_{i}$ all evaluations agree. Otherwise at most one agrees, across all later positions, summands and signs.
+\end{fmstatement}
+
+\emph{Proof.}~ A nonzero polynomial of degree at most one has at most one root. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+This is the projection principle in Bukh\textquoteright{}s construction for at most one negative coefficient \hyperlink{ref-Buk}{[Buk, }\href{https://arxiv.org/pdf/1508.00145v5\#page=15}{Theorem 22}]. To allow either sign in \hyperlink{signed}{(3)} we must distinguish the two ways a comparison can succeed.
+
+\subsection[2.2 The rule for one entry]{\FMtarget{bits}2.2\enspace{}The rule for one entry}
+
+Write $D_{i} = \left\lbrack {x_{i} \neq y_{i}} \right\rbrack$, where brackets are indicators. For the symmetric rule put $s_{i} = D_{i}$. For the alternating rule take $s_{i}$ equal to $1,0, - 1$ according as $x_{i} < y_{i}$, $x_{i} = y_{i}$, $x_{i} > y_{i}$. These are comparisons of labels in the chosen order. All signs and bits in the construction are ordinary integers.
+
+For a fixed pair $t,j$, initialize two bits at position $t$,
+
+\begin{equation*}
+\FMdisplay{98}{0pt}{P = \left\lbrack {\varepsilon_{j}s_{t} = 1} \right\rbrack,\quad N = \left\lbrack {\varepsilon_{j}s_{t} = - 1} \right\rbrack.}
+\end{equation*}
+
+Scan the positions before $t$ in reverse order. At $i$ do nothing if $x_{i} = y_{i}$. Otherwise put $u = D_{t}\left\lbrack {s_{i} = 1} \right\rbrack$ and $v = D_{t}\left\lbrack {s_{i} = - 1} \right\rbrack$. Update the two bits by the following table. An occurrence of $P$ or $N$ on the right retains its old value.
+
+\par\medskip\noindent\begingroup\small\centering
+\setlength{\tabcolsep}{5pt}
+\FMfit{table 1}{\linewidth}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Agreement at $i$ for this pair} & \textbf{New $P$} & \textbf{New $N$} \\
+\midrule
+Neither evaluation & $u$ & $u$ \\
+The $+$ evaluation & $P$ & $v$ \\
+The $-$ evaluation & $u$ & $N$ \\
+\bottomrule
+\end{tabular}%
+}\par\endgroup\medskip
+
+Use the final difference $H_{tj} = P - N$ and set
+
+\begin{equation*}
+\FMtarget{entry}\FMdisplay{118}{3.9em}{A_{xy} = \sum\limits_{t = 1}^{k}\sum\limits_{j = 1}^{w}\lambda_{j}H_{tj}\left( {x,y} \right)\ \text{in}\ K.} \tag*{(4)}
+\end{equation*}
+
+\begin{fmstatement}
+\FMtarget{correct}\textbf{\color{ink}Proposition 2.2.}\enspace The matrix \hyperlink{entry}{(4)} is hollow, has the chosen reflection and has entries in $L$ above the diagonal.
+\end{fmstatement}
+
+\emph{Proof.}~ \textbf{Reflection.} Each bit lies in $\left\{ {0,D_{t}} \right\}$. In particular both vanish if $x_{t} = y_{t}$. Under reversal of the words, the bits are unchanged in the symmetric case. In the alternating case reversal sends each bit $b$ to $D_{t} - b$, both initially and after every update. Therefore the difference changes sign. This argument uses no division by two.
+
+\textbf{Which letter?} Let $i$ be the first position where $x,y$ differ. Terms with $t < i$ vanish. At $t = i$ the initial bits are final, so these terms sum to $as_{i}$ by \hyperlink{signed}{(3)}.
+
+For $t > i$, the update at $i$ is the last one that can change anything. It sets the bits equal unless an evaluation agrees. By \hyperlink{one-match}{Lemma 2.1} this exception is possible for at most one pair $t,j$. On a $+$ agreement the difference becomes $P - v$, and on a $-$ agreement it becomes $u - N$. In either case it is $0$ or $s_{i}$. Thus the entry is $as_{i}$ or $\left( {a + \lambda_{j}} \right)s_{i} = l_{j}s_{i}$. Above the diagonal $s_{i} = 1$. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\section[3 The rank bound]{\FMtarget{size}3\enspace{}The rank bound}
+
+\subsection[3.1 Counting rows by where a bit was last set]{\FMtarget{divide}3.1\enspace{}Counting rows by where a bit was last set}
+
+Write $Q = \prod_{i}q_{i}$. There are $Q^{2}$ words. We estimate the rank of \hyperlink{entry}{(4)} by the sum of the ranks of the two bit matrices for each $t,j$.
+
+\begin{fmstatement}
+\FMtarget{pieces}\textbf{\color{ink}Lemma 3.1.}\enspace Over $K$,
+
+\begin{equation*}
+\FMtarget{budget}\FMdisplay{146}{3.9em}{\operatorname{rank}A \leq 2w\sum\limits_{i = 1}^{k}\left( {\prod\limits_{h < i}q_{h}} \right)q_{i}^{2}\left( {1 + \sum\limits_{t > i}q_{t}^{2}} \right).} \tag*{(5)}
+\end{equation*}
+\end{fmstatement}
+
+\emph{Proof.}~ Fix $t,j$ and the bit $P$. Split its matrix as a sum according to the \emph{least} $i < t$ where its $+$ evaluations disagree. Use $i = t$ if they all agree. In each piece keep the bit on the indicated pairs of words and set all other entries to zero.
+
+To specify one row of piece $i$ it suffices to give the following data about $x$.
+
+\begin{enumerate}
+\item One evaluation of $x_{h}$ at every $h < i$. These determine, for every $y$, whether the earlier tests all agree.
+\item The whole label $x_{i}$. This determines which update applies at $i$, or the initial value if $i = t$.
+\item If $i < t$, the label $x_{t}$, to test $D_{t}$.
+\end{enumerate}
+
+Indeed a failed $+$ test sets $P$ to $u$ independently of its previous value. The same count holds for $N$ with the $-$ tests. On a failed $-$ test we may also need the $+$ evaluation there, already determined by $x_{i}$.
+
+Each piece has rank at most its number of distinct rows. For $i = t$ the count is at most $\left( {\prod_{h < i}q_{h}} \right)q_{i}^{2}$. For $i < t$ multiply by $q_{t}^{2}$. Summing over $t$, the two bits and the $w$ signed differences gives \hyperlink{budget}{(5)}. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\subsection[3.2 Choosing the sizes]{3.2\enspace{}Choosing the sizes}
+
+For $n \geq 2$ take $Q$ to be the least power of two at least $\sqrt{n}$. We choose powers of two $q_{i} \geq 2$ of product $Q$ such that
+
+\begin{equation*}
+\FMtarget{sizes}\FMdisplay{183}{3.9em}{4w\left( {k - i} \right) \leq q_{i} \leq 32{w\left( {k - i + 1} \right)}^{2}.} \tag*{(6)}
+\end{equation*}
+
+The factor four leaves room for the refinement below.
+
+For $r \geq 1$ let $p_{r}$ be the least power of two at least $4wr$, and put $P_{r} = \prod_{j = 1}^{r}p_{j}$, $P_{0} = 1$. Choose $k$ by
+
+\begin{equation*}
+\FMdisplay{190}{0pt}{2P_{k - 1} \leq Q < 2P_{k}.}
+\end{equation*}
+
+If $k = 1$ use $q_{1} = Q$. Otherwise start with $q_{i} = p_{k - i}$ for $i < k$ and $q_{k} = 2$. Distribute the remaining factor $Q/\left( {2P_{k - 1}} \right)$ first to $q_{k}$, up to $p_{1}$, then to $q_{1}$. All factors are powers of two. The multiplier of $q_{1}$ is at most $2p_{k}/p_{1} \leq 4k$. This proves \hyperlink{sizes}{(6)}.
+
+For $r = k - i + 1$, the cost in \hyperlink{budget}{(5)} of one piece divided by $Q$ is bounded by
+
+\begin{equation*}
+\FMdisplay{204}{0pt}{\frac{q_{i}}{\prod_{h > i}q_{h}}\ \text{if}\ i = t,\quad\frac{q_{i}q_{t}}{\prod_{h > i,h \neq t}q_{h}}\ \text{if}\ i < t.}
+\end{equation*}
+
+In either case it is $O\left( {w^{2}r^{4}2^{- r}} \right)$ by \hyperlink{sizes}{(6)}, since at least $r - 2$ factors of size two or more remain in the denominator. There are $2wr$ pieces for this $i$. Summing the convergent series gives $\operatorname{rank}A = O\left( {w^{3}Q} \right)$. Restrict to the first $n$ words. Rank cannot increase and $Q < 2\sqrt{n}$. This proves \hyperlink{rank}{(2)} for both rules. For $n = 1$ use the zero matrix.
+
+\subsection[3.3 Dependence on the length of the relation]{3.3\enspace{}Dependence on the length of the relation}
+
+The following change saves one power of $w$. It is optional for \hyperlink{main}{Theorem 1.1}.
+
+\begin{fmstatement}
+\FMtarget{uniform}\textbf{\color{ink}Proposition 3.2.}\enspace With $w$ as in \hyperlink{signed}{(3)} the rank can be bounded by $C_{0}w^{2}\sqrt{n}$ for both rules, with an absolute constant $C_{0}$.
+\end{fmstatement}
+
+\emph{Proof.}~ Regard a label at $t$ as the ordered pair of coefficients of its affine function. Use two copies of the bit pair for $t,j$, one per coefficient, reserving distinct points for all copies as allowed by \hyperlink{sizes}{(6)}. In a copy use $D$ indicating disagreement of \emph{its} coefficient in place of $D_{t}$.
+
+If $D = 0$, both bits stay zero. If $D = 1$ and this is the first differing coefficient of $x_{t},y_{t}$, constant term first, initialize as in \hyperlink{bits}{\S{}2.2}. Otherwise, with $D = 1$, initialize both bits to $\left\lbrack {s_{t} = 1} \right\rbrack$. Apply the usual updates with $D$ throughout. Sum the differences of the two copies.
+
+The reflection check is unchanged. At the first unequal position exactly one copy supplies the required initial difference for each $j$. Among all later copies at most one agreement can occur. It still changes the entry by zero or $s_{i}\lambda_{j}$, as in \hyperlink{correct}{Proposition 2.2}.
+
+For $i < t$ the last item of row data in \hyperlink{divide}{\S{}3.1} now costs just $q_{t}$ possibilities. Thus the normalized cost of this piece loses the factor $q_{t}$ in its numerator, and both cases cost $O\left( {wr^{2}2^{- r}} \right)$. Sum over $4wr$ pieces and then over $r$. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\section[4 Why the relation is necessary]{\FMtarget{necessity}4\enspace{}Why the relation is necessary}
+
+Suppose \hyperlink{primitive}{(1)} fails. Let $A$ have order $n \geq 2$ and rank $r$ and satisfy the entry and reflection conditions of \hyperlink{main}{Theorem 1.1}. Write $\delta = 1$ for symmetry or $\delta = - 1$ for alternation, as an integer. Consider the subgroup
+
+\begin{equation*}
+\FMdisplay{241}{0pt}{D = \left\{ {\sum\limits_{l \in L}z_{l}:z \in {\mathbb{Z}}^{L},\sum\limits_{l \in L}z_{l}l = 0\ \text{in}\ K} \right\} \subseteq {\mathbb{Z}}.}
+\end{equation*}
+
+It is proper since it does not contain one.
+
+\textbf{Choose rows.} Select $r$ rows spanning the row space. On just these rows encode every column by $r|L|$ integers, one per row and letter. In a diagonal position use the zero vector. Above the diagonal use the unit vector of the letter. For $i > j$ use $\delta e_{A_{ji}}$, indexed by the upper letter.
+
+If $n - 1 > r|L|$ the last $n - 1$ encoded columns are dependent over $\mathbb{Q}$. Clear denominators and common factors. Write $x_{1} = 0$, with $x_{2},\ldots,x_{n}$ the coprime integer coefficients obtained. Sending the unit vectors back to their letters gives $Ax = 0$ on the chosen rows, hence on every row. This holds in positive characteristic too.
+
+\textbf{Subtract adjacent equations.} On row $i$ we have an integer relation on the letters. Its coefficient sum belongs to $D$, so
+
+\begin{equation*}
+\FMdisplay{254}{0pt}{\delta\sum\limits_{j < i}x_{j} + \sum\limits_{j > i}x_{j} \in D.}
+\end{equation*}
+
+Taking consecutive differences gives $\delta x_{i} - x_{i + 1} \in D$. Starting from $x_{1} = 0$ we get every $x_{i} \in D$. Coprimality would put one in $D$, a contradiction. Thus $n \leq r|L| + 1$, completing \hyperlink{main}{Theorem 1.1}.
+
+This linear bound also rules out \hyperlink{rank}{(2)} along any unbounded sequence of orders with a fixed constant when \hyperlink{primitive}{(1)} fails.
+
+\section[5 Examples and limits]{\FMtarget{examples}5\enspace{}Examples and limits}
+
+\subsection[5.1 One entry at a time]{\FMtarget{individual}5.1\enspace{}One entry at a time}
+
+In the opening example $a = \frac{1 + 2\sqrt{2}}{4}$, so $a = \left( {1 - a} \right) + 2\left( {\sqrt{2} - a} \right)$. Use the rule of \hyperlink{construction}{\S{}2} with $q_{1} = 7,q_{2} = 2$. This gives $196$ words. At the first position reserve $0,1$ for the two tests of $1 - a$ and $2,3$ and $4,5$ for the two copies of $\sqrt{2} - a$, with $+$ first in each pair.
+
+Order each field\textquoteright{}s elements by their representatives starting with zero, and its affine functions by the pair of coefficients, constant term first. Compare the word $\left( {0,0} \right)$ with the following words under symmetric reflection. Here $z$ denotes the identity function.
+
+\par\medskip\noindent\begingroup\small\centering
+\setlength{\tabcolsep}{5pt}
+\FMfit{table 2}{\linewidth}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Other word} & \textbf{What happens} & \textbf{Entry} \\
+\midrule
+$\left( {0,z} \right)$ & The first difference is at position two. & $a$ \\
+$\left( {z,0} \right)$ & The second labels agree, so $D_{2} = 0$. & $a$ \\
+$\left( {z,z} \right)$ & Agreement at $0$ retains the plus bit for $1 - a$. & $1$ \\
+$\left( {5 + z,z} \right)$ & Agreement at $2$ retains it for $\sqrt{2} - a$. & $\sqrt{2}$ \\
+$\left( {6 + z,z} \right)$ & Agreement at $1$ retains $N = 0$ for $1 - a$. & $1$ \\
+\bottomrule
+\end{tabular}%
+}\par\endgroup\medskip
+
+More generally, given two words, find their first unequal position. Solving one linear equation there locates the only possible agreement. If its evaluation was reserved, compute the two bits of that one pair. This needs only a linear number of comparisons and auxiliary field operations in the word length, given a lookup from reserved points to tests.
+
+\subsection[5.2 When the exponent is sharp]{\FMtarget{sharp}5.2\enspace{}When the exponent is sharp}
+
+Let $A$ be hollow of rank $r$ with entries above the diagonal in $L$ and $0 \notin L$. Write $A_{ij} = u_{i} \cdot v_{j}$ with $r$ coordinates. The polynomials
+
+\begin{equation*}
+\FMdisplay{296}{0pt}{\prod\limits_{l \in L}\left( {u_{i} \cdot X - l} \right)}
+\end{equation*}
+
+are independent. Evaluated at the $v_{j}$ they give a triangular matrix with nonzero diagonal, using only the upper entries. Counting monomials gives
+
+\begin{equation*}
+\FMdisplay{298}{0pt}{n \leq \binom{r + |L|}{|L|}.}
+\end{equation*}
+
+This gives the polynomial bound of Bukh \hyperlink{ref-Buk}{[Buk, Proposition 1]} to leading order, even with arbitrary entries below the diagonal. Thus the exponent in \hyperlink{bukh}{Corollary 1.2} is sharp for two nonzero letters whenever the relation holds.
+
+For $L = \left\{ {1,2} \right\}$ over the rationals the relation is $\left( {2, - 1} \right)$. For $L = \left\{ {1,3} \right\}$ it fails by reduction modulo two. Over ${\mathbb{F}}_{5}$ the same two symbols $1,3$ admit the relation $\left( {- 1,2} \right)$.
+
+There is a second way to count monomials. Treat the letters as vectors over the prime field. Compare Bukh \hyperlink{ref-Buk}{[Buk, }\href{https://arxiv.org/pdf/1508.00145v5\#page=7}{Theorem 8} and \href{https://arxiv.org/pdf/1508.00145v5\#page=22}{Lemma 32}] on changing letters and restricting scalars.
+
+\begin{fmstatement}
+\FMtarget{cover}\textbf{\color{ink}Proposition 5.1.}\enspace Let $F$ be the prime field of $K$. Put $W = \operatorname{span}_{F}L$ and $s = \dim_{F}W$. Suppose there are $d$ linear forms $f_{b}:W\rightarrow F$ such that every letter has value one under at least one form. Then $n \leq \binom{sr + d}{d}$, even with arbitrary entries below the diagonal.
+\end{fmstatement}
+
+\emph{Proof.}~ Select independent rows from top to bottom, keeping a row whenever it increases the rank. Row $i$ is a linear combination $h_{i}$ over $K$ of the selected rows up to that point. In column $j$, record the entries in selected rows up through row $j$, padding the remaining places with zeros. This gives $x_{j} \in W^{r}$ with $h_{i}\left( x_{j} \right) = A_{ij}$ whenever $i \leq j$.
+
+Extend each $f_{b}$ linearly over $F$ to $W + \sum_{i}h_{i}\left( W^{r} \right)$. On $W^{r}$, of dimension $sr$ over $F$, use the polynomials
+
+\begin{equation*}
+\FMdisplay{326}{0pt}{P_{i}(x) = \prod\limits_{b = 1}^{d}\left( {1 - f_{b}\left( {h_{i}(x)} \right)} \right).}
+\end{equation*}
+
+Their degrees are at most $d$. The matrix $P_{i}\left( x_{j} \right)$ has zeros above the diagonal and ones on it. Counting monomials gives the claim. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+Suppose $0 \notin L$ and $s = |L| - 1$. Choose a basis from $L$. One form can take the value one on every basis letter, and a second can take that value on the remaining nonzero letter. Thus $n \leq \binom{sr + 2}{2}$. Together with \hyperlink{main}{Theorem 1.1} this gives order $\mathrm{\Theta}_{L}\left( r^{2} \right)$ whenever \hyperlink{primitive}{(1)} holds in this case. It applies in particular to the opening triple, for which $s = 2$.
+
+For this triple and either reflection, one can even get $n \leq \binom{r + 2}{2}$. Send $\sqrt{2}$ to $4$ in ${\mathbb{F}}_{7}$. Since $4^{2} = 2$ there, this defines a homomorphism on ${\mathbb{Z}}\left\lbrack {\sqrt{2},\frac{1}{4}} \right\rbrack$, which contains every entry. Vanishing minors still vanish, so the rank cannot increase. The upper letters reduce to just $1$ and $4$. Apply the two-letter bound.
+
+\subsection[5.3 Why the constant matters]{\FMtarget{joint}5.3\enspace{}Why the constant matters}
+
+For a positive integer $w$ take $L = \left\{ {w,w + 1} \right\}$ over the reals. The unique relation is $\left( {w + 1, - w} \right)$. Taking $w$ as the distinguished letter gives the same $w$ as in \hyperlink{signed}{(3)}. In a bound at \emph{all} orders, the coefficient of $\sqrt{n}$ must grow at least linearly with $w$, for either reflection.
+
+Indeed take $n = 2m$. Subtract row $2i$ from row $2i - 1$ and keep the resulting $m$ differences on the even columns. The diagonal entries are at least $w$. All other entries have absolute value at most one, since the two rows see each other selected column on the same side of the diagonal. Scale the rows down to diagonal $w$ to obtain $B$. Pairing $B$ with the orthogonal projector onto its column space and applying Cauchy\textendash{}Schwarz gives
+
+\begin{equation*}
+\FMdisplay{359}{0pt}{\operatorname{rank}A \geq \operatorname{rank}B \geq \frac{\left| {\operatorname{tr}B} \right|^{2}}{\left\| B \right\|_{F}^{2}} \geq \frac{mw^{2}}{w^{2} + m - 1}.}
+\end{equation*}
+
+Take $m = w^{2}$. This example concerns joint variation of $n$ and $w$. It leaves room between linear and quadratic dependence in \hyperlink{uniform}{Proposition 3.2}.
+
+\section[Verification]{Verification}
+
+Each Lean comparison named here is a folder in \FMcode{Review}. Its file \FMcode{Challenge.lean} states the results and imports only Mathlib, \FMcode{Solution.lean} proves them, and \FMcode{comparator.json} lists the statements to compare.
+
+\textbf{Checked in Lean.} In \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/SymmetricQuadratic/Challenge.lean}{\FMcode{SymmetricQuadratic}}, \FMcode{rank\_bound} gives \hyperlink{rank}{(2)} with one constant for both rules, and \FMcode{quadratic} proves \hyperlink{bukh}{Corollary 1.2}. In \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/SymmetricCriterion/Challenge.lean}{\FMcode{SymmetricCriterion}}, \FMcode{linear\_bound} proves the obstruction in \hyperlink{main}{Theorem 1.1}, \FMcode{primitive\_of\_growth} deduces necessity even along an unbounded sequence, and \FMcode{all\_orders\_iff} combines the two directions for either rule. This covers \hyperlink{main}{Theorem 1.1}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/SymmQuadraticSteps/Challenge.lean}{\FMcode{SymmQuadraticSteps}} proves \hyperlink{one-match}{Lemma 2.1}, \hyperlink{correct}{Proposition 2.2} and \hyperlink{pieces}{Lemma 3.1} for the matrix \hyperlink{entry}{(4)} as defined in the text.
+
+\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/SymmQuadraticLength/Challenge.lean}{\FMcode{SymmQuadraticLength}} proves \hyperlink{uniform}{Proposition 3.2}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/SymmQuadraticLimits/Challenge.lean}{\FMcode{SymmQuadraticLimits}} proves \hyperlink{cover}{Proposition 5.1}, the other bounds in \hyperlink{sharp}{\S{}5.2}, the statements on the opening triple and on the small examples, and both displays in \hyperlink{joint}{\S{}5.3}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/SymmTextTable/Challenge.lean}{\FMcode{SymmTextTable}} proves the table in \hyperlink{individual}{\S{}5.1}, with the number of words and the reason in each row.
+
+\textbf{Proved only on paper.} The remarks have written arguments. The comparison in \hyperlink{previous}{\S{}1.1} does not assess priority.
+
+\textbf{Differences.} In the Lean proofs of \hyperlink{main}{Theorem 1.1} and \hyperlink{uniform}{Proposition 3.2} the construction prepends a position to a shorter word. It carries the ranks of the bit matrices and of the disagreement indicators through the induction. The proof here expands the same update by the last position setting each bit. The choices of sizes and constants can differ.
+
+\textbf{Computed.} The program \FMcode{quadratic.py} implements \hyperlink{bits}{\S{}2.2} using prime auxiliary fields and can read entries by index. It is independent of the proofs.
+
+\textbf{Checks.} The 6 comparisons have 28 statements in all. With Lean and Mathlib 4.37.0, Comparator matched every statement with its proof, and three kernels accepted the proofs: Lean\textquoteright{}s own, NanoDa and con-ron. The proofs use no axioms other than \FMcode{propext}, \FMcode{Quot.sound} and \FMcode{Classical.choice}. The runs were made on an existing build and without Comparator\textquoteright{}s inner sandbox, which the container does not allow. They do not show that a statement says what the paper claims.
+
+\textbf{Lean work by others.} Hossain \hyperlink{ref-HosF}{[HosF]} proves the bound for symmetric matrices over every field, the linear bound when \hyperlink{primitive}{(1)} fails and the four-letter example, without assumed theorems. We have not compiled that proof.
+
+\section[AI disclosure]{AI disclosure}
+
+Large language models contributed ideas, drafted and checked proofs, and wrote code and text. Errors may remain in the arguments or in the translation of mathematical claims into formal statements. This paper has not been peer reviewed.
+
+\section[References]{References}
+
+\FMreference{\FMtarget{ref-Buk}[Buk]} B. Bukh. \href{https://doi.org/10.1007/s11856-017-1586-8}{\emph{Ranks of matrices with few distinct entries}}. Israel J. Math. 222 (2017), 165\textendash{}200. \href{https://arxiv.org/pdf/1508.00145v5}{Preprint with the numbering used here}.
+
+\FMreference{\FMtarget{ref-CoDa}[CoDa]} OpenAI Codex and Cinna Davis. \href{https://github.com/1337isnot1337/solved-conjectures/blob/ae6a6773bf8adf959f0c0c1d259c8d3033445189/results/bukh-primitive-relations/PROOF.md}{\emph{Bukh\textquoteright{}s conjecture on quadratic growth for matrices with few distinct entries}}. Written proof, 27 December 2026, in the GitHub repository \emph{solved-conjectures}.
+
+\FMreference{\FMtarget{ref-HosF}[HosF]} Farzan Ahmed Hossain. \href{https://github.com/1337isnot1337/solved-conjectures/blob/fb56e23f313c186bcc94de11abc9482ebf0a48b1/results/bukh-primitive-relations/FORMALIZATION.md}{\emph{Lean formalization of quadratic growth from a primitive linear relation}}. Lean proof, 28 December 2026, in the GitHub repository \emph{solved-conjectures}.
+
+\FMreference{\FMtarget{ref-RY}[RY]} F. Rakhmonov and C. H. Yip. \href{https://arxiv.org/abs/2610.39908v2}{\emph{Low-rank matrices with three prescribed off-diagonal values over \(\mathbb{F}\)\textsubscript{p}}}. arXiv:2610.39908v2.
+\end{document}

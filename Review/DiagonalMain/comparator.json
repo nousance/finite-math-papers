@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.DiagonalMain.Challenge",
+  "solution_module": "Review.DiagonalMain.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.DiagonalMain.transfer",
+    "FiniteMath.Verification.DiagonalMain.floor"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

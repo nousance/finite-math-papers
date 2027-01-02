@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.RegularTriples.Challenge",
+  "solution_module": "Review.RegularTriples.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.RegularTriples.three_residuals",
+    "FiniteMath.Verification.RegularTriples.plane_bound",
+    "FiniteMath.Verification.RegularTriples.completion_bound",
+    "FiniteMath.Verification.RegularTriples.triple_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

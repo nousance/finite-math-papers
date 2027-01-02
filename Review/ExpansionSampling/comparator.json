@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.ExpansionSampling.Challenge",
+  "solution_module": "Review.ExpansionSampling.Solution",
+  "theorem_names": [
+    "FiniteMath.Review.ExpansionSampling.signed_error",
+    "FiniteMath.Review.ExpansionSampling.mixture_formula",
+    "FiniteMath.Review.ExpansionSampling.tv_optimal"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

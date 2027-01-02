@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.BallsFiniteSearch.Challenge",
+  "solution_module": "Review.BallsFiniteSearch.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsFiniteSearch.residual",
+    "FiniteMath.Verification.BallsFiniteSearch.finite_search",
+    "FiniteMath.Verification.BallsFiniteSearch.eventually_quadratic"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

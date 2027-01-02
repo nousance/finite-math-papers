@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.BallsMain.Challenge",
+  "solution_module": "Review.BallsMain.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsMain.tau_least",
+    "FiniteMath.Verification.BallsMain.first_scale",
+    "FiniteMath.Verification.BallsMain.second_scale",
+    "FiniteMath.Verification.BallsMain.covered"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.BallsConstantSquare.Challenge",
+  "solution_module": "Review.BallsConstantSquare.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsConstantSquare.least_spec",
+    "FiniteMath.Verification.BallsConstantSquare.constant_square",
+    "FiniteMath.Verification.BallsConstantSquare.moment",
+    "FiniteMath.Verification.BallsConstantSquare.moment_columns"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

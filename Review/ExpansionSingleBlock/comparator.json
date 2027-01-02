@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Review.ExpansionSingleBlock.Challenge",
+  "solution_module": "Review.ExpansionSingleBlock.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionSingleBlock.block_probability",
+    "FiniteMath.Verification.ExpansionSingleBlock.share_count",
+    "FiniteMath.Verification.ExpansionSingleBlock.count_power",
+    "FiniteMath.Verification.ExpansionSingleBlock.share_power",
+    "FiniteMath.Verification.ExpansionSingleBlock.share_two",
+    "FiniteMath.Verification.ExpansionSingleBlock.count_two"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

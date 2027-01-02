@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.SquaresSelection.Challenge",
+  "solution_module": "Review.SquaresSelection.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SquaresSelection.selection_left",
+    "FiniteMath.Verification.SquaresSelection.selection_right"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

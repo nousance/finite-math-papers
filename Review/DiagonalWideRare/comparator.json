@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Review.DiagonalWideRare.Challenge",
+  "solution_module": "Review.DiagonalWideRare.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.DiagonalWideRare.limit_value",
+    "FiniteMath.Verification.DiagonalWideRare.choice",
+    "FiniteMath.Verification.DiagonalWideRare.chernoff",
+    "FiniteMath.Verification.DiagonalWideRare.limiting_probability",
+    "FiniteMath.Verification.DiagonalWideRare.rarity",
+    "FiniteMath.Verification.DiagonalWideRare.change",
+    "FiniteMath.Verification.DiagonalWideRare.first_dominates",
+    "FiniteMath.Verification.DiagonalWideRare.second_dominates"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

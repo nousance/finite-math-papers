@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.DiagonalOrders.Challenge",
+  "solution_module": "Review.DiagonalOrders.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.DiagonalOrders.exists_unique_H",
+    "FiniteMath.Verification.DiagonalOrders.all_orders"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

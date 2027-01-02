@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Review.BallsNormal.Challenge",
+  "solution_module": "Review.BallsNormal.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsNormal.tau_least",
+    "FiniteMath.Verification.BallsNormal.score_linear",
+    "FiniteMath.Verification.BallsNormal.unit_variance",
+    "FiniteMath.Verification.BallsNormal.covariance",
+    "FiniteMath.Verification.BallsNormal.normal_tail"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

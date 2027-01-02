@@ -1,0 +1,26 @@
+Rank-nine shapes by projective size [(256, 1), (192, 1), (160, 2), (144, 4), (140, 1), (136, 1), (132, 1), (130, 1), (129, 1), (128, 18), (126, 1), (120, 12), (112, 61)]
+Maximum size at each support [(0, 256), (3, 192), (4, 160), (5, 160), (6, 144), (7, 140), (8, 130), (9, 129)]
+density 7/16 support 5 observed 1 weight 40
+density 7/16 support 5 observed 2 weight 160
+density 7/16 support 5 observed 3 weight 240
+density 7/16 support 5 observed 4 weight 560/3
+density 7/16 support 5 observed 5 weight 20
+density 7/16 support 6 observed 2 weight 240
+density 7/16 support 6 observed 3 weight 480
+density 7/16 support 6 observed 4 weight 360
+density 7/16 support 7 observed 2 weight 2240/9
+density 7/16 support 7 observed 3 weight 280
+density 7/16 support 8 observed 1 weight 128
+density 231/512 support 11 observed 1 weight 256/3
+Threshold differences at 14 -56/3 -1588/21 -4168/189 -16/7
+Resonance differences at 14 -340/3 -27340/21 -11360/21 -6760/63 -64/7
+Rank 2 7/16 joint and ordered 1 1 15/32 joint and ordered 1 1
+Rank 3 7/16 joint and ordered 3 3 15/32 joint and ordered 3 3
+Rank 4 7/16 joint and ordered 14 12 15/32 joint and ordered 14 12
+Rank 5 7/16 joint and ordered 62 42 15/32 joint and ordered 41 37
+Rank 6 7/16 joint and ordered 108 94 15/32 joint and ordered 87 82
+Rank 7 7/16 joint and ordered 225 186 15/32 joint and ordered 183 162
+Rank 8 7/16 joint and ordered 499 380 15/32 joint and ordered 387 324
+Rank 9 7/16 joint and ordered 1114 782 15/32 joint and ordered 826 654
+Capacity identity matches through rank 24, including the 15/32 boundary.
+One-variable identity matches the parallel formula through rank 24.

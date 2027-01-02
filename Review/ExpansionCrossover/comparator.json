@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Review.ExpansionCrossover.Challenge",
+  "solution_module": "Review.ExpansionCrossover.Solution",
+  "theorem_names": [
+    "FiniteMath.Boundary.Verification.Crossover.finite_split",
+    "FiniteMath.Boundary.Verification.Crossover.window_limit",
+    "FiniteMath.Boundary.Verification.Crossover.conditional_shares",
+    "FiniteMath.Boundary.Verification.Crossover.centered_shares",
+    "FiniteMath.Boundary.Verification.Crossover.triple_majority"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

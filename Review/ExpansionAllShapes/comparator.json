@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.ExpansionAllShapes.Challenge",
+  "solution_module": "Review.ExpansionAllShapes.Solution",
+  "theorem_names": [
+    "FiniteMath.Boundary.Verification.Rectangles.uniform_inclusive"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.ExpansionOneSided.Challenge",
+  "solution_module": "Review.ExpansionOneSided.Solution",
+  "theorem_names": [
+    "FiniteMath.Boundary.Verification.Rectangles.uniform_row_expansion",
+    "FiniteMath.Boundary.Verification.Rectangles.sharp_row_boundary",
+    "FiniteMath.Boundary.Verification.Rectangles.relative_scale",
+    "FiniteMath.Boundary.Verification.Rectangles.row_templates"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

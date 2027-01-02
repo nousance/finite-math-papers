@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.DiagonalRepeated.Challenge",
+  "solution_module": "Review.DiagonalRepeated.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.DiagonalRepeated.first_requirements",
+    "FiniteMath.Verification.DiagonalRepeated.rarity",
+    "FiniteMath.Verification.DiagonalRepeated.increase"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

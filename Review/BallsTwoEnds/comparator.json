@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.BallsTwoEnds.Challenge",
+  "solution_module": "Review.BallsTwoEnds.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsTwoEnds.two_ends"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

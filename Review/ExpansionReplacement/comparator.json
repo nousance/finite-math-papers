@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Review.ExpansionReplacement.Challenge",
+  "solution_module": "Review.ExpansionReplacement.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionReplacement.primitive_criterion",
+    "FiniteMath.Verification.ExpansionReplacement.orders_per_matrix",
+    "FiniteMath.Verification.ExpansionReplacement.removing_a_column",
+    "FiniteMath.Verification.ExpansionReplacement.choosing_a_law",
+    "FiniteMath.Verification.ExpansionReplacement.large_orders",
+    "FiniteMath.Verification.ExpansionReplacement.fixed_primes"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

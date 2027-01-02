@@ -5,9 +5,9 @@
   title: "The singularity probability of dense random regular digraphs: the exact exponential rate",
   display-title: [The singularity probability of dense random regular digraphs: the exact exponential rate],
   short: "Singularity of dense random regular digraphs",
-  issued: datetime(year: 2026, month: 12, day: 28),
+  issued: datetime(year: 2027, month: 1, day: 1),
   status: "published",
-  version: 1,
+  version: 2,
   keywords: ("random regular digraphs", "singularity probability", "corank", "fixed margins", "switchings"),
   msc: ("60B20", "05C80", "15B52", "05B20"),
   abstract: [
@@ -52,7 +52,11 @@ The first term counts equal rows. At half density the second counts complementar
 $ pr(s_n (X)<=kappa)<=C_eta kappa sqrt(n)+2 e^(-c_eta n) quad (kappa>=0). $
 The case $kappa=0$ settles Cook’s conjecture #cited("Coo")[Conjecture 1.7]. Jain, Sah and Sawhney noted that two equal rows already give an exponential lower bound. Liang, Yu and Yu #cited("LYY")[Theorem 1.1] obtained $pr(D>=k)<=2e^(-c_eta n k)$ for all $1<=k<=n$. Their induction uses Jain, Sah and Sawhney for $k=1$ #cited("LYY")[§2, p. 4]. Both bounds leave the exponential constant unspecified. @main gives the cost $(H(p)+o(1))n k$ for both $D>=k$ and $D=k$ throughout the attainable range, including rectangles.
 
-*Sparse digraphs and undirected graphs.* For fixed $d>=3$, Nguyen and Pan #cited("NP")[Theorem 1.2 and the discussion on p. 2] bound the singularity probability for regular digraphs by $n^(-1 slash 3+epsilon)$ for each $epsilon>0$ and all sufficiently large $n$. They expect order $n^(2-d)$, mainly from equal rows or equal columns. For large $d$, Litvak, Lytova, Tikhomirov, Tomczak-Jaegermann and Youssef #cited("LLT")[Theorem 1.1] give $pr(D>=2)<=C(log d)^2 slash log n$ for $n>d$ with loops allowed. For uniform simple undirected regular graphs, Lei #cited("Lei")[Theorems 1.2 and 1.4] gives a full expansion of the singularity probability at fixed $d>=3$, led by equal columns. In the dense undirected case Song, Wang, Yin and Yu #cited("SWY")[Theorem 1.1] give an exponential upper bound with an unspecified constant.
+*Sparse digraphs and undirected graphs.* For fixed $d>=3$, Nguyen and Pan #cited("NP")[Theorem 1.2 and the discussion on p. 2] bound the singularity probability for regular digraphs by $n^(-1 slash 3+epsilon)$ for each $epsilon>0$ and all sufficiently large $n$. They expect order $n^(2-d)$, mainly from equal rows or equal columns.
+
+For the same fixed degrees Ercan #cited("Erc")[Theorem II.A, p. 14] treats both loop conventions. On the orthogonal complement of the constants the probability that the least singular value of $A-z I$ is at most $n^(-a(d))$ tends to zero uniformly over deterministic complex shifts $z$, for some finite $a(d)$. The supremum over shifts is outside the probability. The theorem gives no rate for that probability.
+
+For large $d$, Litvak, Lytova, Tikhomirov, Tomczak-Jaegermann and Youssef #cited("LLT")[Theorem 1.1] give $pr(D>=2)<=C(log d)^2 slash log n$ for $n>d$ with loops allowed. For uniform simple undirected regular graphs, Lei #cited("Lei")[Theorems 1.2 and 1.4] gives a full expansion of the singularity probability at fixed $d>=3$, led by equal columns. In the dense undirected case Song, Wang, Yin and Yu #cited("SWY")[Theorem 1.1] give an exponential upper bound with an unspecified constant.
 
 *Only the row sums fixed.* Let $n$ be even and let the rows of a square matrix be independent and uniform among the $0 slash 1$ vectors with $n slash 2$ ones. Nguyen #cited("Ngu")[Conjecture 1.4] conjectured that the matrix is singular with probability $(1/2+o(1))^n$. Tran #cited("Tra")[Theorem 1.2] proved an exponential bound, and Jain, Sah and Sawhney #cited("JSS3")[Theorem 1.5] proved the conjecture. If the independent rows instead have $p n$ ones with $p<1/2$, a specified column vanishes with probability $(1-p)^n$, much larger than $binom(n,p n)^(-1)$. Fixing the column sums rules it out.
 
@@ -1867,6 +1871,11 @@ This diverges for $M=o(n^2)$. The argument concerns the absolute moment. Cancell
 ]
 
 #pagebreak(weak: true)
-#ai-disclosure()
+#ai-disclosure(
+  read: 3, of: 63,
+  written: [The leading term for singular squares in @square-window, the sampling argument of @sample-lemma and the upper bound with exponent $2.424$ in @fine-rate have written proofs only.],
+  assumed: [In Lean the leading terms in @pairs and @match-rate, the bound in @poly-rate and the error $O(log n)$ in @digraphs assume the enumeration theorem of Canfield, Greenhill and McKay #cited("CGM"). The project’s full search for earlier work is not complete for this paper.],
+  open: [It is also not recorded who prepared the first draft and the research notes.],
+)
 
 #references()

@@ -1,0 +1,45 @@
+rank 2 integer subset and determinant checks passed
+rank 3 integer subset and determinant checks passed
+rank 4 integer subset and determinant checks passed
+rank 5 integer subset and determinant checks passed
+rank 6 integer subset and determinant checks passed
+rank 7 integer subset and determinant checks passed
+rank 6 flat orbits 16 total 128786
+rank 5 flat orbits 14 total 92064
+rank 4 flat orbits 3 total 2800
+7:87360 8:80080 9:11200 10:28448 11:2688 12:7280 14:3360 15:448 16:2240 20:224 24:280 32:42 64:1
+rank 7 size 7 orbits 1626 eligible 366179200
+rank 7 size 8 orbits 14689 eligible 3743584720
+rank 7 size 9 orbits 92106 eligible 25604262208
+rank 7 size 10 orbits 452266 eligible 132961503360
+rank 7 size 11 orbits 1581198 eligible 481766726336
+rank 7 size 12 orbits 3481494 eligible 1079315613152
+rank 7 size 13 orbits 4084303 eligible 1278919105408
+rank 7 size 14 orbits 2600165 eligible 809491795040
+rank 7 size 15 orbits 583727 eligible 179287260992
+rank 7 size 16 orbits 94150 eligible 27245173620
+rank 7 size 17 orbits 2852 eligible 674096640
+rank 7 size 18 orbits 262 eligible 39748800
+rank 7 dual masks 1750490 signed classes 189471 spanning profiles 636
+rank 7 row counts through size 7
+rank 7 row counts through size 8
+rank 7 row counts through size 9
+rank 7 row counts through size 10
+rank 7 row counts through size 11
+rank 7 row counts through size 12
+rank 7 row counts through size 13
+rank 7 row counts through size 14
+rank 7 row counts through size 15
+rank 7 row counts through size 16
+rank 7 row counts through size 17
+rank 7 row counts through size 18
+0-1 real rank 1: 1 ordered counts, 1 capacity counts
+0-1 real rank 2: 3 ordered counts, 3 capacity counts
+0-1 real rank 3: 12 ordered counts, 14 capacity counts
+0-1 real rank 4: 46 ordered counts, 96 capacity counts
+0-1 real rank 5: 157 ordered counts, 567 capacity counts
+0-1 real rank 6: 490 ordered counts, 3111 capacity counts
+Square sequence: 189 nonzero bases, least denominator 5760
+Square counts {6: 28836612000, 7: 259286329895040, 8: 720988662376725120, 9: 1112610050432592768000, 10: 1192611824659639204682400}
+Whitney bases: [37, 37]
+All alternate profiles and tables match the reference run.

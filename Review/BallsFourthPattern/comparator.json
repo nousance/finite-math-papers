@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.BallsFourthPattern.Challenge",
+  "solution_module": "Review.BallsFourthPattern.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsFourthPattern.first_places",
+    "FiniteMath.Verification.BallsFourthPattern.fourth_place"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Review.WalkRange.Challenge",
+  "solution_module": "Review.WalkRange.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.WalkRange.comparison",
+    "FiniteMath.Verification.WalkRange.rational_dimension",
+    "FiniteMath.Verification.WalkRange.least_base_at_zero",
+    "FiniteMath.Verification.WalkRange.least_base",
+    "FiniteMath.Verification.WalkRange.crossing",
+    "FiniteMath.Verification.WalkRange.equality",
+    "FiniteMath.Verification.WalkRange.strict",
+    "FiniteMath.Verification.WalkRange.rank_zero"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

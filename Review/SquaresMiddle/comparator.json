@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.SquaresMiddle.Challenge",
+  "solution_module": "Review.SquaresMiddle.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SquaresMiddle.large_middle"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

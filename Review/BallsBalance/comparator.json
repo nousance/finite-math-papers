@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.BallsBalance.Challenge",
+  "solution_module": "Review.BallsBalance.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsBalance.zero_sum",
+    "FiniteMath.Verification.BallsBalance.balance_leading",
+    "FiniteMath.Verification.BallsBalance.balance_signs",
+    "FiniteMath.Verification.BallsBalance.covariances"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

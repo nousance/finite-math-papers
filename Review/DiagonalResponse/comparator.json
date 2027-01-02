@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.DiagonalResponse.Challenge",
+  "solution_module": "Review.DiagonalResponse.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.DiagonalResponse.signed",
+    "FiniteMath.Verification.DiagonalResponse.unrestricted"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

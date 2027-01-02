@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.DiagonalMinimum.Challenge",
+  "solution_module": "Review.DiagonalMinimum.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.DiagonalMinimum.lower_bound",
+    "FiniteMath.Verification.DiagonalMinimum.small_rank"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

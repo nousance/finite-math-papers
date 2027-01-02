@@ -55,14 +55,21 @@
 \newenvironment{fmstatement}
   {\par\addvspace{.8em}\begingroup\setlength{\parskip}{.35em}\noindent}
   {\par\endgroup\addvspace{.65em}}
-\newcommand{\FMreference}[1]{\par\hangindent=3.6em\hangafter=1%
-  \makebox[3.6em][l]{\small\color{lagoon}\bfseries #1}\ignorespaces}
+\newcommand{\FMreference}[1]{%
+  \par
+  % Let a long citation key widen its own hanging indent. Measure the
+  % anchor with the label and insert that box just once.
+  \sbox{\FMbox}{\small\color{lagoon}\bfseries #1\hspace{.65em}}%
+  \hangindent=3.6em\relax
+  \ifdim\wd\FMbox>\hangindent \hangindent=\wd\FMbox\fi
+  \hangafter=1\relax
+  \makebox[\hangindent][l]{\usebox{\FMbox}}\ignorespaces}
 \hypersetup{pdftitle={A sharp comparison for fair signs and lazy walks},pdfauthor={David Remahl}}
 
 \begin{document}
 \FMnotice{EXPERIMENTAL AI PRODUCTION}{Not peer reviewed. Check the arguments before relying on them.}
 \smallskip
-{\sffamily\color{lagoon}\small Probability and combinatorics\hfill Preprint \textperiodcentered{} Version 1 \textperiodcentered{} 2026-12-28\par}
+{\sffamily\color{lagoon}\small Probability and combinatorics\hfill Preprint \textperiodcentered{} Version 2 \textperiodcentered{} 2027-01-01\par}
 \vspace{1.15em}
 {\LARGE\bfseries\color{ink}\raggedright A sharp comparison for fair signs and lazy walks\par}
 \smallskip
@@ -762,20 +769,20 @@ All other shapes use at most $2k - 2$ labels, giving $N = P + T + O_{k}\left( m^
 
 For a square, take $k = 2$ and condition on $D \geq 2$. The stronger prediction following Conjecture 1.2 in the preprint of Jain, Sah and Sawhney \hyperlink{ref-JSS}{[JSS, p. 2]} would then give three rows or three columns equal up to sign with probability tending to one, since zero rows and columns are impossible. Here $N = P + T$ exactly, so the conditional probability of such a triple is $T/N + O\left( r_{2}^{n} \right) = 4/\left( {3n - 5} \right) + O\left( r_{2}^{n} \right)$. Two disjoint pairs give the leading term. The numbered exponential bound allows both shapes, each costing $4^{- n}$ per witness. The paragraph after \hyperlink{ref-JSS}{[JSS, Conjecture 1.3, p. 2]} allows several groups and leaves sign changes unspecified.
 
-See \hyperlink{ref-RB}{[RB, \S{}12]} for growing $k$ on sufficiently wide rectangles and \hyperlink{ref-RW}{[RW, \S{}5]} for triples competing with pairs under a changing law.
+The uniform choice of a signed partition already follows from \hyperlink{ref-RB}{[RB, }\href{https://github.com/nousance/finite-math-papers/blob/2f24f5de289336da1430b8dee77b6e3e5fa1b320/papers/corank/paper.tex\#L767-L775}{version 2, Theorem 12.4}]. For some absolute $c > 0$ that theorem gives exponentially small total variation error for the sampling law whenever $k \leq cn$, including squares. See \hyperlink{ref-RW}{[RW, \S{}5]} for triples competing with pairs under a changing law.
 
 \section[8 The next values after equality]{\FMtarget{gap}8\enspace{}The next values after equality}
 
 Does the triple, the leading alternative to pairs in \hyperlink{probability}{\S{}7.2}, also come closest to equality in \hyperlink{bound}{(1)}? For $0 < p \leq p_{\ast}$ normalise the ratio to a score
 
 \begin{equation*}
-\FMdisplay{917}{0pt}{R_{A}(b) = \left( {2\alpha} \right)^{k}M/Z.}
+\FMdisplay{918}{0pt}{R_{A}(b) = \left( {2\alpha} \right)^{k}M/Z.}
 \end{equation*}
 
 The maximum is one. Three examples compete for the next place. Write
 
 \begin{equation*}
-\FMdisplay{918}{0pt}{c = \alpha/q,\quad t_{3} = \frac{\alpha^{2}}{q^{3} + 2p^{3}},\quad v = 2\alpha\sqrt{8p}.}
+\FMdisplay{919}{0pt}{c = \alpha/q,\quad t_{3} = \frac{\alpha^{2}}{q^{3} + 2p^{3}},\quad v = 2\alpha\sqrt{8p}.}
 \end{equation*}
 
 Replace one pair by a fixed sign for score $c$ or two pairs by a triple for $t_{3}$. A long even list of ones in place of a pair gives the limiting score $v$.
@@ -819,7 +826,7 @@ At $p = 1/32$ the scores $t_{3}$ and $c$ are about $0.942$ and $0.940$. For $k \
 Both changes in \hyperlink{runner-full}{Corollary 8.2} occur before $p_{\ast}$. The ratio $v/c$ reaches one at $p \approx 0.03634058$, and $v/t_{3}$ at $p \approx 0.03659948$. The equations are
 
 \begin{equation*}
-\FMdisplay{965}{0pt}{32pq^{2} = 1,\quad 32p\left( {q^{3} + 2p^{3}} \right)^{2} = \alpha^{2},}
+\FMdisplay{966}{0pt}{32pq^{2} = 1,\quad 32p\left( {q^{3} + 2p^{3}} \right)^{2} = \alpha^{2},}
 \end{equation*}
 
 respectively. Both ratios increase strictly on $\left( {0,p_{\ast}} \right\rbrack$. For the second, the logarithmic derivative is at least $1/\left( {2p} \right) - 6/q > 0$. Substitution brackets each root within $10^{- 8}$ of the given value.
@@ -832,20 +839,20 @@ For $1/32 \leq p \leq p_{\ast}$, \hyperlink{near-full}{(10)} already gives $M = 
 \FMtarget{stronger}\textbf{\color{ink}Lemma 8.3.}\enspace Let $0 < p \leq 1/32$, $k > 0$ and $R_{A}(b) \geq c$. Unless there is just one nonzero column, there are distinct columns $i,j$ with
 
 \begin{equation*}
-\FMdisplay{980}{0pt}{\left| {\mathbb{E}\left\lbrack {X_{i}X_{j} \mid AX = b} \right\rbrack} \right| > 1/4.}
+\FMdisplay{981}{0pt}{\left| {\mathbb{E}\left\lbrack {X_{i}X_{j} \mid AX = b} \right\rbrack} \right| > 1/4.}
 \end{equation*}
 \end{fmstatement}
 
 \emph{Proof.}~ We may assume $A$ rational. If the rational span had rank $d > k$, the reduction in \hyperlink{intro}{\S{}1} would give $R_{A}(b) \leq 1/\left( {2\alpha} \right) < c$. Otherwise the same reduction preserves the conditional signs. Keep the notation of \hyperlink{parity}{\S{}2} to \hyperlink{balancing}{\S{}4}. Since $c = \exp\left( {\lambda - \beta} \right)$, the assumption is $Z \leq \left( {2\alpha} \right)^{k}M/c$. In \hyperlink{logs}{(5)} the right side of the first inequality becomes $\beta + \left( {k - 1} \right)\lambda$ and the lower bound on $2^{k}M$ becomes $c\exp\left( {- k\lambda} \right)Z_{R}$. Thus in \hyperlink{atoms}{(6)} and \hyperlink{mask}{(7)} we may use
 
 \begin{equation*}
-\FMdisplay{989}{0pt}{\mathrm{\Delta} = \beta + \left( {k - 1} \right)\lambda + 2d\beta.}
+\FMdisplay{990}{0pt}{\mathrm{\Delta} = \beta + \left( {k - 1} \right)\lambda + 2d\beta.}
 \end{equation*}
 
 With $s = d - \ell \geq 0$, $\beta \leq 1/15$, $\lambda \leq \beta/24$ and $\log 2 \geq 2/3$, we obtain
 
 \begin{equation*}
-\FMdisplay{994}{0pt}{\begin{matrix}
+\FMdisplay{995}{0pt}{\begin{matrix}
 {r - \ell} & {\geq 23\left( {k - 1} \right)/24,} \\
 \kappa & {\leq - s + 2\mathrm{\Delta}/\log 2 \leq \left( {1 + 2\ell} \right)/5 + \left( {k - 1} \right)/120 - 3s/5.}
 \end{matrix}}
@@ -856,13 +863,13 @@ In particular $\ell \leq 1 + \left( {k - 1} \right)/24$ since $r \leq k$.
 Suppose all distinct correlations have magnitude at most $1/4$. We can tighten \hyperlink{diagonal}{(9)} to $\left\lbrack {1/4,3/4} \right\rbrack$ by the proof of \hyperlink{balance}{Lemma 4.1}. At a violation, doubling or halving multiplies the determinant product by more than $64/49$. The trace estimate of \hyperlink{balancing}{\S{}4} now gives
 
 \begin{equation*}
-\FMdisplay{1000}{0pt}{\kappa \geq \frac{15}{16} \cdot \frac{3}{16} \cdot 2\left( {r - d} \right) = \frac{45}{128}\left( {r - d} \right).}
+\FMdisplay{1001}{0pt}{\kappa \geq \frac{15}{16} \cdot \frac{3}{16} \cdot 2\left( {r - d} \right) = \frac{45}{128}\left( {r - d} \right).}
 \end{equation*}
 
 For $r \leq d$ this just uses $\kappa \geq 0$. For $k \geq 3$ the two bounds imply
 
 \begin{equation*}
-\FMdisplay{1004}{0pt}{\left( {k - 1} \right)/3 - 45s/128 < \kappa \leq 3/5 + \left( {k - 1} \right)/40 - 3s/5,}
+\FMdisplay{1005}{0pt}{\left( {k - 1} \right)/3 - 45s/128 < \kappa \leq 3/5 + \left( {k - 1} \right)/40 - 3s/5,}
 \end{equation*}
 
 which is impossible already at $k = 3,s = 0$. The lower bound grows faster with $k$ and decreases more slowly with $s$.
@@ -880,7 +887,7 @@ Otherwise let $a \geq 3$ count the nonzero entries. Then $m(T) = 1$ unless the $
 \emph{Proof of \hyperlink{runner}{Theorem 8.1}.}~ \textbf{Maximal fair mass.} By \hyperlink{near-full}{(10)} it remains to show $M = 2^{- k}$ for $p \leq 1/32$. Induct on the number of columns under the hypothesis $R_{A}(b) \geq c$. For rank zero a positive score requires target zero. With one nonzero column it requires a possible sign. In both cases $M = 2^{- k}$. Otherwise apply \hyperlink{stronger}{Lemma 8.3} and merge as in \hyperlink{merging}{\S{}5}. The conditional agreement probability $a$ is greater than $5/8$. If rank stays the same, \hyperlink{main}{Theorem 1.1} for the merged matrix gives
 
 \begin{equation*}
-\FMdisplay{1051}{0pt}{R_{A}(b) \leq \frac{1}{2a\alpha} < c,}
+\FMdisplay{1052}{0pt}{R_{A}(b) \leq \frac{1}{2a\alpha} < c,}
 \end{equation*}
 
 since $1/\left( {\alpha c} \right) = q/\alpha^{2} \leq q^{- 3} < 5/4$. If rank falls, $a = 1$, $M' = 2M$ and $Z \geq \alpha Z'$ as before. Thus the merged score is at least the original one. By induction $M' = 2^{- {({k - 1})}}$, giving the claim.
@@ -890,7 +897,7 @@ since $1/\left( {\alpha c} \right) = q/\alpha^{2} \leq q^{- 3} < 5/4$. If rank f
 \textbf{The score.} The corresponding homogeneous equations for $AY = 0$ set pins to zero and preserve all signed copies. Each pin contributes $c$ to the score and each block of size $j \geq 2$ contributes
 
 \begin{equation*}
-\FMdisplay{1062}{0pt}{t_{j} = \frac{\alpha^{j - 1}}{q^{j} + 2p^{j}}.}
+\FMdisplay{1063}{0pt}{t_{j} = \frac{\alpha^{j - 1}}{q^{j} + 2p^{j}}.}
 \end{equation*}
 
 Independence makes the score a product. Pairs contribute $t_{2} = 1$. The triple identity in \hyperlink{support-test}{Section~7.1} gives $t_{3} < 1$, and $\alpha q > q^{3} + 2p^{3}$ gives $t_{3} > c$.
@@ -898,7 +905,7 @@ Independence makes the score a product. Pairs contribute $t_{2} = 1$. The triple
 It remains to exclude larger blocks and combinations of losses. Write $u = p/q \leq 1/20$, since $p_{\ast} < 1/22$. Then $c = q\left( {1 + 2u^{2}} \right) < 1$ and
 
 \begin{equation*}
-\FMdisplay{1070}{0pt}{t_{j} = c^{j - 2}\frac{1 + 2u^{2}}{1 + 2u^{j}},\quad{q\left( {1 + 2u^{2}} \right)}^{3} < 1.}
+\FMdisplay{1071}{0pt}{t_{j} = c^{j - 2}\frac{1 + 2u^{2}}{1 + 2u^{j}},\quad{q\left( {1 + 2u^{2}} \right)}^{3} < 1.}
 \end{equation*}
 
 Expand using $q^{- 1} = 1 + 2u$ for the last inequality. Thus $t_{3}^{2} < c$ and $t_{j} < c$ for $j \geq 4$. Two pins or a pin with a triple also give less than $c$. This leaves the three stated cases, with the scores given by the factors. Applying the additional cutoff $v$ proves the claim. A pin excludes the origin and the other cases contain it. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
@@ -913,14 +920,14 @@ Take $V$ to be the column span in \hyperlink{application}{\S{}7} and $A$ with ke
 \FMtarget{conditional-gap}\textbf{\color{ink}Corollary 8.4.}\enspace For fixed $k \geq 2$, as $m$ grows, uniformly in $n \geq m$ and $0 < p \leq p_{\ast}$,
 
 \begin{equation*}
-\FMdisplay{1091}{0pt}{\mathbb{E}\left\lbrack {1 - U \mid E} \right\rbrack = \left( {1 - t_{3}} \right)\frac{2k\left( {k - 1} \right)}{3m} + O_{k}\left( m^{- 2} \right).}
+\FMdisplay{1092}{0pt}{\mathbb{E}\left\lbrack {1 - U \mid E} \right\rbrack = \left( {1 - t_{3}} \right)\frac{2k\left( {k - 1} \right)}{3m} + O_{k}\left( m^{- 2} \right).}
 \end{equation*}
 \end{fmstatement}
 
 \emph{Proof.}~ By \hyperlink{probability}{\S{}7.2}, except with conditional probability $O_{k}\left( r_{k}^{n} \right)$, the deficiency is exactly $k$ and just one witness occurs. By dimension it is the span on its side. Its score is one for a matching and $t_{3}$ for a triple with $k - 2$ pairs. The latter has conditional probability
 
 \begin{equation*}
-\FMdisplay{1096}{0pt}{T/N + O_{k}\left( r_{k}^{n} \right) = \frac{2k\left( {k - 1} \right)}{3m} + O_{k}\left( m^{- 2} \right).}
+\FMdisplay{1097}{0pt}{T/N + O_{k}\left( r_{k}^{n} \right) = \frac{2k\left( {k - 1} \right)}{3m} + O_{k}\left( m^{- 2} \right).}
 \end{equation*}
 
 All other shapes and exceptions contribute $O_{k}\left( m^{- 2} \right)$ to the mean by \hyperlink{probability}{\S{}7.2} and $0 \leq U \leq 1$.
@@ -936,7 +943,7 @@ For $n < 2k$ the pairs in \hyperlink{main}{Theorem 1.1} cannot fit. We minimise 
 Keep $A,b$ and the fair signs. Lazy step $i$ has probabilities $p_{i},q_{i},p_{i}$ at $- 1,0,1$, where $0 \leq p_{i} \leq 1/8$ and $q_{i} = 1 - 2p_{i}$. Write $Z$ for the return probability and $a = n - k$ for the kernel dimension. A block $B$ has cost
 
 \begin{equation*}
-\FMdisplay{1129}{0pt}{K(B) = \prod\limits_{i \in B}q_{i} + 2\prod\limits_{i \in B}p_{i}.}
+\FMdisplay{1130}{0pt}{K(B) = \prod\limits_{i \in B}q_{i} + 2\prod\limits_{i \in B}p_{i}.}
 \end{equation*}
 
 This is the probability of agreement on $B$ after any prescribed sign changes.
@@ -944,7 +951,7 @@ This is the probability of agreement on $B$ after any prescribed sign changes.
 As in \hyperlink{gap}{\S{}8} put $v(p) = 2\left( {1 - 4p + 6p^{2}} \right)\sqrt{8p}$. Put $\xi_{0} = 1/8$. For integers $m \geq 1$ let $\xi_{m}$ be the solution in $\left( {p_{\ast},1/20} \right)$ of
 
 \begin{equation*}
-\FMdisplay{1136}{0pt}{\log v\left( \xi_{m} \right) = 1/\left( {9m + 99} \right).}
+\FMdisplay{1137}{0pt}{\log v\left( \xi_{m} \right) = 1/\left( {9m + 99} \right).}
 \end{equation*}
 
 It exists and is unique by \hyperlink{overtake}{\S{}6.1} and $\log v\left( {1/20} \right) > 1/99$.
@@ -955,7 +962,7 @@ It exists and is unique by \hyperlink{overtake}{\S{}6.1} and $\log v\left( {1/20
 For $a > 0$ let $K_{\ast}$ be the least product $\prod_{B \in \mathcal{P}}K(B)$ over partitions $\mathcal{P}$ of all $n$ coordinates into $a$ nonempty blocks. For $a = 0$ put $K_{\ast} = \prod_{i}q_{i}$. Then
 
 \begin{equation*}
-\FMdisplay{1151}{0pt}{2^{k}MK_{\ast} \leq Z.}
+\FMdisplay{1152}{0pt}{2^{k}MK_{\ast} \leq Z.}
 \end{equation*}
 
 This is sharp at every fixed length, rank and list of probabilities in these ranges. For $a > 0$ equality holds precisely when $b = 0$ and the kernel consists of signed copies on a minimising partition, or when the affine fiber consists of pins and $a$ signed blocks, each block containing an index with $p_{i} = 0$. For $a = 0$ equality means that a sign vector attains the target.
@@ -965,7 +972,7 @@ This is sharp at every fixed length, rank and list of probabilities in these ran
 \FMtarget{fixed-length}\textbf{\color{ink}Corollary 9.2.}\enspace For the partition cost alone let all $p_{i} = p$ with $0 \leq p < 1/3$. For $a > 0$ take the $a$ block sizes $j$ as equal as possible. Then
 
 \begin{equation*}
-\FMdisplay{1162}{0pt}{K_{\ast} = \prod\limits_{\text{blocks}}\left( {q^{j} + 2p^{j}} \right).}
+\FMdisplay{1163}{0pt}{K_{\ast} = \prod\limits_{\text{blocks}}\left( {q^{j} + 2p^{j}} \right).}
 \end{equation*}
 For $0 < p < 1/3$ these are the only minimising sizes. If $n \geq 2k$ this gives $K_{\ast} = \alpha^{k}$. If $0 < n < 2k$ and $p > 0$ then $K_{\ast} > \alpha^{k}$, using the convention in \hyperlink{var-main}{Theorem 9.1} for $n = k$. In the range $p \leq p_{\ast}$ this improves \hyperlink{bound}{(1)}.
 \end{fmstatement}
@@ -973,14 +980,14 @@ For $0 < p < 1/3$ these are the only minimising sizes. If $n \geq 2k$ this gives
 \emph{Proof.}~ Put $s_{j} = q^{j} + 2p^{j}$, so $s_{1} = 1$ and $s_{2} = \alpha$. At $p = 0$ every partition has product one. For $0 < p < 1/3$,
 
 \begin{equation*}
-\FMdisplay{1176}{0pt}{s_{j}s_{j + 2} - s_{j + 1}^{2} = 2\left( {qp} \right)^{j}\left( {1 - 3p} \right)^{2} > 0.}
+\FMdisplay{1177}{0pt}{s_{j}s_{j + 2} - s_{j + 1}^{2} = 2\left( {qp} \right)^{j}\left( {1 - 3p} \right)^{2} > 0.}
 \end{equation*}
 The ratios $s_{j + 1}/s_{j}$ increase strictly. Moving one unit from a larger block to a smaller one therefore reduces the cost whenever their sizes differ by at least two. For $n \geq 2k$ this leaves $k$ pairs and the rest singletons. For $0 < a$ and $n < 2k$ at least one size exceeds two, so $s_{j} \geq \alpha^{j - 1}$ is strict for at least one block. The exponents sum to $n - a = k$. Finally, at $n = k > 0$ we have $q - \alpha = 2p\left( {1 - 3p} \right) > 0$. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
 
 \textbf{The size of the extension.} Take $m = 0$ for the full range through $1/8$ when $n \leq 2k$. With $m = 53$ we cover all $p_{i} \leq 1/22$ for $n \leq 2k + 53$ since $v\left( {1/22} \right) < 1 + 1/576$. As $m$ grows, $m\left( {\xi_{m} - p_{\ast}} \right)\rightarrow 1/\left( {9v'\left( p_{\ast} \right)} \right)$. This order is best possible uniformly in the rank. Indeed take one row of $n$ ones with $n$ even at target zero. For a common $p > 1/32$ the count requires $m \geq n - 2$ and $K_{\ast} = \alpha$. Uniformly near $p_{\ast}$,
 
 \begin{equation*}
-\FMdisplay{1202}{0pt}{\sqrt{8p}\frac{Z}{M} = 1 + \frac{1/\left( {16p} \right) - 1/8}{n + 2} + O\left( n^{- 2} \right).}
+\FMdisplay{1203}{0pt}{\sqrt{8p}\frac{Z}{M} = 1 + \frac{1/\left( {16p} \right) - 1/8}{n + 2} + O\left( n^{- 2} \right).}
 \end{equation*}
 
 To see this, expand $\sqrt{8p}f_{G}/f_{C}$ in \hyperlink{densities}{Proposition 6.1} at one in powers of $y = 1 - x^{2}$. Its constant and linear coefficients are $1$ and $1/\left( {16p} \right) - 1/8$. Under density $x^{n}f_{C}/M$ the first two moments of $y$ are $1/\left( {n + 2} \right)$ and $3/\left( {\left( {n + 2} \right)\left( {n + 4} \right)} \right)$ by the central binomial formula. Away from one both densities weighted by $x^{n}/M$ have exponentially small integral. Hence $p = p_{\ast} + 1/\left( {4n} \right)$ violates the inequality for large even $n$, since $v'\left( p_{\ast} \right)/4 > 1/\left( {16p_{\ast}} \right) - 1/8$ by the bracket in \hyperlink{overtake}{\S{}6.1}. For each large $m$ take the largest even $n \leq m + 2$. This gives an obstruction within $O\left( {1/m} \right)$ of $p_{\ast}$. The cutoff uniform over lengths remains $p_{\ast}$.
@@ -992,7 +999,7 @@ At length seven and rank five, a common positive $p$ gives blocks of three and f
 \textbf{Normalisation.} Write $u_{i} = p_{i}/q_{i} \leq 1/6$ and
 
 \begin{equation*}
-\FMdisplay{1231}{0pt}{W = \frac{Z}{\prod_{i}q_{i}} = \sum\limits_{y \in {\{{- 1,0,1}\}}^{n}:Ay = 0}\prod\limits_{i:y_{i} \neq 0}u_{i}.}
+\FMdisplay{1232}{0pt}{W = \frac{Z}{\prod_{i}q_{i}} = \sum\limits_{y \in {\{{- 1,0,1}\}}^{n}:Ay = 0}\prod\limits_{i:y_{i} \neq 0}u_{i}.}
 \end{equation*}
 
 Dividing $K_{\ast}$ likewise gives the minimum $P$ with block costs $1 + 2x$, where $x = \prod_{i \in B}u_{i}$. For $a = 0$ put $P = 1$.
@@ -1006,13 +1013,13 @@ This already proves the conclusion whenever $P < 4/3$, even without the hypothes
 Fix $m$ and assume $p_{i} \leq \xi_{m}$. To remove the restriction on how many probabilities exceed $1/32$ during induction, reduce the cost of certain singletons. Put
 
 \begin{equation*}
-\FMdisplay{1256}{0pt}{U = 1/6,\quad w = 1/30,\quad B = 1 + 2w = 16/15,\quad D = 1 + 2U^{2} = 19/18,}
+\FMdisplay{1257}{0pt}{U = 1/6,\quad w = 1/30,\quad B = 1 + 2w = 16/15,\quad D = 1 + 2U^{2} = 19/18,}
 \end{equation*}
 
 and use
 
 \begin{equation*}
-\FMdisplay{1257}{0pt}{C(x) = \min\left( {1 + 2x,B\frac{1 + 2Ux}{1 + 2Uw}} \right).}
+\FMdisplay{1258}{0pt}{C(x) = \min\left( {1 + 2x,B\frac{1 + 2Ux}{1 + 2Uw}} \right).}
 \end{equation*}
 
 Only singletons with odds $x > w$ receive a reduction since $U^{2} < w$. In each partition use $C$ except on up to $m$ singletons, where we keep the full cost $1 + 2x$. Choose these exceptions to \emph{maximise} the product, then minimise over partitions to obtain $P_{m}$, again one for zero blocks. Every cost used is at most $E = C(U) = 304/273$, since full singleton costs require $m > 0$ or $x \leq w$, and $1/20$ gives odds $1/18$.
@@ -1020,7 +1027,7 @@ Only singletons with odds $x > w$ receive a reduction since $U^{2} < w$. In each
 If at most $2k + m$ odds exceed $w$, then $P_{m} = P$. Indeed suppose some singleton of odds $x > w$ still receives a reduction after choosing exceptions. If some block has size at least three, move one member of odds $z$ from that block into the singleton, writing $y$ for the product of the remaining odds. Then $y \leq w$. The same operation works with a pair if its remaining member has odds $y \leq w$. In either case
 
 \begin{equation*}
-\FMdisplay{1277}{0pt}{\frac{\left( {1 + 2xz} \right)\left( {1 + 2y} \right)}{1 + 2yz} \leq B\frac{1 + 2Ux}{1 + 2Uw} = C(x)}
+\FMdisplay{1278}{0pt}{\frac{\left( {1 + 2xz} \right)\left( {1 + 2y} \right)}{1 + 2yz} \leq B\frac{1 + 2Ux}{1 + 2Uw} = C(x)}
 \end{equation*}
 
 by monotonicity in $z$ and $y$. The operation preserves the chosen maximising exceptions since it removes only an unchosen singleton and creates no eligible one. When all blocks have size at most two there are $k$ pairs. More than $m$ singletons have odds above $w$, so a pair must contain a member with odds at most $w$. Repeat to remove all reductions without increasing the cost.
@@ -1034,19 +1041,19 @@ Suppose the matrix has five disjoint column bases, $k > 0$. Put $I = I_{A}(h)$ a
 \textbf{Lowering the probabilities.} Give the torus density proportional to $\prod_{i}F_{i}\left( x_{i} \right)$ for smooth positive even factors with $- \left( {\log F_{i}} \right)^{''} \leq K$, $K > 0$. For $\ell_{i} > 0$ the Gaussian comparison in \hyperlink{from-deletions}{\S{}6.5} now uses $K/\ell_{i}$, since the density includes the $i$th factor. The increasing functions $\sin^{2}x$ and $\sin^{4}x$ of $|x|$ thus have expectations at least their truncated Gaussian means. The first two Gaussian moment inequalities there give
 
 \begin{equation*}
-\FMdisplay{1304}{0pt}{\mathbb{E}\sin^{2}x_{i} \geq \frac{\ell_{i}}{K + 2\ell_{i}},\quad\mathbb{E}\sin^{4}x_{i} \geq \frac{3\ell_{i}^{2}}{K^{2} + 5K\ell_{i} + 8\ell_{i}^{2}}.}
+\FMdisplay{1305}{0pt}{\mathbb{E}\sin^{2}x_{i} \geq \frac{\ell_{i}}{K + 2\ell_{i}},\quad\mathbb{E}\sin^{4}x_{i} \geq \frac{3\ell_{i}^{2}}{K^{2} + 5K\ell_{i} + 8\ell_{i}^{2}}.}
 \end{equation*}
 
 These hold also at $\ell_{i} = 0$. For $0 < t \leq 1/8$ and $p_{i} \leq t$, take $F_{i}(x) = 1 - 4p_{i}\sin^{2}x$ with $K = 8t$ by \hyperlink{periodic}{\S{}6.6}. Hence
 
 \begin{equation*}
-\FMtarget{lower-step}\FMdisplay{1310}{3.9em}{- \partial_{p_{i}}\log Z = 4\ \mathbb{E}\ \frac{\sin^{2}x_{i}}{F_{i}\left( x_{i} \right)} \geq \frac{4\ell_{i}}{8t + 2}.} \tag*{(14)}
+\FMtarget{lower-step}\FMdisplay{1311}{3.9em}{- \partial_{p_{i}}\log Z = 4\ \mathbb{E}\ \frac{\sin^{2}x_{i}}{F_{i}\left( x_{i} \right)} \geq \frac{4\ell_{i}}{8t + 2}.} \tag*{(14)}
 \end{equation*}
 
 \textbf{Small probabilities.} We have $Z\left( {1/32} \right) \geq 2^{k}I$. Indeed repeat \hyperlink{fourier-bases}{Lemma 6.2} with $s = 2$ and five bases. The required moment bound is
 
 \begin{equation*}
-\FMdisplay{1313}{0pt}{2\ \mathbb{E}\ h^{5} \leq 2\sqrt{\left( {\mathbb{E}\ h^{4}} \right)\left( {\mathbb{E}\ h^{6}} \right)} \leq 2\sqrt{\frac{199}{500} \cdot \frac{10643}{32768}} < \left( {15/16} \right)^{5},}
+\FMdisplay{1314}{0pt}{2\ \mathbb{E}\ h^{5} \leq 2\sqrt{\left( {\mathbb{E}\ h^{4}} \right)\left( {\mathbb{E}\ h^{6}} \right)} \leq 2\sqrt{\frac{199}{500} \cdot \frac{10643}{32768}} < \left( {15/16} \right)^{5},}
 \end{equation*}
 
 using $h^{6} \leq \left( {1 - 3\sin^{2}x/4} \right)^{4}$ as in \hyperlink{several-bases}{\S{}6.4}. Thus all deletions preserve the packing in a shortest counterexample. Then \hyperlink{one-deletion}{(11)} gives the required $15/16$ and \hyperlink{from-deletions}{\S{}6.5} and \hyperlink{periodic}{\S{}6.6} apply at $s = 2$.
@@ -1054,13 +1061,13 @@ using $h^{6} \leq \left( {1 - 3\sin^{2}x/4} \right)^{4}$ as in \hyperlink{severa
 Choose $J$ indexing the $2k$ largest odds and write $R$ for its complement. For $0 \leq t \leq \min_{i \in J}p_{i}$ put $Q = 1 - 2t$. Replace each probability by its minimum with $t$, which cannot increase $W$. Then raising the probabilities on $R$ to $t$ cannot increase the return by the nonnegative Fourier factors. Thus
 
 \begin{equation*}
-\FMtarget{selected-odds}\FMdisplay{1326}{3.9em}{W \geq \frac{Z(t)}{Q^{2k}}\prod\limits_{i \in R}\min\left( {1 + 2u_{i},Q^{- 1}} \right).} \tag*{(15)}
+\FMtarget{selected-odds}\FMdisplay{1327}{3.9em}{W \geq \frac{Z(t)}{Q^{2k}}\prod\limits_{i \in R}\min\left( {1 + 2u_{i},Q^{- 1}} \right).} \tag*{(15)}
 \end{equation*}
 
 Pair the selected entries and leave the others singletons. If $t = \min_{i \in J}p_{i} \leq 1/32$, integrate \hyperlink{lower-step}{(14)} from $t$ to $1/32$ using $\sum_{i}\ell_{i} = k$ and $- \log Q \geq 2t$. Then
 
 \begin{equation*}
-\FMdisplay{1332}{0pt}{Z(t)/Q^{2k} \geq 2^{k}I\exp\left( {k\left( {16/9\left( {1/32 - t} \right) + 4t} \right)} \right) \geq \left( {2D} \right)^{k}I.}
+\FMdisplay{1333}{0pt}{Z(t)/Q^{2k} \geq 2^{k}I\exp\left( {k\left( {16/9\left( {1/32 - t} \right) + 4t} \right)} \right) \geq \left( {2D} \right)^{k}I.}
 \end{equation*}
 
 Hence $W \geq 2^{k}P_{m}I > 2^{k}P_{m}M$. Take $t = \min_{i \in J}p_{i} > 1/32$ henceforth and put $s = \min\left( {2Q,1/\sqrt{8t}} \right)$.
@@ -1068,13 +1075,13 @@ Hence $W \geq 2^{k}P_{m}I > 2^{k}P_{m}M$. Take $t = \min_{i \in J}p_{i} > 1/32$ 
 \textbf{No exceptions.} For $m = 0$ use $s/Q^{2} \geq 12/7$ since $\sqrt{8t}Q^{2}$ is maximal at $1/10$. Apply \hyperlink{selected-odds}{(15)} first at $1/32$ and then at $t$, using \hyperlink{fourier-bases}{Lemma 6.2} for the latter. This gives
 
 \begin{equation*}
-\FMdisplay{1342}{0pt}{W \geq \left( {2B^{2}} \right)^{k}I\prod\limits_{i \in R}\min\left( {1 + 2u_{i},B} \right),\quad W \geq \left( {12/7} \right)^{k}I\prod\limits_{i \in R}\left( {1 + 2u_{i}} \right).}
+\FMdisplay{1343}{0pt}{W \geq \left( {2B^{2}} \right)^{k}I\prod\limits_{i \in R}\min\left( {1 + 2u_{i},B} \right),\quad W \geq \left( {12/7} \right)^{k}I\prod\limits_{i \in R}\left( {1 + 2u_{i}} \right).}
 \end{equation*}
 
 Take their geometric mean with weights $4/5,1/5$. We have $\left( {2B^{2}} \right)^{4} \cdot 12/7 > \left( {2D} \right)^{5}$, and
 
 \begin{equation*}
-\FMdisplay{1345}{0pt}{{C(x)}^{5} \leq {\min\left( {1 + 2x,B} \right)}^{4}\left( {1 + 2x} \right).}
+\FMdisplay{1346}{0pt}{{C(x)}^{5} \leq {\min\left( {1 + 2x,B} \right)}^{4}\left( {1 + 2x} \right).}
 \end{equation*}
 
 For $x \geq w$ the log of the reduced cost is convex in $\log\left( {1 + 2x} \right)$, so check just $w$ and $U$. The latter uses $\left( {D/\left( {1 + 2Uw} \right)} \right)^{5} < \left( {1 + 2U} \right)/B$. Again $W \geq 2^{k}P_{m}I > 2^{k}P_{m}M$.
@@ -1082,37 +1089,37 @@ For $x \geq w$ the log of the reduced cost is convex in $\log\left( {1 + 2x} \ri
 \textbf{Allowing exceptions.} Suppose $m > 0$ and $M > 0$. Put $D_{0} = 1 + 2\left( {\xi_{m}/\left( {1 - 2\xi_{m}} \right)} \right)^{2} \leq 1 + 1/162$, bounding the cost of each selected pair. For $t \leq 2/45$ we have $2D_{0}Q^{2} \leq s$ since $D_{0}Q < 1$ and $\sqrt{8t}Q^{2}$ increases up to $1/10$. Thus \hyperlink{selected-odds}{(15)} and \hyperlink{fourier-bases}{Lemma 6.2} suffice. For $t > 2/45$ the same monotonicity gives
 
 \begin{equation*}
-\FMdisplay{1361}{0pt}{\frac{2D_{0}Q^{2}}{s} \leq v\left( \xi_{m} \right) = \exp\left( {1/\left( {9m + 99} \right)} \right).}
+\FMdisplay{1362}{0pt}{\frac{2D_{0}Q^{2}}{s} \leq v\left( \xi_{m} \right) = \exp\left( {1/\left( {9m + 99} \right)} \right).}
 \end{equation*}
 
 We recover this factor in two parts. Write $S$ for $J$ together with the chosen exceptions, so $\left. |S \middle| \leq 2k + m \right.$. Put $L = \sum_{i \in R \smallsetminus S}\ell_{i}$. In \hyperlink{selected-odds}{(15)} each singleton outside $S$ gains at least $\ell_{i}/48$ in the logarithm. Indeed keeping $p_{i}$ instead of raising it to $t$ gains at least $5\ell_{i}\left( {t - p_{i}} \right)/3$ by \hyperlink{lower-step}{(14)}, since $t \leq 1/20$. Also
 
 \begin{equation*}
-\FMdisplay{1372}{0pt}{\log\frac{1 + 2u_{i}}{C\left( u_{i} \right)} \geq 5/3\max\left( {0,p_{i} - 1/32} \right)}
+\FMdisplay{1373}{0pt}{\log\frac{1 + 2u_{i}}{C\left( u_{i} \right)} \geq 5/3\max\left( {0,p_{i} - 1/32} \right)}
 \end{equation*}
 
 by differentiation since $2\left( {1 - U} \right) = 5/3$. Add and use $5/3\left( {2/45 - 1/32} \right) > 1/48$. Hence
 
 \begin{equation*}
-\FMdisplay{1375}{0pt}{\frac{W}{2^{k}P_{m}M} \geq \left( {s/\left( {2D_{0}Q^{2}} \right)} \right)^{k}\exp\left( {L/48} \right)I/M.}
+\FMdisplay{1376}{0pt}{\frac{W}{2^{k}P_{m}M} \geq \left( {s/\left( {2D_{0}Q^{2}} \right)} \right)^{k}\exp\left( {L/48} \right)I/M.}
 \end{equation*}
 
 The other part comes from the finite length. For $0 \leq z \leq 3/52$ put $h_{z}(x) = h(x)\exp\left( {- z\sin^{4}x} \right)$, so $\left| {\cos x} \right| \leq h_{3/52}(x)$ by expanding the logarithms in powers of $\sin^{2}x$. Use $F_{i} = h_{z}$ above with $K = 6/5$. Indeed
 
 \begin{equation*}
-\FMdisplay{1382}{0pt}{- \left( {\log h_{z}} \right)^{''} \leq 16/15 + 9z/4 \leq K}
+\FMdisplay{1383}{0pt}{- \left( {\log h_{z}} \right)^{''} \leq 16/15 + 9z/4 \leq K}
 \end{equation*}
 
 by \hyperlink{from-deletions}{\S{}6.5} and $\left( {\sin^{4}x} \right)^{''} = 12\sin^{2}x - 16\sin^{4}x$. Sum the fourth moment bounds over $S$ and apply Cauchy\textendash{}Schwarz, using $\sum_{i \in S}\ell_{i} = k - L$ and $\ell_{i} \leq 1$. This gives
 
 \begin{equation*}
-\FMdisplay{1387}{0pt}{- \frac{d}{dz}\log I_{A}\left( h_{z} \right) = \sum\limits_{i}\mathbb{E}\sin^{4}x_{i} \geq \frac{3\left( {k - L} \right)^{2}}{T},\quad T = K^{2}\left( {2k + m} \right) + \left( {5K + 8} \right)k.}
+\FMdisplay{1388}{0pt}{- \frac{d}{dz}\log I_{A}\left( h_{z} \right) = \sum\limits_{i}\mathbb{E}\sin^{4}x_{i} \geq \frac{3\left( {k - L} \right)^{2}}{T},\quad T = K^{2}\left( {2k + m} \right) + \left( {5K + 8} \right)k.}
 \end{equation*}
 
 Since $18k/\left( {52T} \right) < 1/48$, integration gives
 
 \begin{equation*}
-\FMdisplay{1389}{0pt}{\log\left( {I/M} \right) + L/48 \geq \frac{9\left( {k - L} \right)^{2}}{52T} + L/48 \geq \frac{9k^{2}}{52T} > \frac{k}{9m + 99}.}
+\FMdisplay{1390}{0pt}{\log\left( {I/M} \right) + L/48 \geq \frac{9\left( {k - L} \right)^{2}}{52T} + L/48 \geq \frac{9k^{2}}{52T} > \frac{k}{9m + 99}.}
 \end{equation*}
 
 This proves $W > 2^{k}MP_{m}$ also with exceptions.
@@ -1124,7 +1131,7 @@ This proves $W > 2^{k}MP_{m}$ also with exceptions.
 Write $P_{H}$ for the minimum on $H$ with the same allowance of $m$ exceptions. Given a hit, every specified outside word has probability at most
 
 \begin{equation*}
-\FMdisplay{1404}{0pt}{\frac{2^{- N}W_{H}}{2^{k - r}P_{H}M} \leq 2^{- {({N - r})}}\frac{P_{m}}{P_{H}}}
+\FMdisplay{1405}{0pt}{\frac{2^{- N}W_{H}}{2^{k - r}P_{H}M} \leq 2^{- {({N - r})}}\frac{P_{m}}{P_{H}}}
 \end{equation*}
 
 by induction on $H$ and $W_{H} \leq W$. Here and below the subscript on $W$ restricts to the indicated sublist. At $N = r$ a hit requires one particular outside word and $P_{m} \leq P_{H}$ by adding the outside entries to any block or using the zero-block convention. Any new allocation of exceptions on the unchanged blocks was already available, and $C$ is increasing. Thus equality holds throughout. Induction gives maximal fair mass on $H$ at the required target and $M = 2^{- k}$.
@@ -1132,13 +1139,13 @@ by induction on $H$ and $W_{H} \leq W$. Here and below the subscript on $W$ rest
 For $l = N - r > 0$ make $\min\left( {l,r} \right)$ pairs and $\max\left( {l - r,0} \right)$ singletons outside, adding any unused entries to those blocks. Giving exceptions outside cannot increase the cost on $H$. Thus
 
 \begin{equation*}
-\FMdisplay{1417}{0pt}{P_{m}/P_{H} \leq D^{\min{({l,r})}}E^{\max{({l - r,0})}}.}
+\FMdisplay{1418}{0pt}{P_{m}/P_{H} \leq D^{\min{({l,r})}}E^{\max{({l - r,0})}}.}
 \end{equation*}
 
 If $3 \leq \tau < 5$, Hölder on the $N$ quotient bases bounds any quotient hit by $\left( {\mathbb{E}\ \left| {\cos x} \right|^{\tau}} \right)^{r}$ since each column occurs $r$ times. Multiply by $2^{N}$ to count possible words, then apply the conditional word bound. This is impossible since
 
 \begin{equation*}
-\FMdisplay{1423}{0pt}{2DE^{\tau - 2}\ \mathbb{E}\ \left| {\cos x} \right|^{\tau} < 1.}
+\FMdisplay{1424}{0pt}{2DE^{\tau - 2}\ \mathbb{E}\ \left| {\cos x} \right|^{\tau} < 1.}
 \end{equation*}
 
 Indeed the averages at three and five are $4/\left( {3\pi} \right)$ and $16/\left( {15\pi} \right)$, and log convexity gives the interval.
@@ -1146,7 +1153,7 @@ Indeed the averages at three and five are $4/\left( {3\pi} \right)$ and $16/\lef
 Thus $1 < \tau < 3$. The outside list splits into three independent sets. Since $l < 2r$, the mask count in \hyperlink{finish-range}{\S{}6.7} gives
 
 \begin{equation*}
-\FMdisplay{1428}{0pt}{\kappa \leq \frac{2\log\left( {P_{m}/P_{H}} \right)}{\log 2} \leq l\frac{\log\left( {DE} \right)}{\log 2} < l/4.}
+\FMdisplay{1429}{0pt}{\kappa \leq \frac{2\log\left( {P_{m}/P_{H}} \right)}{\log 2} \leq l\frac{\log\left( {DE} \right)}{\log 2} < l/4.}
 \end{equation*}
 
 If all distinct conditional correlations had magnitude at most $1/4$, the trace bound there would give $\kappa \geq \left( {15/16} \right) \cdot \left( {3/10} \right)l$. Indeed extend the three independent sets to bases and scale to projection diagonals at least $3/10$, using $u = 101/100$ as there and $u^{2} > \left( {1 + \left( {u^{2} - 1} \right)3/10} \right)^{3}$. This is a contradiction.
@@ -1154,7 +1161,7 @@ If all distinct conditional correlations had magnitude at most $1/4$, the trace 
 Merge a pair with absolute correlation above $1/4$ as in \hyperlink{merging}{\S{}5}, assigning the new step odds $u_{i}u_{j}$. Primes denote the smaller problem. Its kernel dimension is at most $a$, and the tied terms of $W$ give exactly $W'$. Thus
 
 \begin{equation*}
-\FMdisplay{1439}{0pt}{W \geq W' \geq 2^{k'}M'P_{m'}.}
+\FMdisplay{1440}{0pt}{W \geq W' \geq 2^{k'}M'P_{m'}.}
 \end{equation*}
 
 If rank stays the same, $M' > \left( {5/4} \right)M$ and $a' = a - 1$. In a minimising partition for $P_{m'}$ replace the merged entry by $i$ and add $j$ as a singleton. The other blocks together cannot gain from reallocating exceptions since the merged odds are at most $U^{2} < w$. For $a = 1$ use just one block. Thus $P_{m} \leq E^{2}P_{m'} < \left( {5/4} \right)P_{m'}$, impossible.
@@ -1173,13 +1180,13 @@ The comparison with base one through $p = \delta\left( {1 - \delta} \right)/2$ a
 \FMtarget{biased-bound}\textbf{\color{ink}Theorem 10.1.}\enspace Let $0 < \delta < 1/2$ and let $B_{i}$ be independent bits with success probabilities in $\left\lbrack {\delta,1 - \delta} \right\rbrack$. Write
 
 \begin{equation*}
-\FMdisplay{1470}{0pt}{w = 1 - \delta,\quad u = \delta w,\quad a = w^{2} + \delta^{2},\quad C = \max\left\{ {\frac{w}{q},\frac{a}{\alpha},\sqrt{\frac{2p}{u}}} \right\}\quad\left( {0 \leq p \leq u/2} \right).}
+\FMdisplay{1471}{0pt}{w = 1 - \delta,\quad u = \delta w,\quad a = w^{2} + \delta^{2},\quad C = \max\left\{ {\frac{w}{q},\frac{a}{\alpha},\sqrt{\frac{2p}{u}}} \right\}\quad\left( {0 \leq p \leq u/2} \right).}
 \end{equation*}
 
 In this range, for real matrices $A$ of rank $k$ and arbitrary targets $b$,
 
 \begin{equation*}
-\FMdisplay{1474}{0pt}{\Pr\left( {AB = b} \right) \leq C^{k}\Pr\left( {AY = 0} \right).}
+\FMdisplay{1475}{0pt}{\Pr\left( {AB = b} \right) \leq C^{k}\Pr\left( {AY = 0} \right).}
 \end{equation*}
 
 At each positive rank the supremum of the ratio over lengths, matrices, admissible biases and targets is $C^{k}$, even with $b = 0$. For $u/2 < p \leq 1/2$ this supremum is infinite even with $b = 0$ and $Z > 0$.
@@ -1194,7 +1201,7 @@ Equality holds exactly as follows. On each nonzero column let one bit value have
 Write $p_{L}$ for the unique solution of $2pq^{2} = \delta w^{3}$ up to $u/2$, and $q_{L} = 1 - 2p_{L}$. Indeed $2pq^{2}$ increases there and $1 - u > w$. Also $p_{L} < 3/40$ by $\delta w^{3} \leq 27/256$. A single column beats the limit below $p_{L}$ and loses above it. The pair overtakes the single column before this crossing exactly when
 
 \begin{equation*}
-\FMtarget{three-crossing}\FMdisplay{1507}{3.9em}{a/w > q_{L} + \left( {1 - q_{L}} \right)^{2}/\left( {2q_{L}} \right).} \tag*{(16)}
+\FMtarget{three-crossing}\FMdisplay{1508}{3.9em}{a/w > q_{L} + \left( {1 - q_{L}} \right)^{2}/\left( {2q_{L}} \right).} \tag*{(16)}
 \end{equation*}
 
 Indeed $q/\alpha$ increases on this range. The limit overtakes the pair only once. As in \hyperlink{overtake}{\S{}6.1}, $\sqrt{p}\alpha$ first increases and can then only decrease, and at $u/2$ the limit wins strictly.
@@ -1202,7 +1209,7 @@ Indeed $q/\alpha$ increases on this range. The limit overtakes the pair only onc
 There is a unique threshold $\delta_{0} \in \left( {0.445,0.446} \right)$ with equality in \hyperlink{three-crossing}{(16)}. For $\delta \leq 0.44$ even $a/w < q_{L}$. Substitute $a/w > 2/3$ into $x^{2}\left( {1 - x} \right)$, decreasing there, and use $a^{2}\left( {1 - 2\delta} \right) > w^{6}$. Indeed the difference is $\delta^{2}\left( {\left( {1 - 2\delta} \right)w^{2} - \delta^{4}} \right)$. The parenthesis decreases to $59/25^{4}$ at $\delta = 0.44$. For $\delta \geq 0.44$ we have $q_{L} > 0.905$ and
 
 \begin{equation*}
-\FMdisplay{1522}{0pt}{\frac{dq_{L}}{d\delta} = \frac{\left( {4\delta - 1} \right)w^{2}}{q_{L}\left( {3q_{L} - 2} \right)} < 1,\quad\frac{d\left( {a/w} \right)}{d\delta} = w^{- 2} - 2 > 1.}
+\FMdisplay{1523}{0pt}{\frac{dq_{L}}{d\delta} = \frac{\left( {4\delta - 1} \right)w^{2}}{q_{L}\left( {3q_{L} - 2} \right)} < 1,\quad\frac{d\left( {a/w} \right)}{d\delta} = w^{- 2} - 2 > 1.}
 \end{equation*}
 
 The right side of \hyperlink{three-crossing}{(16)} increases no faster than $q_{L}$. At the two bracket endpoints $q_{L}$ lies respectively in $\left( {0.9076,0.9077} \right)$ and $\left( {0.9080,0.9081} \right)$ by substitution, giving opposite signs.
@@ -1216,7 +1223,7 @@ Put $\rho = 4u$, $s = 1/C$, $c = s - 1$, $t = \sin^{2}x$ and $f(x) = \sqrt{1 - \
 \textbf{Reducing small probabilities.} For $\rho \leq 10/13$ we need only consider $p \geq p_{L}$. Indeed $Z/q^{k}$ is nonincreasing through $1/8$. To see this, for $p > 0$ write $D$ for the event $AY = 0$. For any vector $v$ the conditional characteristic function of $\left\langle {v,Y} \right\rangle$ at $2z$ is the integral of $\prod_{i}\left( {1 - 4p\sin^{2}\left( {x_{i} + zv_{i}} \right)} \right)$ divided by $Z$. The second derivative of the negative log of one factor in its angle is at most $8p$ as in \hyperlink{periodic}{\S{}6.6}. Differentiating twice at zero, the square of the log derivative adds a nonnegative term, so
 
 \begin{equation*}
-\FMdisplay{1561}{0pt}{\mathbb{E}\left\lbrack {\left\langle {v,Y} \right\rangle^{2} \mid D} \right\rbrack \leq 2p\left\| v \right\|^{2}.}
+\FMdisplay{1562}{0pt}{\mathbb{E}\left\lbrack {\left\langle {v,Y} \right\rangle^{2} \mid D} \right\rbrack \leq 2p\left\| v \right\|^{2}.}
 \end{equation*}
 
 Sum over an orthonormal basis of the kernel. Then $\mathbb{E}\left\lbrack {\left\| Y \right\|^{2} \mid D} \right\rbrack \leq 2p\left( {n - k} \right)$, which is exactly $\left( {\log\left( {Z/q^{k}} \right)} \right)' \leq 0$ by differentiating the word probabilities. Use continuity at zero. This monotonicity requires no restriction on $\rho$. Together with the comparison of Liang, Yu and Yu at $p = u/2$ it gives $M_{B} \leq Z\left( {u/2} \right) \leq \left( {\left( {1 - u} \right)/q} \right)^{k}Z(p)$ for $p \leq u/2$.
@@ -1224,7 +1231,7 @@ Sum over an orthonormal basis of the kernel. Then $\mathbb{E}\left\lbrack {\left
 For $\rho \leq 10/13$ we have $\delta < 0.26$, so the single column alone wins at and below $p_{L}$ among finite candidates. For $p \leq p_{L}$ the bound at $p_{L}$ gives
 
 \begin{equation*}
-\FMdisplay{1573}{0pt}{M_{B} \leq w^{k}\frac{Z\left( p_{L} \right)}{q_{L}^{k}} \leq w^{k}\frac{Z(p)}{q^{k}}.}
+\FMdisplay{1574}{0pt}{M_{B} \leq w^{k}\frac{Z\left( p_{L} \right)}{q_{L}^{k}} \leq w^{k}\frac{Z(p)}{q^{k}}.}
 \end{equation*}
 
 Thus equality requires equality at $p_{L}$, and the singleton examples attain the bound throughout. Henceforth for $\rho \leq 10/13$ take $s = \sqrt{\rho/\left( {8p} \right)}$.
@@ -1248,13 +1255,13 @@ $\rho > 10/13$, $p > 3/40$ & $2$ & $2$ & $h^{\rho}$ & $g^{\rho} < 1 - 4pt$ for $
 Here $f \leq F$, strictly for $\rho > 10/13$ and $t > 0$, since $\log\left( {1 - rt} \right)/r$ decreases. At $c = 0$ the tangent bound alone will be strict. We need
 
 \begin{equation*}
-\FMtarget{biased-moments}\FMdisplay{1614}{3.9em}{j \leq l,\quad s\ \mathbb{E}\ f^{j} < q^{j},\quad s\ \mathbb{E}\ F^{l} < q^{l}.} \tag*{(17)}
+\FMtarget{biased-moments}\FMdisplay{1615}{3.9em}{j \leq l,\quad s\ \mathbb{E}\ f^{j} < q^{j},\quad s\ \mathbb{E}\ F^{l} < q^{l}.} \tag*{(17)}
 \end{equation*}
 
 For $\delta \leq 0.44$ we have $a < wq_{L}$, so $a < Cq^{2}$ through $p_{L}$. It holds thereafter by log concavity of $q^{2}\sqrt{8p}$ and $\left( {1 - u} \right)^{2} > a$ at the other endpoint. For $\delta \geq 0.44$ the same reasoning gives $a < Cq^{2}$ from $p = 0.0475$ on, since $a\sqrt{\rho} = \left( {1 - \rho/2} \right)\sqrt{\rho}$ decreases here and the inequality holds at $\delta = 0.44$, $p = 0.0475$. Thus $j = 3$ requires $\delta > 0.44$ and $q > 0.905$. In this case
 
 \begin{equation*}
-\FMdisplay{1630}{0pt}{\mathbb{E}\ f^{3} \leq \sqrt{a\left( {a^{2} + 2u^{2}} \right)} < 0.44 < q^{3}a/\alpha \leq q^{3}/s}
+\FMdisplay{1631}{0pt}{\mathbb{E}\ f^{3} \leq \sqrt{a\left( {a^{2} + 2u^{2}} \right)} < 0.44 < q^{3}a/\alpha \leq q^{3}/s}
 \end{equation*}
 
 by Cauchy\textendash{}Schwarz and substitution at $\delta = 0.44$ for the upper bound and $q = 0.905$, $a = 1/2$ for the lower. This proves the first two claims since $\mathbb{E}\ f^{2} = a$.
@@ -1262,19 +1269,19 @@ by Cauchy\textendash{}Schwarz and substitution at $\delta = 0.44$ for the upper 
 For $F = h^{\rho}$, the first four moments of $h$ are bounded above by $0.725,0.555,0.461,0.398$, respectively. For the first two use the quadratic Taylor bound for $\left( {1 - 10t/13} \right)^{\frac{13}{20}}$ and the quartic bound for $\left( {1 - 10t/13} \right)^{\frac{3}{10}}$ multiplied by $1 - 10t/13$. For the last two see \hyperlink{several-bases}{\S{}6.4}. Linear interpolation in the exponent gives
 
 \begin{equation*}
-\FMdisplay{1641}{0pt}{\mathbb{E}\ F^{2} \leq 0.555 + 0.34\left( {1 - \rho} \right),\quad\mathbb{E}\ F^{4} \leq L = 0.398 + 0.252\left( {1 - \rho} \right).}
+\FMdisplay{1642}{0pt}{\mathbb{E}\ F^{2} \leq 0.555 + 0.34\left( {1 - \rho} \right),\quad\mathbb{E}\ F^{4} \leq L = 0.398 + 0.252\left( {1 - \rho} \right).}
 \end{equation*}
 
 After multiplication by $\sqrt{\rho}$ the right sides are below $0.559$ and $0.403$ respectively by differentiation. For $l = 2$ compare the first with $q^{2}\sqrt{8p}$ at $3/40$ and $1/8$, using log concavity between them. For $l = 4$ compare the second with $q^{4}\sqrt{8p}$ at $3/40$. At and below $p_{L}$ use
 
 \begin{equation*}
-\FMdisplay{1653}{0pt}{L < wq_{L}^{3} \leq wq^{3}.}
+\FMdisplay{1654}{0pt}{L < wq_{L}^{3} \leq wq^{3}.}
 \end{equation*}
 
 Indeed $wL^{2} > \left( {L + \delta w^{4}} \right)^{3}$. To check this put $X = 1 + z$, $\delta = \left( {1 + 2z} \right)/\left( {4X} \right)$ and $A = 398X^{2} + 63$ so $L = A/\left( {1000X^{2}} \right)$. Multiplying the difference by $128000^{3}X^{15}$ gives
 
 \begin{equation*}
-\FMdisplay{1660}{0pt}{524288000\left( {3 + 2z} \right)A^{2}X^{10} - \left( {128AX^{3} + 125\left( {1 + 2z} \right)\left( {3 + 2z} \right)^{4}} \right)^{3}.}
+\FMdisplay{1661}{0pt}{524288000\left( {3 + 2z} \right)A^{2}X^{10} - \left( {128AX^{3} + 125\left( {1 + 2z} \right)\left( {3 + 2z} \right)^{4}} \right)^{3}.}
 \end{equation*}
 
 Of its sixteen coefficients the smallest is $231315439616$ at degree fifteen. Thus $x = \left( {L/w} \right)^{\frac{1}{3}} > 2/3$ satisfies $x^{2}\left( {1 - x} \right) > \delta w^{3}$. This proves the claim and log concavity again covers the interval from $p_{L}$ to $3/40$.
@@ -1284,7 +1291,7 @@ Of its sixteen coefficients the smallest is $231315439616$ at degree fifteen. Th
 If there are $l$ disjoint bases, we claim $s^{k}I_{A}(f) < Z$ for positive rank. Prove the stronger comparison with $F$ by taking a shortest counterexample. As in \hyperlink{several-bases}{\S{}6.4} a deletion destroying the packing gives a quotient of $l$ bases, impossible by \hyperlink{biased-moments}{(17)} and minimality on the remaining span. Thus every deletion preserves the packing. For each $i$ use the probability density proportional to $\prod_{j \neq i}F\left( x_{j} \right)$. Under it,
 
 \begin{equation*}
-\FMdisplay{1672}{0pt}{\mathbb{E}\ F\left( x_{i} \right) = I_{A}(F)/I_{- i} \geq Z/Z_{- i} \geq q \geq 1 - \rho/\left( {4s^{2}} \right).}
+\FMdisplay{1673}{0pt}{\mathbb{E}\ F\left( x_{i} \right) = I_{A}(F)/I_{- i} \geq Z/Z_{- i} \geq q \geq 1 - \rho/\left( {4s^{2}} \right).}
 \end{equation*}
 
 At $c = 0$ we have $F(x) < 1 - \rho t/2 \leq 1 - 4pt$ for $t > 0$. Take $c > 0$. If $F = h^{\rho}$ then \hyperlink{from-deletions}{\S{}6.5} gives $\ell_{i} \leq \rho/m$. The second row of \hyperlink{periodic}{\S{}6.6} gives $s^{k}I_{A}(F) \leq I_{A}\left( g^{\rho} \right) < Z$ since $g^{\rho} < 1 - \rho t/\left( {2s^{2}} \right) \leq 1 - 4pt$ for $t > 0$.
@@ -1292,7 +1299,7 @@ At $c = 0$ we have $F(x) < 1 - \rho t/2 \leq 1 - 4pt$ for $t > 0$. Take $c > 0$.
 \textbf{The smaller biases.} Now $F = f$, $\rho \leq 10/13$ and $ws \leq q = 1 - u/s^{2}$. This forces $c$ to be small even compared with $\rho$. Indeed $wc \leq \delta^{2} + uc\left( {s + 1} \right)/s^{2} \leq \delta^{2} + 2uc$, whence
 
 \begin{equation*}
-\FMdisplay{1688}{0pt}{c \leq \frac{\delta^{2}}{w\left( {1 - 2\delta} \right)} \leq \frac{u^{2}}{\left( {1 - 3u} \right)^{2}} < 2/9.}
+\FMdisplay{1689}{0pt}{c \leq \frac{\delta^{2}}{w\left( {1 - 2\delta} \right)} \leq \frac{u^{2}}{\left( {1 - 3u} \right)^{2}} < 2/9.}
 \end{equation*}
 
 For the middle bound, $w^{3}\left( {1 - 2\delta} \right) - \left( {1 - 3u} \right)^{2} = \delta\left( {1 - 6\delta + 11\delta^{2} - 7\delta^{3}} \right) > 0$ since the cubic decreases and stays positive through $0.26$. For the last use $u \leq 5/26$.
@@ -1300,13 +1307,13 @@ For the middle bound, $w^{3}\left( {1 - 2\delta} \right) - \left( {1 - 3u} \righ
 Apply the Gaussian comparison of \hyperlink{from-deletions}{\S{}6.5} with $K = \rho + \rho^{2}/10$. Indeed $- \left( {\log f} \right)^{''} = \rho\left( {1 - \left( {2 - \rho} \right)t} \right)/\left( {1 - \rho t} \right)^{2}$, bounded by $\rho$ through $\rho = 2/3$ and thereafter by $\left( {2 - \rho} \right)^{2}/\left( {8\left( {1 - \rho} \right)} \right) \leq 16\rho/15 \leq K$. For $\ell_{i} > 0$ use $1 - f \geq \rho/2\left( {t + \rho t^{2}/4 + \rho^{2}t^{3}/8} \right)$ and the three Gaussian moment inequalities. Since $Ef \geq 1 - \rho/\left( {4s^{2}} \right)$,
 
 \begin{equation*}
-\FMdisplay{1700}{0pt}{2s^{2}\left( {4 + B + 3\rho/4 + 15\rho^{2}/\left( {8\left( {6 + B} \right)} \right)} \right) \leq \left( {2 + B} \right)\left( {4 + B} \right) - B.}
+\FMdisplay{1701}{0pt}{2s^{2}\left( {4 + B + 3\rho/4 + 15\rho^{2}/\left( {8\left( {6 + B} \right)} \right)} \right) \leq \left( {2 + B} \right)\left( {4 + B} \right) - B.}
 \end{equation*}
 
 This implies $\ell_{i} \leq 1/\left( {3/2 + 3c} \right)$. Otherwise $B < K\left( {1/2 + 3c} \right) < 1$ since $K \leq 140/169$. Subtracting $2\left( {4 + B} \right)$ gives
 
 \begin{equation*}
-\FMdisplay{1705}{0pt}{16c + 3\rho/2 + 15\rho^{2}/28 \leq 3B + B^{2} < 3K/2 + K^{2}/4 + 14c \leq 3\rho/2 + \rho^{2}/2 + 14c,}
+\FMdisplay{1706}{0pt}{16c + 3\rho/2 + 15\rho^{2}/28 \leq 3B + B^{2} < 3K/2 + K^{2}/4 + 14c \leq 3\rho/2 + \rho^{2}/2 + 14c,}
 \end{equation*}
 
 a contradiction. Here $9K + 3K^{2} + 9cK^{2} < 14$ since $K < 1$ and $c < 2/9$. With this diagonal bound the variant of \hyperlink{scalar-displacement}{(13)} in \hyperlink{biased-scalar}{Appendix~B.1} gives $s^{k}I_{A}(f) < Z$.
@@ -1320,7 +1327,7 @@ Quotient by a span of columns so that the number $N$ of columns outside it divid
 If $j \leq \tau < l$, factor the quotient Fourier majorant into $N$ products, one per basis with factors $f^{1/r}$ since each column occurs $r$ times. Hölder with exponent $N$ bounds the quotient hit probability by
 
 \begin{equation*}
-\FMdisplay{1730}{0pt}{\left( {\mathbb{E}\ f^{\tau}} \right)^{r} < C^{r}q^{N}}
+\FMdisplay{1731}{0pt}{\left( {\mathbb{E}\ f^{\tau}} \right)^{r} < C^{r}q^{N}}
 \end{equation*}
 
 by \hyperlink{biased-moments}{(17)} and log convexity. For every quotient hit the remaining target costs at most $C^{k - r}Z_{H}$ by induction, whereas $Z \geq q^{N}Z_{H}$, a contradiction.
@@ -1334,19 +1341,19 @@ Use the mask $T$ from \hyperlink{finish-range}{\S{}6.7} with an independent copy
 For the two copies the original mass per free coordinate sums to $a$ on agreement or $2u \leq a$ on disagreement. Each prescribed disagreement costs $u \leq a/2$. Applying the conditional bound twice gives
 
 \begin{equation*}
-\FMdisplay{1758}{0pt}{\Pr\left( {T = T_{0}} \right) \leq \left( {a/q^{2}} \right)^{N - r}2^{- m{(T_{0})}}.}
+\FMdisplay{1759}{0pt}{\Pr\left( {T = T_{0}} \right) \leq \left( {a/q^{2}} \right)^{N - r}2^{- m{(T_{0})}}.}
 \end{equation*}
 
 There are at most $2^{N - r}$ masks by \hyperlink{finish-range}{\S{}6.7}. Multiply by $2^{m{(T_{0})}}$, sum and apply Jensen as in \hyperlink{copies}{\S{}3} to obtain
 
 \begin{equation*}
-\FMdisplay{1761}{0pt}{\mathbb{E}\left\lbrack {m(T)} \right\rbrack \leq \left( {N - r} \right)\log\left( {2a/q^{2}} \right)/\log 2 < 5/16\left( {N - r} \right),}
+\FMdisplay{1762}{0pt}{\mathbb{E}\left\lbrack {m(T)} \right\rbrack \leq \left( {N - r} \right)\log\left( {2a/q^{2}} \right)/\log 2 < 5/16\left( {N - r} \right),}
 \end{equation*}
 
 since $j = 3$ gives $\delta > 11/25$ and $q > 181/200$ by \hyperlink{biased-moments}{(17)}. Indeed
 
 \begin{equation*}
-\FMdisplay{1765}{0pt}{\frac{2a}{q^{2}} < \frac{2\left( {14^{2} + 11^{2}} \right) \cdot 8^{2}}{181^{2}} < \frac{31}{25},\quad\left( {31/25} \right)^{4} < 19/8,\quad\left( {19/8} \right)^{4} < 2^{5}.}
+\FMdisplay{1766}{0pt}{\frac{2a}{q^{2}} < \frac{2\left( {14^{2} + 11^{2}} \right) \cdot 8^{2}}{181^{2}} < \frac{31}{25},\quad\left( {31/25} \right)^{4} < 19/8,\quad\left( {19/8} \right)^{4} < 2^{5}.}
 \end{equation*}
 
 As in \hyperlink{balancing}{\S{}4} the projection diagonals can all be made arbitrarily close to $1/\tau$. Use the product of minors of the $N$ bases above. Each column occurs $r$ times, so scaling by $v$ multiplies the product by $v^{2r}/\left( {1 + \left( {v^{2} - 1} \right)P_{ii}} \right)^{N}$. For either violation of a fixed tolerance about $r/N$ a fixed $v$ sufficiently close to one on the appropriate side gives uniform growth. Thus if all distinct correlations had magnitude at most $1/4$, the trace bound would give $\mathbb{E}\left\lbrack {m(T)} \right\rbrack \geq 15\left( {N - r} \right)/\left( {16\tau} \right) > 5\left( {N - r} \right)/16$ since $1 < \tau < 3$, a contradiction.
@@ -1356,7 +1363,7 @@ As in \hyperlink{balancing}{\S{}4} the projection diagonals can all be made arbi
 Write $F_{0}$ for the untouched lazy mass at zero and $F_{v}$ for its mass at the difference $v$ between the two allowed contributions. The only lazy returns in the quotient use two zeros or the signed difference of the two bit pairs. Thus $Z = q^{2}F_{0} + 2p^{2}F_{v}$. The two bit masses are either $w^{2},\delta^{2}$ or $u,u$. From them subtract $\delta\left( {w,\delta} \right)$, leaving a single mass at most $a - \delta$. Apply induction to the first part with merged column $v$ and to the leftover part with no merged column. Since $v$ belongs to the untouched span, this gives
 
 \begin{equation*}
-\FMdisplay{1789}{0pt}{M_{B} \leq C^{k - 1}\left( {aF_{0} - 2\delta p\left( {F_{0} - F_{v}} \right)} \right) \leq C^{k}Z,}
+\FMdisplay{1790}{0pt}{M_{B} \leq C^{k - 1}\left( {aF_{0} - 2\delta p\left( {F_{0} - F_{v}} \right)} \right) \leq C^{k}Z,}
 \end{equation*}
 
 since $CZ$ minus the parenthesis is $\left( {C\alpha - a} \right)F_{0} + 2p\left( {\delta - Cp} \right)\left( {F_{0} - F_{v}} \right) \geq 0$ by \hyperlink{merging}{\S{}5} and $Cp \leq u/2 < \delta$. Equality requires $C\alpha = a$, bit masses $w^{2},\delta^{2}$ and $v = 0$ by strict maximality. Here $p > 0$ since $a < w$. This splits off an independent opposite pair. Induction gives exactly the stated blocks and target, which conversely attain equality.\unskip\nobreak\hfill\(\square\)
@@ -1371,7 +1378,7 @@ Under the atom cap $1 - \delta$, Polavarapu \hyperlink{ref-Pol}{[Pol, Lemma 2.6 
 \FMtarget{real-law}\textbf{\color{ink}Corollary 10.2.}\enspace Take $A,\delta,p,C$ as in the bound of \hyperlink{biased-bound}{Theorem 10.1} and independent real variables $T_{i}$ with all atoms at most $w$. For each $i$ let $d_{i}$ range over nonzero differences of points in the support of $T_{i}$. Choose a list $\left( {d_{1},\ldots,d_{n}} \right)$ maximising the lazy return probability on the right. Then simultaneously for all targets $b$,
 
 \begin{equation*}
-\FMdisplay{1810}{0pt}{\Pr\left( {AT = b} \right) \leq C^{k}\Pr\left( {\sum\limits_{i}d_{i}A_{i}Y_{i} = 0} \right).}
+\FMdisplay{1811}{0pt}{\Pr\left( {AT = b} \right) \leq C^{k}\Pr\left( {\sum\limits_{i}d_{i}A_{i}Y_{i} = 0} \right).}
 \end{equation*}
 For equality every input on a nonzero column must have an atom of mass $w$ and $b$ must be the resulting sum. Use the same independent blocks and allowed types as in \hyperlink{biased-bound}{Theorem 10.1}. In each pair both inputs must be two-point laws and the columns multiplied by the changes from the heavier to the lighter points must be opposite. These conditions suffice.
 \end{fmstatement}
@@ -1381,7 +1388,7 @@ For equality every input on a nonzero column must have an atom of mass $w$ and $
 Sample the pairs independently of each other and of $Y$. Given the pairs, translate by the sum from the first points and apply \hyperlink{biased-bound}{Theorem 10.1} to $\mathrm{\Delta}_{i}A_{i}$ with $\mathrm{\Delta}_{i}$ the difference in pair $i$. Rank is unchanged. Averaging gives
 
 \begin{equation*}
-\FMdisplay{1826}{0pt}{\Pr\left( {AT = b} \right) \leq C^{k}\Pr\left( {\sum\limits_{i}\mathrm{\Delta}_{i}A_{i}Y_{i} = 0} \right).}
+\FMdisplay{1827}{0pt}{\Pr\left( {AT = b} \right) \leq C^{k}\Pr\left( {\sum\limits_{i}\mathrm{\Delta}_{i}A_{i}Y_{i} = 0} \right).}
 \end{equation*}
 
 This average is at most the stated maximum. The maximum exists even for infinite supports, since the zero event ranges over subsets of the finite step space. Equality requires the bit criterion almost surely, so the atom of mass $w$ is necessary. The blocks are fixed by parallelism of nonzero columns. On a pair the two independent scaled steps must be opposite almost surely, forcing both to be constant and hence both inputs to have two points. Conversely the lazy return then factors over the blocks for any choices of differences, giving equality. Two-point laws on $0,1$ show sharpness. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
@@ -1399,7 +1406,7 @@ In the remaining case there is a row relation minimal under inclusion of support
 We adapt the support count of Komlós for squares recorded in \hyperlink{ref-KKS}{[KKS, \S{}3.1, (13)]}. A minimal relation on $l$ rows forces rank $l - 1$ there, since two independent relations could cancel a coordinate. For each choice of rows, expose $l - 1$ proposed spanning columns on them. If these determine a relation of full support up to scale, test it on the remaining columns. Each test succeeds with probability at most $b_{l} = 2^{- l}\binom{l}{\left\lfloor \frac{l}{2} \right\rfloor}$. Flip signs to make the coefficients positive. The solutions form an antichain. A uniform maximal chain meets at most one and visits each subset with probability at least $1/\binom{l}{\left\lfloor {l/2} \right\rfloor}$. Summing over choices costs at most
 
 \begin{equation*}
-\FMdisplay{1855}{0pt}{\sum\limits_{l = s + 1}^{m}\binom{m}{l}\binom{n}{l - 1}b_{l}^{n - l + 1}.}
+\FMdisplay{1856}{0pt}{\sum\limits_{l = s + 1}^{m}\binom{m}{l}\binom{n}{l - 1}b_{l}^{n - l + 1}.}
 \end{equation*}
 
 Here $b_{l} = O\left( l^{- \frac{1}{2}} \right)$, for example by the product $b_{2j} = \prod_{i = 1}^{j}\left( {1 - 1/\left( {2i} \right)} \right) \leq 1/\sqrt{j + 1}$ and $b_{2j - 1} = b_{2j}$. For $l \leq n/2$ choose $s$ so large that $4\sqrt{b_{l}} < \theta/2$ and bound the binomial product by $4^{n}$.
@@ -1407,7 +1414,7 @@ Here $b_{l} = O\left( l^{- \frac{1}{2}} \right)$, for example by the product $b_
 For $l > n/2$ put $g = n - l + 1$. If $n - m \geq an/\log n$ with fixed $a > 2k\log 2$, the summand is at most
 
 \begin{equation*}
-\FMdisplay{1867}{0pt}{\left( {\left( {en/g} \right)^{2}O\left( n^{- \frac{1}{2}} \right)} \right)^{g} \leq \exp\left( {\left( {- a/2 + o(1)} \right)n} \right),}
+\FMdisplay{1868}{0pt}{\left( {\left( {en/g} \right)^{2}O\left( n^{- \frac{1}{2}} \right)} \right)^{g} \leq \exp\left( {\left( {- a/2 + o(1)} \right)n} \right),}
 \end{equation*}
 
 since $\binom{m}{l} \leq \binom{n}{g - 1} \leq \binom{n}{g}$ and $n/g \leq \log n/a$. This completes the wide case.
@@ -1420,7 +1427,7 @@ For a square at target zero, Kahn, Komlós and Szemerédi \hyperlink{ref-KKS}{[K
 \FMtarget{fresh-test}\textbf{\color{ink}Lemma A.1 (fresh sign test).}\enspace Let $W$ be an $M \times N$ independent fair sign block, $M,N = t + O(1)$, and $Y$ an independent fair sign vector of length $N$. Fix $1/2 < \beta < 1$ and $\xi > 0$. For some fixed $s$, except with probability at most $\xi^{t}$ for large $t$, every rational $x$ in $\ker W$ of support greater than $s$ satisfies
 
 \begin{equation*}
-\FMdisplay{1886}{0pt}{\max\limits_{z}\Pr\left( {x^{\top}Y = z} \right) \leq \beta^{t}.}
+\FMdisplay{1887}{0pt}{\max\limits_{z}\Pr\left( {x^{\top}Y = z} \right) \leq \beta^{t}.}
 \end{equation*}
 \end{fmstatement}
 
@@ -1429,13 +1436,13 @@ For a square at target zero, Kahn, Komlós and Szemerédi \hyperlink{ref-KKS}{[K
 \textbf{The moment.} Put $Q = 3^{a}$ and
 
 \begin{equation*}
-\FMdisplay{1898}{0pt}{g_{a}\left( {w,z} \right) = Q\Pr\left( {w^{\top}Y \equiv z\operatorname{mod}Q} \right),\quad D_{a} = g_{a} - g_{a - 1},\quad g_{0} = 1.}
+\FMdisplay{1899}{0pt}{g_{a}\left( {w,z} \right) = Q\Pr\left( {w^{\top}Y \equiv z\operatorname{mod}Q} \right),\quad D_{a} = g_{a} - g_{a - 1},\quad g_{0} = 1.}
 \end{equation*}
 
 For even $h$ and $Q > h!$, take $w$ uniform modulo $Q$. At each fixed residue $z$,
 
 \begin{equation*}
-\FMdisplay{1904}{0pt}{\left. \mathbb{E}_{w}\  \middle| D_{a}\left( {w,z} \right)|^{h} \leq C_{h}\sum\limits_{j = 1}^{h}Q^{j}{\min\left( {2^{- j},b_{h}} \right)}^{N}. \right.}
+\FMdisplay{1905}{0pt}{\left. \mathbb{E}_{w}\  \middle| D_{a}\left( {w,z} \right)|^{h} \leq C_{h}\sum\limits_{j = 1}^{h}Q^{j}{\min\left( {2^{- j},b_{h}} \right)}^{N}. \right.}
 \end{equation*}
 
 Indeed, character orthogonality gives $D_{a}$ as the sum of $\mathbb{E}_{Y}\exp\left( {2\pi\mathrm{i}u\left( {w^{\top}Y - z} \right)/Q} \right)$ over units $u$ modulo $Q$. Multiples of three cancel. Expand the power using $h$ independent copies of $Y$ as rows of $B$. Averaging over $w$ leaves only tuples of units satisfying $u^{\top}B \equiv 0\operatorname{mod}Q$. Discard the phases from $z$.
@@ -1445,7 +1452,7 @@ At rank $h - j$ fix the $j$ coefficients off a row basis. A nonsingular minor of
 \textbf{Finding a level.} Let $A$ be least with $3^{A} \geq 3\beta^{- t}$. For $h! < Q \leq 3^{A} < 9\beta^{- t}$ the upper base of the moment is at most
 
 \begin{equation*}
-\FMdisplay{1929}{0pt}{B_{h} = \max\limits_{1 \leq j \leq h}\beta^{- j}\min\left( {2^{- j},b_{h}} \right)\rightarrow 0\quad\left( {h\rightarrow\infty} \right).}
+\FMdisplay{1930}{0pt}{B_{h} = \max\limits_{1 \leq j \leq h}\beta^{- j}\min\left( {2^{- j},b_{h}} \right)\rightarrow 0\quad\left( {h\rightarrow\infty} \right).}
 \end{equation*}
 
 Indeed large $j$ give at most $\left( {2\beta} \right)^{- j}$, and $b_{h}$ tends to zero. Fix even $h \geq 4$ so large that $6\beta^{- 1 - d - {|{N - M}|}}B_{h} < 2^{- r}$ throughout the allowed offsets.
@@ -1453,7 +1460,7 @@ Indeed large $j$ give at most $\left( {2\beta} \right)^{- j}$, and $b_{h}$ tends
 Write $m_{a} = \max_{z}g_{a}\left( {x,z} \right)$. Take $R = 3^{b} \leq h! < 3R$ and choose $H$ with $R\cos^{H}\left( {\pi/R} \right) \leq 1/2$. If more than $H$ entries of $x$ are units modulo three, then $m_{b} \leq 3/2$. In every nonconstant Fourier term they contribute factors of modulus $\left| {\cos\left( {2\pi ux_{i}/R} \right)} \right| \leq \cos\left( {\pi/R} \right)$ since $R$ is odd. An exact atom above $\beta^{t}$ gives $m_{A} > 3$. Take the first $b < a \leq A$ with $m_{a} > 3/2 + a/\left( {2A} \right)$ and a maximizing residue $z$. By reduction modulo $3^{a - 1}$,
 
 \begin{equation*}
-\FMdisplay{1950}{0pt}{h! < Q \leq 3^{A},\quad D_{a}\left( {x,z} \right) \geq m_{a} - m_{a - 1} > 1/\left( {2A} \right),\quad m_{a} \leq 3m_{a - 1} \leq 6.}
+\FMdisplay{1951}{0pt}{h! < Q \leq 3^{A},\quad D_{a}\left( {x,z} \right) \geq m_{a} - m_{a - 1} > 1/\left( {2A} \right),\quad m_{a} \leq 3m_{a - 1} \leq 6.}
 \end{equation*}
 
 \textbf{Counting the tests.} For fixed $a,z$ the fraction of $w$ with $D_{a}\left( {w,z} \right) > 1/\left( {2A} \right)$ is at most $\left( {2A} \right)^{h}$ times the moment, with upper base at most $B_{h}$ since $A = O(t)$. If $\max_{y}g_{a}\left( {w,y} \right) \leq 6$, each fixed output $Ww$ modulo $Q$ costs at most $\left( {6/Q} \right)^{M}$. There are at most $Q^{d}$ allowed outputs since the lattice $V \cap {\mathbb{Z}}^{M}$ has rank at most $d$. Multiplying by $Q^{N}$ possible inputs and $Q$ centers and summing the levels gives upper base at most $6\beta^{- 1 - d - {|{N - M}|}}B_{h}$ for fixed offsets.
@@ -1467,7 +1474,7 @@ We adapt \hyperlink{ref-RR}{[RR, \S{}3]}. Choose $0 < \xi < \theta$ and $\beta >
 In a block with $t + O_{k}(1)$ rows and $t + j$ columns, for fixed $j \geq 1$, the probability of rank at most $t$ and a long left relation is at most
 
 \begin{equation*}
-\FMdisplay{1993}{0pt}{\binom{t + j}{j}\left( {\xi^{t} + \beta^{jt}} \right).}
+\FMdisplay{1994}{0pt}{\binom{t + j}{j}\left( {\xi^{t} + \beta^{jt}} \right).}
 \end{equation*}
 
 Indeed some $t$ columns span. For each fixed choice expose just those columns. Select a long left relation there if possible. When they span, any such choice must hold on the rest. Apply \hyperlink{fresh-test}{Lemma A.1} to the transpose of the exposed block, dropping the spanning condition before testing these $j$ independent columns.
@@ -1477,7 +1484,7 @@ If $m < n$, pad to $n - 1$ rows with independent signs. The rank is still at mos
 In a square with $K \geq 2$ put $t = n - K$. Choose $t + 1$ spanning rows containing the support of a long minimal relation. This is possible since those rows have rank one less than their number. For any fixed choice, the resulting block has a long left relation and rank at most $t$, costing the preceding bound with $j = K$. It also has a long right relation. Apply \hyperlink{fresh-test}{Lemma A.1} to this block and select a long right relation from it alone. When the chosen rows span, it holds on the other $K - 1$ rows. Drop the spanning requirement before testing those rows independently. Thus the total probability is at most
 
 \begin{equation*}
-\FMdisplay{2006}{0pt}{\binom{n}{K - 1}\left( {\xi^{t} + \beta^{{({K - 1})}t}\binom{n}{K}\left( {\xi^{t} + \beta^{Kt}} \right)} \right).}
+\FMdisplay{2007}{0pt}{\binom{n}{K - 1}\left( {\xi^{t} + \beta^{{({K - 1})}t}\binom{n}{K}\left( {\xi^{t} + \beta^{Kt}} \right)} \right).}
 \end{equation*}
 
 Since $\beta^{2K - 1} < \theta$, this suffices. Only the square with $K = k = 1$ remains. With $j = 1$ the same column test already bounds square singularity by $O\left( \delta^{n} \right)$ for every $\delta > 1/2$, taking $\beta < \delta$ and adding back short relations at cost $O_{s}\left( {n^{s}2^{- n}} \right)$. We need a strict saving below $1/2$ when there is no equal or opposite pair on either side.
@@ -1495,7 +1502,7 @@ Only the square case $K = k = 1$ needs this step. We specialize the argument of 
 \textbf{A coarse bound.} For a fresh bit column $Y$ write $P = P_{q}(v) = \Pr\left( {v^{\top}Y \equiv 0\operatorname{mod}q} \right)$. For some small $c > 0$ we claim that outside exponentially small probability every primitive annihilator satisfies
 
 \begin{equation*}
-\FMtarget{bit-atom}\FMdisplay{2032}{3.9em}{P \leq \max\left( {2/q,\exp\left( {- cm} \right)} \right).} \tag*{(18)}
+\FMtarget{bit-atom}\FMdisplay{2033}{3.9em}{P \leq \max\left( {2/q,\exp\left( {- cm} \right)} \right).} \tag*{(18)}
 \end{equation*}
 
 We may exclude annihilators of order at least two on any bounded number of coordinates. On a support of size $l$ the rows have a nonsingular minor by full rank. Its determinant is divisible by $q$ by the adjugate identity and primitivity. Thus $q \leq l!$, leaving polynomially many choices, each costing at most $2^{- \ell}$ by a nonzero coordinate.
@@ -1503,7 +1510,7 @@ We may exclude annihilators of order at least two on any bounded number of coord
 \textbf{A more frequent return.} Write $s(h) = \sum_{i}{\operatorname{dist}\left( {hv_{i}/q,{\mathbb{Z}}} \right)}^{2}$. Let $L$ be the zero mass modulo $q$ on replacing the bits by independent steps with probability $\varepsilon$ per sign and otherwise zero. Fourier inversion gives
 
 \begin{equation*}
-\FMdisplay{2041}{0pt}{P \leq \frac{1}{q}\sum\limits_{h\operatorname{mod}q}\exp\left( {- 2s(h)} \right),\quad L \geq \frac{1}{q}\sum\limits_{h\operatorname{mod}q}\exp\left( {- 8\pi^{2}\varepsilon s(h)} \right).}
+\FMdisplay{2042}{0pt}{P \leq \frac{1}{q}\sum\limits_{h\operatorname{mod}q}\exp\left( {- 2s(h)} \right),\quad L \geq \frac{1}{q}\sum\limits_{h\operatorname{mod}q}\exp\left( {- 8\pi^{2}\varepsilon s(h)} \right).}
 \end{equation*}
 
 Indeed the bit factor has modulus $\left| {\cos\left( {\pi x} \right)} \right| \leq \exp\left( {- 2{\operatorname{dist}\left( {x,{\mathbb{Z}}} \right)}^{2}} \right)$. For the lazy factor $1 - 4\varepsilon\sin^{2}\left( {\pi x} \right)$ use $\log\left( {1 - u} \right) \geq - 2u$ for $0 \leq u \leq 1/2$. Take $0 < \varepsilon < 1/8$ so small that $8\pi^{2}\varepsilon \cdot 4 \cdot 48^{2} \leq \log 2$.
@@ -1515,13 +1522,13 @@ Hence $\left| {48H} \right| \geq 16|H|$. For $0 \leq j \leq 45$ take $x \in \lef
 \textbf{Reproducing the coefficients.} Suppose \hyperlink{bit-atom}{(18)} fails. Write $L_{i}$ for the lazy zero mass through index $i$. Nonnegative Fourier factors give $1 = L_{0} \geq \ldots \geq L_{m} \geq 4P$. Mark $i$ free if $L_{i} < \left( {1 - \varepsilon} \right)L_{i - 1}$. Their number $r$ satisfies
 
 \begin{equation*}
-\FMdisplay{2080}{0pt}{1 \leq r \leq \lambda m,\quad\lambda = c/\left( {- \log\left( {1 - \varepsilon} \right)} \right).}
+\FMdisplay{2081}{0pt}{1 \leq r \leq \lambda m,\quad\lambda = c/\left( {- \log\left( {1 - \varepsilon} \right)} \right).}
 \end{equation*}
 
 The first nonzero entry is free. At each nonfree index the preceding lazy sum equals $v_{i}$ modulo $q$ with probability
 
 \begin{equation*}
-\FMdisplay{2083}{0pt}{\left( {L_{i} - \left( {1 - 2\varepsilon} \right)L_{i - 1}} \right)/\left( {2\varepsilon} \right) \geq L_{i - 1}/2 \geq 2P}
+\FMdisplay{2084}{0pt}{\left( {L_{i} - \left( {1 - 2\varepsilon} \right)L_{i - 1}} \right)/\left( {2\varepsilon} \right) \geq L_{i - 1}/2 \geq 2P}
 \end{equation*}
 
 by symmetry. For a fixed free set form a random integer $m \times r$ matrix $Z$. Its free rows are the identity in order. Each other row is a sum of preceding rows with independent fresh lazy coefficients. Thus for fixed $v$, with probability at least $\left( {2P} \right)^{m - r}$ we have $v \equiv Zg\operatorname{mod}q$ for its free entries $g$. Indeed independent successful tests on the original coefficients imply this success inductively. Each column\textquoteright{}s absolute sum at most doubles at each addition after its first one, so entries are bounded by $2^{m}$.
@@ -1533,7 +1540,7 @@ Conversely fix $Z$. The matrix $C = Z^{\top}B$ has rank $r$ by the identity rows
 \textbf{Why one lift suffices.} Among nonzero maximal minors choose columns $I$ minimizing the exponent $\nu$ of $p$ in $\mathrm{\Delta} = \det C_{I}$. Write $E$ for the adjugate of $C_{I}$. For every column $C_{j}$ the entries of $EC_{j}$ are replacement determinants, all divisible by $p^{\nu}$. Hence
 
 \begin{equation*}
-\FMdisplay{2122}{0pt}{\left( {\mathrm{\Delta}/p^{\nu}} \right)C_{j} = C_{I}\left( {EC_{j}/p^{\nu}} \right).}
+\FMdisplay{2123}{0pt}{\left( {\mathrm{\Delta}/p^{\nu}} \right)C_{j} = C_{I}\left( {EC_{j}/p^{\nu}} \right).}
 \end{equation*}
 
 The left multiplier is a unit modulo $p^{a}$. So any $g'$ agreeing with $g$ modulo $d$ and killing $C_{I}$ modulo $q$ kills all of $C$ modulo $q$. Indeed it does so modulo $p^{a}$ by this identity and modulo $d$ by agreement.
@@ -1545,13 +1552,13 @@ For each such $p^{a}$ coprime to $d$ choose any lift $g'$ killing $C_{I}$ modulo
 Dividing by the representation probability and summing gives at most
 
 \begin{equation*}
-\FMdisplay{2153}{0pt}{m^{O{(1)}}\exp\left( {cm} \right)\sum\limits_{1 \leq r \leq \lambda m}\binom{m}{r}\binom{\ell}{r}2^{r}\left( {3/4} \right)^{m - r}.}
+\FMdisplay{2154}{0pt}{m^{O{(1)}}\exp\left( {cm} \right)\sum\limits_{1 \leq r \leq \lambda m}\binom{m}{r}\binom{\ell}{r}2^{r}\left( {3/4} \right)^{m - r}.}
 \end{equation*}
 
 By $\binom{\ell}{r} \leq \left( {e\ell/r} \right)^{r}$ the log of this bound divided by $m$ is at most
 
 \begin{equation*}
-\FMdisplay{2156}{0pt}{\log\left( {3/4} \right) + c + 2\lambda\log\left( {2e/\lambda} \right) + \lambda\log\left( {8/3} \right) + o(1).}
+\FMdisplay{2157}{0pt}{\log\left( {3/4} \right) + c + 2\lambda\log\left( {2e/\lambda} \right) + \lambda\log\left( {8/3} \right) + o(1).}
 \end{equation*}
 
 This is negative for small fixed $c$ and large $m$, since $\lambda\rightarrow 0$ with $c$. This proves \hyperlink{bit-atom}{(18)}.
@@ -1568,7 +1575,7 @@ Indeed if every prime factor is small, multiply them with multiplicity up to the
 \textbf{Moderate orders.} For $3 \leq d \leq \exp\left( {cm} \right)$, the average of $\cos^{4}\left( {\pi j/d} \right)$ over residues $j$ is $3/8$. Thus the probability that some primitive annihilator $w$ of such order with $P_{d}(w) \leq 2/d$ has $\prod_{i}\left| {\cos\left( {\pi w_{i}/d} \right)} \right| > \exp\left( {- 2cm} \right)$ is at most
 
 \begin{equation*}
-\FMdisplay{2175}{0pt}{\sum\limits_{3 \leq d \leq \exp{({cm})}}\left( {2/d} \right)^{m + 1}d^{m}\exp\left( {8cm} \right)\left( {3/8} \right)^{m}.}
+\FMdisplay{2176}{0pt}{\sum\limits_{3 \leq d \leq \exp{({cm})}}\left( {2/d} \right)^{m + 1}d^{m}\exp\left( {8cm} \right)\left( {3/8} \right)^{m}.}
 \end{equation*}
 
 Indeed count candidates by the fourth moment, then test the columns. This is exponentially small. At order two the product vanishes. For every primitive annihilator of order $2 \leq q \leq \exp\left( {cm} \right)$ each nonzero frequency $h$ reduces to an annihilator of order $d = q/\gcd\left( {h,q} \right)$ by dividing $hv$ by $\gcd\left( {h,q} \right)$. Thus off the exceptions, \hyperlink{bit-atom}{(18)} and Fourier inversion give $P_{q}(v) \leq \left( {1 + \exp\left( {- cm} \right)} \right)/q$.
@@ -1596,13 +1603,13 @@ For each deletion fixed in advance the bits are independent and fair, so this ne
 Set $t = \sin^{2}x$, $s = 1 + c$, $L = 1 - \lambda t$, $G = 2s^{2} - bt$ and
 
 \begin{equation*}
-\FMdisplay{2225}{0pt}{F = L^{b/{({2\lambda})}},\quad g_{b} = 1 - \frac{bt}{2s^{2}},\quad D = \log\frac{g_{b}}{F} - \frac{bct\left( {1 - t} \right)}{2\left( {s + 1} \right)}\left( {R + \frac{2s}{G}} \right)^{2}.}
+\FMdisplay{2226}{0pt}{F = L^{b/{({2\lambda})}},\quad g_{b} = 1 - \frac{bt}{2s^{2}},\quad D = \log\frac{g_{b}}{F} - \frac{bct\left( {1 - t} \right)}{2\left( {s + 1} \right)}\left( {R + \frac{2s}{G}} \right)^{2}.}
 \end{equation*}
 
 For $d(x) = c\sin x\cos xR(t)$ the derivative of $x + d(x)$ is
 
 \begin{equation*}
-\FMdisplay{2228}{0pt}{U = sJ = 1 + c\left( {\left( {1 - 2t} \right)R + 2t\left( {1 - t} \right)R'} \right),}
+\FMdisplay{2229}{0pt}{U = sJ = 1 + c\left( {\left( {1 - 2t} \right)R + 2t\left( {1 - t} \right)R'} \right),}
 \end{equation*}
 
 with primes denoting differentiation in $t$. We need $U \leq s$ and $U\exp\left( {mD} \right) \geq s$. These imply $U > 0$.
@@ -1615,25 +1622,25 @@ Use the basis $B_{k}^{i}(t) = t^{k}\left( {1 - t} \right)^{i - k}$ for $0 \leq k
 \item For $0 \leq c \leq 1$ take $b = 1$, $\lambda = 10/13$ and $m$ from \hyperlink{cap}{(12)}. Put
 
 \begin{equation*}
-\FMdisplay{2252}{0pt}{R = 1 + 2t/3 + t^{2}/2 + \left( {5 - 31c} \right)t^{3}/10 + \left( {23c - 9} \right)t^{4}/10.}
+\FMdisplay{2253}{0pt}{R = 1 + 2t/3 + t^{2}/2 + \left( {5 - 31c} \right)t^{3}/10 + \left( {23c - 9} \right)t^{4}/10.}
 \end{equation*}
 
 Then $30\left( {s - U} \right) = ct^{2}\sum_{k = 0}^{3}a_{k}B_{k}^{3}(t)$ with
 
 \begin{equation*}
-\FMdisplay{2254}{0pt}{\left( {a_{0},a_{1},a_{2},a_{3}} \right) = \left( {5,651c,348 - 63c,83 - 24c} \right).}
+\FMdisplay{2255}{0pt}{\left( {a_{0},a_{1},a_{2},a_{3}} \right) = \left( {5,651c,348 - 63c,83 - 24c} \right).}
 \end{equation*}
 \item For $c = y^{2}$, $0 < y \leq 1/2$ take $\lambda = b = r = 4y/\left( {1 + 3y} \right)$ and $m = 3/2 + 3c$. Put
 
 \begin{equation*}
-\FMdisplay{2259}{0pt}{R = 1 + 2t/3 + rt^{2}/2,\quad s - U = ct^{2}\left( {8/3 - 5r/2 + 3rt} \right).}
+\FMdisplay{2260}{0pt}{R = 1 + 2t/3 + rt^{2}/2,\quad s - U = ct^{2}\left( {8/3 - 5r/2 + 3rt} \right).}
 \end{equation*}
 \end{itemize}
 
 \textbf{One derivative test.} Put $T = t\left( {1 - t} \right)\left( {GR + 2s} \right)^{2}$. Since $\left( {T/G^{2}} \right)' = \left( {GT' + 2bT} \right)/G^{3}$,
 
 \begin{equation*}
-\FMdisplay{2262}{0pt}{\begin{matrix}
+\FMdisplay{2263}{0pt}{\begin{matrix}
 {tQ} & {= 2\left( {s + 1} \right)LG^{3}\left( {U' + mUD'} \right)} \\
  & {= 2\left( {s + 1} \right)LG^{3}U' + mbU\left( {\left( {s + 1} \right)\left( {G - 2L} \right)G^{2} - cL\left( {GT' + 2bT} \right)} \right).}
 \end{matrix}}
@@ -1646,13 +1653,13 @@ The factor $t$ cancels by the two vanishing derivatives. It suffices to show $Q 
 In the first case some basis coefficients of $P$ are negative. Use the positive multiplier $W = \sum_{k = 0}^{10}w_{k}B_{k}^{10}(t)$ with
 
 \begin{equation*}
-\FMdisplay{2288}{0pt}{\left( {w_{0},w_{2},w_{4},w_{6},w_{8},w_{10}} \right) = \left( {1,17,144,144,17,1} \right),}
+\FMdisplay{2289}{0pt}{\left( {w_{0},w_{2},w_{4},w_{6},w_{8},w_{10}} \right) = \left( {1,17,144,144,17,1} \right),}
 \end{equation*}
 
 and all odd entries zero. In the second take $W = 1$. Expand
 
 \begin{equation*}
-\FMdisplay{2290}{0pt}{WP = \sum\limits_{k = 0}^{i}\sum\limits_{l = 0}^{j}C_{kl}B_{k}^{i}(t)B_{l}^{j}\left( {v/h} \right).}
+\FMdisplay{2291}{0pt}{WP = \sum\limits_{k = 0}^{i}\sum\limits_{l = 0}^{j}C_{kl}B_{k}^{i}(t)B_{l}^{j}\left( {v/h} \right).}
 \end{equation*}
 
 Positive coefficients suffice even at the endpoints, since the basis functions never all vanish.
@@ -1673,7 +1680,7 @@ $H^{8}Q/y^{2}$ & $\left( {11,24} \right)$ & $64/3$ & $27$ & $\left( {0,1} \right
 To reproduce the table, form $P$ by the displayed formula for $tQ$ and ordinary polynomial multiplication. If $P$ has bidegree $\left( {d,j} \right)$, start with $h^{f}\left\lbrack {t^{e}v^{f}} \right\rbrack P$ and apply the following rule along each axis. For a list $a_{0},\ldots,a_{n}$ run through $u = 1,\ldots,n$. At step $u$, for $k = u,\ldots,1$ in descending order add $a_{k - 1}$ to $a_{k}$. This gives the basis coefficients since
 
 \begin{equation*}
-\FMdisplay{2316}{0pt}{t^{e} = \sum\limits_{k = e}^{d}\binom{d - e}{k - e}B_{k}^{d}(t)}
+\FMdisplay{2317}{0pt}{t^{e} = \sum\limits_{k = e}^{d}\binom{d - e}{k - e}B_{k}^{d}(t)}
 \end{equation*}
 
 and only the last $d - e$ steps affect the original entry at $e$. Finally convolve in the first index with the coefficients of $W$, since $B_{k}^{d}B_{l}^{n} = B_{k + l}^{d + n}$. The factors $13 \cdot 8 \cdot 30^{3}$ and $9 \cdot 2^{24}$, respectively, clear denominators.
@@ -1687,7 +1694,7 @@ The second case gives the bound at $b = r$ throughout $0 < y \leq 1/2$. For the 
 Fix $t > 0$. As a function of $b$, $D$ extends to zero with $D(0) = 0$. It is convex on $\left\lbrack {0,\rho} \right\rbrack$. Indeed $G \geq 2s^{2}L$, $G \geq 2s^{2}\left( {1 - t} \right)$, $G \geq s^{2}$ and $R \leq 5/2$, so
 
 \begin{equation*}
-\FMdisplay{2359}{0pt}{\begin{matrix}
+\FMdisplay{2360}{0pt}{\begin{matrix}
 {\frac{G^{2}}{t^{2}}\partial_{b}^{2}D} & {= \frac{G^{2}}{2L^{2}} - 1 - \frac{4cs^{2}\left( {1 - t} \right)}{\left( {s + 1} \right)G}\left( {2sR + \frac{6s^{2}}{G} - 1} \right)} \\
  & {\geq 2s^{4} - 1 - 10c \geq 1 - 2c > 0.}
 \end{matrix}}
@@ -1697,30 +1704,31 @@ Here the factor multiplying the parentheses is at most $2c/\left( {s + 1} \right
 
 \section[Verification]{Verification}
 
-Each Lean comparison named here is a folder in \FMcode{Review}. Its file \FMcode{Challenge.lean} states the results and imports only Mathlib, \FMcode{Solution.lean} proves them, and \FMcode{comparator.json} lists the statements to compare. A name that is a link leads to the public repository. The other comparisons are not in it.
+Each Lean comparison named here is a folder in \FMcode{Review}. Its file \FMcode{Challenge.lean} states the results and imports only Mathlib, \FMcode{Solution.lean} proves them, and \FMcode{comparator.json} lists the statements to compare.
 
 \textbf{Checked in Lean.}
 
 \begin{itemize}
-\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/LazyWalk/Challenge.lean}{\FMcode{LazyWalk}} has 17 statements. They give \hyperlink{bound}{(1)} for $0 \leq p \leq 1/32$ and the equality cases of \hyperlink{main}{Theorem 1.1} for $0 < p \leq 1/32$, for rational and real matrices and for vectors over extension fields of the rationals. In this range they also give the least base for every minimum rank and \hyperlink{correlated}{(3)} for rational matrices.
-\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/WalkBase/Challenge.lean}{\FMcode{WalkBase}} has 11 on rational matrices. They give the equality criterion at $p = 0$ in \hyperlink{main}{Theorem 1.1}, the values $2^{- k}$ and $\alpha^{k}$ for $k$ pairs and the expansion \hyperlink{optimum}{(2)} with an explicit error. Through $p = 1/32$ they give optimality for any set of ranks containing a positive one, even for target zero or rational subspaces.
-\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/Shift/Challenge.lean}{\FMcode{Shift}} has 4. They give the strict maximum at zero in \hyperlink{merging}{\S{}5} for rational matrices and the sharp cutoff $p = 1/4$ for maximality at zero.
-\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/PairEnergy/Challenge.lean}{\FMcode{PairEnergy}} has 4. They give the balancing lemma with real factors, the lower bounds on $\kappa$ in \hyperlink{balancing}{\S{}4} and an example attaining the last bound.
-\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/WalkBalance/Challenge.lean}{\FMcode{WalkBalance}} has 1. It is \hyperlink{balance}{Lemma 4.1}, with integer powers of two.
-\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/WalkCrossing/Challenge.lean}{\FMcode{WalkCrossing}} has 11 on \hyperlink{overtake}{\S{}6.1}. They give \hyperlink{densities}{Proposition 6.1}, the equation for $p_{\ast}$ and its solution, violations of \hyperlink{bound}{(1)} in every positive rank for $p_{\ast} < p \leq 1/4$ and both examples at $p = 1/22$. For equal steps and $0 < p \leq 1/4$ they show that \hyperlink{bound}{(1)} holds exactly when $p \leq p_{\ast}$.
-\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/WalkDensity/Challenge.lean}{\FMcode{WalkDensity}} has 7 on the densities and moment comparisons in \hyperlink{densities}{Proposition 6.1}.
-\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/WalkDisplacement/Challenge.lean}{\FMcode{WalkDisplacement}} proves the scalar bounds $0 < J \leq 1$ and $D + \frac{\log J}{m} \geq 0$, with equality in the second exactly at $t = 0$. In \hyperlink{scalar-check}{Appendix~B} it covers $0 \leq c \leq 1$. In \hyperlink{biased-scalar}{Appendix~B.1} it covers $0 < y \leq \frac{1}{2}$ at $b = r$ and $0 < y \leq \frac{5}{11}$ throughout $r \leq b \leq \frac{10}{13}$ with $\lambda = b$. Its proof checks the two arrays of coefficients in Lean.
-\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/WalkMatrix/Challenge.lean}{\FMcode{WalkMatrix}} has 8 on the signed partition in \hyperlink{support-test}{\S{}7.1}, the numbers of relations and active labels, a rational defining matrix, the block masses and the triple against two pairs.
-\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/WalkGap/Challenge.lean}{\FMcode{WalkGap}} has 6 for rational matrices. For $0 < p \leq 1/32$, where $v < c$, they give \hyperlink{runner}{Theorem 8.1} with threshold $c$, the order $1 > t_{3} > c$, the three scores and \hyperlink{stronger}{Lemma 8.3}.
-\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/WalkVariable/Challenge.lean}{\FMcode{WalkVariable}} has 13 statements. They give the bound, sharpness and all equality cases of \hyperlink{var-main}{Theorem 9.1} for rational matrices with $0 \leq p_{i} \leq 1/32$, including pins and signed blocks when some probabilities vanish. They also give attainment for $a > 0$ and the partition cost, minimising sizes and length comparisons in \hyperlink{fixed-length}{Corollary 9.2} throughout $0 \leq p < 1/3$. The wider range is for the costs alone.
-\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/ExpansionConditionalMean/Challenge.lean}{\FMcode{ExpansionConditionalMean}} has 3 on \hyperlink{conditional-gap}{Corollary 8.4}. They give the dependence of the score on the kernel alone and positivity of both conditioning events. For each $k \geq 2$ one error constant works for all $k < m \leq n$, $0 < p \leq 1/32$ and both events. The comparison is in Paper 4\textquoteright{}s folder and counts here.
+\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/LazyWalk/Challenge.lean}{\FMcode{LazyWalk}} has 17 statements. They give \hyperlink{bound}{(1)} for $0 \leq p \leq 1/32$ and the equality cases of \hyperlink{main}{Theorem 1.1} for $0 < p \leq 1/32$, for rational and real matrices and for vectors over extension fields of the rationals. In this range they also give the least base for every minimum rank and \hyperlink{correlated}{(3)} for rational matrices.
+\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/WalkRange/Challenge.lean}{\FMcode{WalkRange}} has 8 for real matrices and targets and $0 \leq p \leq 1/8$. They give the bound of \hyperlink{main}{Theorem 1.1}, also with the rank of the columns over $\mathbb{Q}$ as exponent, and $\gamma^{k}$ as the least upper bound at every rank, even for target zero. They locate $p_{\ast}$ and give the equality cases for $0 < p \leq p_{\ast}$, strictness beyond it and the case of rank zero.
+\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/WalkBase/Challenge.lean}{\FMcode{WalkBase}} has 11 on rational matrices. They give the equality criterion at $p = 0$ in \hyperlink{main}{Theorem 1.1}, the values $2^{- k}$ and $\alpha^{k}$ for $k$ pairs and the expansion \hyperlink{optimum}{(2)} with an explicit error. Through $p = 1/32$ they give optimality for any set of ranks containing a positive one, even for target zero or rational subspaces.
+\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/Shift/Challenge.lean}{\FMcode{Shift}} has 4. They give the strict maximum at zero in \hyperlink{merging}{\S{}5} for rational matrices and the sharp cutoff $p = 1/4$ for maximality at zero.
+\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/PairEnergy/Challenge.lean}{\FMcode{PairEnergy}} has 4. They give the balancing lemma with real factors, the lower bounds on $\kappa$ in \hyperlink{balancing}{\S{}4} and an example attaining the last bound.
+\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/WalkBalance/Challenge.lean}{\FMcode{WalkBalance}} has 1. It is \hyperlink{balance}{Lemma 4.1}, with integer powers of two.
+\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/WalkCrossing/Challenge.lean}{\FMcode{WalkCrossing}} has 11 on \hyperlink{overtake}{\S{}6.1}. They give \hyperlink{densities}{Proposition 6.1}, the equation for $p_{\ast}$ and its solution, violations of \hyperlink{bound}{(1)} in every positive rank for $p_{\ast} < p \leq 1/4$ and both examples at $p = 1/22$. For equal steps and $0 < p \leq 1/4$ they show that \hyperlink{bound}{(1)} holds exactly when $p \leq p_{\ast}$.
+\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/WalkDensity/Challenge.lean}{\FMcode{WalkDensity}} has 7 on the densities and moment comparisons in \hyperlink{densities}{Proposition 6.1}.
+\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/WalkDisplacement/Challenge.lean}{\FMcode{WalkDisplacement}} proves the scalar bounds $0 < J \leq 1$ and $D + \frac{\log J}{m} \geq 0$, with equality in the second exactly at $t = 0$. In \hyperlink{scalar-check}{Appendix~B} it covers $0 \leq c \leq 1$. In \hyperlink{biased-scalar}{Appendix~B.1} it covers $0 < y \leq \frac{1}{2}$ at $b = r$ and $0 < y \leq \frac{5}{11}$ throughout $r \leq b \leq \frac{10}{13}$ with $\lambda = b$. Its proof checks the two arrays of coefficients in Lean.
+\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/WalkMatrix/Challenge.lean}{\FMcode{WalkMatrix}} has 8 on the signed partition in \hyperlink{support-test}{\S{}7.1}, the numbers of relations and active labels, a rational defining matrix, the block masses and the triple against two pairs.
+\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/WalkGap/Challenge.lean}{\FMcode{WalkGap}} has 6 for rational matrices. For $0 < p \leq 1/32$, where $v < c$, they give \hyperlink{runner}{Theorem 8.1} with threshold $c$, the order $1 > t_{3} > c$, the three scores and \hyperlink{stronger}{Lemma 8.3}.
+\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/WalkVariable/Challenge.lean}{\FMcode{WalkVariable}} has 13 statements. They give the bound, sharpness and all equality cases of \hyperlink{var-main}{Theorem 9.1} for rational matrices with $0 \leq p_{i} \leq 1/32$, including pins and signed blocks when some probabilities vanish. They also give attainment for $a > 0$ and the partition cost, minimising sizes and length comparisons in \hyperlink{fixed-length}{Corollary 9.2} throughout $0 \leq p < 1/3$. The wider range is for the costs alone.
+\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionConditionalMean/Challenge.lean}{\FMcode{ExpansionConditionalMean}} has 3 on \hyperlink{conditional-gap}{Corollary 8.4}. They give the dependence of the score on the kernel alone and positivity of both conditioning events. For each $k \geq 2$ one error constant works for all $k < m \leq n$, $0 < p \leq 1/32$ and both events. The comparison is in Paper 4\textquoteright{}s folder and counts here.
 \end{itemize}
 
-\textbf{Counted elsewhere.} For \hyperlink{application}{\S{}7}, \hyperlink{ref-RW}{[RW]} reports \FMcode{ExpansionEquality} on the counts, equality at $p = 0$ and the criterion by active labels for $0 < p \leq 1/32$. It also reports \FMcode{ExpansionConditioning} on the witness distribution, the conditional probability in \hyperlink{probability}{\S{}7.2} and its limit. For the estimates proved in \hyperlink{exception}{Appendix~A}, \hyperlink{ref-RG}{[RG]} reports \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/ExpansionSquare/Challenge.lean}{\FMcode{ExpansionSquare}} for Lemma 7 and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/ExpansionSteps/Challenge.lean}{\FMcode{ExpansionSteps}} for (10.1) in greater generality.
+\textbf{Counted elsewhere.} For \hyperlink{application}{\S{}7}, \hyperlink{ref-RW}{[RW]} reports \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionEquality/Challenge.lean}{\FMcode{ExpansionEquality}} on the counts, equality at $p = 0$ and the criterion by active labels for $0 < p \leq 1/32$. It also reports \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionConditioning/Challenge.lean}{\FMcode{ExpansionConditioning}} on the witness distribution, the conditional probability in \hyperlink{probability}{\S{}7.2} and its limit. For the estimates proved in \hyperlink{exception}{Appendix~A}, \hyperlink{ref-RG}{[RG]} reports \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionSquare/Challenge.lean}{\FMcode{ExpansionSquare}} for Lemma 7 and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionSteps/Challenge.lean}{\FMcode{ExpansionSteps}} for (10.1) in greater generality.
 
-\textbf{Proved only on paper.} Above $1/32$ the general bound, optimality and equality cases in \hyperlink{main}{Theorem 1.1} go beyond the Lean comparisons. The steps outside the comparisons include \hyperlink{near-full}{(10)}, \hyperlink{fourier-bases}{Lemma 6.2} and the passage from the scalar estimate to the change of variables in the integral. There is no comparison for \hyperlink{sharpness}{\S{}6.2} above $1/8$, including the endpoint $p = 1/2$.
+\textbf{Proved only on paper.} The comparisons do not cover \hyperlink{near-full}{(10)}, \hyperlink{fourier-bases}{Lemma 6.2} or the passage from the scalar estimate to the change of variables in the integral. There is no comparison for \hyperlink{sharpness}{\S{}6.2} above $1/8$, including the endpoint $p = 1/2$.
 
-The extensions of \hyperlink{runner}{Theorem 8.1} and \hyperlink{conditional-gap}{Corollary 8.4} above $1/32$ through $p_{\ast}$, the suprema and attainment in \hyperlink{runner-full}{Corollary 8.2} and the entire range of \hyperlink{var-main}{Theorem 9.1} above $1/32$ also have written proofs only. The same holds for \hyperlink{biased-bound}{Theorem 10.1} and \hyperlink{real-law}{Corollary 10.2}, including the transitions between maximisers and the use of the scalar estimate under the integral. For real matrices the extension criterion at $p = 0$, \hyperlink{runner}{Theorem 8.1}, \hyperlink{stronger}{Lemma 8.3} and \hyperlink{var-main}{Theorem 9.1} have no separate comparison. In \hyperlink{exception}{Appendix~A} the wide-rectangle count, the moment proof of \hyperlink{fresh-test}{Lemma A.1} and the fair-bit argument for \hyperlink{large-order}{Lemma A.2} have no separate comparisons.
+The extensions of \hyperlink{runner}{Theorem 8.1} and \hyperlink{conditional-gap}{Corollary 8.4} above $1/32$ through $p_{\ast}$, the suprema and attainment in \hyperlink{runner-full}{Corollary 8.2} and the entire range of \hyperlink{var-main}{Theorem 9.1} above $1/32$ have written proofs only. The same holds for \hyperlink{biased-bound}{Theorem 10.1} and \hyperlink{real-law}{Corollary 10.2}, including the transitions between maximisers and the use of the scalar estimate under the integral. For real matrices the extension criterion at $p = 0$, \hyperlink{runner}{Theorem 8.1}, \hyperlink{stronger}{Lemma 8.3} and \hyperlink{var-main}{Theorem 9.1} have no separate comparison. In \hyperlink{exception}{Appendix~A} the wide-rectangle count, the moment proof of \hyperlink{fresh-test}{Lemma A.1} and the fair-bit argument for \hyperlink{large-order}{Lemma A.2} have no separate comparisons.
 
 Earlier work and the following steps have no separate comparison statement.
 
@@ -1733,33 +1741,42 @@ Earlier work and the following steps have no separate comparison statement.
 \item in \hyperlink{variable}{\S{}9}, the examples and asymptotic estimate after \hyperlink{fixed-length}{Corollary 9.2}, the reduced costs, the five-base comparison and the quotient estimates.
 \end{itemize}
 
-The Lean proof of \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/LazyWalk/Challenge.lean}{\FMcode{LazyWalk}} has its own versions of the steps in \hyperlink{parity}{\S{}2} to \hyperlink{merging}{\S{}5}.
+The Lean proof of \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/LazyWalk/Challenge.lean}{\FMcode{LazyWalk}} has its own versions of the steps in \hyperlink{parity}{\S{}2} to \hyperlink{merging}{\S{}5}. Through $1/32$ \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/WalkRange/Challenge.lean}{\FMcode{WalkRange}} uses the correlated pair from that proof. Beyond, its Fourier estimate is different.
 
 \textbf{Differences.}
 
 \begin{itemize}
-\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/Shift/Challenge.lean}{\FMcode{Shift}}, \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/WalkCrossing/Challenge.lean}{\FMcode{WalkCrossing}} and the rational matrix statements of \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/LazyWalk/Challenge.lean}{\FMcode{LazyWalk}} take rational targets. Neither walk on rational columns can hit a nonrational target. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/WalkBase/Challenge.lean}{\FMcode{WalkBase}}, \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/WalkDensity/Challenge.lean}{\FMcode{WalkDensity}}, \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/WalkGap/Challenge.lean}{\FMcode{WalkGap}} and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/WalkVariable/Challenge.lean}{\FMcode{WalkVariable}} allow real targets. The real matrix versions in \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/LazyWalk/Challenge.lean}{\FMcode{LazyWalk}} use real rank and independence.
+\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/Shift/Challenge.lean}{\FMcode{Shift}}, \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/WalkCrossing/Challenge.lean}{\FMcode{WalkCrossing}} and the rational matrix statements of \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/LazyWalk/Challenge.lean}{\FMcode{LazyWalk}} take rational targets. Neither walk on rational columns can hit a nonrational target. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/WalkBase/Challenge.lean}{\FMcode{WalkBase}}, \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/WalkDensity/Challenge.lean}{\FMcode{WalkDensity}}, \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/WalkGap/Challenge.lean}{\FMcode{WalkGap}} and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/WalkVariable/Challenge.lean}{\FMcode{WalkVariable}} allow real targets. The real matrix versions in \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/LazyWalk/Challenge.lean}{\FMcode{LazyWalk}} use real rank and independence.
+\item Above $1/32$ the proof of \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/WalkRange/Challenge.lean}{\FMcode{WalkRange}} changes the Fourier factors along a path of quadratics in $\sin^{2}x$, using integration by parts on the torus in place of a change of variables. Bennett, Carbery, Christ and Tao \hyperlink{ref-BCCT}{[BCCT]} use monotonicity along heat flow for related inequalities. Up to $1/10$ it packs three bases and bounds the projection diagonals by two more integrations by parts. Beyond $1/10$ it needs neither.
 \item The Lean version of \hyperlink{correlated}{(3)} also assumes $M > 0$. This follows from $0 < Z \leq \left( {2\alpha} \right)^{k}M$.
-\item In \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/PairEnergy/Challenge.lean}{\FMcode{PairEnergy}} the factors are positive real numbers, and the diagonal entries come as close to $\frac{1}{2}$ as one likes. Its last bound therefore has $\frac{1}{4}$ in place of $\frac{5}{36}$.
-\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/WalkCrossing/Challenge.lean}{\FMcode{WalkCrossing}} allows nonzero coefficients of any common size. Its proof uses a substitution in the two Fourier integrals and an integer recurrence at $p = 1/22$.
-\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/WalkMatrix/Challenge.lean}{\FMcode{WalkMatrix}} and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/ExpansionConditionalMean/Challenge.lean}{\FMcode{ExpansionConditionalMean}} work with real subspaces. In a square with $D = k$ and one witness, the Lean proof of \hyperlink{conditional-gap}{Corollary 8.4} bounds the opposite score by $c$. For the longer interval we average that score given the occurrence of a specified witness.
+\item In \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/PairEnergy/Challenge.lean}{\FMcode{PairEnergy}} the factors are positive real numbers, and the diagonal entries come as close to $\frac{1}{2}$ as one likes. Its last bound therefore has $\frac{1}{4}$ in place of $\frac{5}{36}$.
+\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/WalkCrossing/Challenge.lean}{\FMcode{WalkCrossing}} allows nonzero coefficients of any common size. Its proof uses a substitution in the two Fourier integrals and an integer recurrence at $p = 1/22$.
+\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/WalkMatrix/Challenge.lean}{\FMcode{WalkMatrix}} and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionConditionalMean/Challenge.lean}{\FMcode{ExpansionConditionalMean}} work with real subspaces. In a square with $D = k$ and one witness, the Lean proof of \hyperlink{conditional-gap}{Corollary 8.4} bounds the opposite score by $c$. For the longer interval we average that score given the occurrence of a specified witness.
 \end{itemize}
 
 \textbf{Computed.} The multiplier in \hyperlink{scalar-check}{Appendix~B} gives 392 positive coefficients in the proof of \hyperlink{scalar-displacement}{(13)}. For biased bits \hyperlink{biased}{Section~10} and \hyperlink{biased-scalar}{Appendix~B.1} add two one-variable checks and a bivariate check with 300 positive coefficients. The Python script \FMcode{check\_lazy\_transport.py} uses Horner\textquoteright{}s rule to compute the same coefficients and verify positivity using only the standard library. It also checks the brackets for $q_{L}$ at the two endpoints of the interval for $\delta_{0}$ and for $p_{L}$ at $\delta = 1/4$. Rational substitutions verify the three fair-sign crossing brackets.
 
-The program \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/papers/lazy-walks/first_violation.py}{\FMcode{first\_violation.py}} finds the length 734 in \hyperlink{overtake}{\S{}6.1} by exact arithmetic. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/WalkCrossing/Challenge.lean}{\FMcode{WalkCrossing}} proves it. For $0 < p \leq 1/32$ tests compare \FMcode{walk\_gap.py} with direct counts for \hyperlink{runner}{Theorem 8.1}. Separately, \FMcode{check\_walk\_gap.py} enumerates subspaces spanned by binary points through seven coordinates. At seven it tests $6\, 046$ representatives of $10\, 923\, 230$ subspaces under coordinate permutations. Substituting $1/p = 32 + t$ gives exact polynomial checks of the three equalities and certifies the strict alternative by nonnegative coefficients and a positive constant term for $t \geq 0$. See the program notes for coverage.
+The program \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/lazy-walks/first_violation.py}{\FMcode{first\_violation.py}} finds the length 734 in \hyperlink{overtake}{\S{}6.1} by exact arithmetic. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/WalkCrossing/Challenge.lean}{\FMcode{WalkCrossing}} proves it. For $0 < p \leq 1/32$ tests compare \FMcode{walk\_gap.py} with direct counts for \hyperlink{runner}{Theorem 8.1}. Separately, \FMcode{check\_walk\_gap.py} enumerates subspaces spanned by binary points through seven coordinates. At seven it tests $6\, 046$ representatives of $10\, 923\, 230$ subspaces under coordinate permutations. Substituting $1/p = 32 + t$ gives exact polynomial checks of the three equalities and certifies the strict alternative by nonnegative coefficients and a positive constant term for $t \geq 0$. See the program notes for coverage.
 
 For $p_{i} \leq 1/32$ the program \FMcode{block\_bound.py} constructs minimising partitions for \hyperlink{var-main}{Theorem 9.1}. Its tests check small instances.
 
-\textbf{Checks.} The 12 comparisons have 88 statements in all. With Lean and Mathlib 4.37.0, Comparator matched every statement with its proof, and three kernels accepted the proofs: Lean\textquoteright{}s own, NanoDa and con-ron. The proofs use no axioms other than \FMcode{propext}, \FMcode{Quot.sound} and \FMcode{Classical.choice}. The runs were made on an existing build and without Comparator\textquoteright{}s inner sandbox, which the container does not allow. They do not show that a statement says what the paper claims.
+\textbf{Checks.} The 13 comparisons have 96 statements in all. With Lean and Mathlib 4.37.0, Comparator matched every statement with its proof, and three kernels accepted the proofs: Lean\textquoteright{}s own, NanoDa and con-ron. The proofs use no axioms other than \FMcode{propext}, \FMcode{Quot.sound} and \FMcode{Classical.choice}. The runs were made on an existing build and without Comparator\textquoteright{}s inner sandbox, which the container does not allow. They do not show that a statement says what the paper claims.
 
 \section[AI disclosure]{AI disclosure}
 
 Large language models contributed ideas, drafted and checked proofs, and wrote code and text. Errors may remain in the arguments or in the translation of mathematical claims into formal statements. This paper has not been peer reviewed.
 
+\textbf{What was checked.} Verification describes the Lean checks of 96 statements. For 26 of them AI sessions made two readings, one describing the statement without the paper and one looking for differences from the paper. The text has been revised since some of these readings. No such pair of readings is recorded for the other 70.
+
+\textbf{What was not checked.} The parts of \hyperlink{runner}{Theorem 8.1}, \hyperlink{conditional-gap}{Corollary 8.4} and \hyperlink{var-main}{Theorem 9.1} above $1/32$, the suprema and attainment in \hyperlink{runner-full}{Corollary 8.2}, \hyperlink{sharpness}{\S{}6.2} above $1/8$ and the results on biased bits in \hyperlink{biased-bound}{Theorem 10.1} and \hyperlink{real-law}{Corollary 10.2} have written proofs only. For \hyperlink{main}{Theorem 1.1} Lean uses another proof above $1/32$ and does not check \hyperlink{near-full}{(10)}. For equality at $p = 0$ in \hyperlink{main}{Theorem 1.1} and for \hyperlink{runner}{Theorem 8.1} and \hyperlink{var-main}{Theorem 9.1} Lean treats rational matrices only. No person has recorded a comparison of the Lean statements with the paper. No review of the proofs by an independent expert is recorded.
+
+\textbf{The author\textquoteright{}s checks.} There is no record yet of what the author has read or checked in this paper.
+
 \section[References]{References}
 
 \FMreference{\FMtarget{ref-AGKW}[AGKW]} M. Aizenman, F. Germinet, A. Klein and S. Warzel. \href{https://doi.org/10.1007/s00440-007-0125-7}{\emph{On Bernoulli decompositions for random variables, concentration bounds, and spectral localization}}. \emph{Probab. Theory Related Fields} \textbf{143} (2009), 219\textendash{}238. \href{https://arxiv.org/pdf/0707.0095v1}{Preprint}.
+
+\FMreference{\FMtarget{ref-BCCT}[BCCT]} Jonathan Bennett, Anthony Carbery, Michael Christ and Terence Tao. \href{https://doi.org/10.1007/s00039-007-0619-6}{\emph{The Brascamp\textendash{}Lieb inequalities: finiteness, structure and extremals}}. \emph{Geom. Funct. Anal.} \textbf{17} (2008), 1343\textendash{}1415. \href{https://arxiv.org/abs/math/0505065v3}{Preprint}.
 
 \FMreference{\FMtarget{ref-Bar}[Bar]} F. Barthe. \href{https://doi.org/10.1007/s002220050267}{\emph{On a reverse form of the Brascamp\textendash{}Lieb inequality}}. \href{https://arxiv.org/pdf/math/9705210v1}{Preprint}.
 
@@ -1799,13 +1816,13 @@ Large language models contributed ideas, drafted and checked proofs, and wrote c
 
 \FMreference{\FMtarget{ref-Pol}[Pol]} A. R. Polavarapu. \href{https://arxiv.org/abs/2606.25204v3}{\emph{Exponential Rank Bounds for Random Matrices}}. arXiv:2606.25204v3 (2026).
 
-\FMreference{\FMtarget{ref-RB}[RB]} D. Remahl. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/papers/corank/paper.pdf}{\emph{Beyond singularity: the uniform exponential rate for corank tails of random sign matrices}}. Companion paper, version 2 (2026).
+\FMreference{\FMtarget{ref-RB}[RB]} D. Remahl. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/corank/paper.pdf}{\emph{Beyond singularity: the uniform exponential rate for corank tails of random sign matrices}}. Paper 1, version 3 (2027).
 
-\FMreference{\FMtarget{ref-RG}[RG]} D. Remahl. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/papers/expansion/paper.pdf}{\emph{A strict exponential gap for sign matrix singularity and a finite expansion for corank}}. Companion paper, version 1 (2026).
+\FMreference{\FMtarget{ref-RG}[RG]} D. Remahl. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/expansion/paper.pdf}{\emph{A strict exponential gap for sign matrix singularity and a finite expansion for corank}}. Paper 4, version 2 (2027).
 
-\FMreference{\FMtarget{ref-RR}[RR]} D. Remahl. \emph{A uniform rank expansion for rectangular sign matrices}. Companion paper, unpublished manuscript (2026).
+\FMreference{\FMtarget{ref-RR}[RR]} D. Remahl. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/expansion/companions/rectangles.pdf}{\emph{A uniform rank expansion for rectangular sign matrices}}. Companion to Paper 4, version 1 (2027).
 
-\FMreference{\FMtarget{ref-RW}[RW]} D. Remahl. \emph{Which relations explain a rank deficiency?} Companion note, unpublished manuscript (2026).
+\FMreference{\FMtarget{ref-RW}[RW]} D. Remahl. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/expansion/companions/connections.pdf}{\emph{Which relations explain a rank deficiency?}} Companion to Papers 1\textendash{}4, version 1 (2027).
 
 \FMreference{\FMtarget{ref-SW}[SW]} Z. Song and H. Wang. \href{https://arxiv.org/abs/2607.00495v2}{\emph{Rank deficiency of Bernoulli random matrices for growing corank}}. arXiv:2607.00495v2 (2026).
 

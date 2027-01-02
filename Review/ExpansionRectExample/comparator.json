@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Review.ExpansionRectExample.Challenge",
+  "solution_module": "Review.ExpansionRectExample.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionRectExample.supplement_line",
+    "FiniteMath.Verification.ExpansionRectExample.row_line",
+    "FiniteMath.Verification.ExpansionRectExample.equality_included",
+    "FiniteMath.Verification.ExpansionRectExample.boundary_line",
+    "FiniteMath.Verification.ExpansionRectExample.both_line",
+    "FiniteMath.Verification.ExpansionRectExample.column_terms_enter",
+    "FiniteMath.Verification.ExpansionRectExample.row_errors_are_columns",
+    "FiniteMath.Verification.ExpansionRectExample.column_spaces",
+    "FiniteMath.Verification.ExpansionRectExample.column_sum"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

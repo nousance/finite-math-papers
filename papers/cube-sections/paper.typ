@@ -6,17 +6,17 @@
   display-title: [How many different sizes#linebreak() can a cube section have?],
   short: "How many different sizes can a cube section have?",
   category: "Combinatorics",
-  issued: datetime(year: 2026, month: 12, day: 28),
+  issued: datetime(year: 2027, month: 1, day: 1),
   status: "published",
-  version: 1,
+  version: 2,
   keywords: ("binary cube", "linear sections", "independent sets", "clique counts", "sparsity", "constraint languages"),
   msc: ("05A16", "52B05", "05C69", "15A03", "68R07", "08A70"),
   abstract: [
-    A real $k$-dimensional plane meets the binary cube in at most $2^k$ points. Only $O(2^k k^(-3 slash 2))$ positive sizes occur across all ambient dimensions. Yet every integer from one through $2^(k-(1 slash 4+o(1))E)$ occurs, where $E=(log_2 k)^2 slash log_2 log_2 k$. If each output uses at most $sqrt(log_2 k)$ nonzero coefficient magnitudes in a common choice of inputs, $2^(k-(1 slash 2+o(1))E)$ sizes occur.
+    A real $k$-dimensional plane meets the binary cube in at most $2^k$ points. Across all ambient dimensions only $O(2^k k^(-3 slash 2))$ positive sizes occur. Yet every integer from one through $2^k slash k^C$ occurs for an absolute $C$. One affine hyperplane in the $(k+1)$-cube suffices, even with positive integer weights of polynomial size. With at most $A$ distinct nonzero coefficient magnitudes per output in common input coordinates, the number of sizes and the length of their initial interval both have the form $2^(k-Theta(L^2 slash (log_2 L+log_2 A)))$, uniformly for $1<=A<=k$ and $L=log_2 k$.
 
     For integers $1<=d<=log_2 k$ the number of sizes at least $2^(k-d)$ has binary logarithm
     $ (2^d-1) log_2(k slash 2^d)+O(2^d). $
-    This holds also for independent-set counts and, for $d>=3$, for sizes missed by graphs. For fixed $1<gamma<3 slash 2$ the number of sizes at least $2^k k^(-gamma)$ has binary logarithm $k-k slash (log_2 k)^(1+o(1))$. At fixed density we determine the exact power of $k$ and characterize the Boolean languages of bounded arity with polynomially many counts. Lean covers the fixed-density results and qualitative sparsity. For quantitative sparsity Lean assumes an inverse theorem of Nguyen and Vu. The paper gives an elementary proof. The uniform and intermediate estimates, improved interval and Appendix C have written proofs only.
+    This holds also for independent-set counts and, for $d>=3$, for sizes missed by graphs. For fixed $1<gamma<3 slash 2$ the number of sizes at least $2^k k^(-gamma)$ has binary logarithm $k-k slash (log_2 k)^(1+o(1))$. At fixed density we determine the exact power of $k$ and characterize the Boolean languages of bounded arity with polynomially many counts. Lean covers the fixed-density results and qualitative sparsity. For quantitative sparsity Lean assumes an inverse theorem of Nguyen and Vu. The paper gives an elementary proof. The uniform and intermediate estimates, the single hyperplane construction and Appendix C have written proofs only.
   ],
 )
 #let low(x) = $floor(#x)$
@@ -36,20 +36,26 @@ Let $Gamma(k)$ collect the numbers of independent sets of simple graphs on $k$ v
 ] <growth>
 
 #caveats[
-  The constants in @growth depend on $alpha$. We give a uniform estimate below. The optimal rate for $abs(S_k)$ remains open.
+  The constants in @growth depend on $alpha$. We give a uniform estimate below. For the total number of sizes we determine the order of the logarithmic deficit. Its leading constant remains open.
 ]
 
 *All sizes.* Write $L=log_2 k$ and $ell=log_2 L$. Hailemeskel #cited("Hai")[Theorem 1] proved $abs(S_k)=o(2^k)$. We give a rate. For absolute $M,c>0$ and all sufficiently large $k$ we prove
 $ abs(S_k (M k^(-3 slash 2))) <= 2^(k-c k slash (L ell)), quad "hence" quad abs(S_k)=O(2^k k^(-3 slash 2)). $
 Fewer than $M 2^k k^(-3 slash 2)$ positive integers lie below the threshold. See @moving–@rate-scale.
 
-*An initial interval.* Let $I_k$ be the largest integer such that $1,dots,I_k$ all belong to $S_k$. By @rate and @weighted-graph-counts,
-$ (3 slash 2)L-O(1) <= k-log_2 abs(S_k) <= k-log_2 I_k <= (1 slash 4+o(1)) L^2 slash ell. $
-The construction adds one equation to the edge tests of a graph. Two binary integers with prescribed sum make an independent set contribute the sum of its vertex weights. In @affine-multiplicities we show that the constant $1 slash 4$ is sharp for these weighted totals.
+*An initial interval.* Let $I_k$ be the largest integer such that $1,dots,I_k$ all belong to $S_k$. By @rate and @interval,
+$ (3 slash 2)L-O(1) <= k-log_2 abs(S_k) <= k-log_2 I_k <= C L $
+for an absolute $C$. Thus only a polynomial factor separates the initial interval from the whole range of integers.
+
+Each integer from one through $2^k slash k^C$ occurs on an affine hyperplane in the $(k+1)$-cube. This is the smallest ambient cube in which a $k$-plane can vary. This is a question about coefficients of $product_i (1+x^(w_i))$. In RavenclawPrefect’s example from the answer to Ghoshal #cited("Ghs")[case $n=5$], the coefficient of $x^3$ in $(1+x)^3(1+x^2)^2$ is seven. One can choose all three units, or one of each weight in six ways. We construct such a polynomial for a prescribed coefficient by matching two rows of bits. A parity sign isolates one digit at a time. Matching equal sums makes its multiplier a sum of squares, so the digit has a strictly positive effect on the count.
 
 *Few coefficient magnitudes.* For $1<=A<=k$ let $S_(k,A)$ consist of sizes realizable with a choice of $k$ input coordinates such that each other coordinate, written as a linear form in the inputs, uses at most $A$ distinct nonzero coefficient magnitudes. The magnitudes may differ from one form to the next. This includes $Gamma(k)$ already for $A=1$. We prove in @few-magnitudes that
 $ k-log_2 abs(S_(k,A))=(1 slash 2+o(1)) L^2 slash ell quad "if" quad A<=L^(1 slash 2+o(1)). $
-Ordinary graph counts give the lower bound on the number of sizes (@selectors). Our upper bound allows arbitrarily many forms of any width. Together with the interval bound this shows that ordinary graph counts account for at most a fraction $2^(-(1 slash 4-o(1))L^2 slash ell)$ of the integers through $I_k$.
+Ordinary graph counts give the lower bound on the number of sizes (@selectors). Our upper bound allows arbitrarily many forms of any width. Together with the interval bound this shows that ordinary graph counts account for at most a fraction $2^(-(1 slash 2-o(1))L^2 slash ell)$ of the integers through $I_k$.
+
+Write $I_(k,A)$ for the length of the initial interval in $S_(k,A)$. Uniformly for $1<=A<=k$, both $k-log_2 abs(S_(k,A))$ and $k-log_2 I_(k,A)$ have order
+$ L^2 slash (ell+log_2 A). $
+We split the hyperplane equation into smaller ones by reading the weights a few binary digits at a time (@interval). Thus an interval through $2^k slash k^C$ for some fixed $C$ is possible exactly when $A>=k^epsilon$ for a fixed $epsilon>0$ and all large $k$. For a single hyperplane that same conclusion requires order $k slash L$ distinct weights.
 
 For any fixed $0<beta<=1$, @polynomial-magnitudes gives
 $ k-log_2 abs(S_(k,A)) >= (1+ceil(1 slash beta) slash 2)L-O_beta (1) quad "for" quad A<=k^beta. $
@@ -141,10 +147,12 @@ For rational $alpha$, @strict gives an effective three-way comparison and decide
 == Outline
 @controls proves @sparse. @parity and @fixed prove @growth. @moving–@rate-scale give the argument for @rate and the intermediate bounds, with auxiliary estimates proved in @rate-proof. @quasi refines the fixed-density estimates to eventual quasi-polynomials.
 
-The graph comparison occupies @signs–@finish. The construction in @weighted-graphs has a matching upper bound in @few-magnitudes. @uniform-size proves @uniform-law, using the cuts of @cuts and the descriptions from @moving and @rate-proof. @constraint proves @sorting. @thresholds proves @test-order and @effective treats strict comparison.
+The graph comparison occupies @signs–@finish. The construction in @weighted-graphs has a matching upper bound in @few-magnitudes, and @many-weights gives the longer interval. @uniform-size proves @uniform-law, using the cuts of @cuts and the descriptions from @moving and @rate-proof. @constraint proves @sorting. @thresholds proves @test-order and @effective treats strict comparison.
 
 = Controls <controls>
 We give the qualitative version of the exposure argument #cited("Hai")[§§2–4]. Let $V$ have dimension $k$ and let $a=abs(V inter {0,1}^n)>=alpha 2^k$. Choose $k$ coordinates forming a basis of the linear forms on $V$. Call these the _inputs_. Every other coordinate is a linear form in them. A _test_ asks whether one such form takes a value in ${0,1}$. There may be arbitrarily many tests. Complementing an input or output gives an affine form, and the argument works equally well for affine forms. Under uniform binary inputs, $a slash 2^k$ is the probability that all tests pass.
+
+Koide #cited("KoiNine")[abstract] studies a restricted family of these tests on nine inputs. Requiring a primitive integer form to take one of two consecutive integer values gives an affine test after subtracting the smaller value. Koide fixes the number of pairwise nonparallel, noncoordinate directions and asks for the largest count strictly below half. Here we allow any number of tests and count the different sizes.
 
 #lemma[
   If a form has $m>=2$ nonzero coefficients, its test passes with probability at most $3 slash 4$. This probability tends to zero as $m arrow.r infinity$.
@@ -666,7 +674,7 @@ Thus $127$ is the first missing count above $10$ on nine vertices. Since $a_k>=2
 == The smallest sizes <smallest>
 Groenland #cited("Gro")[Problem 7.20, p. 128] and Johnston #cited("Joh")[Problem 2.20, p. 35] ask for $I_k$. Both record $I_k=Omega(2^(k slash 2))$ from the binary construction of Melo and Winter #cited("MW")[preprint, Proposition 2.7]. Erdős and Erné #cited("EE")[Theorem 2] realize every integer from $k+1$ through $2^(k-6k^(5 slash 6))$ as a graph count. For $1<=u<=k$ we get a section of size $u$ by taking a clique on $u-1$ vertices and forcing the remaining inputs to zero.
 
-Write $I(k)$ for the end of the run of graph counts starting at $k+1$, so $I_k>=I(k)$. Neve, Pokrovskiy and Shapiro #cited("NPS")[Lemma 3.1 and proof of Theorem 4.1] distinguish counts by their low digits. For consecutive counts the companion paper corrects the high digits, giving $k-log_2 I(k)=O(L^3)$ (“An interval of exact counts”). Its own blocks give the asymptotic $L^2 slash (2 ell)$ (“Sections of the cube”). Here we halve the leading constant in the resulting upper bound on $k-log_2 I_k$.
+Write $I(k)$ for the end of the run of graph counts starting at $k+1$, so $I_k>=I(k)$. Neve, Pokrovskiy and Shapiro #cited("NPS")[Lemma 3.1 and proof of Theorem 4.1] distinguish counts by their low digits. For consecutive counts the companion paper corrects the high digits, giving $k-log_2 I(k)=O(L^3)$ (“An interval of exact counts”). Its own blocks give the asymptotic $L^2 slash (2 ell)$ (“Sections of the cube”). For sections we first improve the leading constant to $1 slash 4$ with affine multiplicities. A single hyperplane then gives deficit of order $L$ (@interval).
 
 == Weighted independent sets <weighted-graphs>
 Given a graph on $k-2R$ vertices, assign its vertices nonnegative integer weights $a_v$ with sum at most $2^R$. Add up the weights of the vertices in each independent set, then sum over all independent sets. The result is $sum_v a_v M_v$, where $M_v$ counts the independent sets containing $v$. This total counts solutions of the edge tests together with one equation
@@ -678,7 +686,6 @@ Fix $1<=p<=2$. Let $G_(k,p)$ collect the positive totals over all nonnegative in
 #theorem[
   For every fixed $1<=p<=2$,
   $ k-log_2 J_(k,p) <= (1 slash (2p)+o(1))L^2 slash ell. $
-  In particular $J_(k,2)<=I_k$ gives $k-log_2 I_k<=(1 slash 4+o(1))L^2 slash ell$.
 ] <weighted-graph-counts>
 
 #proof[
@@ -736,6 +743,192 @@ Take $n_i=n(b slash 2)^(i-1)$, so $N=n B$, and enlarge $P_0$ to $2n$ vertices. T
 With all selectors and address vertices absent the rest are free, giving the required density for every choice of deletions. The odd multiples above give every residue modulo $2^(b N)$ since the same argument applies with the enlarged $P_0$ and the new number of extras. As $B$ has order $L^(t-1)$,
 $ k-b N=O_t (n+L+b B)=O_(t,epsilon) (k slash L^t). $
 This gives the required counts. Since $Gamma(k) subset.eq S_(k,A) subset.eq S_k$, the claims follow by monotonicity.
+
+== One hyperplane <many-weights>
+Consider an affine hyperplane in the $k$-cube. If it contains a vertex, complementing the coordinates where that vertex has a one gives a linear hyperplane of dimension $k-1$ with the same count and coefficient magnitudes. Write $H_(k,A)$ for the positive counts of vertices on such hyperplanes with at most $A$ distinct nonzero coefficient magnitudes in the normal. The coefficients can be real. Ghoshal #cited("Ghs")[question] asks for the list of such counts without restricting the normal. We find the order of the logarithmic deficit of the initial interval.
+
+Melo and Winter #cited("MW")[arXiv v1, Proposition 2.1 and (6)] already realize $k$ vertices on one hyperplane in the $k$-cube and list seven for dimension four with unrestricted ambient dimension. Their binary construction in @smallest allows several outputs. Here we prescribe one coefficient of a product of $k$ binomials, allowing the weights and the target to depend on that coefficient. A related problem of Xu #cited("XuCap")[Theorem 1.1] requires every coefficient from the constant term through the leading term to lie between one and a fixed cap and minimizes the degree for distinct positive weights.
+
+#theorem(main: true)[
+  There is an absolute $C$ such that, for all large $k$, each integer from one through $2^k slash k^C$ is a coefficient of a polynomial
+  $ product_(i=1)^k (1+x^(w_i)), quad 1<=w_i<=k^C, $
+  with integer weights taking $O(k slash L)$ distinct values. Equivalently it counts subsets of a labelled list of $k$ positive integers with a prescribed sum.
+
+  More generally, uniformly for $sqrt(k L)<=A<=k$,
+  $ k-log_2 abs(H_(k,A)) quad "and" quad k-log_2 max {m : {1,dots,m} subset.eq H_(k,A)} $
+  both have order $L+k slash A$. For systems of tests, uniformly for $1<=A<=k$, both $k-log_2 abs(S_(k,A))$ and $k-log_2 I_(k,A)$ have order $L^2 slash (ell+log_2 A)$.
+] <interval>
+
+Thus a loss of only a polynomial factor in the length of the interval costs order $k slash L$ different weights for one hyperplane. The necessity holds even for arbitrary real weights. For systems of tests any fixed positive power of $k$ suffices.
+
+*Plan.* Suppose we want $X$ solutions. For the low digits we can use binomial coefficients. Requiring $q$ ones among $l$ bits gives $binom(l,q)$ choices. A separate bit for each digit lets us choose $q$ and give these choices a prescribed multiplicity. The cost of the separate bits would leave too few solutions for the middle digits.
+
+For these we use two rows of bits. At address $h$ we match their sums, giving position $h$ weight zero. Its bit can then flip. A parity sign cancels the effect of every digit except the one at $h$, and pairing the rows turns the coefficient left over into a sum of squares. Thus the same two rows can carry many middle digits. We make the digits into quotients by successive division. It will suffice that consecutive divisors differ by at most a factor $2^(O(b))$, where $b$ is the number of bits we can spend on a quotient.
+
+#lemma[
+  Let $K=floor(log_2 X)$ be sufficiently large, $p=ceil(log_2 K)$ and $p<=b<=sqrt(K)$ an integer. Then $X$ counts subsets of prescribed sum on $K+O(b)$ labelled elements. The weights and target are positive integers at most $2^(O(b))$. The weights take $O(K slash b)$ distinct values.
+] <pack-equations>
+
+Taking $b=p$ gives polynomially bounded weights. Increasing $b$ reduces the number of distinct weights at the cost of more elements. We give the construction before deducing @interval. A numerical example at the end of the section produces a coefficient of 919.
+
+*One equation from several.* Use $n=K-256 b$ data bits and $O(b)$ extra bits. For integer affine equations $E_i=0$ let $m_i$ be one plus the sum of the absolute values of the coefficients of $E_i$, including the constant. Our budget is
+$ sum_i log_2 m_i=O(b). $
+Then $P=product_i m_i=2^(O(b))$. The single form $E=sum_i E_i product_(j<i) m_j$ has sum of absolute coefficients at most $P-1$ by telescoping. Its vanishing forces all the equations by reducing modulo the first radix, dividing and repeating. With $v$ bits $x_i$ in use, impose
+$ E+P(sum_i x_i+Z-v)=0 $
+with an unsigned $ceil(log_2(v+1))$-bit integer $Z$. Reduction modulo $P$ forces $E=0$, then $Z$ is unique. All weights are positive and the target is positive. Both are bounded by $(v+1) P$.
+
+We use three operations. Their costs include the extra bits and the logarithms of the radices.
+- A Boolean gate costs $O(1)$. For example $x+y=2z+t$ gives $z=x y$ and the parity bit $t$ uniquely.
+- To impose $E_i=0$ only under a flag $d=1$, write $E_i=R-2^a (1-d)$ with $a=ceil(log_2 m_i)$. Set all $a+1$ bits of $R$ to zero under $d$ by gates. At $d=0$ the extension is unique. The cost is $O(a+1)$.
+- To give an assignment multiplicity $V>=0$ under a flag, require two sufficiently wide unsigned integers to have sum $V-1$ under the flag, and set them to zero otherwise. This gives $V$ choices, including none when $V=0$, by @weighted-graphs. We use a constant number of such operations, with integer affine $V$ of size at most $2^(O(b))$.
+
+*Multiplication tables.* We need two products of $p$-bit integers on one part of the assignments. Ordinary partial products would take $p^2$ gates. Instead, when a flag is one we use some of the data bits as entries of tables, with a unique filling for each input. When the flag is zero every entry is free. We will then use the entries for leading digits of $X$.
+
+It suffices to square $d$-bit integers for $d=p+1$, by $2x y=(x+y)^2-x^2-y^2$. Take pairwise coprime moduli $q$ between $sqrt(4d)$ and $4d$ with product at least $2^(2d)$. We need only $O(d slash log d)$ of them. Indeed take the largest power at most $4d$ of each prime up to $4d$, stopping as soon as the product suffices. Each such power exceeds $sqrt(4d)$ by maximality. Their full product is the least common multiple of $1,dots,4d$, divisible by $binom(4d,2d)$ since each prime power contributes at most one to the exponent in the factorial quotient. This binomial coefficient is at least $2^(4d) slash (4d+1)$.
+
+For input $H$ and proposed square $Y$ stored in $d$ and $2d$ bits respectively, take $q$ data bits $z_0,dots,z_(q-1)$ per modulus. Under the flag require
+$ sum_u z_u=1, quad H equiv sum_u u z_u mod q, quad Y equiv sum_u u^2 z_u mod q. $
+The first congruence chooses the table entry. The second forces $Y=H^2$ since the product of the moduli exceeds the absolute difference. Conversely this always works.
+
+Reduce all binary place values and squares modulo $q$ in advance. Each congruence is an equation with a unique signed quotient times $q$. The quotient has polynomial size in $p$, even on arbitrary strings, so use $O(log p)$ bits with an offset. When the flag is zero, set the stored square and quotient bits to zero and leave the table bits free. The disabled equations determine their own slack bits. The sum of the absolute coefficients of each equation is polynomial in $p$. Thus the cost per modulus is $O(log p)$, hence $O(p)$ altogether. The two products use
+$ W=6 sum_q q=O(p^2 slash log p) $
+data bits in disjoint tables.
+
+*The two ends of the expansion.* For $1<=l<=n$ form a list of binomial coefficients starting with $binom(l,0)=1$. Scan to the middle, keeping the next coefficient whenever it is at least $2^b$ times the last retained one. At most $1+l slash b$ remain. Consecutive retained ratios are at most $l 2^b<=2^(2b)$, by the ratio of adjacent binomial coefficients. The largest retained value is at least $2^l slash ((l+1)2^b)$.
+
+Take four parts, selected by flags summing to one. In each inactive part set its auxiliary registers to zero by gates, leaving gate outputs and slack bits to their defining equations. This costs $O(b)$ gates in total. The inactive part itself imposes no restrictions on data bits, even those it uses as table entries or selectors. Each part uses the same $n$ data bits.
+- The free part gives every assignment multiplicity $c$.
+- The leading part uses the list with $l=W$. Select one retained index $i$ by flags summing to the leading flag. Impose a total of $i$ ones among the table entries. Give the assignment multiplicity $v_i$. This contributes $v_i 2^(n-W) binom(W,i)$ for index $i$.
+- The low part sets aside $m=ceil(2n slash b)$ data bits and uses the list with $l=n-m$. Assign one of these $m$ bits to each retained index. Require exactly one assigned bit to be one, selecting $i$, and all unused bits of the $m$ to be zero. Require $i$ ones among the $l$ other bits. Multiplicity $u_i$ now contributes $u_i binom(l,i)$.
+- The middle part matches rows and uses the two products. Its contributions will span the gap between the two lists.
+
+The leading list has $O(1+W slash b)=O(b)$ indices, so we can pay for its flags, setting them to zero outside that part. The low list has at most $1+(n-m) slash b<=m$ indices. The unused bits there are set to zero by a single conditional sum equation. In each list the index and the multiplicity are affine sums of the selection bits. Thus even for the longer list we need only a constant number of conditional equations.
+
+*Choosing a middle digit.* Let $M$ be the least power of two at least $max(8,n slash (12b^2))$ and put $J=2M-1$. Split the positions $1,dots,J$ into groups $N,dots,2N-1$ with $N=2^g$ for $0<=g<=log_2 M$. Use one flag per group summing to the middle flag. Under group $g$ select an address $h=N+r$ with $0<=r<N$. The flags specify $N$ by an affine sum, so this takes $O(p)$ bits, using a nonnegative binary difference for the upper bound.
+
+*Two rows.* A row has bits $y_1,dots,y_J$ and $8J$ independent unsigned $5p$-bit integers with sum $Z$. Write
+$ S=sum_(j=1)^J (j-h)y_j+Z, quad T=sum_(j=1)^J w_j y_j, quad w_j=2^floor(log_2 j). $
+The first $J$ bits will carry digits. The integers in $Z$ will concentrate a finite Fourier sum near frequency zero. Use primes to denote the variables in an independent second row. Require
+#eq[$ S=S', quad T equiv T' mod N, quad "and use the sign" quad sigma=(-1)^((T-T') slash N). $] <match-rows>
+The condition $S=S'$ requires the product
+$ h(J+sum_j (y_j-y'_j))=J h+sum_j j(y_j-y'_j)+Z-Z'. $
+Store both factors in binary by equations. To obtain the divisibility condition and sign, store $T-T'$ with a power-of-two offset larger than $2J M$ and divisible by $2M$. Under group $g$ the bottom $g$ bits must vanish and bit $g$ determines the sign. This takes $O(p)$ gates by computing the suffix sums of the group flags, one per bit, and selecting bit $g$ with its own flag.
+
+For digits $t_j>=0$ with $sum_j t_j<c$ give every match multiplicity
+#eq[$ (c+sigma sum_j t_j y_j)(1+sum_j y'_j). $] <match-pay>
+The two factors use independent pairs of integers. For the first pair use separate conditional equations for the two signs. This product of counts needs no arithmetic multiplication.
+
+*Spacing the counts.* We also choose a prescribed number of ones in a separate pool of $2U$ data bits. Require their sum to equal $U+s$, where
+$ U=160 b M, quad s=delta_N r, quad delta_N=floor(80 b sqrt(M slash N)). $
+The second product multiplies $r$ by $delta_N$, stored by an affine sum of group flags. Moving away from the middle of the binomial row will let one group reach the scale of the next.
+
+All four operands of the two products fit in $p$ bits since $2J<2^p$ and $b sqrt(M)=O(sqrt(K))$ for large $K$. Store the products from their doubled values using equations. The two rows, the pool and the tables are disjoint and together take
+$ O(p J+b M+W)=O(K slash b)=o(K) $
+bits since $p<=b<=sqrt(K)$. The remaining data are free on this part.
+
+*Isolating a digit.* On fixing one address $h$, eliminate the deterministic variables, including the table entries. Among the remaining data, flipping $y_h$ preserves both requirements in @match-rows and reverses $sigma$, since $w_h=N$. So in the sum of @match-pay all terms with $t_j$ for $j!=h$ cancel. Flipping $y'_h$ then leaves only the term with $t_h y_h y'_h$ in the signed part.
+
+For example, fix both rows except for $x=y_h$ and $y=y'_h$. Suppose they match and let $epsilon$ be the sign when both missing bits are zero. Write $R,R'$ for the sums in @match-pay excluding those bits. Summing over the four ways to put them back gives
+$ sum_(x,y in {0,1}) (c+epsilon (-1)^(x-y) (R+t_h x))(1+R'+y)
+    =2c (3+2R') + epsilon t_h. $
+The other digits in $R$ have disappeared. All four assignments have the same two matching conditions, though their table entries may change.
+
+Let $E_h$ be the expectation of $sigma y_h y'_h$ over two independent uniform rows, taking the summand to be zero if either requirement fails. The coefficient of $t_h$ in the count is therefore
+#eq[$ D_h=2^(n-W) E_h 2^(-2U) binom(2U,U+s). $] <response>
+This is an integer since it is a signed count. The next estimate shows why we used both rows and included $Z$. Matching makes the frequency terms nonnegative. The extra integers make the high frequencies negligible.
+
+#lemma[
+  We have $2^(-14p N+2p)<=E_h<=1$. Within a group,
+  $ abs(log_2 E_(h+1)-log_2 E_h)<=4p. $
+] <scales>
+
+#proof[
+  Put $Q=2^(7p)$, $D=2^(5p)$. Average over $theta=a slash Q$ with $-Q slash 2<=a<Q slash 2$ integral, and over odd $u$ between $1$ and $2N$. The average of $exp(2pi i theta(S-S'))$ tests equality since $abs(S-S')<=J^2+8J D<Q$. For an integer $t$, the average of $exp(pi i u t slash N)$ vanishes unless $N$ divides $t$, when it is $(-1)^(t slash N)$. Apply this to $t=T-T'$.
+
+  The two rows give complex conjugates. The factor for $y_h$ in the first row is $-1 slash 2$ since we inserted $y_h$ and $w_h=N$. So $E_h$ is the average of the nonnegative expression
+  $ 1/4 abs(F(theta))^(16J) product_(j!=h) cos^2 (pi ((j-h)theta+frac(u w_j,2N))),
+    quad F(theta)=1/D sum_(z=0)^(D-1) exp(2pi i z theta). $
+  The independent integers in $Z$ explain the factor with $F$. It lets us use only small frequencies for the estimates.
+
+*One frequency suffices for positivity.* At $theta=1 slash Q$ and $u=1$, the power of $abs(F)$ is at least $1 slash 2$ for large $K$, since $abs(1-F)<=2pi D slash Q$ and $J<=2^p$. In later groups $w_j slash (2N)$ is an integer, so the product there is at least $1 slash 2$ by $J^3 slash Q^2=o(1)$. In earlier groups $w_j slash (2N)<=1 slash 4$, giving absolute cosines at least $1 slash 2$. The $N-1$ factors in the active group are squares of sines, each sine of magnitude at least $2 slash Q$. Including the averaging divisor $Q N$, this term alone gives at least
+  $ frac(1,16 N Q^(2N-1))>=2^(-14p N+2p). $
+
+  *Comparing neighbours.* For $abs(theta)>2^(-4p)$ geometric summation gives $abs(F(theta))<=1 slash (2D abs(theta))<=2^(-p)$. Thus these frequencies contribute at most $2^(-16p J)$, less than the single term above.
+
+For $abs(theta)<=2^(-4p)$ the product over earlier and later groups changes by a factor between $1 slash 2$ and $2$ when $h$ increases by one in its group. Indeed at $theta=0$ the absolute cosines for the later groups are one. For earlier groups $u w_j slash (2N)$ is at distance at least $1 slash (2N)$ from a half-integer, since $u$ is odd and $N slash w_j$ even. Thus the absolute cosines are at least $1 slash N$. For either address they change from their values at zero by at most $pi J 2^(-4p)$. The resulting change in the logarithm of the product is $O(J^2 N 2^(-4p))=o(1)$.
+
+  In the active group the factors are $sin^2(pi j theta)$ for distances $j$ in the two lists $1,dots,r$ and $1,dots,N-1-r$. Only one distance changes, from $N-1-r$ to $r+1$. For $theta!=0$ the ratio of the two absolute sines in either order is at most $2N$ by $2abs(x)<=abs(sin(pi x))<=pi abs(x)$ for $abs(x)<=1 slash 2$. At zero both products vanish when comparing two addresses. Hence the averages on the small frequencies compare within a factor $8N^2$. Allowing another factor two for the rest gives $16N^2<=2^(4p)$.
+]
+
+#proof(of: [@pack-equations])[
+  *The gap between consecutive divisors.* Put $B(s)=2U-log_2 binom(2U,U+s)$. We have $B(0)<=log_2(2U+1)<=2b$. For $0<=i<U slash 2$,
+  $ frac(2i,U)<= B(i+1)-B(i)=log_2 frac(U+i+1,U-i)<=frac(6(i+1),U). $
+  For the lower bound use $log ((1+x) slash (1-x))>=2x$ for $0<=x<1$. For the upper use $log(1+x)<=x$ and $U-i>=U slash 2$. Since $delta_N N<=U slash 2$, within a group
+  $ B(s+delta_N)-B(s)<=6 delta_N^2 N slash U<=240 b. $
+  At its end for $N>=8$ we have $s>=79 b sqrt(M slash N)(N-1)$ for large $K$. Thus
+  $ B(s)>=s(s-1) slash U>=0.99s^2 slash U>=28 b N. $
+
+  In @response write $q_h=n-W-log_2 D_h=B(s)-log_2 E_h$. Each group starts with $q_h<=14b N$ and consecutive values within it differ by at most $244 b$ by @scales. From $N>=8$ the last value is at least $28b N$, reaching the upper bound on the next start. Groups with $N<=8$ start by $112b$. The last reaches $28b M>=7n slash (3b)>m$.
+
+*Setting the digits.* Write $B_0$ for the coefficient of $c$ in the full count. The free part gives $2^n$ and on the middle part each address contributes at most $(J+1)2^n$. So $2^n<=B_0<=2^(n+3b)$. We want
+  $ X=c B_0 + sum_i v_i 2^(n-W) binom(W,i) + sum_h t_h D_h + sum_j u_j binom(n-m,j), $
+  where the two binomial sums use their respective retained lists. The coefficient $B_0$ is independent of the digits. The bound uses $1+J(J+1)<=2^(3b)$, since $J<2^p$ and $p<=b$.
+
+  Divide $X$ by $B_0$ to get $c$, then the successive remainders by the coefficients of $v_i$ in decreasing order down to $2^(n-W)$. Continue with the $D_h$ in address order, keeping only new strict minima until reaching at most $2^(n-m)$. Assign zero to skipped digits. Finish with the coefficients of $u_j$ in decreasing order through one. The final remainder is zero.
+
+  Indeed the first divisor after $B_0$ is at least $2^(n-2b)$ by the leading list bound, and the first low divisor is at least $2^(n-m-2b)$. In the middle each new minimum lowers the logarithm by at most $244 b$ by the preceding group estimates. Thus all quotients after $c$ are below $2^(250 b)$. Also $2^(253b)<=c<2^(256 b+1)$, so $sum_j t_j<c$. These bounds justify every multiplicity and we can fix all integer widths in advance.
+
+*Cost.* In addition to the two products and $O(b)$ gates, only a constant number of equations of size $2^(O(b))$ have been used. We have $n+O(b)=K+O(b)$ bits after packing. Set aside the two rows, pool, tables, $m$ low selection bits and all auxiliary bits. Together they number $O(K slash b)$ since $b<=sqrt(K)$. All other data have the same coefficient in every equation, hence also the same final weight.
+]
+
+For $b=p$ the construction can be carried out in polynomial time in $K$ for large $K$. For each address tabulate row counts by the two sums $(S,T)$, adding the bits one at a time. Keep also the total number of ones in the $y$ positions and the counts with $y_h=1$. A bit added to the row either preserves or shifts the pair of sums, and for a new one in the $y$ positions we add the corresponding count to the total number of ones. Pairing the tables under @match-rows gives $B_0$ and @response exactly, without approximating trigonometric sums. The ranges and the number of bits in each entry are polynomial.
+
+#proof(of: [@interval])[
+  *One equation.* Taking $b=p$ in @pack-equations uses $K+O(log K)$ elements of positive integer weight at most $K^(O(1))$. The coefficient at the target counts the required subsets. For the more general assertion, given $A>=sqrt(k L)$ take
+  $ b=max(p,ceil(C_0 K slash A)) $
+  for a sufficiently large absolute $C_0$. For large $k$ this is at most $sqrt(K)$ whenever $K<=k$ and $K$ is large. The number of distinct weights is then at most $A-1$ by @pack-equations. Use this construction for each $X$ with $K=floor(log_2 X)$ sufficiently large. The $K+O(b)$ positions fit into $k$ whenever $K<=k-C_1 (L+k slash A)$ for a large absolute $C_1$. Use $X$ elements of weight one with target one for the finitely many small exceptions. Pad any unused positions with a common weight greater than the target.
+
+  *Why so many weights?* A count on $k$ bits for a single nontrivial equation belongs to $S_(k-1)$, so @rate gives a deficit at least of order $L$. We prove the bound of order $k slash A$ for $sqrt(k L)<=A<=eta k slash L$ with $eta>0$ small. Complement bits to make all coefficients nonnegative. Suppose the count is at least $2^(k-D)$ with $D=floor(delta k slash A)$ for a small $delta>0$. Choose a maximal sublist of coefficients with distinct subset sums. Its length $r$ is at most $D$ by conditioning on all other bits. Every coefficient is a combination of these $r$ generators with coefficients in ${-1,0,1}$. Indeed adjoining any omitted coefficient gives two equal subset sums, exactly one of which uses that coefficient. This is the spanning argument of #cited("TV")[proof of Proposition 2.3] with the correction in #cited("DDFS")[Theorem 43 and footnote 2].
+
+Record the distinct representations, one per distinct coefficient, and their multiplicities, as well as the coordinates of an attained target in $[-k,k]^r$. Record a basis, over the rationals, of the span of all integer relations on the generators in $[-2k,2k]^r$. Membership in this span now decides whether the coordinate sum of a subset equals the target in the original weights. This determines the count in
+  $ O(A (r+L)+r^2 L)=O((eta+delta+delta^2)k) $
+  bits since $A^2>=k L$. Fix $eta,delta$ so the cost is at most $k slash 2$ for large $k$. Adding the fewer than $2^(k-D)$ smaller integers proves the required bound on $abs(H_(k,A))$.
+
+  *Systems of tests.* The lower bound for both deficits follows from @magnitudes. For $A<=C_2 L$, with $C_2$ a large absolute constant, @selectors and the cliques in @smallest give an interval with deficit $O(L^2 slash ell)$ already at $A=1$. For $A>C_2 L$ use the first assertion, writing each weight in base $R=2^(floor(log_2 A)-1)$ with digits $w_(i j)$. For the original target $T$ require
+  $ Y_j=sum_i w_(i j) x_i quad "for each" j, quad sum_j R^j Y_j=T. $
+  The $O(L slash log_2 A)$ integers $Y_j$ need $O(L)$ bits each and are unique. Each first equation uses at most $R-1+O(L)$ distinct nonzero magnitudes. The last uses only powers of two with exponents $O(L)$, since $R$ is dyadic. We count distinct magnitudes regardless of their size. Testing twice each difference and translating a solution to the origin preserve these bounds.
+
+Thus $C_3 L^2 slash log_2 A$ extra inputs suffice for an absolute $C_3$. Start with $floor(k-C_3 L^2 slash log_2 A)$ bits and pad any unused inputs by tests forcing them to zero. The resulting deficit is $O(L+L^2 slash log_2 A)$, as required.
+]
+
+*A coefficient of 919.* Take two addresses and one extra bit per row. We list the choices of digit bits explicitly to illustrate the count and the packing. The large construction avoids this list.
+
+Use rows $(x,a,z)$ and $(x',a',z')$. For $h=1,2$ take
+$ S=(1-h)x+(2-h)a+z, quad T=x+2a, quad N=h. $
+Impose @match-rows and pay each match $(c+sigma (t_1 x+t_2 a))(1+x'+a')$. At $h=1$ we need $a+z=a'+z'$ and the sign is $(-1)^(x-x')$. At $h=2$ the congruence modulo two forces $x=x'$, so equality of the first sums forces $z=z'$. The sign is $(-1)^(a-a')$. First omit the pair $(x,x')$ at address one or $(a,a')$ at address two.
+#align(center, table(columns: (61pt, 115pt, 85pt, 98pt), align: center,
+    tcell[Address], tcell[Without the pair], tcell[All matches], tcell[Contribution],
+    [$1$], [$1^2+2^2+1^2=6$], [$24$], [$48c+6t_1$],
+    [$2$], [$2 dot 2=4$], [$16$], [$32c+4t_2$],
+))
+
+Indeed the average of $1+x'+a'$ is two by complementation, and each match with the addressed bits omitted contributes one copy of its digit after the four choices in @match-pay are added. The multiplier six at address one is also the average of $abs(1+u)^4$ over the fourth roots of unity, namely $(16+4+0+4)/4$.
+
+All six bits free give $64 c$. For the leading digit require $z=z'$, giving $32v$. For the last digit use a single string, giving $w$. The three contributions to the coefficient of $c$ add to $64+48+32=144$. Successive division gives
+$ 919=144 dot 6+32 dot 1+6 dot 3+4 dot 1+1, $
+so $c=6$, $v=w=1$, $t_1=3$, $t_2=1$ with $t_1+t_2<c$.
+
+To obtain the actual weights, use 27 flags $f_i$. Give each a displacement $d_i$ and a payment $V_i$.
+- For the free, leading and last parts take $(d_i,V_i)=(0,192),(0,16),(1,1)$ respectively.
+- For address one take a flag for each of the sixteen tuples $(x,a,x',a')$, with $d_i=a'-a$. For address two take the eight with $x=x'$, with $d_i=0$. In both cases $V_i=(6+sigma (3x+a))(1+x'+a')$ with the sign above.
+
+The first three flags regroup the $384,32,1$ choices as $2 dot 192$, $2 dot 16$ and $1$. With two bits $z,z'$ and unsigned eight-bit integers $A,B$ set
+$ sum_i f_i=1, quad z-z'=sum_i d_i f_i, quad A+B=sum_i (V_i-1) f_i. $
+As $1<=V_i<=192$ the last equation gives $V_i$ choices, hence $(2-abs(d_i))V_i$ altogether for flag $i$. Combine these three equations with multipliers $1,28,84$. Reduction modulo $28$ forces the first. Then the second residual lies between $-2$ and $2$, so reduction modulo three after division forces it to vanish.
+
+Complement every flag and $z'$. The flags now have weights $28d_i+84(V_i-1)-1$, all positive. For example $(1,1,0,0)$ at address one gives $d_i=-1$, $V_i=2$ and weight $55$. Add two copies of 28 and two copies of each $84 dot 2^j$ for $0<=j<8$. For these 45 weights, $sum_i d_i=1$ and $sum_i (V_i-1)=484$. Thus the target is $29+28-27+84 dot 484=40686$. The coefficient there is 919.
+
+*Through the centre.* For a hyperplane through the centre of the $k$-cube, vertices occur in complementary pairs. Every positive even count up to $2^k slash k^C$ occurs on such a hyperplane for large enough absolute $C$. Indeed realize half the desired count on $k-2$ bits with target $T$. Add a weight $2T+1$, so the new sum $W'$ of all weights exceeds $2T$. Finally append weight $W'-2T$ and ask for half the total, namely $W'-T$. Subsets using the last weight correspond to the old solutions, and those omitting it to their complements.
 
 = Counting at a variable density <uniform-size>
 
@@ -929,7 +1122,7 @@ For $mu in H$ write $r_mu=dim "span" {u in K:u(mu)=1}$. Let $T=ceil(log_2(2d))$.
 The lower bounds were proved for $R$ sufficiently large. Choose a fixed integer $C$ large enough that for $R>=C$ all the relevant logarithms are at least $N R slash 4$. For $R<C$ and large $k$ we have $d-C>=3$. Apply this bound with $d-C$ and the larger threshold $2^(-d+C)$. By inclusion the original logarithms are at least $2^(-C)N C slash 4$. This completes @uniform-law.
 
 == Limits
-The bounds in @intro leave the orders of $k-log_2 abs(S_k)$ and $k-log_2 I_k$ open. At intermediate densities our unrestricted estimates differ by a factor of order $ell$. The matching estimate for weighted totals in @weighted-counts concerns a restricted class of sections. For $alpha$ in $(1 slash 4,5 slash 16]$ and for $alpha<=5 slash 32$ we do not determine the leading coefficients. We do not give the exact number of sizes in the linear range. In @uniform-law we do not determine the logarithms up to a factor tending to one when $R$ stays bounded, or the dependence on the distance from the lower endpoint when that distance shrinks relative to $2^(-d)$.
+The bounds in @intro leave the leading constants in $k-log_2 abs(S_k)$ and $k-log_2 I_k$ open. We do not know if either ratio to $L$ tends to a limit. At intermediate densities our unrestricted estimates differ by a factor of order $ell$. The matching estimate for weighted totals in @weighted-counts concerns a restricted class of sections. For $alpha$ in $(1 slash 4,5 slash 16]$ and for $alpha<=5 slash 32$ we do not determine the leading coefficients. We do not give the exact number of sizes in the linear range. In @uniform-law we do not determine the logarithms up to a factor tending to one when $R$ stays bounded, or the dependence on the distance from the lower endpoint when that distance shrinks relative to $2^(-d)$.
 
 = Constraint languages <constraint>
 The counting argument in @controls still works if the remaining solutions form an affine set over the field of two elements. For bounded arity, (CA) permits this reduction. Its failure produces more counts than any polynomial can bound.
@@ -1218,7 +1411,7 @@ For $w>=1$ the set $Sigma_w$ of probabilities for width at most $w$ is the corre
   Thus $s_w (alpha)=max(q,q-1+2^(w(q-1)) s')$ suffices.
 ]
 
-Zha #cited("Zha")[Lemma 5, pp. 5–6] gives locality for bounded patterns on a finite alphabet with independent variables whose laws come from a fixed finite list and have full support. The bounds are effective for rational laws and algebraic thresholds.
+Zha #cited("Zha")[Lemma 5, pp. 5–6] gives locality for bounded patterns on a finite alphabet with independent variables whose laws come from a fixed finite list and have full support. The bounds are effective for rational laws and algebraic thresholds. We cite them for comparison and have not checked them.
 
 #theorem[
   Let $0<alpha<=1$, and let $w$ be such that every test with more than $w$ nonzero coefficients passes with probability less than $alpha$, which exists by @width. Then a system of tests on $k$ variables has at least $alpha 2^k$ solutions if and only if each of its subsystems of at most $s_w (alpha)$ tests has.
@@ -1631,7 +1824,7 @@ For dyadic $alpha>=alpha_0>0$ with last one at position $e$, both bounds $T J$ a
 - #comparison("CubeSectionStrict", public: true) has the first item of @strict, the circuits of the second for every real $0<alpha<=1$, and the bound on the number of inputs in the third, with the reduction to one dimension in @finite-search. It also has the two bounds and the lemma on carries in @effective-bounds, the bound on $E$ for rational $alpha$, the upper bound on the number of determining inputs for dyadic $alpha$ in @finite-search, the stars, and the implication chain in @effective-circuits.
 - #comparison("CubeSectionSearch", public: true) gives decidability of membership in $cal(S)$ and $cal(G)$ for rational densities. For $0<a<=b$ the depth bound and size exponent are computable from $a,b$, and the three circuits for $alpha=a slash b$ from $a,b,k,m,L$. Computability here is in the sense of Mathlib. `word_injective` says that the written form of a circuit determines it.
 
-*Proved only on paper.* No comparison states the intermediate estimates of @intro, @polynomial-magnitudes, @rank-price, the list estimate in @rank-list, @weighted-graph-counts, the construction in @selectors, @magnitudes, @row-sum, @label-sum, @weighted-counts, @uniform-law, the lemmas in @uniform-size or the consequences for arbitrary thresholds, two-literal clauses and leading coefficients. In particular, `few_sums` does not give @few-sums for general $b,m$ or its application with $b=256$ in @uniform-core. The elementary proof of @coefficient-cost here, including the stronger bounds at its end, is independent of the inverse theorem assumed in Lean. No comparison states the running time of the two scans in @effective-circuits, the extension to headers or the bounds on the number of tests for dyadic thresholds at the end of @finite-search.
+*Proved only on paper.* No comparison states the intermediate estimates of @intro, @polynomial-magnitudes, @rank-price, the list estimate in @rank-list, @weighted-graph-counts, the construction in @selectors, @interval, @pack-equations, @scales, @magnitudes, @row-sum, @label-sum, @weighted-counts, @uniform-law, the lemmas in @uniform-size or the consequences for arbitrary thresholds, two-literal clauses and leading coefficients. In particular, `few_sums` does not give @few-sums for general $b,m$ or its application with $b=256$ in @uniform-core. The elementary proof of @coefficient-cost here, including the stronger bounds at its end, is independent of the inverse theorem assumed in Lean. No comparison states the running time of the two scans in @effective-circuits, the extension to headers or the bounds on the number of tests for dyadic thresholds at the end of @finite-search.
 
 No comparison states @no-approach, @dense-part, @classes, @digit, @three-outside, @tests, @rigid, @gap-test, the bound in @upper for a given $d'$, or the displays @expansion, @erdos and @average. The displays @bipartite and @core-density are stated only for $d=2$. All these are steps towards results that Lean checks. Lean counts the missed sizes of @four-words but does not say that they are the numbers @word-size. @free-count is checked for $alpha>3 slash 16$, where only the free case occurs. For smaller $alpha$ `words` treats both cases together. That a section has at most $2^k$ points for every $k$ is also shown only in the text.
 
@@ -1648,7 +1841,11 @@ That $Sigma_w$ contains no infinite increasing sequence, for which the text cite
 #lean-checks(statements: 97, "CubeSections", "CubeSectionGap", "CubeSectionLeading", "CubeSectionQuasi", "CubeSectionSteps", "CubeSectionLanguages", "CubeSectionCoclones", "CubeSectionExamples", "CubeSectionOrderType", "CubeSectionThresholds", "CubeSectionArity", "CubeSectionRate", "CubeSectionNormal", "CubeSectionStrict", "CubeSectionSearch")
 ]
 
-#ai-disclosure()
+#ai-disclosure(
+  read: 31, of: 97,
+  written: [The uniform estimates in @uniform-law and the intermediate ones after it, the results for few coefficient magnitudes in @magnitudes and @weighted-counts, the one-hyperplane construction in @interval and the elementary proof of @coefficient-cost have written proofs only.],
+  assumed: [The Lean statements on quantitative sparsity assume the inverse theorem of Nguyen and Vu.],
+)
 
 #pagebreak(weak: true)
 #references()

@@ -1,0 +1,29 @@
+{
+  "challenge_module": "Review.ExpansionReduceSteps.Challenge",
+  "solution_module": "Review.ExpansionReduceSteps.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionReduceSteps.mean_norm",
+    "FiniteMath.Verification.ExpansionReduceSteps.bilinear_tail",
+    "FiniteMath.Verification.ExpansionReduceSteps.quarter_nets",
+    "FiniteMath.Verification.ExpansionReduceSteps.norm_cost",
+    "FiniteMath.Verification.ExpansionReduceSteps.norm_any_base",
+    "FiniteMath.Verification.ExpansionReduceSteps.binomial_sum",
+    "FiniteMath.Verification.ExpansionReduceSteps.few_failures",
+    "FiniteMath.Verification.ExpansionReduceSteps.adaptive",
+    "FiniteMath.Verification.ExpansionReduceSteps.left_normal",
+    "FiniteMath.Verification.ExpansionReduceSteps.low_head",
+    "FiniteMath.Verification.ExpansionReduceSteps.high_head",
+    "FiniteMath.Verification.ExpansionReduceSteps.to_head",
+    "FiniteMath.Verification.ExpansionReduceSteps.frame_net",
+    "FiniteMath.Verification.ExpansionReduceSteps.net_point",
+    "FiniteMath.Verification.ExpansionReduceSteps.head_test",
+    "FiniteMath.Verification.ExpansionReduceSteps.near_frames",
+    "FiniteMath.Verification.ExpansionReduceSteps.far_frames",
+    "FiniteMath.Verification.ExpansionReduceSteps.rectangular_residual"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.LawOne.Challenge",
+  "solution_module": "Review.LawOne.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LawOne.balanced_deletion",
+    "FiniteMath.Verification.LawOne.few_normals",
+    "FiniteMath.Verification.LawOne.leading_one",
+    "FiniteMath.Verification.LawOne.sampling_one"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

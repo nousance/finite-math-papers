@@ -1,0 +1,31 @@
+{
+  "challenge_module": "Review.ExpansionLinkSteps.Challenge",
+  "solution_module": "Review.ExpansionLinkSteps.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionLinkSteps.pivot_mass",
+    "FiniteMath.Verification.ExpansionLinkSteps.retained_list",
+    "FiniteMath.Verification.ExpansionLinkSteps.empty_lists",
+    "FiniteMath.Verification.ExpansionLinkSteps.strict_cutoff",
+    "FiniteMath.Verification.ExpansionLinkSteps.list_size",
+    "FiniteMath.Verification.ExpansionLinkSteps.expectation_value",
+    "FiniteMath.Verification.ExpansionLinkSteps.deeper_tail",
+    "FiniteMath.Verification.ExpansionLinkSteps.column_span",
+    "FiniteMath.Verification.ExpansionLinkSteps.opposite_sides",
+    "FiniteMath.Verification.ExpansionLinkSteps.expected_loss",
+    "FiniteMath.Verification.ExpansionLinkSteps.pointwise",
+    "FiniteMath.Verification.ExpansionLinkSteps.between",
+    "FiniteMath.Verification.ExpansionLinkSteps.opposite_cost",
+    "FiniteMath.Verification.ExpansionLinkSteps.opposite_cost_two",
+    "FiniteMath.Verification.ExpansionLinkSteps.largest_bound",
+    "FiniteMath.Verification.ExpansionLinkSteps.opposite_pairs",
+    "FiniteMath.Verification.ExpansionLinkSteps.selection_errors",
+    "FiniteMath.Verification.ExpansionLinkSteps.block_limits",
+    "FiniteMath.Verification.ExpansionLinkSteps.surjections",
+    "FiniteMath.Verification.ExpansionLinkSteps.missed_labels"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "challenge_module": "Review.ProductTables.Challenge",
+  "solution_module": "Review.ProductTables.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductTables.refinement",
+    "FiniteMath.Verification.ProductTables.labels",
+    "FiniteMath.Verification.ProductTables.labels_capacity",
+    "FiniteMath.Verification.ProductTables.border",
+    "FiniteMath.Verification.ProductTables.inversion",
+    "FiniteMath.Verification.ProductTables.mobius_function",
+    "FiniteMath.Verification.ProductTables.first_kind",
+    "FiniteMath.Verification.ProductTables.second_kind",
+    "FiniteMath.Verification.ProductTables.first_total",
+    "FiniteMath.Verification.ProductTables.second_total",
+    "FiniteMath.Verification.ProductTables.positions",
+    "FiniteMath.Verification.ProductTables.six_squares",
+    "FiniteMath.Verification.ProductTables.six_threshold",
+    "FiniteMath.Verification.ProductTables.six_gaps",
+    "FiniteMath.Verification.ProductTables.seven_squares",
+    "FiniteMath.Verification.ProductTables.seven_two_more",
+    "FiniteMath.Verification.ProductTables.seven_threshold",
+    "FiniteMath.Verification.ProductTables.seven_gaps"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

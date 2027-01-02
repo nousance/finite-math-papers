@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.ExpansionInput.Challenge",
+  "solution_module": "Review.ExpansionInput.Solution",
+  "theorem_names": [
+    "FiniteMath.Review.ExpansionInput.kernel_atoms"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

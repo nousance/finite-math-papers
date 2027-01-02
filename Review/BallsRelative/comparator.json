@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.BallsRelative.Challenge",
+  "solution_module": "Review.BallsRelative.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsRelative.relative",
+    "FiniteMath.Verification.BallsRelative.probability_lower"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

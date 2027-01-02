@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Review.ProductProfile.Challenge",
+  "solution_module": "Review.ProductProfile.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductProfile.finite",
+    "FiniteMath.Verification.ProductProfile.range",
+    "FiniteMath.Verification.ProductProfile.profile",
+    "FiniteMath.Verification.ProductProfile.powers",
+    "FiniteMath.Verification.ProductProfile.triples"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

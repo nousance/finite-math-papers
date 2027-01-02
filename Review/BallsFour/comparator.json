@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.BallsFour.Challenge",
+  "solution_module": "Review.BallsFour.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsFour.erasure_max",
+    "FiniteMath.Verification.BallsFour.rank_max"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

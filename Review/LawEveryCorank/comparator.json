@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.LawEveryCorank.Challenge",
+  "solution_module": "Review.LawEveryCorank.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LawEveryCorank.every_corank",
+    "FiniteMath.Verification.LawEveryCorank.lower_bound",
+    "FiniteMath.Verification.LawEveryCorank.relative_error",
+    "FiniteMath.Verification.LawEveryCorank.upper_iff_error"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

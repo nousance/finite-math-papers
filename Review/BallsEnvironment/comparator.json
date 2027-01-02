@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.BallsEnvironment.Challenge",
+  "solution_module": "Review.BallsEnvironment.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsEnvironment.average_determined",
+    "FiniteMath.Verification.BallsEnvironment.average_mean",
+    "FiniteMath.Verification.BallsEnvironment.frequency_test",
+    "FiniteMath.Verification.BallsEnvironment.small_averages"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

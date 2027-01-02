@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.BallsUniformGap.Challenge",
+  "solution_module": "Review.BallsUniformGap.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsUniformGap.uniform_gap"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

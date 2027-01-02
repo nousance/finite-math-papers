@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.BallsGumbel.Challenge",
+  "solution_module": "Review.BallsGumbel.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsGumbel.gumbel"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

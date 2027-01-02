@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.DiagonalBoundary.Challenge",
+  "solution_module": "Review.DiagonalBoundary.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.DiagonalBoundary.near_one"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

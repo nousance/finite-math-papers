@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.SymmLawsEdges.Challenge",
+  "solution_module": "Review.SymmLawsEdges.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmLawsEdges.internal_family",
+    "FiniteMath.Verification.SymmLawsEdges.incident_family"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

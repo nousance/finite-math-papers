@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Review.ExpansionLinkSquares.Challenge",
+  "solution_module": "Review.ExpansionLinkSquares.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionLinkSquares.remove_border",
+    "FiniteMath.Verification.ExpansionLinkSquares.border_count",
+    "FiniteMath.Verification.ExpansionLinkSquares.paper_counts",
+    "FiniteMath.Verification.ExpansionLinkSquares.formulas_agree",
+    "FiniteMath.Verification.ExpansionLinkSquares.rank_two",
+    "FiniteMath.Verification.ExpansionLinkSquares.rank_three",
+    "FiniteMath.Verification.ExpansionLinkSquares.printed_terms"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Review.SymmQuadraticSteps.Challenge",
+  "solution_module": "Review.SymmQuadraticSteps.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmQuadraticSteps.card_label",
+    "FiniteMath.Verification.SymmQuadraticSteps.choices_exist",
+    "FiniteMath.Verification.SymmQuadraticSteps.one_match",
+    "FiniteMath.Verification.SymmQuadraticSteps.correct",
+    "FiniteMath.Verification.SymmQuadraticSteps.pieces"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

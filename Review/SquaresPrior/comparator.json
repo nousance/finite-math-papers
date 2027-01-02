@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Review.SquaresPrior.Challenge",
+  "solution_module": "Review.SquaresPrior.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SquaresPrior.link_minor",
+    "FiniteMath.Verification.SquaresPrior.deficiency_two",
+    "FiniteMath.Verification.SquaresPrior.minor_without_link",
+    "FiniteMath.Verification.SquaresPrior.no_link_of_core",
+    "FiniteMath.Verification.SquaresPrior.answer_of_core"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

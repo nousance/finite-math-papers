@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.ExpansionGeometry.Challenge",
+  "solution_module": "Review.ExpansionGeometry.Solution",
+  "theorem_names": [
+    "FiniteMath.Review.ExpansionGeometry.majority_unimodular",
+    "FiniteMath.Review.ExpansionGeometry.normalized_unimodular",
+    "FiniteMath.Review.ExpansionGeometry.row_support",
+    "FiniteMath.Review.ExpansionGeometry.half_counterexample"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

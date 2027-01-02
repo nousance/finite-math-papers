@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.CorankLow.Challenge",
+  "solution_module": "Review.CorankLow.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.CorankLow.second_count",
+    "FiniteMath.Verification.CorankLow.fair_bits"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

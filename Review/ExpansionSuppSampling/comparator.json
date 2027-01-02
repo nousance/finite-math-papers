@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Review.ExpansionSuppSampling.Challenge",
+  "solution_module": "Review.ExpansionSuppSampling.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionSuppSampling.finite",
+    "FiniteMath.Verification.ExpansionSuppSampling.mean",
+    "FiniteMath.Verification.ExpansionSuppSampling.expansion",
+    "FiniteMath.Verification.ExpansionSuppSampling.sign",
+    "FiniteMath.Verification.ExpansionSuppSampling.optimal",
+    "FiniteMath.Verification.ExpansionSuppSampling.occurring",
+    "FiniteMath.Verification.ExpansionSuppSampling.threshold",
+    "FiniteMath.Verification.ExpansionSuppSampling.reduction",
+    "FiniteMath.Verification.ExpansionSuppSampling.maximal"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

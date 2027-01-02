@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Review.ExpansionRectLocal.Challenge",
+  "solution_module": "Review.ExpansionRectLocal.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionRectLocal.ell_greatest",
+    "FiniteMath.Verification.ExpansionRectLocal.active_labels",
+    "FiniteMath.Verification.ExpansionRectLocal.local_estimate",
+    "FiniteMath.Verification.ExpansionRectLocal.long_of_no_witness",
+    "FiniteMath.Verification.ExpansionRectLocal.exceptional_rate",
+    "FiniteMath.Verification.ExpansionRectLocal.omitted_columns",
+    "FiniteMath.Verification.ExpansionRectLocal.long_relation_rate",
+    "FiniteMath.Verification.ExpansionRectLocal.delete_row",
+    "FiniteMath.Verification.ExpansionRectLocal.deterministic_square"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

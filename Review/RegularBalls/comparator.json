@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.RegularBalls.Challenge",
+  "solution_module": "Review.RegularBalls.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.RegularBalls.radius_one",
+    "FiniteMath.Verification.RegularBalls.radius_one_eq",
+    "FiniteMath.Verification.RegularBalls.blocks_dvd",
+    "FiniteMath.Verification.RegularBalls.extremizer"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

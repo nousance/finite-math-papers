@@ -1,0 +1,429 @@
+% Editable pdfLaTeX export. The Typst manuscript is the authoritative text.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,textwidth=166mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{booktabs,array,graphicx,enumitem,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{21,52,65}
+\definecolor{lagoon}{RGB}{0,89,96}
+\definecolor{notice}{RGB}{120,41,9}
+\definecolor{paperwash}{RGB}{255,240,217}
+\newcommand{\FMnotice}[2]{%
+  \begingroup
+  \setlength{\fboxsep}{7pt}%
+  \noindent\colorbox{paperwash}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \sffamily\raggedright
+      {\color{notice}\bfseries\large #1\par}%
+      {\color{ink}\small #2\par}%
+    }%
+  }\par
+  \endgroup
+}
+\usepackage[unicode,pdfencoding=auto,colorlinks,linkcolor=lagoon,urlcolor=lagoon,
+  bookmarksopen=true,bookmarksopenlevel=0]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.41em plus .08em minus .04em}
+\setlength{\emergencystretch}{7.5em}
+\tolerance=1250
+\setlist{itemsep=.12em,topsep=.45em,leftmargin=1.95em,parsep=.14em}
+\setlist[enumerate]{label=\arabic*.}
+\setlist[itemize]{label=\textbullet}
+\renewcommand{\arraystretch}{1.16}
+\setcounter{MaxMatrixCols}{40}
+\setcounter{secnumdepth}{-1}
+\raggedbottom
+\frenchspacing
+\clubpenalty=6000
+\widowpenalty=6000
+\displaywidowpenalty=6000
+\newsavebox{\FMbox}
+\newcommand{\FMfit}[3]{%
+  \sbox{\FMbox}{#3}%
+  \ifdim\wd\FMbox>#2\relax
+    \typeout{FM fit #1 from \the\wd\FMbox\space to \the\dimexpr#2\relax}%
+    \resizebox{#2}{!}{\usebox{\FMbox}}%
+  \else\usebox{\FMbox}\fi}
+\newcommand{\FMdisplay}[3]{%
+  \FMfit{display #1}{\dimexpr\linewidth-#2\relax}{$\displaystyle #3$}}
+\DeclareRobustCommand{\FMtarget}[1]{\hypertarget{#1}{}}
+\newcommand{\FMcode}[1]{{\small\ttfamily #1}}
+\newenvironment{fmstatement}
+  {\par\addvspace{.8em}\begingroup\setlength{\parskip}{.35em}\noindent}
+  {\par\endgroup\addvspace{.65em}}
+\newcommand{\FMreference}[1]{%
+  \par
+  % Let a long citation key widen its own hanging indent. Measure the
+  % anchor with the label and insert that box just once.
+  \sbox{\FMbox}{\small\color{lagoon}\bfseries #1\hspace{.65em}}%
+  \hangindent=3.6em\relax
+  \ifdim\wd\FMbox>\hangindent \hangindent=\wd\FMbox\fi
+  \hangafter=1\relax
+  \makebox[\hangindent][l]{\usebox{\FMbox}}\ignorespaces}
+\hypersetup{pdftitle={A uniform rank expansion for rectangular sign matrices},pdfauthor={David Remahl}}
+
+\begin{document}
+\FMnotice{EXPERIMENTAL AI PRODUCTION}{Not peer reviewed. Check the arguments before relying on them.}
+\smallskip
+{\sffamily\color{lagoon}\small Probability and combinatorics\hfill Preprint \textperiodcentered{} Version 1 \textperiodcentered{} 2027-01-01\par}
+\vspace{1.15em}
+{\LARGE\bfseries\color{ink}\raggedright A uniform rank expansion for rectangular sign matrices\par}
+\smallskip
+{\large David Remahl, Nousance \textperiodcentered{} \href{mailto:david@remahl.se}{david@remahl.se}\par}
+\medskip
+{\small\textbf{Abstract.}\enspace For a fixed exponential cutoff, one finite list of patterns gives rank probabilities uniformly over the permitted dimensions and target ranks. We determine when row patterns alone suffice. Testing a single long row relation bounds the error from above, and repeated columns attain its exponential rate. For the two-sided formula, a deterministic choice of a spanning square replaces induction on the two deficiencies.\par}
+{\footnotesize\textbf{Keywords}\quad random matrices \textperiodcentered{} corank \textperiodcentered{} rank deficiency \textperiodcentered{} anticoncentration\par}
+{\footnotesize \textbf{MSC 2020}\quad 60B20 \textperiodcentered{} 15B52 \textperiodcentered{} 60C05\par}
+{\footnotesize Text and figures: \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0} \textperiodcentered{} Source code: \href{https://opensource.org/license/mit}{MIT}\par}
+{\color{lagoon}\hrule height .55pt}
+
+\section[1 Introduction]{1\enspace{}Introduction}
+
+When do row relations alone explain why a random matrix has low rank? For any fixed accuracy the answer depends on the number of columns beyond the target rank. Take a fair sign matrix with $n - 2$ rows and $n$ columns at target rank $n - 4$. The row formula works at any exponential cutoff above $\frac{1}{16}$. At $\frac{1}{16}$ it misses a contribution from repeated columns. Counting both sides lets us go further. The same finite list of patterns works as the dimensions and target rank vary.
+
+Let $M$ have $m$ rows, $n$ columns and independent entries with common law
+
+\begin{equation*}
+\FMdisplay{9}{0pt}{\Pr\left( {X = 0} \right) = \rho,\quad\Pr\left( {X = \pm 1} \right) = \left( {1 - \rho} \right)\left( {\frac{1}{2} \pm \delta} \right).}
+\end{equation*}
+
+All ranks are real. For $0 \leq t < \min\left( {m,n} \right)$ put $P = \Pr\left( {\operatorname{rank}M \leq t} \right)$ and $p = \Pr\left( {\operatorname{rank}M = t} \right)$. The excess dimensions are $a = m - t$ and $b = n - t$. Write $N = \max\left( {m,n} \right)$. The upper exponential base of $f_{n}$ is $\operatorname{lim\, sup}_{n\rightarrow\infty}\left| f_{n} \right|^{\frac{1}{n}}$.
+
+Fix $\theta > 0$. The sums $R_{k} = Z_{\theta}\left( {m,k,n} \right)$ and $C_{k} = Z_{\theta}\left( {n,k,m} \right)$ count row and column patterns with overlap corrections defined in \hyperlink{templates}{\S{}2}. They include terms of fair mass exactly $\theta$.
+
+\begin{fmstatement}
+\FMtarget{rows}\textbf{\color{ink}Theorem 1 (rows).}\enspace For each $T \geq 0$ there are $0 < \gamma < \theta$, $\varepsilon > 0$ and $n_{0}$ such that for every $n \geq n_{0}$, every $m,t$ with $2^{- b} < \theta$, and every law with $0 \leq \rho \leq \varepsilon$ and $n\delta^{2} \leq T$,
+
+\begin{equation*}
+\FMdisplay{31}{0pt}{\left| {P - R_{a}} \right| \leq \gamma^{n},\quad\left| {p - \left( {R_{a} - R_{a + 1}} \right)} \right| \leq \gamma^{n}.}
+\end{equation*}
+No growth condition on $t$, $a$ or $b$ is imposed. For fixed $a,b$ the strict inequality on $\theta$ is necessary for this formula, by \hyperlink{boundary}{Theorem~3}.
+\end{fmstatement}
+
+\begin{fmstatement}
+\FMtarget{both}\textbf{\color{ink}Theorem 2 (both orientations).}\enspace For each $T \geq 0$ there are $0 < \gamma < \theta$, $\varepsilon > 0$ and $N_{0}$ such that for $N \geq N_{0}$, $B = 2^{1 - a - b} \leq \theta$, $0 \leq \rho \leq \varepsilon$ and $N\delta^{2} \leq T$,
+
+\begin{equation*}
+\FMdisplay{45}{0pt}{\begin{matrix}
+\left| {P - \left( {R_{a} + C_{b}} \right)} \right| & {\leq \gamma^{N},} \\
+\left| {p - \left( {R_{a} + C_{b} - R_{a + 1} - C_{b + 1}} \right)} \right| & {\leq \gamma^{N}.}
+\end{matrix}}
+\end{equation*}
+The case $B < \theta$ and \hyperlink{rows}{Theorem~1} use the long-relation estimate \hyperlink{ref-RG}{[RG, (10.1)]} of Paper 4. Only equality in \hyperlink{both}{Theorem~2} uses its strict square gap.
+\end{fmstatement}
+
+For $\theta = \frac{1}{8}$ the rows suffice when $b \geq 4$. Counting both sides works for $a + b \geq 5$ without the square gap. The gap adds the three cases $a + b = 4$.
+
+\textbf{What this does not say.} We fix $\theta$ and the bias budget $T$ first. The same $\gamma$, $\varepsilon$, $n_{0}$ and $N_{0}$ then work across dimensions and entry laws. We give no explicit values for them.
+
+\subsection[1.1 Relation to Paper 4]{1.1\enspace{}Relation to Paper 4}
+
+We use the local counts and long-relation estimates of Paper 4 \hyperlink{ref-RG}{[RG, Theorems 2\textendash{}3, Lemmas 5\textendash{}9 and \S{}\S{}10\textendash{}12]} and the fixed-defect analysis of its supplement \hyperlink{ref-RE}{[RE, Theorem A and the rectangular exclusion argument]}. \hyperlink{independent}{\S{}8} explains when we also need the strict square gap.
+
+\subsection[1.2 Previous work]{1.2\enspace{}Previous work}
+
+For fair signs, $a = 1$ and $3/8 < \theta \leq 1/2$, only equal or opposite row pairs enter $R_{1}$. Their expected number is $m\left( {m - 1} \right)2^{- n}$. At $\theta = 1/2$ Xie \hyperlink{ref-X}{[X, }\href{https://arxiv.org/pdf/2609.29756v2}{Theorem 7}] proves the estimate for $P$ when $m < n$, with error $O\left( {2^{- n}\exp\left( {- cn} \right)} \right)$ for some $c > 0$. For smaller $\theta$ in this range \hyperlink{rows}{Theorem~1} keeps the same leading term and gives an error base strictly below $\theta$.
+
+For $m \leq n - C$, with $C$ constant, Kahn, Komlós and Szemerédi \hyperlink{ref-KKS}{[KKS, Corollary 4 and the remark after it]} give the next term for $a = 1$ and fair signs, $8\binom{m}{4}\left( {3/8} \right)^{n}$ up to a factor $1 + o(1)$. Paper 4 \hyperlink{ref-RG}{[RG, Theorem 2]} gives the two orientations at fixed deficits and cutoff $B$. Here the constants are uniform over all shapes for each fixed cutoff.
+
+\subsection[1.3 Outline]{1.3\enspace{}Outline}
+
+\hyperlink{templates}{\S{}2} defines $R_{a}$ and $C_{b}$ and proves \hyperlink{local}{(2.1)} for rank losses visible on few labels. \hyperlink{relation}{\S{}3} tests one long relation on omitted columns. Adding rows gives uniformity and proves \hyperlink{rows}{Theorem~1} in \hyperlink{uniformity}{\S{}4}. Repeating columns proves sharpness (\hyperlink{boundary}{Theorem~3}) in \hyperlink{missing}{\S{}5}. A spanning square gives \hyperlink{both}{Theorem~2} in \hyperlink{square}{\S{}6}. \hyperlink{concrete}{\S{}7} works through $m = n - 2$.
+
+\section[2 What the finite sum counts]{\FMtarget{templates}2\enspace{}What the finite sum counts}
+
+A row relation is a constraint on every column. Write $V \subseteq {\mathbb{R}}^{l}$ for the space of allowed columns, so $V^{\perp}$ is the space of row relations. Use the grid $D = \left\{ {- 1,0,1} \right\}$, or $D = \left\{ {- 1,1} \right\}$ when $\rho = 0$, keeping it fixed in each formula. Call $V$ closed if $V = \text{span}\left( {V \cap D^{l}} \right)$. Write $h(V)$ for its probability under independent fair signs and $u(V)$ for its probability under the actual product law.
+
+For $k \geq 1$ let $\mathcal{L}\left( {l,k} \right)$ contain the closed spaces of codimension at least $k$ with $h(V) \geq \theta$. To correct for overlaps, subtract the weights already assigned to larger spaces. Starting with the largest, put
+
+\begin{equation*}
+\FMdisplay{90}{0pt}{w_{k}(V) = 1 - \sum\limits_{U \in \mathcal{L}{({l,k})},V \subsetneq U}w_{k}(U),\quad Z_{\theta}\left( {l,k,f} \right) = \sum\limits_{V \in \mathcal{L}{({l,k})}}w_{k}(V){u(V)}^{f}.}
+\end{equation*}
+
+All lists and weights use the same cutoff. In the point formula, moving from $R_{a}$ to $R_{a + 1}$ raises only the \textbf{minimum} codimension. Both dimensions and the law stay fixed, and the same rule applies to columns.
+
+\subsection[2.1 A finite set of templates]{2.1\enspace{}A finite set of templates}
+
+A label $i$ is active if $e_{i} \notin V$. Codimension $d$ means $d$ pivot coordinates, so $h(V) \leq 2^{- d}$. This bounds $d$ on every list. Choose $H \geq 1$ with $2^{- H} \leq \theta$. The support argument of Paper 4 \hyperlink{ref-RG}{[RG, \S{}12]} bounds the number of active labels by
+
+\begin{equation*}
+\FMdisplay{101}{0pt}{d\ell_{H + 1 - d},\quad\ell_{j} = \max\left\{ {s \geq 1:2^{- s}\binom{s}{\left\lfloor \frac{s}{2} \right\rfloor} \geq 2^{- j}} \right\}.}
+\end{equation*}
+
+To see this, fix one reduced equation on $s$ signs. Flip signs to make all its coefficients positive. The solutions form an antichain, so counting maximal chains bounds its mass by $2^{- s}\binom{s}{\left\lfloor \frac{s}{2} \right\rfloor}$. Each other equation has its own pivot absent from the chosen equation. Given the free signs, those $d - 1$ pivots cost at most $2^{- {({d - 1})}}$. Thus $s \leq \ell_{H + 1 - d}$. Take the union of all $d$ supports.
+
+Hence a support cap $S$ depends only on $\theta$. On at most $S$ labels the grid has only finitely many spans. Adding free coordinates leaves the weight unchanged, since superspaces cannot activate these coordinates. Thus
+
+\begin{equation*}
+\FMdisplay{111}{0pt}{Z_{\theta}\left( {l,k,f} \right) = \sum\limits_{s = 0}^{S}\binom{l}{s}\sum\limits_{V \in \mathcal{L}{({s,k})},\ \text{all labels active}}w_{k}(V){u(V)}^{f}.}
+\end{equation*}
+
+Read each support in increasing order. Distinct labelled spaces stay distinct in the inner sum, so no symmetry factor is needed.
+
+\subsection[2.2 The local part of the probability]{2.2\enspace{}The local part of the probability}
+
+Call a rank loss of $k$ \textbf{local} if some set of at most $ks$ full rows has rank at most its size minus $k$. Denote this event by $L_{k}(s)$. For fixed $k$ and $s \geq S$ we claim, uniformly over $m \leq n + k$,
+
+\begin{equation*}
+\FMtarget{local}\FMdisplay{119}{3.9em}{\Pr\left( {\operatorname{rank}M + k \leq m,L_{k}(s)} \right) = Z_{\theta}\left( {m,k,n} \right) + O\left( c^{n} \right),\quad 0 < c < \theta.} \tag*{(2.1)}
+\end{equation*}
+
+Here and below a strict bound allows a sufficiently small fixed zero window and $n\delta^{2} \leq T$.
+
+\emph{Proof.}~ Say that a space occurs if it contains all observed columns. An occurring listed space forces the required defect on its active rows. Conversely, given $L_{k}(s)$, span the observed columns on the selected rows, allow arbitrary values on all other labels and take the span of the accepted grid points. This closed space still occurs, has codimension at least $k$ and uses at most $ks$ labels.
+
+If the resulting space misses the cutoff, the sample lies in a bounded-support event of fair mass below $\theta$. Otherwise the occurring list is nonempty. If every two members contain a common occurring listed subspace, finiteness gives a least member. The weight recursion at that member makes the sum of all occurring weights one.
+
+If some pair fails this test, the span of the grid points in its intersection occurs but has fair mass below $\theta$. It uses at most $2s$ labels. Indeed, varying a free coordinate in an accepted grid point keeps that coordinate free in the span. An empty occurring list contributes zero.
+
+There are finitely many such spans on at most $\max\left( {ks,2s} \right)$ labels. Their actual masses vary continuously in $\rho,\delta$ and equal their fair masses at $\left( {0,0} \right)$. Those below the cutoff have a common upper bound $r < \theta$ for small $\rho$ and large $n$. Each event costs at most $r^{n}$. Since $m \leq n + k$, the placement count and total absolute weight grow at most polynomially in $n + k$, even for bounded $m$. This proves \hyperlink{local}{(2.1)}. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\section[3 One relation and the omitted columns]{\FMtarget{relation}3\enspace{}One relation and the omitted columns}
+
+Outside the local event, it suffices to find one long row relation. Let $E_{s}(t)$ mean that rank is at most $t$ and some left relation has more than $s$ nonzero coefficients. Shorter relations may coexist. If rank is at most $t$ and $L_{a}(s)$ fails, then $E_{s}(t)$ holds. Otherwise $a$ independent short relations would certify $L_{a}(s)$ on their combined support of at most $as$ rows.
+
+First fix positive $a,b$ and take $m = t + a$, $n = t + b$. On the rank event we can choose $t$ spanning columns by padding a basis. For each candidate set expose just its $\left( {t + a} \right) \times t$ block $W$. A long left relation on the full matrix holds on $W$. If the chosen columns span, \textbf{every} left relation on $W$ extends to the omitted columns.
+
+\subsection[3.1 Choosing the test before seeing its outcomes]{3.1\enspace{}Choosing the test before seeing its outcomes}
+
+Fix $0 < \xi < 1$. By Paper 4 \hyperlink{ref-RG}{[RG, \S{}10, (10.1)]} at zero target we may choose $s$ before choosing $\beta$. Outside an exceptional event of upper base at most $\xi$, every left relation $v$ on $W$ with more than $s$ nonzero coefficients satisfies
+
+\begin{equation*}
+\FMdisplay{162}{0pt}{\Pr\left( {\left\langle {v,Y} \right\rangle = 0} \right) \leq \beta^{t},\quad\frac{1}{2} < \beta < 1,}
+\end{equation*}
+
+for an independent column $Y$. The density window and dimension threshold may depend on $\beta$. This estimate allows more rows than columns. Its proof uses projected small-atom bounds and localization with arbitrary centers. See \hyperlink{independent}{\S{}8} for uniformity in the law.
+
+When possible, select one such relation from $W$ alone. Retain the necessary orthogonality tests on the omitted columns and drop the spanning condition. The columns being tested are independent of $W$ and of each other. If $e_{t}$ is the exceptional probability for a fixed block, summing over choices gives
+
+\begin{equation*}
+\FMtarget{omitted}\FMdisplay{168}{3.9em}{\Pr\left( {E_{s}(t)} \right) \leq \binom{t + b}{b}\left( {e_{t} + \beta^{tb}} \right).} \tag*{(3.1)}
+\end{equation*}
+
+Conditioning on spanning would couple the omitted columns to the test and invalidate this product bound.
+
+\section[4 Uniformity in width and defect]{\FMtarget{uniformity}4\enspace{}Uniformity in width and defect}
+
+\emph{Proof of \hyperlink{rows}{Theorem~1}.} Let $h$ be the least positive integer with $2^{- h} < \theta$. Thus \hyperlink{rows}{Theorem~1} requires $b \geq h$. We first prove the bound on long relations at $b = h$, then reduce all larger $b$ to this case.
+
+For each fixed $1 \leq a \leq h$, use \hyperlink{omitted}{(3.1)} with $\xi \leq 2^{- h}$ and $\beta^{h} < \theta$. Increasing the base slightly absorbs both the polynomial and the fixed shift from $t$ to $n = t + h$. For large $n$ this gives a bound $c^{n}$ with $0 < c < \theta$.
+
+\subsection[4.1 Add rows while keeping all columns]{4.1\enspace{}Add rows while keeping all columns}
+
+For arbitrary $n \geq t + h$, append $n - h - t$ independent rows of the same law to the original $t + a$ rows. We now have $n - h + a$ rows. On $E_{s}(t)$ every completion has rank at most
+
+\begin{equation*}
+\FMdisplay{187}{0pt}{t + \left( {n - h - t} \right) = n - h.}
+\end{equation*}
+
+Extending the long relation by zeros shows that $E_{s}(t)$ on the original array forces $E_{s}\left( {n - h} \right)$ on the enlarged one. Its probability is bounded by the fixed-offset estimate just proved. Both the number of columns and the law stayed the same.
+
+For $\theta = \frac{1}{8}$ we have $h = 4$. At target rank 38, pad a matrix of 40 rows and 100 columns with 58 rows to reach target 96. The example illustrates the event inclusion without claiming that the exponential estimate is effective at this size.
+
+\par\medskip\noindent\begingroup\small\centering
+\setlength{\tabcolsep}{5pt}
+\FMfit{table 1}{\linewidth}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Array} & \textbf{Size} & \textbf{Rank cap} & \textbf{Row defect} & \textbf{Col. defect} \\
+\midrule
+Original & $40 \times 100$ & $38$ & $2$ & $62$ \\
+Padded & $98 \times 100$ & $96$ & $2$ & $4$ \\
+\bottomrule
+\end{tabular}%
+}\par\endgroup\medskip
+
+Increase $s$ if needed for \hyperlink{local}{(2.1)}. This only shrinks $E_{s}(t)$. The local estimate and the long-relation bound now give the tail formula for $1 \leq a \leq h$. For uniformity take the largest of the finitely many rates and dimension thresholds, and the smallest positive density window. The rate stays below $\theta$.
+
+\subsection[4.2 Large defects and point probabilities]{4.2\enspace{}Large defects and point probabilities}
+
+For $a \geq h$ the row list is empty since its spaces would have fair mass at most $2^{- h} < \theta$. Restrict to the first $t + h$ rows. Rank at most $t$ on the full matrix implies the same on these rows, and our tail bound at $a = h$ already applies with an empty list.
+
+To get exact rank for $t \geq 1$, subtract the tail at $t - 1$. Both deficiencies increase by one and the same cutoff works. At $t = 0$ the subtracted probability is zero and the second list is empty since its codimension would exceed $m$. A slightly larger base still below $\theta$ absorbs both errors.\nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\textbf{Consequence for the original rectangle.} Under the supplement\textquoteright{}s hypotheses fix $d,j$ and put $m = n - j$, $t = m - d$, so $b = d + j$. For $j \geq 2$ the row list can include the cutoff $2^{- {({d + 1})}}$ with a strictly smaller error. For $j = 1$, \hyperlink{boundary}{Theorem~3} shows why this fails. Even with varying defects, any fixed positive cutoff eventually works if $n - t$ tends to infinity. We make no claim for varying cutoffs.
+
+\section[5 What the rows miss]{\FMtarget{missing}5\enspace{}What the rows miss}
+
+To see why the strict cutoff matters, fix $a,b \geq 1$ and write $m = t + a$, $n = t + b$, $q = 2^{- b}$. Take $\rho_{n}\rightarrow 0$ with $n\delta_{n}^{2}$ bounded. Keep the actual law in all sums. The signed errors are
+
+\begin{equation*}
+\FMdisplay{229}{0pt}{X_{n} = P - R_{a},\quad Y_{n} = p - \left( {R_{a} - R_{a + 1}} \right).}
+\end{equation*}
+
+\begin{fmstatement}
+\FMtarget{boundary}\textbf{\color{ink}Theorem 3 (sharp row boundary).}\enspace For every fixed $0 < \theta \leq q$, both errors are eventually positive and
+
+\begin{equation*}
+\FMdisplay{231}{0pt}{\lim\limits_{t\rightarrow\infty}X_{n}^{\frac{1}{n}} = \lim\limits_{t\rightarrow\infty}Y_{n}^{\frac{1}{n}} = q.}
+\end{equation*}
+
+There is a $0 < \tau < 1$ such that $\left| {X_{n} - Y_{n}} \right| \leq \tau^{n}X_{n}$ eventually. If $\theta \leq \frac{q}{2}$, then eventually $0 < Y_{n} < X_{n}$ and
+
+\begin{equation*}
+\FMdisplay{236}{0pt}{\lim\limits_{t\rightarrow\infty}\left( {1 - \frac{Y_{n}}{X_{n}}} \right)^{\frac{1}{n}} = \frac{1}{2}.}
+\end{equation*}
+\end{fmstatement}
+
+\emph{Proof.}~ Apply \hyperlink{local}{(2.1)} at the chosen cutoff. For sufficiently large fixed $s$,
+
+\begin{equation*}
+\FMdisplay{238}{0pt}{X_{n} = \Pr\left( {\operatorname{rank}M \leq t,L_{a}{{(s)}}^{c}} \right) + O\left( c^{n} \right),\quad c < q.}
+\end{equation*}
+
+By \hyperlink{omitted}{(3.1)} the event has upper base at most $q$. Choose $\xi < q$ and keep $s$ fixed while decreasing $\beta$ to $\frac{1}{2}$. Since $\rho_{n}\rightarrow 0$, the law eventually lies in each required positive window.
+
+For a matching lower bound, draw the first $t$ columns independently and require the first to have no zeros. This costs $\left( {1 - \rho_{n}} \right)^{m} = \exp\left( {- o(n)} \right)$. Discard samples already satisfying $L_{a}(s)$ on these columns. Their unconditional probability is exponentially small. Indeed the grid spans on at most $as$ rows have polynomially many placements, and each proper span determines one pivot at cost at most $\frac{1}{2} + o(1)$ per column.
+
+Require the last $b$ columns to be copies of the first. Given any eligible retained block this has probability at least
+
+\begin{equation*}
+\FMdisplay{251}{0pt}{\left( {\left( {1 - \rho_{n}} \right)\left( {\frac{1}{2} - \left| \delta_{n} \right|} \right)} \right)^{bm}.}
+\end{equation*}
+
+Its $n$th root tends to $q$. Copying columns preserves every restricted row rank, so $L_{a}(s)$ still fails. The full rank is at most $t$, all we need for this lower bound even with biased signs.
+
+To pass to exact rank, observe that $X_{n} - Y_{n}$ is the next tail error. The new column scale is $\frac{q}{2}$, so at cutoff $q$ the error has base strictly below $q$ by \hyperlink{rows}{Theorem~1}. Lowering the cutoff to $\theta$ adds only finitely many types before placement, all with fair mass in $\left\lbrack {\theta,q} \right)$. Existing weights stay fixed since every superspace has at least the mass of the space it contains.
+
+Thus eventually $\left| {X_{n} - Y_{n}} \right| \leq r^{n}$ for some $r < q$. Divide by a lower bound on $X_{n}$ with base strictly between $r$ and $q$.
+
+Finally, for $\theta \leq \frac{q}{2}$, apply the tail conclusion again at $\left( {t - 1,a + 1,b + 1} \right)$. The same $n$ occurs. The positive difference $X_{n} - Y_{n}$ has root limit $\frac{q}{2}$, giving the last assertion by division. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\section[6 Choosing a square before estimating probabilities]{\FMtarget{square}6\enspace{}Choosing a square before estimating probabilities}
+
+\emph{Proof of \hyperlink{both}{Theorem~2}.} Fix $a,b$ and $s \geq 2$. Suppose rank is at most $t$ and neither rows nor columns have a local witness of the full required defect. We will find a singular square of order $t + 1$ with only long relations. The selected rows and columns will each span their respective spaces in the original matrix.
+
+\subsection[6.1 A deterministic deletion]{6.1\enspace{}A deterministic deletion}
+
+Whenever a short row relation exists, delete a row with nonzero coefficient in it. This preserves the row span. For $a = 1$ a short relation was already excluded. Otherwise the remaining rows have no local witness for $a - 1$. Indeed, restoring the short support to such a witness would use at most $\left( {a - 1} \right)s + s = as$ rows and add one independent relation, since the deleted coefficient is nonzero.
+
+Repeat until no short relation remains. At least $t + 1$ rows remain. Choose $t + 1$ spanning rows among them, padding a basis if necessary. Every subset still has no short relation. Repeat on the transpose of the \textbf{original} array. Both choices are deterministic, and each family spans before we intersect them.
+
+The common square $A$ of order $l = t + 1$ is singular. Any relation on its rows holds across the full horizontal strip because the selected columns span. Likewise any relation on its columns holds down the full vertical strip. Thus every nonzero relation in $A$ is long. In particular $A$ has no zero rows or columns and no equal or opposite pair on either side.
+
+\subsection[6.2 Two strips of fresh entries]{6.2\enspace{}Two strips of fresh entries}
+
+At each fixed position apply \hyperlink{ref-RG}{[RG, (10.1)]} to $A$ and its transpose. Bound both exceptions unconditionally. Choose a left and a right relation using only $A$. Test the first on the $b - 1$ remaining columns and the second on the $a - 1$ remaining rows. Given $A$, these disjoint strips are independent. Drop all other restrictions, including those on the corner.
+
+Write $r = a + b - 2$. If $e_{l}$ bounds either exception and $u_{l}$ bounds the probability of the retained square event, the resulting upper bound is
+
+\begin{equation*}
+\FMdisplay{294}{0pt}{\binom{m}{l}\binom{n}{l}\left( {2e_{l} + u_{l}\beta^{lr}} \right).}
+\end{equation*}
+
+An empty strip contributes one. At fixed offsets summing over positions costs a polynomial and requires no independence of the choice of square.
+
+For $B < \theta$ take $\frac{1}{2} < \beta < 1$ with $\beta^{r + 1} < \theta$. The square has a long left relation. Apply \hyperlink{omitted}{(3.1)} at $\left( {1,1} \right)$ with intermediate base below $\beta$ to get $u_{l} \leq \beta^{l}$ eventually.
+
+At $B = \theta$ the absence of equal or opposite pairs lets us use Paper 4 \hyperlink{ref-RG}{[RG, Lemma 7]}. It gives $u_{l} \leq \lambda^{l}$ with $\lambda < \frac{1}{2}$. Choose $\beta$ with $\lambda\beta^{r} < \theta$. In both cases take the exceptional base below $\theta$ and $s$ large enough for all estimates.
+
+\subsection[6.3 Combining the orientations]{6.3\enspace{}Combining the orientations}
+
+Apply \hyperlink{local}{(2.1)} on both sides at the same cutoff. The column estimate uses $m$ trials. Since $m - n$ is fixed, a slightly larger base below $\theta$ absorbs this shift. For the overlap fix bounded row and column sets $I,J$ with prescribed grid spans. Test only
+
+\begin{equation*}
+\FMdisplay{312}{0pt}{I \times J^{c},\quad I^{c} \times J.}
+\end{equation*}
+
+The disjoint strips prescribe at least $a$ pivots per column and $b$ per row respectively. For largest entry mass $p_{\ast}$ this costs at most
+
+\begin{equation*}
+\FMdisplay{316}{0pt}{p_{\ast}^{a{({n - {|J|}})} + b{({m - {|I|}})}}.}
+\end{equation*}
+
+For small enough $\rho$ and bounded $N\delta^{2}$ we have $p_{\ast} \leq \frac{1}{2} + o(1)$ uniformly. Polynomially many choices preserve upper base $2^{- a - b} = \frac{B}{2}$.
+
+This proves the tail formula at fixed offsets. The next tail has parameters $t - 1,a + 1,b + 1$ and its joint cutoff is $\frac{B}{4}$. The same $\theta$ gives a strict error there. Subtraction gives the point formula.
+
+\subsection[6.4 Passing to all shapes]{6.4\enspace{}Passing to all shapes}
+
+Transpose so $n = N$. For $2^{- b} < \theta$ both column lists vanish and \hyperlink{rows}{Theorem~1} applies. Otherwise $a \leq b$ and $2^{- b} \geq \theta$ leave finitely many pairs. For each, $t = N - b$ tends to infinity. Take the largest rates and dimension thresholds and the smallest positive law window.\nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\section[7 Reading the boundary in a concrete rectangle]{\FMtarget{concrete}7\enspace{}Reading the boundary in a concrete rectangle}
+
+For $m = n - 2$ at deficiency two, $t = n - 4$, $a = 2$, $b = 4$. The table uses fair signs. Under perturbation the cutoffs stay fixed and the sums use actual masses.
+
+\par\medskip\noindent\begingroup\small\centering
+\setlength{\tabcolsep}{5pt}
+\FMfit{table 2}{\linewidth}{%
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{125.11pt}>{\raggedright\arraybackslash}p{54.62pt}>{\raggedright\arraybackslash}p{269.77pt}@{}}
+\toprule
+\textbf{Result} & \textbf{Cutoff} & \textbf{Interpretation} \\
+\midrule
+Supplement \hyperlink{ref-RE}{[RE, Theorem A]} & $> \frac{1}{8}$ & Terms above this boundary. The remainder has upper base at most $\frac{1}{8}$. \\
+\hyperlink{rows}{Theorem~1} & $\theta > \frac{1}{16}$ & Permits $\theta = \frac{1}{8}$ with a strict saving. The list includes equality. \\
+\hyperlink{boundary}{Theorem~3} & $\theta = \frac{1}{16}$ & Even including the row terms at $\frac{1}{16}$ leaves positive errors of root limit $\frac{1}{16}$. \\
+\hyperlink{both}{Theorem~2} & $\theta \geq \frac{1}{32}$ & The column terms enter at $\frac{1}{16}$. The strict square gap is used at $\frac{1}{32}$. \\
+\bottomrule
+\end{tabular}%
+}\par\endgroup\medskip
+
+At $\theta = \frac{1}{16}$, \hyperlink{both}{Theorem~2} identifies the missing contribution. Both signed row errors $X_{n},Y_{n}$ equal $C_{4}$ up to a strictly smaller base since $C_{5} = 0$. Every space in $C_{4}$ has codimension four and weight one. Equality in the pivot bound forces signed copies (Paper 4 \hyperlink{ref-RG}{[RG, \S{}12]}). Partition the $n$ columns into $n - 4$ nonempty classes in $S\left( {n,n - 4} \right)$ ways, where $S$ is a Stirling number of the second kind. Four relative signs remain free. Thus for fair signs $C_{4} = 16S\left( {n,n - 4} \right)\left( \frac{1}{16} \right)^{n - 2}$.
+
+\section[8 What is independent of the arithmetic estimate]{\FMtarget{independent}8\enspace{}What is independent of the arithmetic estimate}
+
+\hyperlink{rows}{Theorem~1}, \hyperlink{boundary}{Theorem~3} and the strict range $B < \theta$ of \hyperlink{both}{Theorem~2} use the projected small-atom and localization arguments of Paper 4 \hyperlink{ref-RG}{[RG, \S{}\S{}7\textendash{}8 and (10.1)]}. None needs the largest Smith invariant estimate or the strict square singularity bound.
+
+\textbf{Lower cutoffs with a further input.} With Paper 4 \hyperlink{ref-RG}{[RG, Corollary 16]} the formulas and uniformity of \hyperlink{both}{Theorem~2} extend to $\theta > \frac{B}{2}$. Transpose so $n = N$. When $2^{- b} < \theta$ use \hyperlink{rows}{Theorem~1}. Otherwise only finitely many pairs $a \leq b$ remain. For each pair, fix the grid and one of the two errors. If no uniform window and rate worked, we could choose increasing $N_{j}$, laws with $\rho \leq \frac{1}{j}$ and $N_{j}\delta^{2} \leq T$, and absolute errors exceeding $\left( {\theta\left( {1 - \frac{1}{j}} \right)} \right)^{N_{j}}$ for $j \geq 2$. Fill all other sizes with fair signs. This sequence contradicts the strict saving of Corollary 16. Take common constants over the finite choices.
+
+For fixed offsets, dropping the empty column list from \hyperlink{both}{Theorem~2} also gives \hyperlink{rows}{Theorem~1}. Testing a single long relation gives a shorter proof and allows both dimensions to vary. For a fixed non-dyadic $\theta$ equality $\theta = B$ cannot occur. For $\theta = 2^{- h}$ with $h \geq 1$ we use the strict square input only on the line $a + b = h + 1$.
+
+Transpose if necessary so $m \leq n$. At fixed $a = k$ and $\theta = 2^{- k}$, only square $k = 1$ needs equality in \hyperlink{both}{Theorem~2}. See \hyperlink{ref-RW}{[RW, \S{}\S{}1\textendash{}4]} for the fair-sign and fair-bit formulas, the conditional distribution and its link to lazy walks.
+
+\subsection[8.1 Uniformity of the two inputs]{8.1\enspace{}Uniformity of the two inputs}
+
+The Lean estimate Prescribed.uniform\_atoms fixes $s$ before $\beta$. To obtain the same quantifiers from \hyperlink{ref-RG}{[RG, (10.1)]}, choose an exceptional base $\xi' < \xi$ in its proof at a fixed bias budget. For fixed $\beta$ and offsets, failure of a uniform window at $\xi$ would give bad laws with $\rho \leq \frac{1}{j}$ at increasing sizes. Use those laws at those sizes and fair signs elsewhere. This sequence contradicts the bound at $\xi'$.
+
+Likewise, if \hyperlink{ref-RG}{[RG, Lemma 7]} gave no fixed window and rate below $\frac{1}{2}$, take failures at $\frac{1}{2} - \frac{1}{j}$ with $\rho \leq \frac{1}{j}$ to contradict its strict bound. A fixed shift in dimension requires at most a doubling of the bias budget eventually.
+
+\section[Verification]{Verification}
+
+Each Lean comparison named here is a folder in \FMcode{Review}. Its file \FMcode{Challenge.lean} states the results and imports only Mathlib, \FMcode{Solution.lean} proves them, and \FMcode{comparator.json} lists the statements to compare. The statements use allowed column spaces $V$ as in \hyperlink{templates}{\S{}2}. The variables $m,n,t$ denote the actual dimensions and target rank.
+
+\textbf{Checked in Lean.} All three theorems have a statement. The six comparisons are these.
+
+\par\medskip\noindent\begingroup\small\centering
+\setlength{\tabcolsep}{5pt}
+\FMfit{table 3}{\linewidth}{%
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{106.0pt}>{\raggedright\arraybackslash}p{353.5pt}@{}}
+\toprule
+\textbf{Comparison} & \textbf{Statements} \\
+\midrule
+\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionOneSided/Challenge.lean}{\FMcode{ExpansionOneSided}} & Theorems \hyperlink{rows}{1} and \hyperlink{boundary}{3}, the exact relative rate at $\theta \leq \frac{q}{2}$, and the finite placement formula. \\
+\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionInterior/Challenge.lean}{\FMcode{ExpansionInterior}} & \hyperlink{both}{Theorem~2} for $B < \theta$ with the same constants across both orientations. \\
+\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionAllShapes/Challenge.lean}{\FMcode{ExpansionAllShapes}} & \hyperlink{both}{Theorem~2} including $B = \theta$, using the verified square gap. \\
+\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionRectLocal/Challenge.lean}{\FMcode{ExpansionRectLocal}} & The support cap in \hyperlink{templates}{\S{}2}, the estimates \hyperlink{local}{(2.1)} and \hyperlink{omitted}{(3.1)}, and the deterministic deletion in \hyperlink{square}{\S{}6}. \\
+\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionRectExample/Challenge.lean}{\FMcode{ExpansionRectExample}} & The four lines of the example in \hyperlink{concrete}{\S{}7} and the formula for $C_{4}$. \\
+\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionRectSteps/Challenge.lean}{\FMcode{ExpansionRectSteps}} & Steps in the proofs: the padding of rows with its example, large defects, the two strips of fresh entries, and the bounds that combine the orientations. \\
+\bottomrule
+\end{tabular}%
+}\par\endgroup\medskip
+
+\textbf{Proved only on paper.} No numbered theorem or display. The last sentence of \hyperlink{rows}{Theorem~1}, that the strict inequality on $\theta$ is necessary, follows from \hyperlink{boundary}{Theorem~3} and has no statement of its own. The same holds for the consequence for the original rectangle in \hyperlink{uniformity}{\S{}4} and for the remarks in \hyperlink{independent}{\S{}8}. The rates for $u_{l}$ in \hyperlink{square}{\S{}6} and the bound on $p_{\ast}$ are only steps inside the Lean proofs.
+
+\textbf{Differences.} A Boolean flag stands for the grid. It selects the ternary grid when true and requires zero probability of the letter zero when false. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionRectLocal/Challenge.lean}{\FMcode{ExpansionRectLocal}} states the estimate (10.1) of Paper 4 for zero target and the atom at zero, as it is used in \hyperlink{relation}{\S{}3}.
+
+\textbf{Computed.} Separate finite tests on small arrays check the row formulas and the choice of the square in exact arithmetic. They also illustrate why the sign in \hyperlink{boundary}{Theorem~3} is only eventual. The programs are in \FMcode{archive/2026-12-20/rectangles/checks}. No proof depends on them.
+
+\textbf{Checks.} The 6 comparisons have 36 statements in all. With Lean and Mathlib 4.37.0, Comparator matched every statement with its proof, and three kernels accepted the proofs: Lean\textquoteright{}s own, NanoDa and con-ron. The proofs use no axioms other than \FMcode{propext}, \FMcode{Quot.sound} and \FMcode{Classical.choice}. The runs were made on an existing build and without Comparator\textquoteright{}s inner sandbox, which the container does not allow. They do not show that a statement says what the paper claims.
+
+\section[AI disclosure]{AI disclosure}
+
+Large language models contributed ideas, drafted and checked proofs, and wrote code and text. Errors may remain in the arguments or in the translation of mathematical claims into formal statements. This paper has not been peer reviewed.
+
+\section[References]{References}
+
+\FMreference{\FMtarget{ref-KKS}[KKS]} J. Kahn, J. Komlós and E. Szemerédi. \href{https://doi.org/10.1090/S0894-0347-1995-1260107-2}{\emph{On the probability that a random $\pm 1$-matrix is singular}}. \emph{J. Amer. Math. Soc.} \textbf{8} (1995), 223\textendash{}240. \href{https://doi.org/10.7282/t3-d1px-7341}{Rutgers copy}.
+
+\FMreference{\FMtarget{ref-RE}[RE]} D. Remahl. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/expansion/companions/supplement.pdf}{\emph{A finite expansion for rank deficiency with rare zeros and biased signs}}. Companion to Paper 4, version 1 (2027).
+
+\FMreference{\FMtarget{ref-RG}[RG]} D. Remahl. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/expansion/paper.pdf}{\emph{A strict exponential gap for sign matrix singularity and a finite expansion for corank}}. Paper 4, version 2 (2027).
+
+\FMreference{\FMtarget{ref-RW}[RW]} D. Remahl. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/expansion/companions/connections.pdf}{\emph{Which relations explain a rank deficiency?}} Companion to Papers 1\textendash{}4, version 1 (2027).
+
+\FMreference{\FMtarget{ref-X}[X]} X. Xie. \href{https://arxiv.org/abs/2609.29756v2}{\emph{Boolean threshold functions, neuron capacity, and memory retrieval}}. arXiv:2609.29756v2 (2026).
+\end{document}

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.BallsSharedLine.Challenge",
+  "solution_module": "Review.BallsSharedLine.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsSharedLine.shared_value",
+    "FiniteMath.Verification.BallsSharedLine.difference",
+    "FiniteMath.Verification.BallsSharedLine.comparison"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.DiagonalCommonRow.Challenge",
+  "solution_module": "Review.DiagonalCommonRow.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.DiagonalCommonRow.common_row"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

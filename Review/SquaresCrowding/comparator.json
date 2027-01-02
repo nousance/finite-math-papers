@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.SquaresCrowding.Challenge",
+  "solution_module": "Review.SquaresCrowding.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SquaresCrowding.crowding"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

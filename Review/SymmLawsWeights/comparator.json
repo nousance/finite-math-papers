@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.SymmLawsWeights.Challenge",
+  "solution_module": "Review.SymmLawsWeights.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmLawsWeights.optimal_weights",
+    "FiniteMath.Verification.SymmLawsWeights.maximum"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

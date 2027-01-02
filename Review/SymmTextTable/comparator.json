@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Review.SymmTextTable.Challenge",
+  "solution_module": "Review.SymmTextTable.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmTextTable.setting",
+    "FiniteMath.Verification.SymmTextTable.first_row",
+    "FiniteMath.Verification.SymmTextTable.second_row",
+    "FiniteMath.Verification.SymmTextTable.third_row",
+    "FiniteMath.Verification.SymmTextTable.fourth_row",
+    "FiniteMath.Verification.SymmTextTable.fifth_row"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

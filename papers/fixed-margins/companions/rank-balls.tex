@@ -1,0 +1,1028 @@
+% Editable pdfLaTeX export. The Typst manuscript is the authoritative text.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,textwidth=166mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{booktabs,array,graphicx,enumitem,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{21,52,65}
+\definecolor{lagoon}{RGB}{0,89,96}
+\definecolor{notice}{RGB}{120,41,9}
+\definecolor{paperwash}{RGB}{255,240,217}
+\newcommand{\FMnotice}[2]{%
+  \begingroup
+  \setlength{\fboxsep}{7pt}%
+  \noindent\colorbox{paperwash}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \sffamily\raggedright
+      {\color{notice}\bfseries\large #1\par}%
+      {\color{ink}\small #2\par}%
+    }%
+  }\par
+  \endgroup
+}
+\usepackage[unicode,pdfencoding=auto,colorlinks,linkcolor=lagoon,urlcolor=lagoon,
+  bookmarksopen=true,bookmarksopenlevel=0]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.41em plus .08em minus .04em}
+\setlength{\emergencystretch}{7.5em}
+\tolerance=1250
+\setlist{itemsep=.12em,topsep=.45em,leftmargin=1.95em,parsep=.14em}
+\setlist[enumerate]{label=\arabic*.}
+\setlist[itemize]{label=\textbullet}
+\renewcommand{\arraystretch}{1.16}
+\setcounter{MaxMatrixCols}{40}
+\setcounter{secnumdepth}{-1}
+\raggedbottom
+\frenchspacing
+\clubpenalty=6000
+\widowpenalty=6000
+\displaywidowpenalty=6000
+\newsavebox{\FMbox}
+\newcommand{\FMfit}[3]{%
+  \sbox{\FMbox}{#3}%
+  \ifdim\wd\FMbox>#2\relax
+    \typeout{FM fit #1 from \the\wd\FMbox\space to \the\dimexpr#2\relax}%
+    \resizebox{#2}{!}{\usebox{\FMbox}}%
+  \else\usebox{\FMbox}\fi}
+\newcommand{\FMdisplay}[3]{%
+  \FMfit{display #1}{\dimexpr\linewidth-#2\relax}{$\displaystyle #3$}}
+\DeclareRobustCommand{\FMtarget}[1]{\hypertarget{#1}{}}
+\newcommand{\FMcode}[1]{{\small\ttfamily #1}}
+\newenvironment{fmstatement}
+  {\par\addvspace{.8em}\begingroup\setlength{\parskip}{.35em}\noindent}
+  {\par\endgroup\addvspace{.65em}}
+\newcommand{\FMreference}[1]{%
+  \par
+  % Let a long citation key widen its own hanging indent. Measure the
+  % anchor with the label and insert that box just once.
+  \sbox{\FMbox}{\small\color{lagoon}\bfseries #1\hspace{.65em}}%
+  \hangindent=3.6em\relax
+  \ifdim\wd\FMbox>\hangindent \hangindent=\wd\FMbox\fi
+  \hangafter=1\relax
+  \makebox[\hangindent][l]{\usebox{\FMbox}}\ignorespaces}
+\hypersetup{pdftitle={Rank distance in regular binary matrices},pdfauthor={David Remahl}}
+
+\begin{document}
+\FMnotice{EXPERIMENTAL AI PRODUCTION}{Not peer reviewed. Check the arguments before relying on them.}
+\smallskip
+{\sffamily\color{lagoon}\small Probability and combinatorics\hfill Preprint \textperiodcentered{} Version 1 \textperiodcentered{} 2027-01-01\par}
+\vspace{1.15em}
+{\LARGE\bfseries\color{ink}\raggedright Rank distance in regular binary matrices\par}
+\smallskip
+{\large David Remahl, Nousance \textperiodcentered{} \href{mailto:david@remahl.se}{david@remahl.se}\par}
+\medskip
+{\small\textbf{Abstract.}\enspace Choose a uniform binary matrix of order $n$ with all line sums $d$, with $\frac{d}{n}$ bounded away from zero and one. Count the tables with the same margins whose difference from it has real rank at most $r$, for fixed $r \geq 1$. With high probability a single set of $r + 1$ rows or columns, chosen after seeing the table, accounts for almost all these neighbors. The log of the neighborhood size has a Gumbel limit after normalization. We compare it with the negative log of the largest fraction of matrices one can keep with no two neighbors. They agree to leading order but differ on the scale $\sqrt{n\log n}$. A third term measures the cost of allowing column erasures as well as row erasures.\par}
+{\footnotesize\textbf{Keywords}\quad binary matrices \textperiodcentered{} fixed margins \textperiodcentered{} rank distance \textperiodcentered{} extreme values \textperiodcentered{} packing\par}
+{\footnotesize \textbf{MSC 2020}\quad 05C50 \textperiodcentered{} 05B20 \textperiodcentered{} 60G70 \textperiodcentered{} 05D40\par}
+{\footnotesize Text and figures: \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0} \textperiodcentered{} Source code: \href{https://opensource.org/license/mit}{MIT}\par}
+{\color{lagoon}\hrule height .55pt}
+
+\section[1 Introduction]{1\enspace{}Introduction}
+
+Take a square table of zeros and ones with each row and column half full. Erase two rows. If they differed in 20 places, there are $\binom{20}{10} = 184\, 756$ ways to put them back. Any two fillings differ by a matrix of rank at most one. Which pair of rows gives the most fillings? Would allowing any change of rank one give many more? For a large random table one pair of rows or one pair of columns accounts for almost every change. But to keep a large family in which no such change is possible, it is worth choosing tables with unusually few fillings.
+
+Let $\mathcal{T}$ be the binary matrices of order $n$ with all line sums $d$, where a line is a row or a column. Use the uniform law on $\mathcal{T}$. Put $p = \frac{d}{n} \in \left\lbrack {\eta,1 - \eta} \right\rbrack$ with $\eta > 0$ fixed. All ranks are real and logarithms natural. For a fixed integer $r \geq 1$ write
+
+\begin{equation*}
+\FMdisplay{16}{0pt}{\mathcal{B}_{r}(X) = \left\{ {Y \in \mathcal{T}:\operatorname{rank}\left( {Y - X} \right) \leq r} \right\}.}
+\end{equation*}
+
+This includes the center. We impose no rank restriction on either table separately. Let $\alpha_{r}$ be the largest fraction of $\mathcal{T}$ one can keep so that every two distinct members have difference rank greater than $r$. Put $h = r + 1$, $B \sim \operatorname{Bin}\left( {h,p} \right)$ and
+
+\begin{equation*}
+\FMdisplay{22}{0pt}{f(t) = \log\binom{h}{t},\quad\mu = Ef(B),\quad\tau^{2} = \min\limits_{a,b \in {\mathbb{R}}}E\left( {f(B) - a - bB} \right)^{2}.}
+\end{equation*}
+
+Here $\tau > 0$ since $f$ is not affine.
+
+\begin{fmstatement}
+\FMtarget{main}\textbf{\color{ink}Theorem 1.1.}\enspace Put $L = \sqrt{n\log n}$. Uniformly in the allowed degrees as $n\rightarrow\infty$,
+
+\begin{equation*}
+\FMdisplay{27}{3.9em}{\begin{matrix}
+{\log\left| {\mathcal{B}_{r}(X)} \right|} & {= n\mu + \tau\sqrt{2h}L + o_{\Pr}(L),} \\
+{- \log\alpha_{r}} & {= n\mu + \tau\sqrt{2h - 1}L + o(L).}
+\end{matrix}} \tag*{(1)}
+\end{equation*}
+The largest fraction of $\mathcal{B}_{r}(X)$ obtainable by refilling one set of $h$ rows or $h$ columns converges to one in probability.
+\end{fmstatement}
+
+\textbf{What this does not say.} The first estimate is in probability. The largest balls can have a different exponential rate (\hyperlink{block-example}{Proposition 2.3}). The second estimate concerns the fraction kept with separation greater than $r$. Balls of radius $r$ about the kept matrices may overlap.
+
+\subsection[1.1 Two different choices of a table]{1.1\enspace{}Two different choices of a table}
+
+For $r = 1$ at half density, $\mu = \tau = \frac{\log 2}{2}$. Keeping $\log$ natural in $L = \sqrt{n\log n}$, the typical count and the cost of separation in bits begin
+
+\begin{equation*}
+\FMdisplay{37}{0pt}{\log_{2}\left| {\mathcal{B}_{1}(X)} \right| = \frac{n}{2} + L + o_{\Pr}(L),\quad - \log_{2}\alpha_{1} = \frac{n}{2} + \frac{\sqrt{3}}{2}L + o(L).}
+\end{equation*}
+
+For each set of $h$ rows or $h$ columns, count the possible fillings before imposing the erased line sums. Call the logarithm of this count its \emph{score}. Restoring the sums costs only $O\left( {\log n} \right)$ in the logarithm (\hyperlink{filling-size}{Lemma 2.1}). At a random table the largest score determines the log ball size up to the same error. For separation we can search among tables whose largest score is unusually small. A lower threshold reduces the number discarded at each choice, but also reduces the number available to choose from.
+
+\subsection[1.2 Relation to Paper 8]{1.2\enspace{}Relation to Paper 8}
+
+The square case of Paper 8 led to this question. In \emph{What makes a dense random regular digraph singular?} we fix all but three rows and count the possible completions. Their differences have rank at most two. With high probability at a uniform random table, even the union over all changes of rank at most two has the same leading exponent, $3p\left( {1 - p} \right)\log 3$, as refilling those three rows. We impose no singularity condition here. The proof uses no probability estimate from Paper 8.
+
+Bounding a family by disjoint sets of possible outcomes is a general packing method. See, for example, Fazeli, Vardy and Yaakobi \hyperlink{ref-FVY}{[FVY]}. Here the sets of outcomes are determined by the remaining lines. We need their sizes even for tables chosen from a rare part of $\mathcal{T}$.
+
+The extreme values have a graph interpretation. Rodionov and Zhukovskii \hyperlink{ref-RZ}{[RZ]} studied the maximum number of common neighbors of a fixed number of vertices in the independent-edge model. Isaev and Zhukovskii \hyperlink{ref-IZ}{[IZ]} treated pairs in a dense random regular graph. Our matrices describe regular bipartite graphs with the same size on each side. Our calculation works for general functions of the number of ones on each chosen set of lines. It gives both a limiting distribution and the cost of holding all the values unusually low.
+
+\subsection[1.3 Outline of the proof]{1.3\enspace{}Outline of the proof}
+
+\begin{enumerate}
+\item \textbf{Where the neighbors are.} In \hyperlink{fillings}{\S{}2} we count fillings. In \hyperlink{geometry}{\S{}3} we show that other changes of rank at most $r$ are exponentially fewer on tables passing finitely many types of pattern tests. These two sections contain the combinatorial part.
+\item \textbf{A random center.} The Gaussian comparison in \hyperlink{scores}{\S{}4} gives the two highest scores in \hyperlink{extremes}{\S{}5}. Their gap usually exceeds every fixed multiple of $\log n$, so one fiber accounts for almost the entire ball (\hyperlink{typical}{Corollary 5.2}).
+\item \textbf{A separated family.} In \hyperlink{packing}{\S{}6} we add the costs of finding a table with all scores low and discarding its neighbors. \hyperlink{avoid-thm}{Theorem 6.2} estimates the first cost. We condition on group totals in \hyperlink{groups}{\S{}7}, treat one side in \hyperlink{one-side}{\S{}8} and show in \hyperlink{two-sides}{\S{}9} why testing both sides doubles the leading cost of finding such a table.
+\item \textbf{Examples.} In \hyperlink{uses}{\S{}10} we compare the two kinds of separation at order four and give an application to common neighbors. \hyperlink{indexing}{Appendix~B} gives a separate method for exact counting.
+\end{enumerate}
+
+\section[2 What is left after erasing lines?]{\FMtarget{fillings}2\enspace{}What is left after erasing lines?}
+
+Call a set $I$ of $h$ rows or of $h$ columns an \emph{index}, recording its side. A \emph{fiber} at $I$ consists of all tables that agree outside those lines. Write $F_{I}(X)$ for the size of the fiber through $X$. Each fiber lies in $\mathcal{B}_{r}(X)$, because the changed lines of the difference sum to zero.
+
+For rows $I$ let $t_{j} = \sum_{i \in I}X_{ij}$ be the number of ones to put back in column $j$. For a column index use the same convention on $X^{\top}$. The score
+
+\begin{equation*}
+\FMtarget{score}\FMdisplay{56}{3.9em}{S_{I} = \sum\limits_{j = 1}^{n}f\left( t_{j} \right)} \tag*{(2)}
+\end{equation*}
+
+counts the choices in logarithms before we impose the erased line sums. For $h = 2$, $S_{I}$ is the number of disagreements times $\log 2$. For $h = 3$ it is the number of nonconstant positions times $\log 3$.
+
+\begin{fmstatement}
+\FMtarget{filling-size}\textbf{\color{ink}Lemma 2.1.}\enspace For some $c_{h} > 0$ and every $X$ and $I$,
+
+\begin{equation*}
+\FMtarget{balance}\FMdisplay{65}{3.9em}{c_{h}n^{- {({h - 1})}/2}e^{S_{I}} \leq F_{I}(X) \leq e^{S_{I}}.} \tag*{(3)}
+\end{equation*}
+For each $X$ the average score over row indices alone is $n\mu + O_{h}(1)$.
+\end{fmstatement}
+
+\emph{Proof.}~ Split each column independently and uniformly among its $\binom{h}{t_{j}}$ choices. Each of the $h$ row sums has mean $d$ and variance at most $\frac{n}{4}$. With probability at least half, the sum of their squared deviations from $d$ is at most $h\frac{n}{2}$. This allows $O_{h}\left( n^{{({h - 1})}/2} \right)$ possible vectors since the last coordinate is forced.
+
+Equal row sums maximize the probability. To see this, fix all but two rows. The number of ways to divide the positions where either row can take the one is a binomial coefficient. Moving the two sums toward each other only increases it. Sum over the fixed rows and repeat. This proves \hyperlink{balance}{(3)}.
+
+For a uniform $h$-set of rows, $t_{j}$ is the number of ones in $h$ draws without replacement from column $j$. Sampling with replacement gives $B$ and differs under a coupling with probability at most $\binom{h}{2}/n$. The score per column is bounded, proving the average assertion. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+Suppose erasing any $h$ rows at known positions must leave a table identifiable among the kept tables. For each fixed index the fibers through kept tables are disjoint. Sum \hyperlink{balance}{(3)} over these tables, average over row indices, then use Jensen\textquoteright{}s inequality at each table. The kept fraction is at most
+
+\begin{equation*}
+\FMtarget{quick}\FMdisplay{83}{3.9em}{C_{h}n^{{({h - 1})}/2}e^{- n\mu}.} \tag*{(4)}
+\end{equation*}
+
+The same argument multiplies this bound by $M$ if up to $M$ kept tables are allowed per fiber. It uses no randomness assumption on the family. It applies in particular to $\alpha_{r}$.
+
+\subsection[2.1 When is the largest score enough?]{\FMtarget{shape}2.1\enspace{}When is the largest score enough?}
+
+For an integer $k$ and $\gamma > 0$, say $X$ passes the \emph{pattern test} if, on any $j \leq k$ rows and on any $j \leq k$ columns, each of the $2^{j}$ words has frequency within $\gamma$ of its independent Bernoulli value. Here and below the parameter of each bit is $p$.
+
+\begin{fmstatement}
+\FMtarget{shape-thm}\textbf{\color{ink}Theorem 2.2.}\enspace For some $k,\gamma,c > 0$ depending only on $r,\eta$, on every table passing the pattern test and all sufficiently large $n$,
+
+\begin{equation*}
+\FMtarget{structure}\FMdisplay{98}{3.9em}{\left| {\left| {\mathcal{B}_{r}(X)} \right| - \sum\limits_{I}F_{I}(X)} \right| \leq e^{{({\mu - c})}n}.} \tag*{(5)}
+\end{equation*}
+
+At most $e^{{({\mu - c})}n}$ members of the ball lie outside the fibers. In particular,
+
+\begin{equation*}
+\FMdisplay{100}{0pt}{\log\left| {\mathcal{B}_{r}(X)} \right| = \max\limits_{I}S_{I} + O_{r,\eta}\left( {\log n} \right).}
+\end{equation*}
+\end{fmstatement}
+
+Indeed the last implication follows from \hyperlink{filling-size}{Lemma 2.1} and the polynomial number of indices. We prove the two bounds in \hyperlink{geometry}{\S{}3}. Their error is exponentially small even compared with the largest fiber, since the average score is $n\mu + O_{h}(1)$.
+
+\subsection[2.2 A table where the reduction fails]{2.2\enspace{}A table where the reduction fails}
+
+\begin{fmstatement}
+\FMtarget{block-example}\textbf{\color{ink}Proposition 2.3.}\enspace At density one half and $4r$ dividing $n$ there is a table with at least $\exp\left( {\left( {r + 1} \right)n\log 2 - O_{r}\left( {\log n} \right)} \right)$ neighbors of difference rank at most $r$.
+\end{fmstatement}
+
+\emph{Proof.}~ Use two all-one diagonal blocks of size $\frac{n}{2}$ and zeros elsewhere. Divide each row half into $r$ groups of equal size. For $i = 1,\ldots,r$, let $u_{i}$ be $+ 1$ on a chosen half of group $i$ in the first half of the rows, $- 1$ on a chosen half of group $i$ in the other half, and zero elsewhere. Let $v_{i}$ be $+ 1$ on $\frac{n}{4}$ chosen columns of the first half, $- 1$ on $\frac{n}{4}$ of the second, and zero elsewhere.
+
+Subtract $\sum_{i}u_{i}v_{i}^{\top}$. The disjoint row supports and the signs preserve binary entries, and both margins are unchanged. The changed rows identify the supports of the $u_{i}$ and then each $v_{i}$ can be read off. This gives
+
+\begin{equation*}
+\FMdisplay{122}{0pt}{\binom{n/\left( {2r} \right)}{n/\left( {4r} \right)}^{2r}\binom{n/2}{n/4}^{2r}}
+\end{equation*}
+
+distinct tables. Apply Stirling\textquoteright{}s formula. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+On every table the union of the fibers has size at most $2\binom{n}{h}2^{rn}$, since at most $r$ bits are free per position. Thus even allowing every possible choice of erased lines misses almost the entire ball in this example. The same two-block center in fact maximizes the ball size at every fixed radius for all sufficiently large even orders. See Theorem 1.1 of \emph{The largest rank balls in regular binary matrices} for that separate argument.
+
+\section[3 Why the row and column fibers dominate]{\FMtarget{geometry}3\enspace{}Why the row and column fibers dominate}
+
+If all columns of $Y - X$ lie in a fixed subspace, each column of $X$ can be refilled inside one coset. \hyperlink{entropy-lemma}{Lemma 3.1} bounds the average log number of choices. When the subspace itself can vary, we isolate two spaces on few coordinates and a small corner.
+
+\subsection[3.1 An entropy inequality on binary words]{3.1\enspace{}An entropy inequality on binary words}
+
+Write $H$ for entropy in nats, $H(p)$ for binary entropy and
+
+\begin{equation*}
+\FMdisplay{130}{0pt}{H_{j} = H\left( {\operatorname{Bin}\left( {j,p} \right)} \right),\quad\mu_{j} = jH(p) - H_{j} = E\log\binom{j}{B_{j}},\quad B_{j} \sim \operatorname{Bin}\left( {j,p} \right).}
+\end{equation*}
+
+In particular $\mu_{1} = 0$, $\mu_{h} = \mu$. For a real subspace $U$ of the zero-sum hyperplane in ${\mathbb{R}}^{m}$ put $N_{U}(x) = \left| {\left( {x + U} \right) \cap \left\{ {0,1} \right\}^{m}} \right|$.
+
+\begin{fmstatement}
+\FMtarget{entropy-lemma}\textbf{\color{ink}Lemma 3.1.}\enspace For $\dim U = a$ and independent Bernoulli bits $\xi$ of parameter $p$,
+
+\begin{equation*}
+\FMdisplay{139}{3.9em}{E\log N_{U}(\xi) \leq \mu_{a + 1}.} \tag*{(6)}
+\end{equation*}
+For $a \geq 1$ the loss is at least $\eta^{a + 1}\log 2$ unless $U$ consists of all zero-sum vectors supported on one set of $a + 1$ coordinates. In that case we have equality.
+\end{fmstatement}
+
+\emph{Proof.}~ For $C = \xi + U$ the left side is $H\left( \xi\  \middle| \ C \right)$, since words in a coset have equal weight. Discard every coordinate vanishing on $U$. Each is revealed exactly and can be dropped by independence. The case $a = 0$ is immediate. Otherwise choose a nonnegative nonzero vector $\lambda \in U^{\perp}$ with smallest support $J$. The ones vector is available.
+
+\textbf{One positive sum.} Let $j = |J| \geq 2$. The projection of $U$ to $J$ equals $\ker\lambda_{J}$. Indeed a second independent annihilator on $J$ could be given a negative component and added to $\lambda$ until a first zero, contradicting minimality. Thus $j \leq a + 1$. The kernel of the projection on $U$, restricted to the remaining positions, is a zero-sum space of dimension $a - j + 1$.
+
+The coset determines $V = \lambda \cdot \xi$. Given $\xi_{J}$, it tells us exactly the coset on the remaining positions modulo that kernel. By the entropy chain rule and induction,
+
+\begin{equation*}
+\FMdisplay{161}{0pt}{H\left( \xi\  \middle| \ C \right) \leq jH(p) - H(V) + \mu_{a - j + 2} \leq \mu_{j} + \mu_{a - j + 2}.}
+\end{equation*}
+
+The last step uses $H(V) \geq H_{j}$. Here is the chain argument, related to Madiman, Wang and Woo \hyperlink{ref-MWW}{[MWW, Theorem 1.4]}. Any $t$ values of $V$ catch at most $t$ subsets on a maximal chain in $J$, since all coefficients there are positive. A uniform chain visits a uniform subset of each size. Thus the fractions caught at the different sizes sum to at most $t$. Weighting these fractions by the binomial probabilities shows that the $t$ largest atoms of $V$ have total mass at most that of the $t$ largest binomial atoms.
+
+In particular the binomial law has the larger sum of $\left( {x - u} \right)_{+}$ over atom masses $x$, for each $u > 0$. Integrate the difference against $du/u$ from zero to one to get $H(V) - H_{j} \geq 0$. Indeed the integral for one positive mass from $\varepsilon < x$ is $x\log\left( {x/\varepsilon} \right) - x + \varepsilon$.
+
+\textbf{Splitting costs entropy.} The increments of $H_{j}$ decrease. Each is the mutual information of the first bit with the sum of $j$ bits, and adding an independent bit can only reduce this. Thus $\mu_{j}$ is convex in $j$. For $2 \leq j \leq a$ the loss in the preceding bound is at least
+
+\begin{equation*}
+\FMdisplay{183}{0pt}{\mu_{a + 1} - \mu_{a} - \mu_{2} \geq \mu_{3} - 2\mu_{2} = p\left( {1 - p} \right)\log\left( {27/16} \right) \geq \eta^{a + 1}\log 2.}
+\end{equation*}
+
+\textbf{The last case.} Let $j = a + 1$. Unequal weights give at least $j + 2$ atoms of $V$. Otherwise every maximal chain would visit the same $j + 1$ values in order, forcing identical singleton weights. Every positive atom of either law has mass at least $\eta^{j}$. For $0 < u < \eta^{j}$ the difference of the two sums of positive parts is therefore at least $u$. Integration gives loss at least $\eta^{j}$.
+
+With equal weights the coset reveals the sum $S$ on $J$. Projection to $J$ is now injective on $U$, so $U$ is the graph of a linear map $D$ from the zero-sum space on $J$. Extend $D$ linearly to all words on $J$. The coset is specified by $S$ and $R = \xi_{J^{c}} - D\xi_{J}$. Given $\xi_{J}$ and $R$ we recover all bits. The loss is therefore $H\left( \xi_{J}\  \middle| \ S \right) - H\left( \xi_{J}\  \middle| \ S,R \right)$. If the original map is zero we have the stated equality case.
+
+Otherwise choose $i,k \in J$ with $D\left( {e_{i} - e_{k}} \right) \neq 0$. On the event $\xi_{J} \in \left\{ {e_{i},e_{k}} \right\}$ a coordinate of this last observation is, up to translation, $B' + cU'$ with $c \neq 0$, a fair bit $U'$ indexing the choice and an independent Bernoulli bit $B'$ of parameter $p$. If $|c| \neq 1$ the observation determines the choice. If $|c| = 1$ the sole ambiguous outcome has probability $\frac{1}{2}$. The extra information is at least $\frac{\log 2}{2}$ on this event. By the chain rule, splitting off its indicator first, the total loss is at least $2{p\left( {1 - p} \right)}^{j - 1}\frac{\log 2}{2} \geq \eta^{j}\log 2$. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\subsection[3.2 Counting all directions]{3.2\enspace{}Counting all directions}
+
+\emph{Proof of \hyperlink{shape-thm}{Theorem 2.2}.}~ Put $\mathrm{\Delta} = \eta^{r + 1}\log 2$. Choose $0 < \delta < \frac{1}{4}$, then an integer $K \geq 2$, then $k,\gamma$ so that
+
+\begin{equation*}
+\FMdisplay{224}{0pt}{2H(\delta) + 2r\delta\log 3 \leq \frac{\mathrm{\Delta}}{8},\quad 3^{r}\left( {1 - \eta} \right)^{K} \leq \frac{\delta}{4},}
+\end{equation*}
+
+\begin{equation*}
+\FMdisplay{225}{0pt}{k = rK,\quad 3^{r}\gamma \leq \frac{\delta}{4},\quad 2^{k}\gamma r\log 2 \leq \frac{\mathrm{\Delta}}{16}.}
+\end{equation*}
+
+\textbf{A fixed space on few coordinates.} If the columns of $Y - X$ lie in a given zero-sum space $U$ of dimension $a \leq r$ supported on at most $k$ rows, the number of choices is at most the product of the $N_{U}$ on the columns of $X$. Projection onto independent coordinates gives $N_{U} \leq 2^{a}$. Hence the pattern test and \hyperlink{entropy-lemma}{Lemma 3.1} bound the logarithm of this product by
+
+\begin{equation*}
+\FMdisplay{233}{0pt}{n\left( {\mu_{a + 1} + \frac{\mathrm{\Delta}}{16}} \right),}
+\end{equation*}
+
+with a saving of at least $n\mathrm{\Delta}$ outside the equality case for $a \geq 1$. We use the same estimate for rows.
+
+\textbf{Finding the two spaces.} Consider $D = Y - X$ of rank at most $r$. Each of its two spaces contains at most $3^{r}$ ternary vectors, by projection. Call a row or column short if it has at most $K$ nonzeros. Each particular long column forces a prescribed pattern on $K$ rows of $X$, so its multiplicity is at most $n\left( {\left( {1 - \eta} \right)^{K} + \gamma} \right)$. Thus at most $\delta\frac{n}{2}$ columns are long. Likewise at most $\delta\frac{n}{2}$ rows are long.
+
+Let $I$ be the indices of the long rows together with the supports of a basis for the span of the short columns, chosen among them. Define $J$ by transposing the rule. Both sizes are at most $\delta n$ for large $n$. Every column outside $J$ is short and supported on $I$. Every row outside $I$ is short and supported on $J$. Thus $D\left\lbrack {I^{c},J^{c}} \right\rbrack = 0$.
+
+Let $a$ be the dimension spanned by the columns outside $J$ and $b$ that of the rows outside $I$. Then $a + b \leq r$. Indeed projection of the column space onto $I^{c}$ has rank $b$, and its kernel contains those columns outside $J$. Both short spaces have polynomially many choices, since each has a basis of at most $r$ short ternary vectors. Thus each space uses at most $rK = k$ coordinates, though $I,J$ themselves can be larger.
+
+\textbf{Where the saving occurs.} If $a = r$, the short column space is the whole column space. The equality case of \hyperlink{entropy-lemma}{Lemma 3.1} changes at most $h$ rows, giving a fiber. Every other such space has the stated saving. Transpose for $b = r$. If $a,b < r$, apply the product bounds separately to the two strips outside the corner $I \times J$. Extending each product over all lines can only increase it. We have
+
+\begin{equation*}
+\FMdisplay{270}{0pt}{\mu_{a + 1} + \mu_{b + 1} \leq \mu - \mathrm{\Delta}}
+\end{equation*}
+
+by the convexity calculation above for $r \geq 2$, and directly for $r = 1$.
+
+The index sets cost at most $2nH(\delta) + O\left( {\log n} \right)$ in the logarithm. The corner has rank at most $r$. Recording independent rows and columns of it determines all entries via their invertible intersection. Including their positions costs at most $2r\delta n\log 3 + O_{r}\left( {\log n} \right)$. Together with the two pattern errors these costs leave a saving of at least $n\frac{\mathrm{\Delta}}{2}$ for large $n$.
+
+\textbf{Counting each neighbor once.} Two distinct fibers on the same side intersect in a filling on at most $h - 1$ lines. If no lines are shared the intersection is just $X$. Otherwise its logarithmic size is at most $n\left( {\mu_{h - 1} + \frac{\mathrm{\Delta}}{16}} \right)$, and $\mu_{h} - \mu_{h - 1} \geq \mu_{2} \geq \mathrm{\Delta}$. Opposite sides intersect on at most $h^{2}$ cells. Summing over the polynomial number of pairs of fibers bounds the overcount. Together with the count outside all fibers this proves \hyperlink{structure}{(5)}, for example with $c = \frac{\mathrm{\Delta}}{4}$. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\section[4 Scores in a random table]{\FMtarget{scores}4\enspace{}Scores in a random table}
+
+For the rest of the paper we need probabilities for sets of lines. We give the comparison arguments, since fixing both margins removes some of the fluctuations and couples the two sides.
+
+In this section and in the probability estimates below we allow \textbf{any fixed nonaffine function} $f$ on $\left\{ {0,\ldots,h} \right\}$. Use the definitions of $\mu,\tau$ in the introduction and \hyperlink{score}{(2)}. The assertions about fibers and separation always use $f(t) = \log\binom{h}{t}$.
+
+\subsection[4.1 Removing a linear term]{4.1\enspace{}Removing a linear term}
+
+Let $s = p\left( {1 - p} \right)$. For a word $x$ of $h$ bits and weight $t$, put
+
+\begin{equation*}
+\FMtarget{residual}\FMdisplay{293}{3.9em}{\beta = \frac{\operatorname{Cov}\left( {f(B),B} \right)}{hs},\quad g(x) = \frac{f(t) - \mu - \beta\left( {t - hp} \right)}{\tau},\quad W_{I} = \sum\limits_{j}g\left( X_{Ij} \right).} \tag*{(7)}
+\end{equation*}
+
+Here $X_{Ij}$ is the word at position $j$ on the lines of $I$. On $\mathcal{T}$ we have $\sum_{j}t_{j} = hd = nhp$. The linear term cancels and $S_{I} = n\mu + \tau W_{I}$ exactly. On tables without the prescribed line sums we always use the definition of $W_{I}$ in \hyperlink{residual}{(7)}.
+
+Under independent bits, $g$ has mean zero, variance one and zero covariance with each bit, by symmetry. Its absolute value is at most $\eta^{- \frac{h}{2}}$ since every word has probability at least $\eta^{h}$. Expanding in products of the standardized bits $z_{i} = \left( {x_{i} - p} \right)/\sqrt{s}$ gives
+
+\begin{equation*}
+\FMdisplay{305}{0pt}{g(x) = \sum\limits_{j = 2}^{h}q_{j}\sum\limits_{A \subseteq {\lbrack h\rbrack},{|A|} = j}\prod\limits_{i \in A}z_{i},\quad\sum\limits_{j = 2}^{h}\binom{h}{j}q_{j}^{2} = 1.}
+\end{equation*}
+
+These products are orthonormal. Two such functions on sets meeting in $l$ positions have covariance
+
+\begin{equation*}
+\FMtarget{overlap}\FMdisplay{307}{3.9em}{\rho_{l} = \sum\limits_{j = 2}^{l}\binom{l}{j}q_{j}^{2} \leq \frac{l\left( {l - 1} \right)}{h\left( {h - 1} \right)}.} \tag*{(8)}
+\end{equation*}
+
+The inequality follows by comparing the binomial coefficients at $l$ and $h$ for each $j \geq 2$. We will twice use
+
+\begin{equation*}
+\FMtarget{strict}\FMdisplay{311}{3.9em}{\frac{2\rho_{l}}{1 + \rho_{l}} \leq \frac{l - 1}{h - 1} < \frac{l}{h}\quad\left( {1 \leq l < h} \right).} \tag*{(9)}
+\end{equation*}
+
+Indeed $h\left( {h - 1} \right) + l\left( {l - 1} \right) - 2l\left( {h - 1} \right) = \left( {h - l} \right)\left( {h - l - 1} \right) \geq 0$. Two sets sharing one line already have zero covariance.
+
+\subsection[4.2 Looking at a few lines]{\FMtarget{strips}4.2\enspace{}Looking at a few lines}
+
+\begin{fmstatement}
+\FMtarget{strip-lemma}\textbf{\color{ink}Lemma 4.1.}\enspace Fix bounded numbers of rows and columns and condition on their common corner, assumed feasible. Let $Q$ fill the remaining segments of these lines independently, uniformly with their required weights. For any event $A$ of the segments and any fixed $D > 0$,
+
+\begin{equation*}
+\FMtarget{relative}\FMdisplay{316}{3.9em}{\Pr\left( {\left. A\  \right|\ \text{corner}} \right) = \left( {1 + o(1)} \right)Q(A) + O_{D}\left( n^{- D} \right).} \tag*{(10)}
+\end{equation*}
+For large $n$ we also have $C^{- 1}Q(A) \leq \Pr\left( {\left. A\  \right|\ \text{corner}} \right) \leq CQ(A)$. If we take only rows, up to $m = o(n)$ of them, this last bound holds with $e^{O{(m^{2})}}$ in place of $C$. Likewise for columns.
+\end{fmstatement}
+
+\emph{Proof.}~ The density relative to $Q$ is proportional to the number of fillings of the remaining rectangle. After exposing $m$ lines in total, both dimensions and every margin differ from $n$ and $d$, respectively, by $O(m)$. We show that transferring one unit between two margins on the same side changes any positive count by a factor $1 + O\left( {\left( {m + 1} \right)/n} \right)$.
+
+\textbf{Two rows usually differ in many positions.} Fix two rows $i,j$ of the rectangle. When they disagree in $w \leq 2cn$ positions, the sets $A_{1},A_{0}$ on which both have a one or both a zero each have size $\mathrm{\Omega}(n)$, for small $c$. In every other row $k$ count the zeros on $A_{1}$ and the ones on $A_{0}$, calling the counts $a_{k},b_{k}$. By the margins $\left| {a_{k} - b_{k}} \right| \leq w + O(m)$ and $\sum a_{k} = \mathrm{\Omega}\left( n^{2} \right)$. The number of switches in rows $i,k$ moving a one in row $i$ from $A_{1}$ to $A_{0}$ is
+
+\begin{equation*}
+\FMdisplay{343}{0pt}{\sum\limits_{k}a_{k}b_{k} \geq \sum\limits_{k}a_{k}^{2} - \left( {w + O(m)} \right)\sum\limits_{k}a_{k} \geq c_{0}n^{3}}
+\end{equation*}
+
+by Cauchy\textendash{}Schwarz, for some $c_{0} > 0$ if $c$ is small. Each switch increases $w$ by two. Each target has at most ${n\left( {w + 2} \right)}^{2}$ reverse choices. Choose $c$ so small that the reverse count divided by the forward count is at most $\frac{1}{2}$. Thus the number of tables at $w$ is at most half that at $w + 2$ throughout this range. Iteration gives $\Pr\left( {w \leq cn} \right) \leq e^{- \mathrm{\Omega}{(n)}}$ under the uniform law with those margins.
+
+\textbf{One transfer.} Fix all rows except $i,j$. If row $i$ takes $x$ ones on the $w$ discordant columns, its multiplicity is $\binom{w}{x}$ and $2x - w = O(m)$. Moving one unit from its sum to that of $j$ multiplies this by $x/\left( {w - x + 1} \right) = 1 + O\left( {\left( {m + 1} \right)/n} \right)$ for $w > cn$. Sum over this range to get positivity and the lower estimate. Apply the reverse transfer to get the upper estimate. Transpose for columns.
+
+\textbf{Comparing two outcomes of $Q$.} The residual totals on each side are fixed, so $O\left( {mn} \right)$ transfers suffice, keeping every margin between its two endpoints. Thus all counts are positive and comparable within $e^{O{(m^{2})}}$.
+
+For bounded $m$, the histogram of each list of margins under $Q$ is within $O\left( {\sqrt{n}\log n} \right)$ per cell of its independent-bit prediction with failure smaller than every inverse power. Indeed first use independent bits and Hoeffding\textquoteright{}s inequality, then condition on the bounded number of weights, at polynomial cost by Stirling\textquoteright{}s formula. Sort each list for free. Between any two such outcomes only $O\left( {\sqrt{n}\log n} \right)$ transfers remain, as the number and range of values are bounded. The counts have ratio $1 + o(1)$. Normalize, using the constant bound on the exceptional part, to obtain \hyperlink{relative}{(10)}. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+In particular any fixed pattern test as in \hyperlink{shape}{\S{}2.1} fails with probability $e^{- \mathrm{\Omega}{(n)}}$, by independent concentration, polynomial conditioning and a union bound. The maximum discrepancy in pattern counts on any bounded number of lines is $O\left( \sqrt{n\log n} \right)$ with probability tending to one.
+
+\subsection[4.3 The Gaussian comparison]{\FMtarget{normal}4.3\enspace{}The Gaussian comparison}
+
+\begin{fmstatement}
+\FMtarget{normal-lemma}\textbf{\color{ink}Lemma 4.2.}\enspace For a fixed number of indices, probabilities of joint upper tails of $W_{I}/\sqrt{n}$ at thresholds $O\left( \sqrt{\log n} \right)$ are sandwiched by the corresponding centered Gaussian probabilities with thresholds shifted by $\pm n^{- \frac{1}{2} + o{(1)}}$, up to factors $1 + o(1)$ and additive errors $O_{D}\left( n^{- D} \right)$ for any fixed $D$. Variances are one, covariances on each side are \hyperlink{overlap}{(8)} and opposite sides are independent in the Gaussian law. It also holds for any fixed number of linear combinations of these same scores with bounded coefficients.
+\end{fmstatement}
+
+\emph{Proof.}~ Condition on the corner of the named lines. By \hyperlink{strip-lemma}{Lemma 4.1} we may treat the remaining strips independently. Before imposing the weights each strip gives $n - O(1)$ independent trials of the full word on the named lines. If there are two strips pair their trials arbitrarily and fix the bounded number of leftover words. This leaves $n - O(1)$ independent joint words. The weight targets differ from their means by $O(1)$, so apply \hyperlink{cells}{Appendix~A}. The zero word and singleton words give the integer coordinates needed there. Each score is orthogonal to every bit, so conditioning the Gaussian on the weights leaves the score covariances unchanged. The corner and leftover words contribute $O\left( {1/\sqrt{n}} \right)$ to the scaled scores. The common variance factor $1 - O\left( \frac{1}{n} \right)$ changes the thresholds by less than this. All bounds are uniform in the corner. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+We defer the calculation for word counts to \hyperlink{cells}{Appendix~A} so we can also use it for a growing number of lines in \hyperlink{groups}{\S{}7}. The restriction to a fixed number of underlying scores matters. For instance, the common-neighbor counts for all pairs of rows sum to exactly $n\binom{d}{2}$, although any two different pairs have zero Gaussian covariance. For a fixed list of disjoint indices on each side the joint tail is the product of normal tails times $1 + o(1)$. The threshold shifts give relative errors $o(1)$ by the normal tail estimate, and the product is at least an inverse power of $n$.
+
+\section[5 The two largest scores]{\FMtarget{extremes}5\enspace{}The two largest scores}
+
+There are many more sets of $h$ lines than there are rows. Are the highest scores distributed as if all these sets were independent? At the scale of the two largest scores, the answer is yes. Use either the rows alone or both sides. Write $m = 1$ or $2$ accordingly and let $N = m\binom{n}{h}$. For large $n$ put
+
+\begin{equation*}
+\FMtarget{scale}\FMdisplay{394}{3.9em}{b = \sqrt{2\log N} - \frac{\log\log N + \log\left( {4\pi} \right)}{2\sqrt{2\log N}},\quad Z_{I} = b\left( {W_{I}/\sqrt{n} - b} \right).} \tag*{(11)}
+\end{equation*}
+
+Write $Z_{(1)} \geq Z_{(2)}$ for the two largest values, counting ties.
+
+\begin{fmstatement}
+\FMtarget{gumbel}\textbf{\color{ink}Theorem 5.1.}\enspace For any fixed nonaffine $f$, as $n\rightarrow\infty$,
+
+\begin{equation*}
+\FMdisplay{398}{0pt}{\begin{matrix}
+{\Pr\left( {Z_{(1)} \leq x} \right)} & {\rightarrow\exp\left( {- e^{- x}} \right)} & & {\left( {x \in {\mathbb{R}}} \right),} \\
+{\Pr\left( {Z_{(1)} - Z_{(2)} > y} \right)} & {\rightarrow e^{- y}} & & {\left( {y \geq 0} \right).}
+\end{matrix}}
+\end{equation*}
+\end{fmstatement}
+
+The obstacle is that overlapping high scores can occur in groups. Instead of estimating every possible group, count high indices with no high neighbor. We only need to estimate a disjoint tuple together with \emph{one} additional index.
+
+\subsection[5.1 Isolating the high scores]{5.1\enspace{}Isolating the high scores}
+
+\emph{Proof of \hyperlink{gumbel}{Theorem 5.1}.}~ Fix a lower level $x$. Call an index high if $Z_{I} > x$. Two \textbf{distinct} indices overlap if they lie on the same side and share a line. For an ordered tuple of $k$ distinct indices without overlaps and fixed $x_{i} \geq x$, \hyperlink{normal-lemma}{Lemma 4.2} gives
+
+\begin{equation*}
+\FMtarget{tuple}\FMdisplay{403}{3.9em}{\Pr\left( {Z_{I_{i}} > x_{i}\ \text{for every}\ i} \right) = \left( {1 + o(1)} \right)N^{- k}\exp\left( {- \sum\limits_{i}x_{i}} \right),} \tag*{(12)}
+\end{equation*}
+
+since the standard normal tail $\overline{\mathrm{\Phi}}\left( {b + x_{i}/b} \right)$ is asymptotic to $e^{- x_{i}}/N$.
+
+\textbf{An extra index.} We claim that the expected number of such high tuples accompanied by one further, distinct high index overlapping the tuple tends to zero. Let $l_{i}$ count its shared lines with tuple member $i$, zero on the opposite side. Put $j = \sum_{i}l_{i} \geq 1$ and $c_{i} = \rho_{l_{i}}$. There are $O\left( n^{h{({k + 1})} - j} \right)$ choices. The Gaussian for the tuple has identity covariance, and the extra variable has correlations $c_{i}$ with it.
+
+Put $u = b + x/b - n^{- \frac{1}{2} + o{(1)}}$ using the lower threshold in \hyperlink{normal-lemma}{Lemma 4.2} and $t = 1/\left( {1 + \max_{i}c_{i}} \right)$. Apply exponential Markov to the Gaussian vector at common threshold $u$, with coefficients $u\left( {1 - tc_{i}} \right)$ on the tuple and $ut$ on the extra variable. All coefficients are nonnegative. The bound is
+
+\begin{equation*}
+\FMdisplay{417}{0pt}{\exp\left( {- \frac{u^{2}}{2}\left( {k + 1 - \left( {1 - t} \right)^{2} - \sum\limits_{i}\left( {2tc_{i} - t^{2}c_{i}^{2}} \right)} \right)} \right).}
+\end{equation*}
+
+At a largest $c_{i}$, its loss plus $\left( {1 - t} \right)^{2}$ is $2c_{i}/\left( {1 + c_{i}} \right)$. Each other loss is bounded by that same expression with its own $c_{i}$, since $t \leq 1/\left( {1 + c_{i}} \right)$. The total loss is strictly below $\frac{j}{h}$ by \hyperlink{strict}{(9)}, uniformly since $l_{i} < h$. As $u^{2}/2 = h\log n + O\left( {\log\log n} \right)$, multiplying the probability by the count proves the claim. Choose $D > h\left( {k + 1} \right)$ for the additive error.
+
+\textbf{From isolated counts to the gap.} Count only high indices with no other high index overlapping them. For disjoint intervals above $x$, the joint factorial moments of these counts come from tuples without overlaps. Removing their isolation condition costs $o(1)$ by the extra-index estimate. There are $\left( {1 + o(1)} \right)N^{k}$ such ordered tuples before imposing levels. Thus by \hyperlink{tuple}{(12)} and subtraction at interval endpoints the limiting factorial moments are those of independent Poisson counts with means given by integrating $e^{- z}\, dz$. These moments determine their law. For $k = 1$ the extra-index estimate also says that, with probability tending to one, the isolated counts include every high index.
+
+Hence the two largest values converge jointly to the two largest points of that Poisson process. One can first count above $x$, then send $x$ to $- \infty$, as the limiting chance of seeing fewer than two points tends to zero. The probability of no point above $x$ is $\exp\left( {- e^{- x}} \right)$. Under $y = e^{- z}$ the process has rate one on the positive half-line. Its first two points are $E_{1},E_{1} + E_{2}$ for independent exponentials of mean one. Their log ratio $\log\left( {\left( {E_{1} + E_{2}} \right)/E_{1}} \right)$ has tail $e^{- x}$ for $x \geq 0$. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\subsection[5.2 How much does one filling family cover?]{5.2\enspace{}How much does one filling family cover?}
+
+Return to the log-binomial score and both sides. Write $S_{\ast} = \max_{I}S_{I}$, $F_{\ast} = \max_{I}F_{I}$, and put
+
+\begin{equation*}
+\FMdisplay{445}{0pt}{C_{n} = \frac{\sqrt{h}}{\left( {2\pi ns} \right)^{r/2}},\quad a_{n} = \tau\sqrt{n}/b.}
+\end{equation*}
+
+\begin{fmstatement}
+\FMtarget{typical}\textbf{\color{ink}Corollary 5.2.}\enspace With probability tending to one the same unique index maximizes score and size. We have
+
+\begin{equation*}
+\FMtarget{volume}\FMdisplay{446}{3.9em}{\left| {\mathcal{B}_{r}(X)} \right| = \left( {1 + o_{\Pr}(1)} \right)C_{n}e^{S_{\ast}},\quad\frac{1}{a_{n}}\log\frac{F_{\ast}}{\left| {\mathcal{B}_{r}(X)} \right| - F_{\ast}}\overset{\text{law}}{\rightarrow}\operatorname{Exp}(1).} \tag*{(13)}
+\end{equation*}
+The logarithm of the ball size, centered at $n\mu + \tau\sqrt{n}b + \log C_{n}$ and divided by $a_{n}$, converges to the Gumbel law of \hyperlink{gumbel}{Theorem 5.1}.
+\end{fmstatement}
+
+\emph{Proof.}~ \textbf{From the first two scores.} By \hyperlink{gumbel}{Theorem 5.1} the two largest scores $S_{(1)},S_{(2)}$ are both $n\mu + o_{\Pr}(n)$. Their gap exceeds any fixed multiple of $\log n$ with high probability since $a_{n}/\log n\rightarrow\infty$. There are just $N$ indices. Thus \hyperlink{balance}{(3)} and \hyperlink{structure}{(5)} give, with high probability,
+
+\begin{equation*}
+\FMdisplay{454}{0pt}{\log\left| {\mathcal{B}_{r}(X)} \right| = S_{(1)} + O\left( {\log n} \right),\quad\log\left( {\left| {\mathcal{B}_{r}(X)} \right| - F_{\ast}} \right) = S_{(2)} + O\left( {\log n} \right).}
+\end{equation*}
+
+Indeed the error in \hyperlink{structure}{(5)} is negligible even compared to the second fiber. The largest score wins uniquely in size. This proves both distributional claims and the first part of \hyperlink{main}{Theorem 1.1}. Use $+ \infty$ for the log ratio if the remainder is zero.
+
+\textbf{The multiplicative constant.} In one fiber write $V = \sum_{j}t_{j}\left( {h - t_{j}} \right)/\left( {h\left( {h - 1} \right)} \right)$. Whenever at least a fixed positive fraction of the $t_{j}$ equal one,
+
+\begin{equation*}
+\FMdisplay{458}{0pt}{F_{I} = e^{S_{I}}\frac{\sqrt{h}}{\left( {2\pi V} \right)^{r/2}}\left( {1 + O\left( \frac{1}{n} \right)} \right).}
+\end{equation*}
+
+Indeed in the independent splitting of \hyperlink{filling-size}{Lemma 2.1} the first $r$ line sums have covariance $V\left( {I_{r} - \mathbf{1}\mathbf{1}^{\top}/h} \right)$, of determinant $V^{r}/h$. Use Fourier inversion at their mean. On $\left\lbrack {- \pi,\pi} \right\rbrack^{r}$ the singleton columns alone bound the modulus of the product by $e^{- cn{\| y\|}^{2}}$, since $\left| {1 + \sum_{j}e^{\mathrm{i}y_{j}}} \right|/h$ has a quadratic drop at zero and is less than one elsewhere.
+
+For $\left\| y \right\| \leq n^{- 2/5}$ expand the logarithm of the centered product. The quadratic term gives the indicated Gaussian. The cubic term is imaginary of size $O\left( {n\left\| y \right\|^{3}} \right)$ and the remainder $O\left( {n\left\| y \right\|^{4}} \right)$. Taking real parts leaves relative integrated error $O\left( \frac{1}{n} \right)$ by the Gaussian moments of $n\left\| y \right\|^{4} + n^{2}\left\| y \right\|^{6}$. The omitted region costs $e^{- \mathrm{\Omega}{(n^{1/5})}}$.
+
+By \hyperlink{strips}{\S{}4.2} the singleton condition and $V = ns + O(L)$ hold simultaneously for all indices with high probability, since $E\left\lbrack {B\left( {h - B} \right)} \right\rbrack = h\left( {h - 1} \right)s$. Thus $F_{I} = \left( {1 + o(1)} \right)C_{n}e^{S_{I}}$ uniformly there. The other fibers together are negligible compared to the winner, giving \hyperlink{volume}{(13)}. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\textbf{Choosing the lines after seeing the table matters.} For one index $I$ fixed in advance, \hyperlink{normal-lemma}{Lemma 4.2} and \hyperlink{balance}{(3)} give $\log F_{I} = n\mu + O_{\Pr}\left( \sqrt{n} \right)$. Thus even though it gives the right leading exponent,
+
+\begin{equation*}
+\FMdisplay{477}{0pt}{\log\frac{\left| {\mathcal{B}_{r}(X)} \right|}{F_{I}(X)} = \tau\sqrt{2h}L + o_{\Pr}(L).}
+\end{equation*}
+
+At $h = 3$ we have $f(t) = \left( {t - \binom{t}{2}} \right)\log 3$. After removing the linear part, only the three centered pair products remain, giving $\tau = \sqrt{3}p\left( {1 - p} \right)\log 3$. The fraction from any prescribed triple tends to zero.
+
+\section[6 Keeping a separated family]{\FMtarget{packing}6\enspace{}Keeping a separated family}
+
+Let $\beta_{m}$ denote the largest fraction of $\mathcal{T}$ identifiable after the erasure of \textbf{any} $h$ rows ($m = 1$), or of \textbf{any} $h$ rows or \textbf{any} $h$ columns ($m = 2$). The erased positions are given. Thus $\alpha_{r} \leq \beta_{2} \leq \beta_{1}$.
+
+\textbf{Why the coefficient changes.} Consider keeping only tables with $W_{I} \leq \sqrt{n}u$ at every allowed index. We expect about $N\overline{\mathrm{\Phi}}(u)$ exceedances. If avoiding them costs this much in the logarithm, we should add this to the log number of tables discarded per choice on the pattern test. The prediction is
+
+\begin{equation*}
+\FMdisplay{491}{0pt}{n\mu + \tau\sqrt{n}u + N\overline{\mathrm{\Phi}}(u).}
+\end{equation*}
+
+Its positive minimizer satisfies $Ne^{- u^{2}/2}/\sqrt{2\pi} = \tau\sqrt{n}$, hence $u^{2} = \left( {2h - 1} \right)\log n + O(1)$. At a typical maximum, $N\overline{\mathrm{\Phi}}(u)$ is of order one and $u^{2}$ starts with $2h\log n$. We prove the prediction by a greedy construction and an upper bound using disjoint fibers.
+
+Write
+
+\begin{equation*}
+\FMdisplay{497}{3.9em}{u_{0} = \sqrt{\left( {2h - 1} \right)\log n},\quad b_{0} = \sqrt{n}/u_{0},\quad c_{m} = \frac{m}{h!\sqrt{2\pi}}.} \tag*{(14)}
+\end{equation*}
+
+\begin{fmstatement}
+\FMtarget{pack-thm}\textbf{\color{ink}Theorem 6.1.}\enspace For $m = 1,2$,
+
+\begin{equation*}
+\FMtarget{pack}\FMdisplay{499}{3.9em}{- \log\beta_{m} = n\mu + \tau\sqrt{n}u_{0} + \tau b_{0}\left( {1 + \log\left( {c_{m}/\tau} \right)} \right) + o\left( b_{0} \right).} \tag*{(15)}
+\end{equation*}
+The same formula holds for $- \log\alpha_{r}$ with $m = 2$.
+\end{fmstatement}
+
+Thus the cost of allowing the second orientation is
+
+\begin{equation*}
+\FMdisplay{502}{0pt}{\log\left( {\beta_{1}/\beta_{2}} \right) = \tau b_{0}\log 2 + o\left( b_{0} \right).}
+\end{equation*}
+
+Requiring separation for every change of rank at most $r$ costs only $o\left( b_{0} \right)$ more in the logarithm. This latter estimate still permits a ratio growing to infinity.
+
+\subsection[6.1 How rare is a small maximum?]{6.1\enspace{}How rare is a small maximum?}
+
+For bounded real $x$ put
+
+\begin{equation*}
+\FMtarget{level}\FMdisplay{506}{3.9em}{u = u_{0} + x/u_{0},\quad T(x) = \sqrt{n}u,\quad\mathrm{\Lambda} = \binom{n}{h}\overline{\mathrm{\Phi}}(u) = \left( {1 + o(1)} \right)\frac{b_{0}e^{- x}}{h!\sqrt{2\pi}}.} \tag*{(16)}
+\end{equation*}
+
+The last equivalence uses the normal tail estimate. By \hyperlink{normal-lemma}{Lemma 4.2} the expected number of exceedances on one side is $\left( {1 + o(1)} \right)\mathrm{\Lambda}$.
+
+\begin{fmstatement}
+\FMtarget{avoid-thm}\textbf{\color{ink}Theorem 6.2.}\enspace For any fixed nonaffine $f$, use the normalized scores \hyperlink{residual}{(7)} on the $m$ sides. Uniformly for $x$ in a fixed compact interval,
+
+\begin{equation*}
+\FMtarget{cost}\FMdisplay{511}{3.9em}{\Pr\left( {W_{I} \leq T(x)\ \text{for every}\ I} \right) = \exp\left( {- \left( {m + o(1)} \right)\mathrm{\Lambda}} \right).} \tag*{(17)}
+\end{equation*}
+The upper bound also holds on omitting every test meeting one specified $h$-set on one side. For $m = 2$ we may in addition raise the other threshold by $O(1)$ in $W$ units. For $m = 1$ the upper bound, including the omission, also holds for $- \left\lceil {2\log\log n} \right\rceil \leq x \leq 0$.
+\end{fmstatement}
+
+Why do we allow omissions and shifts? In the greedy construction a fiber is a set of neighbors to discard. In the converse in \hyperlink{charge}{\S{}6.2} we assign a whole fiber to each kept table, including fillings that might themselves be ineligible. Such fillings preserve all tests disjoint from the refilled lines and change tests on the other side by only a bounded amount. These are the two permissions in \hyperlink{avoid-thm}{Theorem 6.2}. The factor $m$ in \hyperlink{cost}{(17)} requires proof. Two sets of tests involving disjoint collections of row indices can be separated by conditioning. The row and column tests use the very same cells. There is a second difficulty. At the typical maximum in \hyperlink{extremes}{\S{}5} there are order one expected exceedances. Here there are order $\sqrt{n/\log n}$ for bounded $x$. The chance of none is smaller than any inverse power of $n$, so the additive errors of \hyperlink{normal-lemma}{Lemma 4.2} would hide it. We prove \hyperlink{avoid-thm}{Theorem 6.2} in the next three sections. First we show how this probability determines packing.
+
+\subsection[6.2 Paying for all the discarded tables]{\FMtarget{charge}6.2\enspace{}Paying for all the discarded tables}
+
+\emph{Proof of \hyperlink{pack-thm}{Theorem 6.1} assuming \hyperlink{avoid-thm}{Theorem 6.2}.}~ \textbf{Construction.} Restrict to tables with $W_{I} \leq T(x)$ for all specified indices and passing the pattern test in \hyperlink{shape-thm}{Theorem 2.2}. Failure of the pattern test costs at most $e^{- \mathrm{\Omega}{(n)}}$ by \hyperlink{strips}{\S{}4.2}. So the fraction remaining is $\exp\left( {- \left( {m + o(1)} \right)\mathrm{\Lambda}} \right)$.
+
+Keep a table and discard every table in its specified fibers. For $\alpha_{r}$ discard its whole ball. Repeat until none remain. By \hyperlink{balance}{(3)} and \hyperlink{structure}{(5)} each step removes at most
+
+\begin{equation*}
+\FMdisplay{526}{0pt}{m\binom{n}{h}\exp\left( {n\mu + \tau T(x)} \right) + e^{{({\mu - c})}n}}
+\end{equation*}
+
+tables. For the fraction constructed, the negative logarithm is therefore at most
+
+\begin{equation*}
+\FMtarget{objective}\FMdisplay{527}{3.9em}{n\mu + \tau\sqrt{n}u_{0} + b_{0}\left( {\tau x + c_{m}e^{- x} + o(1)} \right).} \tag*{(18)}
+\end{equation*}
+
+\textbf{Converse on one interval.} Consider any admissible family for $\beta_{m}$. For each member choose a maximizing index $I$ among the allowed indices. Group together those for which
+
+\begin{equation*}
+\FMdisplay{530}{0pt}{T(x) \leq \max\limits_{J}W_{J} < T\left( {x + \delta} \right),\quad\delta = 1/\log n.}
+\end{equation*}
+
+For fixed $I$ their fibers are disjoint. Each has size at least $c_{h}n^{- r/2}\exp\left( {n\mu + \tau T(x)} \right)$ by \hyperlink{balance}{(3)}. Every filling preserves the scores on disjoint sets of lines on the same side. On the opposite side it changes at most $h$ terms in each score, hence changes $W_{J}$ by at most $2h\left\| g \right\|_{\infty}$.
+
+By the upper bound of \hyperlink{avoid-thm}{Theorem 6.2} at $x + \delta$, the union of those fibers has relative size at most $\exp\left( {- \left( {m - o(1)} \right)\mathrm{\Lambda}} \right)$, since $e^{- \delta} = 1 + o(1)$. Divide by the minimum fiber size and sum over the polynomial number of possible $I$. This yields \hyperlink{objective}{(18)} as a lower bound on the negative logarithm of the fraction in this interval.
+
+\textbf{Outside bounded intervals.} Choose a large integer $M$. Above $T(M)$ use just the minimum fiber size. This gives a cost of at least $n\mu + \tau\sqrt{n}u_{0} + b_{0}\left( {\tau M - o(1)} \right)$. Below $T\left( {- M} \right)$ take unit intervals $\left\lbrack {- j - 1, - j} \right)$ on the $x$ scale up to $J_{\ast} = \left\lceil {2\log\log n} \right\rceil$. The same argument, using only the side of the maximizing index, gives at least
+
+\begin{equation*}
+\FMdisplay{547}{0pt}{n\mu + \tau\sqrt{n}u_{0} + b_{0}\left( {c_{1}e^{j}/2 - \tau\left( {j + 1} \right)} \right)}
+\end{equation*}
+
+for each such interval and all large $n$. Here the normal tail estimate in \hyperlink{level}{(16)} is still uniform since $J_{\ast}^{2}/u_{0}^{2} = o(1)$. Below $T\left( {- J_{\ast}} \right)$, use $\max_{I}W_{I} \geq - O(1)$ by \hyperlink{filling-size}{Lemma 2.1}. The remaining tests cost $\mathrm{\Omega}\left( {b_{0}\left( {\log n} \right)^{2}} \right)$, more than the whole $\tau\sqrt{n}u_{0}$ term.
+
+\textbf{The minimum.} Adding the intervals costs $o\left( b_{0} \right)$ in the logarithm. Since $\tau$ stays bounded above and away from zero, for $M$ large enough the outer costs exceed the minimum in \hyperlink{objective}{(18)}. The minimum of $\tau x + c_{m}e^{- x}$ occurs at $x = \log\left( {c_{m}/\tau} \right)$ and equals $\tau\left( {1 + \log\left( {c_{m}/\tau} \right)} \right)$. This proves \hyperlink{pack}{(15)} and completes \hyperlink{main}{Theorem 1.1} subject to \hyperlink{avoid-thm}{Theorem 6.2}. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\section[7 Making groups of rows independent]{\FMtarget{groups}7\enspace{}Making groups of rows independent}
+
+We now prove \hyperlink{avoid-thm}{Theorem 6.2}. Throughout the next three sections $f$ may be any of the functions allowed there. We start on the row side. Everything in this section and the next works with the roles of rows and columns exchanged.
+
+\subsection[7.1 Which quantities are fixed?]{\FMtarget{environment}7.1\enspace{}Which quantities are fixed?}
+
+Set $K = \left\lceil \left( {\log n} \right)^{2/3} \right\rceil$. Two properties matter. The variance error $O\left( K^{- 2} \right)$ in \hyperlink{group-normal}{\S{}7.2} is $o\left( {1/\log n} \right)$ and $K\mathrm{\Lambda}/L = o(1)$ for bounded $x$ in \hyperlink{lower-both}{\S{}9.4}. We may set aside a prescribed set $J$ of $o\left( b_{0} \right)$ rows. Partition the others into groups of size $K$ or $K + 1$. Fix all rows in $J$ and the total in each column of each group. Call these data the \emph{environment}. Under this conditioning the group fillings are independent. Each group is uniform with the given column totals and every row sum $d$.
+
+The indices in this section are all $h$-sets of rows outside $J$, including sets meeting one group several times. The \emph{profile} of $I$ is the number of its rows in each group. Write
+
+\begin{equation*}
+\FMtarget{profile}\FMdisplay{576}{3.9em}{M_{I} = \operatorname{average}_{I'\ \text{of the same profile}}W_{I'}.} \tag*{(19)}
+\end{equation*}
+
+Permutations within the groups show that $M_{I}$ is the conditional expectation of $W_{I}$. It is determined by the environment, since in each column this average uses just the group totals. It is also the mean if we first split every column independently and uniformly within each group, before imposing the row sums.
+
+\textbf{Two conditions.} Put $H_{\ast} = \max_{I}\left| M_{I} \right|$. Say the environment passes the frequency test if, in any choice of at most $2h$ groups, every tuple of column totals has frequency within $n^{- 1/8}$ of the product of the corresponding binomial probabilities.
+
+\begin{fmstatement}
+\FMtarget{environment-prob}\textbf{\color{ink}Lemma 7.1.}\enspace The frequency test fails with probability at most $\exp\left( {- n^{3/4 - o{(1)}}} \right)$. For every fixed $\varepsilon > 0$, $\Pr\left( {H_{\ast} > \varepsilon L} \right) = o(1)$.
+\end{fmstatement}
+
+\emph{Proof.}~ A choice of at most $2h$ groups uses $O_{h}(K)$ rows. By \hyperlink{strip-lemma}{Lemma 4.1}, passing from independent bits to the regular law costs a factor at most $e^{O{({K\log n + K^{2}})}}$ for an upper bound, including conditioning on the row sums. Apply Hoeffding\textquoteright{}s inequality to each frequency and sum over at most $n^{2h}\left( {K + 2} \right)^{2h}$ tests.
+
+For the second claim choose a fixed integer $a > 2\left( {h + 1} \right)/\varepsilon^{2}$. Eventually $K \geq ah$, so each profile admits $a$ disjoint indices. Average their mean score over permutations within groups. It gives $M_{I}$. Thus $H_{\ast} > \varepsilon L$ requires some tuple of that kind with $\left| {a^{- 1}\sum_{j = 1}^{a}W_{I_{j}}} \right| > \varepsilon L$. There are at most $n^{h}\left( {h\left( {K + 1} \right)} \right)^{ha} = n^{h + o{(1)}}$ such tuples. By \hyperlink{normal-lemma}{Lemma 4.2} the Gaussian variance of the average after dividing by $\sqrt{n}$ is $\frac{1}{a}$ by disjointness. The two tails cost $n^{- a\varepsilon^{2}/2 + o{(1)}}$ in total per tuple, proving the claim. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+The different error sizes will matter. We can afford to discard every frequency failure. We use the bound on $H_{\ast}$ only when a set of probability tending to one is enough.
+
+\subsection[7.2 Variances given the group totals]{\FMtarget{group-normal}7.2\enspace{}Variances given the group totals}
+
+\begin{fmstatement}
+\FMtarget{conditional}\textbf{\color{ink}Lemma 7.2.}\enspace In every environment passing the frequency test, the comparison of \hyperlink{normal-lemma}{Lemma 4.2} applies to any one or two variables $\left( {W_{I} - M_{I}} \right)/\sqrt{n}$ with Gaussian covariance entries differing from \hyperlink{overlap}{(8)} by $o\left( {1/\log n} \right)$.
+\end{fmstatement}
+
+\emph{Proof.}~ Split the columns independently before imposing the row weights. The trials are grouped by the tuple of totals in the participating groups. The outcomes are binary words of length $O_{h}(K)$, with uniform splits given each tuple. Each word has probability at least $\eta^{O_{h}{(K)}} = n^{- o{(1)}}$ in the original independent-bit model. Each tuple of totals has probability at least $\eta^{2h{({K + 1})}}$. The frequency tolerance is a relative $o(1)$ even there, so uniform splitting leaves at least $n^{1 - o{(1)}}$ expected occurrences of each word.
+
+Impose the sums of all but the last row of each participating group, each at its mean. The last sum follows. We can apply \hyperlink{cells}{Appendix~A}. In the class having a single one in a given group and no ones in the others, use the singleton on the last row as reference. The other singleton words then change the retained sums by separate coordinate units.
+
+It remains to compute the Gaussian covariance. On one independent Bernoulli column let $T$ be the tuple of group totals, write $g_{I}$ for $g$ on the chosen rows, and let $\psi_{I} = E\left( g_{I}\  \middle| \ T \right)$. As in \hyperlink{profile}{(19)} this is a profile average. Therefore
+
+\begin{equation*}
+\FMdisplay{612}{0pt}{\operatorname{Var}\left( \psi_{I} \right) = E_{I',I^{''}}\rho_{|{I' \cap I^{''}}|} = O_{h}\left( K^{- 2} \right)}
+\end{equation*}
+
+for independent uniform indices with this profile. Indeed the covariance vanishes for fewer than two shared rows. Two specified rows of $I'$ both occur in $I^{''}$ with probability $O_{h}\left( K^{- 2} \right)$.
+
+At exact product binomial proportions, the covariance per position before imposing the row weights is
+
+\begin{equation*}
+\FMdisplay{616}{0pt}{E\operatorname{Cov}\left( g_{I},g_{I'}\  \middle| \ T \right) = \rho_{|{I \cap I'}|} - \operatorname{Cov}\left( {\psi_{I},\psi_{I'}} \right).}
+\end{equation*}
+
+The last term is $O_{h}\left( K^{- 2} \right)$. The corresponding covariance of a score with any row bit is zero. Indeed $g_{I}$ is orthogonal to the bit and to its mean given $T$, a linear combination of bits. The retained bits of a group of size $k$ have covariance block $s\left( {I_{k - 1} - \mathbf{1}\mathbf{1}^{\top}/k} \right)$ after averaging the within-class covariances. Different groups have zero cross covariance.
+
+The actual proportions perturb these matrices in operator norm by $n^{- 1/8 + o{(1)}}$ since entries per trial are bounded and there are $n^{o{(1)}}$ cells and coordinates. The smallest eigenvalue of the unperturbed bit block is at least $s/\left( {K + 1} \right)$. Taking the Schur complement to condition the Gaussian on the weights therefore leaves an error $O_{h}\left( K^{- 2} \right) + n^{- 1/8 + o{(1)}} = o\left( {1/\log n} \right)$, as claimed. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+This error changes a univariate tail at distance $O\left( \sqrt{\log n} \right)$ by a relative $o(1)$. We will need only exponent estimates for pairs.
+
+\section[8 Keeping all scores low on one side]{\FMtarget{one-side}8\enspace{}Keeping all scores low on one side}
+
+In this section we prove the upper bound of \hyperlink{cost}{(17)} for rows. We allow a change of law that will later let us impose column restrictions as well. All statements in this section are conditional on one row environment. Call two row indices neighbors if they use at least one common \textbf{group}, even if they share no row. Include each index in its own neighborhood $\mathrm{\Gamma}(i)$. We use lower-case $i$ to index events.
+
+\subsection[8.1 A local probability estimate]{\FMtarget{local}8.1\enspace{}A local probability estimate}
+
+Write $P$ for the conditional product law of the groups. A second law $P_{\ast}$ on their fillings will be called admissible here if it has full support and the following property. After fixing all but at most $2h$ groups, any event of those free groups of original probability $p'$ has probability
+
+\begin{equation*}
+\FMtarget{local-property}\FMdisplay{635}{3.9em}{\left( {1 + o(1)} \right)p' + O_{D}\left( n^{- D} \right)} \tag*{(20)}
+\end{equation*}
+
+under $P_{\ast}$, for every fixed $D$, uniformly in the fixed data. In particular $P$ itself is admissible.
+
+Let $A_{i}$ depend only on the groups of its index. Use at most $n^{h}$ such events with $p_{i} = P\left( A_{i} \right) \geq n^{- O{(1)}}$. Put
+
+\begin{equation*}
+\FMdisplay{642}{0pt}{U = \sum\limits_{i}p_{i},\quad q = \max\limits_{i}\sum\limits_{j \in \mathrm{\Gamma}{(i)}}p_{j},\quad V = \sum\limits_{{\{{i,j}\}}\ \text{distinct neighbors}}P\left( {A_{i} \cap A_{j}} \right).}
+\end{equation*}
+
+\begin{fmstatement}
+\FMtarget{local-absence}\textbf{\color{ink}Lemma 8.1.}\enspace If $q = o(1)$, then
+
+\begin{equation*}
+\FMtarget{absence}\FMdisplay{644}{3.9em}{\exp\left( {- \left( {1 + o(1)} \right)U} \right) \leq P_{\ast}\left( \text{none} \right) \leq \exp\left( {- \left( {1 - o(1)} \right)U + 2V + o(1)} \right).} \tag*{(21)}
+\end{equation*}
+\end{fmstatement}
+
+\emph{Proof.}~ We include the argument because $P_{\ast}$ need not have independent groups. For related bounds with a dependency graph see Janson \hyperlink{ref-Jan}{[Jan]}.
+
+Given absence on any subfamily missing $i$, the conditional probability of $A_{i}$ is at most $2p_{i}$. Prove this by induction on the size of the subfamily. First exclude its nonneighbors of $i$. The probability of $A_{i}$ remains $\left( {1 + o(1)} \right)p_{i}$, by fixing all groups outside $i$ and applying \hyperlink{local-property}{(20)}. If any neighbors remain, the chance of avoiding them all given these exclusions is at least $1 - 2q$ by induction and the union bound. This proves the step and even gives $\left( {1 + o(1)} \right)p_{i}$ as upper bound. All conditioning events stay positive. Multiplying the consecutive absence bounds gives the lower bound in \hyperlink{absence}{(21)}.
+
+Conversely, after excluding the nonneighbors, subtract the joint probabilities of $A_{i}$ with each remaining neighbor $A_{j}$ before dividing by the chance of the remaining exclusions, which is at most one. For each pair first exclude the events disjoint in groups from both $i,j$. By \hyperlink{local-property}{(20)} the joint probability is now at most
+
+\begin{equation*}
+\FMdisplay{658}{0pt}{\left( {1 + o(1)} \right)P\left( {A_{i} \cap A_{j}} \right) + O_{D}\left( n^{- D} \right).}
+\end{equation*}
+
+The rest of the nonneighbors of $i$ meet $j$ and excluding them costs a factor at most $1/\left( {1 - 2q} \right)$. Multiplication along any ordering gives the upper bound, since each pair enters once. Take $D > 2h + 1$. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\subsection[8.2 A uniform upper bound even for unusual means]{8.2\enspace{}A uniform upper bound even for unusual means}
+
+Suppose the frequency test holds. Take $T = T(x)$ and $u$ as in \hyperlink{level}{(16)}, including the extended negative range of \hyperlink{avoid-thm}{Theorem 6.2}. We allow $o\left( b_{0} \right)$ prescribed rows set aside as in \hyperlink{environment}{\S{}7.1}. Then
+
+\begin{equation*}
+\FMtarget{one-bound}\FMdisplay{667}{3.9em}{P_{\ast}\left( {W_{I} \leq T\ \text{for every remaining row index}} \right) \leq \exp\left( {- \left( {1 - o(1)} \right)\mathrm{\Lambda}} \right).} \tag*{(22)}
+\end{equation*}
+
+In particular we do not require the means $M_{I}$ to be typical in this bound.
+
+\emph{Proof.}~ We may assume some filling meets the constraint. Thus $M_{I} \leq T$ for every $I$, by the profile average. Set $z_{I} = uM_{I}/\sqrt{n} \leq u^{2}$. The mean of $z_{I}$ over indices is $o(1)$. Indeed the mean of $M_{I}$ is the mean of $W_{I}$. In each column, sampling $h$ rows outside $J$ without replacement changes the mean of $g$ from zero by $O\left( {\left( {1 + |J|} \right)/n} \right)$, by comparison with uniform sampling with replacement from all rows.
+
+\textbf{Choosing the events.} We need enough total probability while keeping individual events rare. The bound $e^{z} \geq 1 + z$ lets us cap large positive shifts without losing the required total. For $z_{I} > - 1$ use the event
+
+\begin{equation*}
+\FMdisplay{682}{0pt}{W_{I} - M_{I} > \sqrt{n}\left( {u - y_{I}/u} \right),\quad y_{I} = \min\left( {z_{I},\log\left( {1 + u^{2}} \right)} \right).}
+\end{equation*}
+
+This implies $W_{I} > T$. By \hyperlink{conditional}{Lemma 7.2} and $\left| y_{I} \right| = O\left( {\log\log n} \right)$, its probability under $P$ is $\left( {1 + o(1)} \right)\overline{\mathrm{\Phi}}(u)e^{y_{I}}$ uniformly. We have $e^{y_{I}} \geq 1 + z_{I}$ even at the cap. The discarded indices have $1 + z_{I} \leq 0$. Summing gives $U \geq \left( {1 - o(1)} \right)\mathrm{\Lambda}$.
+
+\textbf{Checking pairs.} Put $\lambda = u^{2}/\left( {2\log n} \right) = h - \frac{1}{2} + o(1)$. Each selected event has probability $n^{- \lambda + o{(1)}}$ and at most $O_{h}\left( {Kn^{h - 1}} \right)$ neighbors. Thus $q = o(1)$. Distinct neighbors sharing $l \geq 1$ rows contribute at most
+
+\begin{equation*}
+\FMdisplay{695}{0pt}{n^{2h - l - 2\lambda/{({1 + \rho_{l}})} + o{(1)}}}
+\end{equation*}
+
+to $V$, by applying \hyperlink{conditional}{Lemma 7.2} to the joint upper tail and bounding the Gaussian tail of the sum. This is $o\left( \mathrm{\Lambda} \right)$, since $\mathrm{\Lambda} = n^{h - \lambda + o{(1)}}$ and \hyperlink{strict}{(9)} gives
+
+\begin{equation*}
+\FMdisplay{699}{0pt}{h - l - \lambda\frac{1 - \rho_{l}}{1 + \rho_{l}} \leq \left( {h - l} \right)\left( {1 - \lambda/\left( {h - 1} \right)} \right).}
+\end{equation*}
+
+For neighbors sharing no row, the count is $O_{h}\left( {Kn^{2h - 1}} \right)$ and the joint probability at most $n^{- 2\lambda + o{(1)}}$, again sufficient. Now use \hyperlink{absence}{(21)}. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+Taking $P_{\ast} = P$ and integrating proves the one-sided upper bound. The exceptional probability in \hyperlink{environment-prob}{Lemma 7.1} is negligible compared with $e^{- 2\mathrm{\Lambda}}$ even at the lowest thresholds in the theorem.
+
+\subsection[8.3 The matching one-sided lower bound]{\FMtarget{lower-row}8.3\enspace{}The matching one-sided lower bound}
+
+Take bounded $x$ with no omitted rows. Fix a sufficiently small $\varepsilon > 0$. On the frequency test and $H_{\ast} \leq 2\varepsilon L$, every event $W_{I} > T$ has conditional probability between $n^{- O{(1)}}$ and $n^{- h + \frac{1}{2} + 1/100}$, by \hyperlink{conditional}{Lemma 7.2}. Thus $q = o(1)$. The sum $U$ of the conditional probabilities has unconditional mean $\left( {1 + o(1)} \right)\mathrm{\Lambda}$ by \hyperlink{normal-lemma}{Lemma 4.2}. Restrict to these environments, of probability tending to one by \hyperlink{environment-prob}{Lemma 7.1}, and apply the lower bound of \hyperlink{absence}{(21)} with $P_{\ast} = P$. Jensen\textquoteright{}s inequality gives at least $\exp\left( {- \left( {1 + o(1)} \right)\mathrm{\Lambda}} \right)$ after integration. This completes \hyperlink{avoid-thm}{Theorem 6.2} for $m = 1$.
+
+\section[9 Enforcing both orientations]{\FMtarget{two-sides}9\enspace{}Enforcing both orientations}
+
+To impose the column constraints, it is tempting to condition on all of them and repeat the row proof. But this need not leave a law that satisfies \hyperlink{local-property}{(20)}. Instead we give a table a weight between zero and one. It equals one when all column scores are low and penalizes large collections of disjoint high scores. We show first that this weight barely changes local row probabilities.
+
+Throughout this section $x$ is bounded, $T = T(x)$, $R = n^{3/8}$ and $w = \left( {\log n} \right)^{2}$. In particular $R = o\left( b_{0} \right)$ and $\mathrm{\Lambda}$ is of order $b_{0}$. The target in both directions is $\exp\left( {- \left( {2 + o(1)} \right)\mathrm{\Lambda}} \right)$.
+
+\begin{enumerate}
+\item \textbf{Upper bound.} Start the column penalty at the allowed threshold. Every successful table keeps full weight. The mean weight costs at least $\left( {1 - o(1)} \right)\mathrm{\Lambda}$ in the negative logarithm and the row tests still cost at least that much under this weighting.
+\item \textbf{Lower bound.} Start both penalties earlier, at $T - R$, so that any exceedance above $T$ costs the full $w$ if included in the collection, before capping. We bound the total mass from below, then show that a negligible fraction of it has any violation.
+\end{enumerate}
+
+Subscripts $\text{r},\text{c}$ distinguish rows and columns. Multiplying a probability law by a positive weight and normalizing will be called tilting.
+
+\subsection[9.1 A sufficient condition for a tilt]{9.1\enspace{}A sufficient condition for a tilt}
+
+Fix a row environment and all but at most $2h$ row groups. As in \hyperlink{environment}{\S{}7.1} first draw the free entries independently by column, with the given group totals, then condition on the free row sums. Before conditioning we have $n$ independent draws. Conditioning costs at most $\left( {n + 1} \right)^{2h{({K + 1})}}$, by balancing as in \hyperlink{filling-size}{Lemma 2.1} in each group.
+
+\begin{fmstatement}
+\FMtarget{tilt-lemma}\textbf{\color{ink}Lemma 9.1.}\enspace Let $D$ be a function of the draws. Let $d_{j}$ be its decrease on replacing just draw $j$ so as to minimize $D$, with the original choice allowed. If uniformly
+
+\begin{equation*}
+\FMtarget{changes}\FMdisplay{737}{3.9em}{\sum\limits_{j}d_{j}^{2} \leq V \leq n^{- 1/4 + o{(1)}},} \tag*{(23)}
+\end{equation*}
+then tilting the row law by $e^{- D}$ is admissible in \hyperlink{local}{\S{}8.1}. We can also multiply by any positive factor with ratio of maximum to minimum $1 + o(1)$ across the free fillings.
+\end{fmstatement}
+
+\emph{Proof.}~ Work first on the independent draws. For $|t| \leq n^{1/10}$ put $Y = e^{tD/2}$ and $Y_{j} = e^{t{({D - d_{j}})}/2}$. The latter does not depend on draw $j$. With $\operatorname{Var}_{j}$ denoting variance in that draw alone,
+
+\begin{equation*}
+\FMdisplay{745}{0pt}{\operatorname{Var}Y \leq \sum\limits_{j}E\operatorname{Var}_{j}Y \leq \sum\limits_{j}E\left( {Y - Y_{j}} \right)^{2} \leq Ct^{2}VEY^{2},}
+\end{equation*}
+
+since $|t|\max_{j}d_{j} = o(1)$. The first inequality follows by conditioning on one draw at a time and using Jensen\textquoteright{}s inequality for the variances of conditional means.
+
+Thus $A(t) = \log Ee^{tD}$ satisfies $A(t) \leq 2A\left( {t/2} \right) + 2Ct^{2}V$. Iterating to zero gives $A(t) \leq tED + 4Ct^{2}V$ for either sign. Markov\textquoteright{}s inequality at $t = \pm n^{1/10}$ gives
+
+\begin{equation*}
+\FMdisplay{751}{0pt}{\Pr\left( {\left| {D - ED} \right| > n^{- 1/20}} \right) \leq e^{- \mathrm{\Omega}{(n^{1/20})}}.}
+\end{equation*}
+
+By Cauchy\textendash{}Schwarz and the bound at $t = - 2$, the mass of the same exceptional set weighted by $e^{- {({D - ED})}}$ satisfies the same estimate. Both errors remain smaller than any inverse power after imposing the free row sums. Elsewhere this weight is $1 + o(1)$ uniformly. Normalizing proves \hyperlink{local-property}{(20)}, including the extra factor. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\subsection[9.2 A penalty for many high scores]{9.2\enspace{}A penalty for many high scores}
+
+Define ${{\lbrack z\rbrack}}_{0}^{1} = \min\left( {1,\max\left( {0,z} \right)} \right)$ and $\varphi_{a}(v) = \left( {{\left\lbrack {\left( {v - a} \right)/R} \right\rbrack}}_{0}^{1} \right)^{2}$. On side $s$ put
+
+\begin{equation*}
+\FMtarget{weight}\FMdisplay{759}{3.9em}{D_{s}(a) = \min\left( {10\mathrm{\Lambda},w\max\limits_{\mathcal{P}}\sum\limits_{I \in \mathcal{P}}\varphi_{a}\left( W_{I} \right)} \right),\quad Q_{s}(a) = e^{- D_{s}{(a)}},} \tag*{(24)}
+\end{equation*}
+
+where $\mathcal{P}$ ranges over collections of disjoint sets of $h$ lines on that side, including the empty collection. Disjointness refers to the actual lines, even if their groups overlap.
+
+\begin{fmstatement}
+\FMtarget{disjoint-tilt}\textbf{\color{ink}Lemma 9.2.}\enspace For any $a$, tilting the row law by $Q_{\text{c}}(a)$ is admissible. The transposed statement holds.
+\end{fmstatement}
+
+\emph{Proof.}~ Replacing column draw $j$ changes $W_{I}$ only on column sets containing $j$, by at most $CK$. Use one maximizing collection in \hyperlink{weight}{(24)} before any replacement. The same collection gives a lower bound on the new maximum. If $j$ is unused then $d_{j} = 0$. Otherwise, for its unique member $I$ containing $j$,
+
+\begin{equation*}
+\FMdisplay{772}{0pt}{d_{j} \leq 2w\left( {CK/R} \right)\sqrt{\varphi_{a}\left( W_{I} \right)},}
+\end{equation*}
+
+because $\sqrt{\varphi_{a}}$ has Lipschitz constant $1/R$. If any decrease is possible, the old value before the cap was at most $10\mathrm{\Lambda} + 2wCK/R$. Summing over the chosen collection gives
+
+\begin{equation*}
+\FMdisplay{776}{0pt}{\sum\limits_{j}d_{j}^{2} \leq 4h{w\left( {CK/R} \right)}^{2}\left( {10\mathrm{\Lambda} + 2wCK/R} \right) \leq n^{- 1/4 + o{(1)}}.}
+\end{equation*}
+Apply \hyperlink{tilt-lemma}{Lemma 9.1}. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\subsection[9.3 The upper bound in (17)]{9.3\enspace{}The upper bound in \hyperlink{cost}{(17)}}
+
+Allow the column threshold to increase to $a = T + C$ for any fixed $C \geq 0$. We have
+
+\begin{equation*}
+\FMdisplay{780}{0pt}{EQ_{\text{c}}(a) \leq e^{- {({1 - o{(1)}})}\mathrm{\Lambda}}.}
+\end{equation*}
+
+Indeed the capped part costs at most $e^{- 10\mathrm{\Lambda}}$. Otherwise take a maximal disjoint collection of column sets with scores $W_{I} > a + R$. There are at most $10\mathrm{\Lambda}/w$ of them. Their union meets every such set and uses $O\left( {\mathrm{\Lambda}/w} \right) = o\left( b_{0} \right)$ columns. There are at most $\exp\left( {O\left( {\mathrm{\Lambda}\log n/w} \right)} \right) = e^{o{(\mathrm{\Lambda})}}$ choices of the union. Apply \hyperlink{one-bound}{(22)} on the remaining columns. Shifting $T$ by $C + R = o\left( b_{0} \right)$ preserves the tail equivalent in \hyperlink{level}{(16)}.
+
+When all column tests pass, $Q_{\text{c}}(a) = 1$. Condition on the row environment with the permitted omissions. On frequency success apply \hyperlink{one-bound}{(22)} to the row tests under the tilt by $Q_{\text{c}}(a)$, using \hyperlink{disjoint-tilt}{Lemma 9.2}. Undo the normalization and average. The total probability is at most
+
+\begin{equation*}
+\FMdisplay{790}{0pt}{e^{- {({1 - o{(1)}})}\mathrm{\Lambda}}EQ_{\text{c}}(a) + \exp\left( {- n^{3/4 - o{(1)}}} \right) \leq e^{- {({2 - o{(1)}})}\mathrm{\Lambda}}.}
+\end{equation*}
+
+\subsection[9.4 The lower bound in (17)]{\FMtarget{lower-both}9.4\enspace{}The lower bound in \hyperlink{cost}{(17)}}
+
+Now omit no lines. Put $a = T - R$ and abbreviate $Q_{s} = Q_{s}(a)$. A score is \emph{active} if $W_{I} > a$. It is a \emph{violation} if $W_{I} > T$. We will retain mass at least $e^{- {({2 + o{(1)}})}\mathrm{\Lambda}}$ after weighting both sides and show that an $o(1)$ fraction of it has any violation.
+
+\textbf{1. In one environment, under an admissible tilt.} Write $p_{i}$ for the conditional probability of activity under the original law. Assume the individual bounds in \hyperlink{lower-row}{\S{}8.3}, so $q = o(1)$ and $U = \sum_{i}p_{i}$. Since $Q_{s} = 1$ when no score is active, \hyperlink{absence}{(21)} gives
+
+\begin{equation*}
+\FMtarget{weight-lower}\FMdisplay{801}{3.9em}{E_{\ast}Q_{s} \geq e^{- {({1 + o{(1)}})}U}.} \tag*{(25)}
+\end{equation*}
+
+We also need the fraction of this mass on violations to be small.
+
+For a family $A$ of indices on side $s$, let $q_{A}$ be its weight \hyperlink{weight}{(24)} \textbf{without} the cap, restricting the maximum to $A$, and let $Z_{A} = E_{\ast}q_{A}$. For $i \in A$,
+
+\begin{equation*}
+\FMdisplay{808}{0pt}{Z_{A} \geq Z_{A \smallsetminus {\{ i\}}} - \left( {1 + o(1)} \right)p_{i}Z_{A \smallsetminus \mathrm{\Gamma}{(i)}}.}
+\end{equation*}
+
+Indeed the loss on adding $i$ vanishes unless $i$ is active. It is bounded by $q_{A \smallsetminus \mathrm{\Gamma}{(i)}}$, a function only of groups outside $i$. Condition on these groups and use \hyperlink{local-property}{(20)}. By induction
+
+\begin{equation*}
+\FMdisplay{813}{0pt}{Z_{A} \geq \left( {1 - 2p_{i}} \right)Z_{A \smallsetminus {\{ i\}}}.}
+\end{equation*}
+
+To check the step, add the other neighbors of $i$ one at a time to $A \smallsetminus \mathrm{\Gamma}(i)$. The induction hypothesis gives $Z_{A \smallsetminus {\{ i\}}} \geq \left( {1 - 2q} \right)Z_{A \smallsetminus \mathrm{\Gamma}{(i)}}$, as required.
+
+On a violation at $i$ one may append $i$ to any disjoint collection on $A \smallsetminus \mathrm{\Gamma}(i)$, so $q_{A} \leq e^{- w}q_{A \smallsetminus \mathrm{\Gamma}{(i)}}$. Using the same conditioning and the ratios just proved,
+
+\begin{equation*}
+\FMdisplay{821}{0pt}{E_{\ast}\left\lbrack {\mathbf{1}\left\lbrack {W_{i} > T} \right\rbrack q_{A}} \right\rbrack \leq 2e^{- w}p_{i}Z_{A}.}
+\end{equation*}
+
+Take all indices, sum over $i$ and restore the cap once. Since $n^{h}e^{- w} = o(1)$,
+
+\begin{equation*}
+\FMtarget{remove}\FMdisplay{824}{3.9em}{E_{\ast}\left\lbrack {\mathbf{1}\left\lbrack {\text{a violation on}\ s} \right\rbrack Q_{s}} \right\rbrack \leq o(1)E_{\ast}Q_{s} + e^{- 10\mathrm{\Lambda}}.} \tag*{(26)}
+\end{equation*}
+
+\textbf{2. Replacing the weight by a function of the environment.} We need \hyperlink{weight-lower}{(25)} to survive a second averaging in the other orientation. The exceptional means in \hyperlink{environment-prob}{Lemma 7.1} have probability $o(1)$, which could dwarf our target. A factor $G_{s}$ suppresses these environments. A function $J_{s}$ will replace the conditional lower bound and itself give an admissible tilt on the other side.
+
+Let $H_{s}$ be $H_{\ast}$ on side $s$. Use
+
+\begin{equation*}
+\FMdisplay{831}{0pt}{G_{s} = \exp\left( {- 10\mathrm{\Lambda}{{\left\lbrack {H_{s}/\left( {\varepsilon L} \right) - 1} \right\rbrack}}_{0}^{1}} \right)}
+\end{equation*}
+
+for a small fixed $\varepsilon > 0$. This equals one for $H_{s} \leq \varepsilon L$ and is $e^{- 10\mathrm{\Lambda}}$ for $H_{s} \geq 2\varepsilon L$. Across fillings of at most $2h$ groups on the opposite side each profile average in \hyperlink{profile}{(19)} changes by $O(K)$, since each score changes in $O(K)$ terms. Thus the ratio for $G_{s}$ is $\exp\left( {O\left( {K\mathrm{\Lambda}/L} \right)} \right) = 1 + o(1)$.
+
+Call the environment good if $H_{s} \leq 2\varepsilon L$ and the frequency test holds. Define on all tables
+
+\begin{equation*}
+\FMdisplay{842}{0pt}{{\hat{p}}_{I} = \overline{\mathrm{\Phi}}\left( {\left( {a - {\tilde{M}}_{I}} \right)/\sqrt{n}} \right),\quad{\hat{U}}_{s} = \sum\limits_{I}{\hat{p}}_{I},}
+\end{equation*}
+
+where ${\tilde{M}}_{I}$ clips the profile average to $\left\lbrack {- 2\varepsilon L,2\varepsilon L} \right\rbrack$. Choose $\varepsilon$ so small that, for $\zeta = 1/100$,
+
+\begin{equation*}
+\FMdisplay{847}{0pt}{n^{- O{(1)}} \leq {\hat{p}}_{I} \leq n^{- h + \frac{1}{2} + \zeta}}
+\end{equation*}
+
+everywhere, with slack in the exponent. On good environments \hyperlink{conditional}{Lemma 7.2} gives $p_{I} = \left( {1 + o(1)} \right){\hat{p}}_{I}$ uniformly. Thus \hyperlink{weight-lower}{(25)} yields $E_{\ast}Q_{s} \geq J_{s} = \exp\left( {- c_{n}{\hat{U}}_{s}} \right)$ there, for a deterministic $c_{n} = 1 + o(1)$ slightly above one.
+
+Crucially $J_{s}$ itself gives an admissible tilt on the opposite side. For example, free at most $2h$ row groups and take $s$ to be columns. Changing column draw $j$ affects at most $O\left( {Kn^{h - 1}} \right)$ labels through profiles using the column group of $j$. Each mean changes by $O(K)$. On the clipped interval the derivative of the normal tail with respect to the mean is bounded by $O\left( {n^{- h + \frac{1}{2} + \zeta}\sqrt{\log n/n}} \right)$ by the normal density to tail ratio. Thus a draw changes $c_{n}{\hat{U}}_{s}$ by at most $n^{- 1 + \zeta + o{(1)}}$. This verifies \hyperlink{changes}{(23)} even off the good environments, uniformly for $1 \leq c_{n} \leq 2$.
+
+\textbf{3. Using the two replacements.} Write $B_{s} = G_{s}Q_{s}$, $C_{s} = G_{s}J_{s}$, and let $V_{s}$ mean there is a violation on side $s$. For the opposite side $t$, take $F = B_{t}$ or $F = C_{t}$. The two estimates we need are
+
+\begin{equation*}
+\FMdisplay{869}{0pt}{\begin{matrix}
+{E\left\lbrack {FB_{s}} \right\rbrack} & {\geq E\left\lbrack {FC_{s}} \right\rbrack - \mathrm{\Delta},} \\
+{E\left\lbrack {FB_{s}\mathbf{1}_{V_{s}}} \right\rbrack} & {\leq o(1)E\left\lbrack {FB_{s}} \right\rbrack + 2\mathrm{\Delta},\quad\mathrm{\Delta} = e^{- 10\mathrm{\Lambda}} + \exp\left( {- n^{3/4 - o{(1)}}} \right).}
+\end{matrix}}
+\end{equation*}
+
+Indeed condition on side $s$\textquoteright{}s environment and tilt by $F$. In a good environment multiply $E_{\ast}Q_{s} \geq J_{s}$ and \hyperlink{remove}{(26)} by $G_{s}$ times the conditional mean of $F$. This undoes the normalization. On the remaining environments either $G_{s} = e^{- 10\mathrm{\Lambda}}$ or the frequency test fails. Integrate under the original law. All factors are at most one, and the cap error in \hyperlink{remove}{(26)} is at most $e^{- 10\mathrm{\Lambda}}$.
+
+Apply the first estimate to columns with $F = B_{\text{r}}$ and then to rows with $F = C_{\text{c}}$. This gives
+
+\begin{equation*}
+\FMdisplay{879}{0pt}{Z = E\left\lbrack {B_{\text{r}}B_{\text{c}}} \right\rbrack \geq E\left\lbrack {B_{\text{r}}C_{\text{c}}} \right\rbrack - \mathrm{\Delta} \geq E\left\lbrack {C_{\text{r}}C_{\text{c}}} \right\rbrack - 2\mathrm{\Delta}.}
+\end{equation*}
+
+With probability tending to one both frequency tests pass and both $H_{s} \leq \varepsilon L$. On this set $A$, both $G_{s}$ equal one and
+
+\begin{equation*}
+\FMdisplay{883}{0pt}{E\left\lbrack {\mathbf{1}_{A}\left( {{\hat{U}}_{\text{r}} + {\hat{U}}_{\text{c}}} \right)} \right\rbrack \leq \left( {1 + o(1)} \right)E\left\lbrack {U_{\text{r}} + U_{\text{c}}} \right\rbrack = \left( {2 + o(1)} \right)\mathrm{\Lambda}}
+\end{equation*}
+
+by \hyperlink{normal-lemma}{Lemma 4.2} since $R = o\left( b_{0} \right)$. Jensen\textquoteright{}s inequality conditional on $A$ gives $Z \geq e^{- {({2 + o{(1)}})}\mathrm{\Lambda}}$. Finally take $F = B_{t}$ in the second estimate for each $s$. Together the violations carry at most $o(Z) + 4\mathrm{\Delta} = o(Z)$. Thus the probability of no violations is at least $\left( {1 - o(1)} \right)Z$, completing \hyperlink{avoid-thm}{Theorem 6.2}.
+
+\section[10 Examples and limits]{\FMtarget{uses}10\enspace{}Examples and limits}
+
+\subsection[10.1 What erasure recovery buys]{\FMtarget{erasure-example}10.1\enspace{}What erasure recovery buys}
+
+At order four with two ones per line the best family for erasing any three rows or any three columns has size six. One surviving row has just six possible values, and the six circulant tables attain the bound because any row or column determines a circulant. Requiring difference rank at least three cuts the maximum to \textbf{three}.
+
+\par\addvspace{.6em}\noindent\begin{minipage}{\linewidth}
+\includegraphics[width=\linewidth]{rank-balls-diagram-1.pdf}
+\par\smallskip{\small \textbf{Figure 1.} Three tables with pairwise difference rank three. Dark cells are ones. For any pair remove the final row and column of the difference. The resulting determinant has magnitude one.\par}
+\end{minipage}\par\addvspace{.6em}
+
+For the upper bound subtract $\frac{1}{2}$ from every entry. Every row lies along one of the three orthogonal balanced sign vectors beginning with a plus. The zero column sums force the two signs of each direction to occur equally often. Thus at most two directions occur in a table. Two tables missing the same direction have difference rank at most two. Assigning one missing direction to each table proves the claim. The same description counts the tables. There are $3 \cdot 6$ with just one direction and $3 \cdot 24$ with two, giving 90 in all.
+
+\subsection[10.2 A finite check at order fourteen]{10.2\enspace{}A finite check at order fourteen}
+
+Take the table of order 14 with six ones per line from \S{}14.3 of Paper 8. For a given radius $r$, take the union of the fibers through that table over \textbf{all} choices of $r + 1$ rows or $r + 1$ columns. Here are the exact counts from the programs described at the end of this paper. Each column counts the center once.
+
+\par\addvspace{.6em}\noindent\begin{minipage}{\linewidth}
+\FMtarget{counts}
+\par\medskip\noindent\begingroup\small\centering
+\setlength{\tabcolsep}{5pt}
+\FMfit{table 1}{\linewidth}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Radius} & \textbf{Row union} & \textbf{Column union} & \textbf{Either side} & \textbf{Full ball} \\
+\midrule
+1 & 7,470 & 7,470 & 13,635 & 14,099 \\
+2 & 10,336,631 & 10,336,631 & 20,635,871 & 100,620,378 \\
+\bottomrule
+\end{tabular}%
+}\par\endgroup\medskip
+
+\par\smallskip{\small \textbf{Table 1.} At radius two the union covers only 20.5\% of this ball. Membership depends on the rank of the difference. The new table itself need not be singular.\par}
+\end{minipage}\par\addvspace{.6em}
+
+This example concerns one specified center. \hyperlink{main}{Theorem 1.1} makes a statement about large random centers. For an exact algorithm at any fixed radius, see \hyperlink{indexing}{Appendix~B}.
+
+\subsection[10.3 One prescribed pair is different]{10.3\enspace{}One prescribed pair is different}
+
+Recovery from one fixed pair of erased rows can be easier even at exponential scale. At half density, choose one table from each fiber for that pair. The fraction kept is $E\left( {1/F_{I}} \right)$. For $2k$ disagreements, $F_{I} = \binom{2k}{k}$. By the transfer argument in \hyperlink{strips}{\S{}4.2}, for large $n$ the probability of that many disagreements is within constant factors of $\binom{n/2}{k}^{2}/\binom{n}{n/2}$, uniformly in $k$. Taking just $k$ nearest $\frac{n}{6}$ gives a log fraction of at least $n\log\left( {3/4} \right) - O\left( {\log n} \right)$ by Stirling\textquoteright{}s formula. This is exponentially better than the cost for all pairs in \hyperlink{pack}{(15)}.
+
+\subsection[10.4 What the three-row method can detect]{10.4\enspace{}What the three-row method can detect}
+
+Consider any family on which \textbf{each} measurement $X\mapsto PXQ$ is injective whenever $\dim\ker P + \operatorname{codim}\operatorname{im}Q \leq r$, with real linear maps. A collision implies $\operatorname{rank}\left( {X - Y} \right) \leq r$ by restricting to the image of $Q$. Conversely, given such a difference take $Q$ to be the identity and choose $P$ with $\ker P = \operatorname{im}\left( {X - Y} \right)$. The largest possible fraction is therefore $\alpha_{r}$.
+
+For $r = 2$ this fraction is $\exp\left( {- 3p\left( {1 - p} \right)\left( {\log 3} \right)n + o(n)} \right)$. The same exponent holds even if a subexponential number of tables per outcome is allowed, by \hyperlink{quick}{(4)} for the row erasures. Indeed, keep all other rows and the sum of the erased rows. This map has kernel dimension $h - 1$ and the sum is known from the margins. If $H(p) - 3p\left( {1 - p} \right)\log 3$ stays bounded below by a positive constant, this restriction alone allows exponentially larger fractions than the singularity scale $e^{- nH{(p)} + o{(n)}}$ of Paper 8. It imposes no null-vector condition.
+
+\subsection[10.5 Common neighbors]{10.5\enspace{}Common neighbors}
+
+Take $f(t) = \mathbf{1}\left\lbrack {t = h} \right\rbrack$. Then $S_{I}$ counts common neighbors of $h$ vertices on one side of the regular bipartite graph with incidence matrix $X$. In this case
+
+\begin{equation*}
+\FMdisplay{923}{0pt}{\mu = p^{h},\quad\beta = p^{h - 1},\quad\tau^{2} = p^{h}\left( {1 - p^{h}} \right) - hp^{2h - 1}\left( {1 - p} \right).}
+\end{equation*}
+
+For pairs $\tau = p\left( {1 - p} \right)$. Fix $h \geq 2$. Write $C_{\max},C_{\min}$ for the extreme counts on $m = 1$ or $2$ sides. With $N = m\binom{n}{h}$ and $b$ from \hyperlink{scale}{(11)}, each of
+
+\begin{equation*}
+\FMdisplay{931}{0pt}{b\left( {\frac{C_{\max} - np^{h}}{\tau\sqrt{n}} - b} \right),\quad b\left( {\frac{np^{h} - C_{\min}}{\tau\sqrt{n}} - b} \right)}
+\end{equation*}
+
+has the standard Gumbel limit by \hyperlink{gumbel}{Theorem 5.1} applied to $f$ and $- f$ respectively. The actual mean of one count is $n\binom{d}{h}/\binom{n}{h} = np^{h} + O_{h}(1)$. At the lower threshold \hyperlink{level}{(16)}, \hyperlink{avoid-thm}{Theorem 6.2} gives for fixed $x$
+
+\begin{equation*}
+\FMdisplay{936}{0pt}{\log\Pr\left( {C_{\max} \leq np^{h} + \tau T(x)} \right) = - \left( {m + o(1)} \right)\mathrm{\Lambda}.}
+\end{equation*}
+
+The model is bipartite. Imposing symmetry of the matrix would require a separate argument.
+
+\section[A A Gaussian estimate for constrained word counts]{\FMtarget{cells}A\enspace{}A Gaussian estimate for constrained word counts}
+
+Here we prove the comparison used in \hyperlink{normal}{\S{}4.3} and \hyperlink{group-normal}{\S{}7.2}. It is the integer counts that need lattice coordinates. The scores themselves may have arbitrary real coefficients.
+
+There are $n + O(1)$ independent trials in classes of prescribed sizes that may grow with $n$. Within each class the outcomes are words with a common probability law. Distinguish cells by their class and word, and assume there are $n^{o{(1)}}$ cells, each of expected count at least $n^{1 - o{(1)}}$. Besides the class sizes, prescribe $n^{o{(1)}}$ integer linear constraints on cell counts, with bounded coefficients, at feasible values differing by $O(1)$ each from their means. Eliminate a reference word per class. Assume the remaining constraint matrix contains an identity minor with one row per remaining constraint.
+
+Center the counts at their unconditioned means and divide by $\sqrt{n}$. For a fixed number of linear scores of these scaled counts with bounded coefficients, compare their joint upper tail with the Gaussian having the original scaled covariance conditioned on the homogeneous constraints. For every fixed $D > 0$ we obtain lower and upper bounds by shifting the Gaussian thresholds up and down by $n^{- \frac{1}{2} + o{(1)}}$, respectively, allowing factors $1 + o(1)$ and additive errors $O_{D}\left( n^{- D} \right)$. Either strict or weak threshold comparisons are allowed.
+
+\textbf{Local probabilities.} Write $z_{i}$ for a scaled count and $n\lambda_{i}$ for its original mean. On $\max_{i}\left| z_{i} \right| \leq n^{1/20}$, the product multinomial probabilities are proportional to
+
+\begin{equation*}
+\FMdisplay{951}{0pt}{\left( {1 + o(1)} \right)\exp\left( {- \frac{1}{2}\sum\limits_{i}z_{i}^{2}/\lambda_{i}} \right).}
+\end{equation*}
+
+Indeed $\min_{i}\lambda_{i} \geq n^{- o{(1)}}$, so Stirling\textquoteright{}s formula and Taylor expansion give total logarithmic error $O\left( n^{- 1/2 + 3/20 + o{(1)}} \right)$ after the constant terms. The linear terms cancel within each class. Conditioning the displayed Gaussian first on class sums gives the ordinary multinomial covariance and then we condition on the remaining equations.
+
+\textbf{Lattice cells.} Use the identity columns to express the pivots in terms of free counts and then recover the reference counts. These are two stages of sums of $n^{o{(1)}}$ terms with bounded coefficients. Thus the prescribed affine slice is a translate of the zero slice by a vector of norm $n^{- 1/2 + o{(1)}}$. The free integers give a tiling by equal-volume cells of scaled diameter $n^{- 1/2 + o{(1)}}$, with a lattice point in each cell. Equivalently round each free variable and use the equations for the rest. Near the mean the reconstructed counts are all positive. One such rounded point has probability at least $\exp\left( {- n^{o{(1)}}} \right)$ by Stirling\textquoteright{}s formula.
+
+\textbf{Tail and normalization.} By Hoeffding the probability outside the box before conditioning is $e^{- \mathrm{\Omega}{(n^{1/10})}}$, still smaller than any inverse power after conditioning by the preceding lower bound. The centered conditioned Gaussian satisfies the same tail estimate, since each coordinate has variance at most $1 + O\left( \frac{1}{n} \right)$. The same bounds apply with the box radius halved. On each cell in the box the Gaussian density varies by a factor $1 + o(1)$, even after translating to the zero slice, and every score by at most $n^{- 1/2 + o{(1)}}$. This follows from the cell diameter and the displayed quadratic form. Integrate the upper and lower sums and divide by the unrestricted integral. This gives the claimed comparison also for dependent scores.
+
+\section[B Counting a ball exactly]{\FMtarget{indexing}B\enspace{}Counting a ball exactly}
+
+Only one feature of a typical center is needed here. It has no large square of constant entries. The chosen rows and columns need not be consecutive.
+
+\begin{fmstatement}
+\FMtarget{algorithm}\textbf{\color{ink}Theorem B.1.}\enspace Let $X$ be any binary $m \times n$ table, $N = m + n$, and $k$ the least positive integer for which no $k \times k$ submatrix is constant. Fix $r$. We can count all binary $Y$ with the same individual margins, by exact rank of $Y - X$ through $r$, in $N^{O_{r}{(k)}}$ bit operations and polynomial space. We may fix any output entries. The same bounds hold for converting in either direction between such tables and their lexicographic indices.
+
+Suppose $X$ is uniform at given feasible margins, its row sums differ by at most $C\log N$ and each column sum is in $\left\lbrack {\eta m,\left( {1 - \eta} \right)m} \right\rbrack$. Then every fixed positive moment of the running time is at most $\exp\left( {O\left( {\log^{2}N} \right)} \right)$, with constants depending on $C,\eta,r$ and the moment. The same holds with rows and columns exchanged.
+\end{fmstatement}
+
+\emph{Proof.}~ To find $k$ try successive sizes. For each row set count the columns that are all zero on it, and those that are all one. Stop at the first size for which neither count ever reaches that size.
+
+\textbf{Why small classes suffice.} The difference $D = Y - X$ has at most $3^{r}$ distinct rows, since restriction to a basis of its columns distinguishes them. The same holds for the columns. Enumerate the ternary matrices $W$ of representatives with distinct rows, distinct columns and rank at most $r$. Give each row and column type a positive multiplicity with the respective totals $m,n$. Keep just the choices with weighted sums zero on each line. Repeating rows and columns preserves the rank.
+
+Call a type small if it occurs fewer than $k$ times. A nonzero entry of $W$ requires a constant block of $X$, so it must have at least one small endpoint. Choose the positions of all small types, as disjoint sets on each side. Where both types are small, check that adding the pattern entry gives a bit and satisfies every prescription. Where both are large, check that the prescriptions agree with $X$.
+
+\textbf{Two independent counts.} Each remaining row can take any large type compatible with the fixed small columns. Count these assignments by processing rows in order and keeping the number of ways to reach each vector of used capacities. Increment one permitted coordinate at a time, staying within the capacities. Do the same for columns and multiply the two final counts. For each fixed pair $a,b$ of type counts divide the sum over \textbf{all} labeled patterns, sizes and assignments by $a!b!$ before summing over the pairs. Each difference has exactly this many labelings of its equality classes.
+
+The patterns are bounded in number for fixed $r$. The sizes and capacity vectors have polynomially many choices. We place fewer than $2k \cdot 3^{r}$ positions explicitly. Counts have polynomial bit length and the cases can be processed one at a time. For indexing, at each free bit count completions starting with zero. Subtract this count when choosing the one branch, or add it when reading back a one. This takes at most $mn$ additional counts.
+
+\textbf{Why the mean cost is small.} Let $\mathrm{\Delta}$ be the range of row sums. For every positive integer $u$ we claim
+
+\begin{equation*}
+\FMtarget{constant-square}\FMdisplay{994}{3.9em}{\Pr\left( {k > u} \right) \leq 2\binom{m}{u}\binom{n}{u}2^{u\mathrm{\Delta} - \eta u^{2}}.} \tag*{(27)}
+\end{equation*}
+
+Fix a square and a bit. Expose its rows in sequence. Condition on any successful history. Let $A$ be success on the next row $i$ and let $Q_{j}$ count disagreements with another unexposed row $j$ in the specified columns.
+
+Given all rows except $i,j$, the discordant positions are fixed. Their allocation is uniform at the two required weights. Allocate the surplus of at most $\mathrm{\Delta}$ bits to uniformly chosen positions and split the others equally at random. Success requires the same bit on at least $Q_{j} - \mathrm{\Delta}$ specified positions of this balanced split. Sampling without replacement gives $E\left\lbrack {\mathbf{1}_{A}2^{Q_{j}}} \right\rbrack \leq 2^{\mathrm{\Delta}}$ given the history. On $A$, at least $\eta mu$ opposite bits in these columns are still to be allocated among the other rows. Thus their average $Q_{j}$ is at least $\eta u$, and if none remain success is impossible. Average the expectation bound in $j$ and use convexity to bound the conditional success probability by $2^{\mathrm{\Delta} - \eta u}$. Multiply over rows and take the union to get \hyperlink{constant-square}{(27)}.
+
+For $u$ above a sufficiently large multiple of $\log N$ the tail is at most $e^{- cu^{2}}$. Summing $N^{O{({u + 1})}}e^{- cu^{2}}$ over larger $u$ gives $\exp\left( {O\left( {\log^{2}N} \right)} \right)$ by completing the square. This proves the moment bound. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+Density alone does not ensure a small $k$. In order $4v$ take $2v$ lines of each sum $v,3v$ on each side. The number of ones in the high-by-high block minus that in the low-by-low block is $4v^{2}$, by subtracting the low column total from the high row total. Both blocks are constant in every realization. The other two can be filled with line sums $v$.
+
+\section[Verification]{Verification}
+
+Each Lean comparison named here is a folder in \FMcode{Review}. Its file \FMcode{Challenge.lean} states the results and imports only Mathlib, \FMcode{Solution.lean} proves them, and \FMcode{comparator.json} lists the statements to compare.
+
+\textbf{Checked in Lean.} \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsFilling/Challenge.lean}{\FMcode{BallsFilling}} proves \hyperlink{filling-size}{Lemma 2.1} and \hyperlink{quick}{(4)}, and that each fiber lies in the ball. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsEntropy/Challenge.lean}{\FMcode{BallsEntropy}} proves \hyperlink{entropy-lemma}{Lemma 3.1} with its case of equality. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsShape/Challenge.lean}{\FMcode{BallsShape}} proves \hyperlink{shape-thm}{Theorem 2.2}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsBlock/Challenge.lean}{\FMcode{BallsBlock}} proves \hyperlink{block-example}{Proposition 2.3} and the bound for the union of the fibers after it. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsFour/Challenge.lean}{\FMcode{BallsFour}} proves that the two maxima in \hyperlink{erasure-example}{\S{}10.1} are six and three. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsStrip/Challenge.lean}{\FMcode{BallsStrip}} proves \hyperlink{strip-lemma}{Lemma 4.1} in all three forms, the last two for $n$ large in terms of $\eta$ and the number of lines. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsNormal/Challenge.lean}{\FMcode{BallsNormal}} proves \hyperlink{normal-lemma}{Lemma 4.2}, together with the formulas for the variance and the covariances of the Gaussian variables. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsOverlap/Challenge.lean}{\FMcode{BallsOverlap}} proves the bounds in \hyperlink{overlap}{(8)} and \hyperlink{strict}{(9)}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsGumbel/Challenge.lean}{\FMcode{BallsGumbel}} proves \hyperlink{gumbel}{Theorem 5.1}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsTypical/Challenge.lean}{\FMcode{BallsTypical}} proves \hyperlink{typical}{Corollary 5.2} and the sharp count of a fiber in its proof. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsMain/Challenge.lean}{\FMcode{BallsMain}} proves \hyperlink{main}{Theorem 1.1} in all its parts, and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsFirst/Challenge.lean}{\FMcode{BallsFirst}} the first estimate and the last statement by themselves. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsPacking/Challenge.lean}{\FMcode{BallsPacking}} proves \hyperlink{pack-thm}{Theorem 6.1} and the comparisons at the start of \hyperlink{packing}{\S{}6}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsAvoid/Challenge.lean}{\FMcode{BallsAvoid}} proves \hyperlink{avoid-thm}{Theorem 6.2} for one side and for both.
+
+\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsCellCounts/Challenge.lean}{\FMcode{BallsCellCounts}} proves the estimate of \hyperlink{cells}{Appendix~A} for a growing number of cells, and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsLocalAbsence/Challenge.lean}{\FMcode{BallsLocalAbsence}} proves \hyperlink{local-absence}{Lemma 8.1}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsEnvironment/Challenge.lean}{\FMcode{BallsEnvironment}} proves \hyperlink{environment-prob}{Lemma 7.1}, \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsConditional/Challenge.lean}{\FMcode{BallsConditional}} proves \hyperlink{conditional}{Lemma 7.2}, \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsTilt/Challenge.lean}{\FMcode{BallsTilt}} proves \hyperlink{tilt-lemma}{Lemma 9.1} and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsDisjointTilt/Challenge.lean}{\FMcode{BallsDisjointTilt}} proves \hyperlink{disjoint-tilt}{Lemma 9.2}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsAlgorithm/Challenge.lean}{\FMcode{BallsAlgorithm}} proves that the algorithm of \hyperlink{algorithm}{Theorem B.1} counts, ranks and unranks correctly, and bounds the number of its cases and table entries. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsConstantSquare/Challenge.lean}{\FMcode{BallsConstantSquare}} proves the bound for constant squares there and the moments. Nothing is assumed.
+
+\textbf{Differences.} The Lean proof of \hyperlink{entropy-lemma}{Lemma 3.1} uses the inequality of Gibbs and a bound for antichains in place of the integral. In \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsNormal/Challenge.lean}{\FMcode{BallsNormal}} the Gaussian law is written out as a sum of independent normal variables, and the thresholds move by a constant times $1/\sqrt{n}$. The proof of \hyperlink{gumbel}{Theorem 5.1} counts isolated high scores and uses the inequalities of Bonferroni in place of moments. The one of \hyperlink{typical}{Corollary 5.2} shows only that the pattern test fails with probability $o(1)$.
+
+\textbf{Proved only on paper.} Every other numbered result is in Lean. Displays inside the proofs and the remarks in \hyperlink{uses}{\S{}10} are only partly covered. For \hyperlink{algorithm}{Theorem B.1} the cost of a single step in bit operations, the search for $k$ and the bound on space are not in Lean. The algorithm uses no asymptotic input from Paper 8.
+
+\textbf{Checks.} The 22 comparisons have 69 statements in all. With Lean and Mathlib 4.37.0, Comparator matched every statement with its proof, and three kernels accepted the proofs: Lean\textquoteright{}s own, NanoDa and con-ron. The proofs use no axioms other than \FMcode{propext}, \FMcode{Quot.sound} and \FMcode{Classical.choice}. The runs were made on an existing build and without Comparator\textquoteright{}s inner sandbox, which the container does not allow. They do not show that a statement says what the paper claims.
+
+\textbf{Computed.} The program \FMcode{rank\_balls.py} enumerates the example in \hyperlink{erasure-example}{\S{}10.1} and the corresponding problem at radius one. The proof there is independent of the program. In \hyperlink{counts}{Table~1} the columns through \textquotedblleft{}Either side\textquotedblright{} come from \FMcode{line\_fibers.py}. For the full ball at radius two, \FMcode{rank\_two.cpp} classifies the possible directions of rows and columns of a ternary difference. Independently, \FMcode{pivot\_check.cpp} enumerates the first independent rows and extends them within their span. Both give 14,098 differences of rank one and 100,606,279 of rank two. No theorem depends on these counts. For smaller examples \FMcode{rank\_index.py} implements \hyperlink{algorithm}{Theorem B.1}, choosing a canonical labeling in place of factorial division.
+
+\section[AI disclosure]{AI disclosure}
+
+Large language models contributed ideas, drafted and checked proofs, and wrote code and text. Errors may remain in the arguments or in the translation of mathematical claims into formal statements. This paper has not been peer reviewed.
+
+\section[References]{References}
+
+\FMreference{\FMtarget{ref-FVY}[FVY]} A. Fazeli, A. Vardy and E. Yaakobi. \href{https://arxiv.org/abs/1401.6496v1}{\emph{Generalized Sphere Packing Bound}}. arXiv:1401.6496v1 (2014).
+
+\FMreference{\FMtarget{ref-IZ}[IZ]} M. Isaev and M. Zhukovskii. \href{https://doi.org/10.1016/j.ejc.2024.104106}{\emph{On the maximum number of common neighbours in dense random regular graphs}}. \emph{European J. Combin.} \textbf{126} (2025), 104106. \href{https://arxiv.org/abs/2312.15370v2}{Preprint}, whose numbering is used here.
+
+\FMreference{\FMtarget{ref-Jan}[Jan]} S. Janson. \href{https://onlinelibrary.wiley.com/doi/abs/10.1002/\%28SICI\%291098-2418\%28199810/12\%2913\%3A3/4\%3C467\%3A\%3AAID-RSA15\%3E3.0.CO\%3B2-W}{\emph{New versions of Suen\textquoteright{}s correlation inequality}}. \emph{Random Structures Algorithms} \textbf{13} (1998), 467\textendash{}483.
+
+\FMreference{\FMtarget{ref-MWW}[MWW]} M. Madiman, L. Wang and J. O. Woo. \href{https://arxiv.org/pdf/1712.00913v3}{\emph{Majorization and Rényi entropy inequalities via Sperner theory}}. arXiv:1712.00913v3 (2018), whose numbering is used here.
+
+\FMreference{\FMtarget{ref-RZ}[RZ]} I. Rodionov and M. Zhukovskii. \href{https://arxiv.org/abs/1804.04430v4}{\emph{The distribution of the maximum number of common neighbors in the random graph}}. arXiv:1804.04430v4 (2022).
+\end{document}

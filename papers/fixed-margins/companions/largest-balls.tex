@@ -1,0 +1,792 @@
+% Editable pdfLaTeX export. The Typst manuscript is the authoritative text.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,textwidth=166mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{booktabs,array,graphicx,enumitem,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{21,52,65}
+\definecolor{lagoon}{RGB}{0,89,96}
+\definecolor{notice}{RGB}{120,41,9}
+\definecolor{paperwash}{RGB}{255,240,217}
+\newcommand{\FMnotice}[2]{%
+  \begingroup
+  \setlength{\fboxsep}{7pt}%
+  \noindent\colorbox{paperwash}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \sffamily\raggedright
+      {\color{notice}\bfseries\large #1\par}%
+      {\color{ink}\small #2\par}%
+    }%
+  }\par
+  \endgroup
+}
+\usepackage[unicode,pdfencoding=auto,colorlinks,linkcolor=lagoon,urlcolor=lagoon,
+  bookmarksopen=true,bookmarksopenlevel=0]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.41em plus .08em minus .04em}
+\setlength{\emergencystretch}{7.5em}
+\tolerance=1250
+\setlist{itemsep=.12em,topsep=.45em,leftmargin=1.95em,parsep=.14em}
+\setlist[enumerate]{label=\arabic*.}
+\setlist[itemize]{label=\textbullet}
+\renewcommand{\arraystretch}{1.16}
+\setcounter{MaxMatrixCols}{40}
+\setcounter{secnumdepth}{-1}
+\raggedbottom
+\frenchspacing
+\clubpenalty=6000
+\widowpenalty=6000
+\displaywidowpenalty=6000
+\newsavebox{\FMbox}
+\newcommand{\FMfit}[3]{%
+  \sbox{\FMbox}{#3}%
+  \ifdim\wd\FMbox>#2\relax
+    \typeout{FM fit #1 from \the\wd\FMbox\space to \the\dimexpr#2\relax}%
+    \resizebox{#2}{!}{\usebox{\FMbox}}%
+  \else\usebox{\FMbox}\fi}
+\newcommand{\FMdisplay}[3]{%
+  \FMfit{display #1}{\dimexpr\linewidth-#2\relax}{$\displaystyle #3$}}
+\DeclareRobustCommand{\FMtarget}[1]{\hypertarget{#1}{}}
+\newcommand{\FMcode}[1]{{\small\ttfamily #1}}
+\newenvironment{fmstatement}
+  {\par\addvspace{.8em}\begingroup\setlength{\parskip}{.35em}\noindent}
+  {\par\endgroup\addvspace{.65em}}
+\newcommand{\FMreference}[1]{%
+  \par
+  % Let a long citation key widen its own hanging indent. Measure the
+  % anchor with the label and insert that box just once.
+  \sbox{\FMbox}{\small\color{lagoon}\bfseries #1\hspace{.65em}}%
+  \hangindent=3.6em\relax
+  \ifdim\wd\FMbox>\hangindent \hangindent=\wd\FMbox\fi
+  \hangafter=1\relax
+  \makebox[\hangindent][l]{\usebox{\FMbox}}\ignorespaces}
+\hypersetup{pdftitle={The largest rank balls in regular binary matrices},pdfauthor={David Remahl}}
+
+\begin{document}
+\FMnotice{EXPERIMENTAL AI PRODUCTION}{Not peer reviewed. Check the arguments before relying on them.}
+\smallskip
+{\sffamily\color{lagoon}\small Extremal combinatorics\hfill Preprint \textperiodcentered{} Version 1 \textperiodcentered{} 2027-01-01\par}
+\vspace{1.15em}
+{\LARGE\bfseries\color{ink}\raggedright The largest rank balls in regular binary matrices\par}
+\smallskip
+{\large David Remahl, Nousance \textperiodcentered{} \href{mailto:david@remahl.se}{david@remahl.se}\par}
+\medskip
+{\small\textbf{Abstract.}\enspace For a binary square with every line sum $d$, count the changes of real rank at most $r$ preserving these sums. At half density we determine the three largest distinct counts for every fixed positive radius and all sufficiently large even orders. The maximizing table has two solid diagonal blocks. For all sufficiently large orders a single switch from this table leaves less than half as many choices. Every limiting fraction of the maximum is rational. At radius one we estimate the maximum within absolute constant factors for every degree. Two competing exponents cross near density $0.39736$ and at its complement.\par}
+{\footnotesize\textbf{Keywords}\quad binary matrices \textperiodcentered{} fixed margins \textperiodcentered{} rank distance \textperiodcentered{} binary scalar products\par}
+{\footnotesize \textbf{MSC 2020}\quad 05D05 \textperiodcentered{} 05B20 \textperiodcentered{} 15A03\par}
+{\footnotesize Text and figures: \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0} \textperiodcentered{} Source code: \href{https://opensource.org/license/mit}{MIT}\par}
+{\color{lagoon}\hrule height .55pt}
+
+\section[1 Introduction]{\FMtarget{intro}1\enspace{}Introduction}
+
+In an eight by eight table put ones in two four by four diagonal blocks and zeros everywhere else. Keeping every line half full, there are 4,762 ways to change the table by rank at most one, including leaving it alone. Now interchange the zeros and ones in a two by two square containing two diagonally opposite ones. The count falls to 2,361. The change of four bits itself has rank one. Why does it have such a large effect on the number of further choices? At radius one each changed bit forbids a pair of labels. Among centers that cannot be obtained by permuting rows and columns of the two blocks, this single switch costs the least for all large orders.
+
+Write $B_{r}(X)$ for the number of binary tables $Y$ with the same individual line sums as $X$ and $\operatorname{rank}\left( {Y - X} \right) \leq r$. The center itself counts. We impose no rank restriction on either table separately. A line is a row or column. Ranks are real. First take even order $n$ and all line sums $\frac{n}{2}$. Let $X_{0}$ have two all-one diagonal blocks of side $\frac{n}{2}$ and zeros elsewhere. To obtain $X_{j}$, turn over a $j \times 2$ rectangle with half its rows and half its columns in each block. Put $K_{r} = \left( {r + 1} \right)2^{r}$.
+
+\begin{fmstatement}
+\FMtarget{main}\textbf{\color{ink}Theorem 1.1.}\enspace Fix an integer $r \geq 1$. For all sufficiently large even $n$ the three largest distinct values of $B_{r}$ occur in order at $X_{0},X_{2},X_{4}$. These are the only centers giving them, up to row and column permutations and transposition. As $n\rightarrow\infty$,
+
+\begin{equation*}
+\FMtarget{leaders}\FMdisplay{20}{3.9em}{B_{r}\left( X_{0} \right) \sim \frac{2 - \mathbf{1}\left\lbrack {r = 1} \right\rbrack}{r!}\frac{\left( {r + 1} \right)^{{({r + 1})}/2}}{\left( {\pi n} \right)^{r}}K_{r}^{n},\quad\frac{B_{r}\left( X_{2} \right)}{B_{r}\left( X_{0} \right)}\rightarrow\frac{r^{2} + 11r + 16}{16\left( {r + 1} \right)^{2}}.} \tag*{(1)}
+\end{equation*}
+\end{fmstatement}
+
+\textbf{What this does not say.} The threshold depends on the radius. In order six $X_{4}$ and $X_{2}$ already agree up to row and column permutations. At radius $n - 1$ every center gives the whole space. A random center at fixed radius typically has exponentially fewer neighbors.
+
+\subsection[1.1 Three centers]{1.1\enspace{}Three centers}
+
+\par\addvspace{.6em}\noindent\begin{minipage}{\linewidth}
+\FMtarget{three}\includegraphics[width=\linewidth]{largest-balls-diagram-1.pdf}
+\par\smallskip{\small \textbf{Figure 1.} Radius one in order eight. The dark cells are ones. Outlined cells change relative to $X_{0}$. The numbers count tables. \hyperlink{switch}{\S{}6.2} gives the exact formula.\par}
+\end{minipage}\par\addvspace{.6em}
+
+Consider the four changed cells in the middle of \hyperlink{three}{Figure~1}. Select their two rows and two columns independently with probability $\frac{1}{2}$ each. What is the chance of never selecting both a row and a column through the same changed cell? Either we leave both rows unselected or we leave both columns unselected. The probability is $\frac{1}{4} + \frac{1}{4} - \frac{1}{16} = \frac{7}{16}$. This is exactly the limiting ratio in \hyperlink{leaders}{(1)} at radius one.
+
+The calculation extends to every half-full table. Approximate it by a two-block pattern with as few errors as possible, allowing unequal block sizes and rectangular blocks. Select lines in the same way. The chance of avoiding every error gives the fraction of the maximum ball size up to an additive $O\left( \frac{1}{n} \right)$. \hyperlink{ratio}{Theorem 3.1} extends the rule to every fixed radius by labeling each line with a vector.
+
+At radius one we can vary the line sum all the way from one to $n - 1$. If $d$ divides $n$, exactly $\frac{n}{d}$ diagonal blocks of side $d$ maximize the count among tables of line sum $d$. In the range $2d < n < 3d$ we cannot have even two such blocks. The rows left over would have fewer than $d$ available columns. \hyperlink{degrees-thm}{Theorem 6.1} gives the replacement for the block formula and identifies a change of shape inside this interval.
+
+\subsection[1.2 Relation to Papers 5 and 8]{1.2\enspace{}Relation to Papers 5 and 8}
+
+The scalar-product bound of Kupavskii and Weltge \hyperlink{ref-KW}{[KW, Theorem~1]} and its equality case in Kupavskii and Tsarev \hyperlink{ref-KT}{[KT, Theorem~5 of the preprint]} give the leading possibilities for a binary table of small rank. The counting companion to Paper 5, \emph{Counting low-rank sign matrices by their row and column types}, explains the passage from types to labeled tables in \S{}2. The difficulty here is that the entries of a difference can have either sign, depending on the center. We show that up to an error exponentially smaller than the largest count, one choice of row and column signs makes the differences binary.
+
+Paper 8 starts from the rank of a random regular table itself. In \emph{Rank distance in regular binary matrices} we count differences at a uniform center. For instance, at half density the base-two logarithm of a typical radius-one count is $\frac{n}{2} + o(n)$ with high probability. The largest has logarithm $2n - \log_{2}n + O(1)$. The proofs below use no random-center results. All unmarked logarithms are natural.
+
+\subsection[1.3 Outline of the proof]{1.3\enspace{}Outline of the proof}
+
+\begin{enumerate}
+\item \textbf{Fix the radius, keep every line half full.} \hyperlink{signs}{\S{}2} finds the signs using a column with the most available labels. \hyperlink{weights}{\S{}3} brings back the margins and \hyperlink{leaders-proof}{\S{}4} identifies the three best positions for the marked cells. \hyperlink{spectrum}{\S{}5} classifies every possible limiting ratio. \hyperlink{fourth}{Appendix~B} explains the change in fourth place at radius three.
+\item \textbf{Fix radius one, vary the degree.} Start afresh in \hyperlink{degrees}{\S{}6}. Marking four cells gives an exact bound when $d$ divides $n$. \hyperlink{shapes}{\S{}7} constructs two families and optimizes over shapes. \hyperlink{limits}{\S{}8} gives the transition and its effect near half density. \hyperlink{upper}{Appendix~A} supplies the matching upper bound, including the polynomial factor.
+\end{enumerate}
+
+\section[2 Choosing signs once for the whole ball]{\FMtarget{signs}2\enspace{}Choosing signs once for the whole ball}
+
+Let $X$ be any binary square of order $n$, with no condition on the margins. Put $S_{ij} = 1 - 2X_{ij}$. A matrix $D$ is a possible difference $Y - X$ precisely when $D_{ij} \in \left\{ {0,S_{ij}} \right\}$. We temporarily drop the requirement on the line sums of $Y$.
+
+Choose sign lists $\sigma^{0},\tau^{0}$ minimizing the number of cells with $S_{ij} \neq \sigma_{i}^{0}\tau_{j}^{0}$. Take any minimizer and call those cells \emph{errors}. They will have to stay unchanged in the following count.
+
+\begin{fmstatement}
+\FMtarget{one-pattern}\textbf{\color{ink}Theorem 2.1.}\enspace Fix an integer $t \geq 1$. With at most $O_{t}\left( {K_{t}^{n}e^{- c_{t}n}} \right)$ exceptions, $c_{t} > 0$, every possible difference of real rank $t$ satisfies
+
+\begin{equation*}
+\FMtarget{fixed-signs}\FMdisplay{56}{3.9em}{D_{ij} = \sigma_{i}^{0}\tau_{j}^{0}Z_{ij},\quad Z_{ij} \in \left\{ {0,1} \right\},\quad Z_{ij} = 0\ \text{at every error}.} \tag*{(2)}
+\end{equation*}
+Conversely every such binary $Z$ of rank $t$ gives a possible difference. The bound is uniform in $X$.
+\end{fmstatement}
+
+We first choose signs for one record of the count. We then show how to use the same minimizing signs for all records. The error is absolute. It may exceed the number of differences at a particular center. When the signs fit exactly, \hyperlink{fixed-signs}{(2)} is a bijection without exceptions. This includes $X_{0}$.
+
+\subsection[2.1 Looking at one column]{\FMtarget{pivot}2.1\enspace{}Looking at one column}
+
+\emph{Proof of \hyperlink{one-pattern}{Theorem 2.1}.}~ Fix $t$ rows $I$ and $t$ columns $J$ such that $P = D\left\lbrack {I,J} \right\rbrack$ is invertible. Record these sets and $P$. The row and column labels
+
+\begin{equation*}
+\FMdisplay{67}{0pt}{x_{i} = D\left\lbrack {i,J} \right\rbrack,\quad y_{j} = D\left\lbrack {I,j} \right\rbrack}
+\end{equation*}
+
+determine $D_{ij} = x_{i}P^{- 1}y_{j}$ by rank. Each label belongs to a fixed signed copy of the bit cube in dimension $t$, determined by $X$ at the indicated positions.
+
+Given the row labels, let $C_{j}$ be the set of labels in the cube for column $j$ giving allowed entries against every $x_{i}$. Record one $j_{0}$ with largest $\left| C_{j} \right|$ and put $B = C_{j_{0}}$, $b = |B|$. There are at most $b^{n}$ column assignments for each such row list. The records $\left( {I,J,P,j_{0},B} \right)$ have only $O_{t}\left( n^{2t + 1} \right)$ possibilities.
+
+\textbf{The product bound.} Put $\sigma_{i} = S_{ij_{0}}$ and let $A_{i}$ consist of the possible labels in the cube for row $i$ that pair with \textbf{every} label in $B$ into $\left\{ {0,\sigma_{i}} \right\}$. We claim
+
+\begin{equation*}
+\FMtarget{product}\FMdisplay{86}{3.9em}{\left| A_{i} \right|b \leq K_{t},} \tag*{(3)}
+\end{equation*}
+
+with strict inequality unless both lists of vectors span dimension $t$.
+
+Indeed let the two span dimensions be $a',b'$ and the rank of the pairing matrix be $u$. Multiply its entries by $\sigma_{i}$ to make them binary. After removing repetitions its two sizes have product at most $\left( {u + 1} \right)2^{u}$, by Kupavskii and Weltge \hyperlink{ref-KW}{[KW, Theorem~1]} applied to a rank factorization. For $u = 0$ the reduced table has one cell. A repetition class on the row side lies in an affine space of dimension $a' - u$ inside the ambient coordinates, so has size at most $2^{a' - u}$ by projection onto independent coordinates. The other factor is at most $2^{b' - u}$. Nonsingularity of $P$ gives $a' - u \leq t - b'$, so
+
+\begin{equation*}
+\FMdisplay{98}{0pt}{\left| A_{i} \right|b \leq \left( {u + 1} \right)2^{a' + b' - u} \leq \left( {u + 1} \right)2^{t}.}
+\end{equation*}
+
+\textbf{Equality on just one row suffices.} If \hyperlink{product}{(3)} is strict for every row, the record covers at most $\left( {K_{t} - 1} \right)^{n}$ differences. Otherwise $B$ spans. Define
+
+\begin{equation*}
+\FMdisplay{101}{0pt}{A = \left\{ {x \in {\mathbb{R}}^{t}:xP^{- 1}y \in \left\{ {0,1} \right\}\ \text{for all}\ y \in B} \right\}.}
+\end{equation*}
+
+This finite set contains $\sigma_{i}A_{i}$ for every $i$ and spans by the row giving equality. Now both sides span, so the pairing table has no repetitions. Applying Kupavskii and Weltge directly to this table gives $|A|b = K_{t}$. The set of all real column labels pairing into $\left\{ {0,1} \right\}$ against $A$ is exactly $B$, since adjoining any other label would violate the bound.
+
+\textbf{The majority in each column.} Let $\tau_{j}$ be the majority sign among $\sigma_{i}S_{ij}$ over $i$, breaking ties by using $+ 1$. Except at exponentially small cost, the labels $\sigma_{i}x_{i}$ on these majority rows include every member of $A$, for each $j$. Indeed missing one letter on at least $\frac{n}{2}$ positions costs a factor $\left( {1 - 1/|A|} \right)^{n/2}$ relative to ${{|A|}}^{n}$. Sum over letters and columns and retain the original bound $b^{n}$ for each recorded row list.
+
+Now $\tau_{j}y_{j}$ pairs into $\left\{ {0,1} \right\}$ with every member of $A$, hence belongs to $B$. This proves \hyperlink{fixed-signs}{(2)} with $\sigma,\tau$ in place of the required signs. Of the ${{|A|}}^{n}b^{n} = K_{t}^{n}$ assignments, only those giving a zero pairing at each disagreement of $\sigma\tau^{\top}$ with $S$ can contribute. The majority sets and the disagreement positions are fixed by the record.
+
+\textbf{Changing to the minimizing signs.} Call a line bad if it has at least $\rho n$ such disagreements, with $\rho = \frac{1}{32}$. A nonzero label on a bad line would exclude at least one opposite label at each disagreement, since the opposite set spans. This costs an exponential factor, even summed over lines. So we may take all bad lines to have zero labels. If at least $\rho n$ rows are bad this too gives an exponential saving, as their positions are fixed by the record.
+
+In the remaining records there are at most $2\rho n^{2}$ disagreements. By minimality the two sign products differ on at most $4\rho n^{2}$ cells. Up to a simultaneous sign reversal let the fractions of changed signs be $\alpha \leq \frac{1}{2}$ and $\beta$ on rows and columns respectively. Then
+
+\begin{equation*}
+\FMdisplay{134}{0pt}{\alpha + \beta - 2\alpha\beta \leq 4\rho,\quad\alpha \leq 4\rho,\quad\beta \leq 8\rho.}
+\end{equation*}
+
+Each line of a minimizing product has at most $\frac{n}{2}$ errors, by flipping its sign. A line whose sign changes therefore had at least $\left( {\frac{1}{2} - 8\rho} \right)n$ disagreements before the change. Every such line already carries a zero label. The two products agree wherever $D$ is nonzero. This proves \hyperlink{fixed-signs}{(2)} since the polynomial number of records is absorbed by the exponential savings. The converse follows by multiplying rows and columns by signs. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\section[3 Restoring the line sums]{\FMtarget{weights}3\enspace{}Restoring the line sums}
+
+Return to half-full lines, even order $n$ and fixed radius $r \geq 1$. Let $H$ be the bipartite graph with the $n$ rows and $n$ columns as vertices and the errors of the chosen minimizing signs as edges. Its matching number $m$ is the largest number of errors in distinct rows and distinct columns.
+
+Use two alphabets in dimension $r$,
+
+\begin{equation*}
+\FMdisplay{146}{0pt}{A = \left\{ {0,e_{1},\ldots,e_{r}} \right\},\quad Q = \left\{ {0,1} \right\}^{r}.}
+\end{equation*}
+
+Give each row an independent uniform letter from $A$ and each column one from $Q$, or exchange the alphabets. Choose the two orientations with equal probability. For row letters $L_{i}$ and column letters $R_{j}$ define
+
+\begin{equation*}
+\FMdisplay{151}{0pt}{U = \left\{ {\sum\limits_{i}\sigma_{i}^{0}L_{i} = \sum\limits_{j}\tau_{j}^{0}R_{j} = 0} \right\},\quad V = \left\{ {L_{i} \cdot R_{j} = 0\ \text{on all edges of}\ H} \right\}.}
+\end{equation*}
+
+Write $P(H) = \Pr(V)$. The signed sums in $U$ impose the margins. We will show how little this changes the edge calculation on the scale of the largest ball.
+
+\begin{fmstatement}
+\FMtarget{ratio}\textbf{\color{ink}Theorem 3.1.}\enspace Uniformly in the half-full center $X$, for some $c_{r} > 0$,
+
+\begin{equation*}
+\FMtarget{ratio-eq}\FMdisplay{156}{3.9em}{\frac{B_{r}(X)}{B_{r}\left( X_{0} \right)} = P(H) + O_{r}\left( {e^{- c_{r}m}/n} \right).} \tag*{(4)}
+\end{equation*}
+
+There exist positive constants $c,C$ depending only on $r$ such that
+
+\begin{equation*}
+\FMdisplay{159}{0pt}{ce^{- Cm} \leq \frac{B_{r}(X)}{B_{r}\left( X_{0} \right)} \leq Ce^{- cm}.}
+\end{equation*}
+\end{fmstatement}
+
+The error in \hyperlink{ratio-eq}{(4)} is additive and can exceed the ratio at a typical center. For a single rectangle of errors, first expose the letters on its shorter side. The required probability on the other side is a power of the fraction of compatible letters. \hyperlink{leaders-proof}{\S{}4} shows why rectangles are especially favorable.
+
+\subsection[3.1 The two alphabets]{\FMtarget{types}3.1\enspace{}The two alphabets}
+
+By \hyperlink{one-pattern}{Theorem 2.1} with $t = r$, we can count binary $Z$ with zeros at the errors. Each lower rank contributes an exponentially smaller error on the scale $K_{r}^{n}$, by the same theorem and the following type count. The zero difference contributes one.
+
+Suppress repeated rows and columns, keeping zero types if present. A binary matrix of rank $t$ has at most $2^{t}$ types on either side by coordinate projection. There are only finitely many reduced tables at fixed $t$. For one with $a,b$ types there are at most $\left( {ab} \right)^{n}$ assignments, with $ab \leq K_{t}$ as in \hyperlink{product}{(3)}.
+
+For $t = r$ only equality matters at this precision. By Kupavskii and Tsarev \hyperlink{ref-KT}{[KT, Theorem~5 of the preprint]} one side then has $r + 1$ types, the other $2^{r}$. Both include zero since we could otherwise add it. The $r$ nonzero types on the small side are independent. The other side must realize every bit pattern against them. This is precisely the pairing of $A,Q$ above.
+
+There are $2 - \mathbf{1}\left\lbrack {r = 1} \right\rbrack$ distinct orientations. Each table using all letters in one orientation is counted $r!$ times, since the names of the $r$ basis labels are arbitrary and determine the other labels. With all letters present, the zero line sums of $D$ in \hyperlink{fixed-signs}{(2)} say exactly that the signed sum of labels on \textbf{each} side is zero, using $\sigma^{0}$ on the rows and $\tau^{0}$ on the columns. Indeed the opposite side spans. Keep these two vector conditions. We may then drop the requirement to use all letters at exponentially small cost since omission of any letter reduces the base.
+
+Thus for some $c > 0$
+
+\begin{equation*}
+\FMtarget{labels}\FMdisplay{181}{3.9em}{B_{r}(X) = \frac{2 - \mathbf{1}\left\lbrack {r = 1} \right\rbrack}{r!}K_{r}^{n}\left( {\Pr\left( {U \cap V} \right) + O_{r}\left( e^{- cn} \right)} \right).} \tag*{(5)}
+\end{equation*}
+
+\subsection[3.2 The cost of balancing]{\FMtarget{fourier}3.2\enspace{}The cost of balancing}
+
+For $L = A$ or $Q$ let $\varphi$ be the characteristic function of a uniform letter, $\mathrm{\Sigma}$ its covariance and
+
+\begin{equation*}
+\FMdisplay{186}{0pt}{I_{n}(L) = \left( {2\pi} \right)^{- r}\int_{{\lbrack{- \pi,\pi}\rbrack}^{r}}\left| {\varphi(\theta)} \right|^{n}\, d\theta.}
+\end{equation*}
+
+With $\frac{n}{2}$ signs of each kind, the probability of zero sum is $I_{n}(L)$ by Fourier inversion. For $X_{0}$ the minimizing signs are balanced and there are no errors.
+
+\begin{fmstatement}
+\FMtarget{balance}\textbf{\color{ink}Lemma 3.2.}\enspace \begin{equation*}
+\FMdisplay{190}{0pt}{I_{n}(L) = \left( {2\pi n} \right)^{- r/2}\left( {\det\mathrm{\Sigma}} \right)^{- 1/2}\left( {1 + O_{r}\left( \frac{1}{n} \right)} \right).}
+\end{equation*}
+
+If $n - a \geq \frac{n}{2}$ independent letters remain, take any signs with imbalance $b$ in absolute value. The probability of any prescribed signed sum $v \in {\mathbb{Z}}^{r}$, divided by $I_{n}(L)$, is
+
+\begin{equation*}
+\FMdisplay{195}{0pt}{1 + O_{r}\left( {\left( {a + b^{2} + \left\| v \right\|^{2}} \right)/n} \right).}
+\end{equation*}
+\end{fmstatement}
+
+\emph{Proof.}~ Both alphabets contain zero and the basis vectors. Thus the modulus is strictly below one off zero on the torus. Near zero
+
+\begin{equation*}
+\FMdisplay{196}{0pt}{\log\left| {\varphi(\theta)} \right| = - \theta^{\top}\mathrm{\Sigma}\theta/2 + O_{r}\left( \left\| \theta \right\|^{4} \right),}
+\end{equation*}
+
+since the modulus is even, and the argument is $O_{r}\left( \left\| \theta \right\| \right)$. The covariance is positive definite. Integrating the Gaussian gives the first claim. Indeed on $\left\| \theta \right\| \leq n^{- 2/5}$ the relative integrated error is bounded by a constant times the Gaussian average of $n\left\| \theta \right\|^{4}$, of order $\frac{1}{n}$. The omitted region costs $\exp\left( {- \mathrm{\Omega}_{r}\left( n^{1/5} \right)} \right)$.
+
+In the second integral the modulus becomes ${{|\varphi|}}^{n - a}$ and the real part introduces the cosine of a phase of size $O_{r}\left( {\left( {b + \left\| v \right\|} \right)\left\| \theta \right\|} \right)$ near zero. The loss in the cosine is bounded by half the square of this phase. Also $1 - {{|\varphi|}}^{a} \leq C_{r}a\left\| \theta \right\|^{2}$. Integrate both errors against the modulus to power $n - a$, whose second moment integral is $O_{r}\left( {I_{n}(L)/n} \right)$ by the same Gaussian bound. If $a = b = \left\| v \right\| = 0$ the integrals agree exactly. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+The covariance matrices for $A$ and $Q$ are $I_{r}/\left( {r + 1} \right) - \mathbf{1}\mathbf{1}^{\top}/\left( {r + 1} \right)^{2}$ and $I_{r}/4$. Their determinants are $\left( {r + 1} \right)^{- r - 1}$ and $4^{- r}$. Inserting these in \hyperlink{labels}{(5)} gives the first equivalent in \hyperlink{leaders}{(1)}.
+
+\subsection[3.3 Counting errors by disjoint pairs]{3.3\enspace{}Counting errors by disjoint pairs}
+
+\emph{Proof of \hyperlink{ratio}{Theorem 3.1}.}~ A single edge forbids a positive fraction of pairs. The $m$ disjoint edges therefore give $P(H) \leq e^{- cm}$ for some $c > 0$. We compare $\Pr\left( {U \cap V} \right)$ with $I_{n}(A)I_{n}(Q)P(H)$. Work in either orientation. The product of the integrals is of order $n^{- r}$, so even the crude bound $\Pr\left( {U \cap V} \right) \leq \Pr(V)$ suffices when $m \geq \frac{n}{16}$, after decreasing $c$.
+
+\textbf{Expose a cover.} Otherwise reveal the letters on the endpoints of a largest matching. They cover every edge by maximality. The probability of satisfying the internal edges is at most $e^{- cm}$. Given these letters, the only remaining requirements of $V$ are lists of permitted letters at individual vertices. If $l$ such lists are restrictive, passing them all costs at most $e^{- c'l}$ for some $c' > 0$. For $l \geq \frac{n}{4}$ we again use the crude bound.
+
+\textbf{Balance the rest.} Reveal the letters on the $l$ restricted lists. At most $m + l$ letters on either side have now been fixed. Each original sign list has imbalance at most $2m$. Indeed a line outside the cover has at most $m$ disagreements and exactly half ones, bounding the imbalance on the opposite side. Thus both the remaining imbalance and the required vector norm are $O_{r}\left( {m + l} \right)$. The remaining letters are unrestricted and independent. By \hyperlink{balance}{Lemma 3.2} each of the two signed sum probabilities divided by its $I_{n}$ differs from one by $O_{r}\left( {\left( {m + l} \right)^{2}/n} \right)$, and is uniformly bounded above by a constant by integrating the modulus alone.
+
+The resulting error in the ratio, after averaging, is at most a constant times
+
+\begin{equation*}
+\FMdisplay{237}{0pt}{e^{- cm}\max\limits_{l \geq 0}e^{- c'l}\frac{\left( {m + l} \right)^{2}}{n},}
+\end{equation*}
+
+plus exponentially small terms. This proves \hyperlink{ratio-eq}{(4)} with a smaller exponent constant and hence also the upper bound.
+
+\textbf{Lower bound.} For $m < \frac{n}{16}$ remove the matching endpoints. Delete further lines separately on each side to make the two remaining sign lists balanced. Each list originally had imbalance at most $2m$, so at least $n - 4m$ positions remain per side. Require zero labels at the deleted positions. All errors are now covered. The two remaining lists balance at cost of order $n^{- r}$ by \hyperlink{balance}{Lemma 3.2}, giving $B_{r}(X)/B_{r}\left( X_{0} \right) \geq ce^{- Cm}$ directly by counting assignments using every letter on the remaining positions. The omissions there cost exponentially less than the balance probabilities. For $m \geq \frac{n}{16}$ the center alone suffices for a larger $C$. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+The estimate is also relative when $m = o\left( \sqrt{n} \right)$. Requiring zero letters on the matching endpoints gives $P(H) \geq K_{r}^{- m}$. Given $V$, the chance of $l \geq u$ is thus at most $\min\left( {1,K_{r}^{m}e^{- c'u}} \right)$ in each orientation. Hence $E\left\lbrack \left( {m + l} \right)^{2}\  \middle| \ V \right\rbrack = O_{r}\left( m^{2} \right)$ for $m \geq 1$, by summing past a sufficiently large multiple of $m$. Averaging the two balance estimates conditional on $V$ gives relative error $O_{r}\left( {m^{2}/n} \right)$ in this range, since the exponential remainders stay negligible.
+
+A family of centers therefore retains a positive fraction of the largest size exactly when deleting a bounded number of lines leaves a two-block pattern, meaning $S_{ij} = \sigma_{i}\tau_{j}$ on the remaining positions. One implication takes the endpoints of the matching. Conversely extend the remaining signs arbitrarily. Since every line is half full, the remaining sign lists have bounded imbalance. The same deletion construction gives a positive fraction.
+
+\section[4 Where four forbidden cells cost least]{\FMtarget{leaders-proof}4\enspace{}Where four forbidden cells cost least}
+
+At $X_{j}$ the error graph is the rectangle itself once $n > 4j$. Distinct sign products disagree in at least $n$ cells, whereas this one fits outside $2j$ cells. For a fixed even $j \geq 2$ put $D \sim \operatorname{Bin}\left( {r,\frac{1}{4}} \right)$ and
+
+\begin{equation*}
+\FMtarget{rectangle}\FMdisplay{263}{3.9em}{z_{j} = \frac{1}{2}\left( {\frac{1 + 3r \cdot 2^{- j} + r\left( {r - 1} \right)4^{- j}}{\left( {r + 1} \right)^{2}} + E\left( \frac{1 + D}{r + 1} \right)^{j}} \right).} \tag*{(6)}
+\end{equation*}
+
+\begin{fmstatement}
+\FMtarget{rect-value}\textbf{\color{ink}Lemma 4.1.}\enspace The value of $P$ on a $j \times 2$ rectangle is $z_{j}$. The sequence decreases strictly with $j$.
+\end{fmstatement}
+
+\emph{Proof.}~ Reveal the two column labels. If they are from $A$, the number of distinct nonzero labels among them is $0,1,2$ in $1,3r,r\left( {r - 1} \right)$ ordered cases. With $s$ such labels, a row from $Q$ has compatible fraction $2^{- s}$. In the other orientation the two labels from $Q$ have $D$ common zero coordinates. The compatible fraction in $A$ is $\left( {1 + D} \right)/\left( {r + 1} \right)$. Raise these fractions to the power $j$ and average. Some fractions are strictly between zero and one. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\emph{Proof of \hyperlink{main}{Theorem 1.1}.}~ Suppose first that both minimizing sign lists are balanced. On any row the errors meet equally many columns of each sign, since the row has exactly half ones. The same holds on columns. Thus every active vertex has degree at least two and even.
+
+\textbf{Concentrating the errors.} Suppose at least $j$ rows are active. Fix any $j$ of them and keep only two edges from each, to columns $a_{i},b_{i}$. In one orientation let $c\left( {y,y'} \right)$ be the fraction of row letters giving zeros against both column letters $y,y'$. For independent uniform column letters $Y_{a}$, the probability of satisfying these $2j$ edges is
+
+\begin{equation*}
+\FMdisplay{287}{0pt}{E\prod\limits_{i = 1}^{j}c\left( {Y_{a_{i}},Y_{b_{i}}} \right) \leq E{c\left( {Y_{1},Y_{2}} \right)}^{j}}
+\end{equation*}
+
+by the arithmetic-geometric mean inequality applied to the $j$-th powers of the factors. Equality requires all unordered column pairs to coincide. The factors have the same distribution, and the inequality is strict on any assignment where two factors differ. If two pairs differ, give a vertex of their symmetric difference a nonzero letter and all other columns zero letters. The two factors then differ with positive probability.
+
+The upper bound is the probability for a $j \times 2$ rectangle. Any additional edge outside this rectangle costs strictly more, since one may place a nonzero pairing on its endpoints with every other label zero. The argument works after transposition. After averaging, we have a strict gap below $z_{j}$ unless the graph is exactly the rectangle. The gap is uniform at fixed $j,r$ since we used at most $2j + 1$ edges to witness it.
+
+\textbf{Counting the active vertices.} No errors means $X_{0}$ up to permutations. Otherwise at least two rows are active, giving the bound $z_{2}$. Its equality case has one row and one column of each sign in the rectangle, hence gives $X_{2}$. Unless the graph is this four-cycle, at least four lines on one side are active. Indeed with at most three on either side every active degree would be two. Besides the four-cycle this allows just a six-cycle, which would force alternating signs around three rows. Now use $j = 4$. The rectangle must again have balanced signs on each side and so gives $X_{4}$ or its transpose.
+
+\textbf{Unbalanced signs.} If the column signs are unbalanced then every row has an error. Take one per row, giving disjoint stars with centers in the columns. Each load $d_{i}$ is at most $\frac{n}{2}$ by minimality of the sign product. For any fixed even $j \geq 2$ (here $j = 4$) and $n \geq 2j$ we can retain $2j$ of these edges with loads $e_{i} \leq j$, since $\min\left( {d_{i},j} \right) \geq 2jd_{i}/n$. Put $p(y)$ equal to the fraction of row letters compatible with column letter $y$. These stars have probability
+
+\begin{equation*}
+\FMdisplay{308}{0pt}{\prod\limits_{i:e_{i} > 0}E{p\left( Y_{i} \right)}^{e_{i}} \leq \left( {E{p\left( Y_{1} \right)}^{j}} \right)^{2} < E{c\left( {Y_{1},Y_{2}} \right)}^{j}.}
+\end{equation*}
+
+The first inequality follows by monotonicity of probability norms. For the second take $j$ independent row labels. The fraction of column labels compatible with all of them has first moment $E{p\left( Y_{1} \right)}^{j}$ and second moment $E{c\left( {Y_{1},Y_{2}} \right)}^{j}$. Its variance is positive, since it is one for all-zero row labels and smaller otherwise. This gives a uniform gap below $z_{4}$. Transpose for unbalanced row signs.
+
+Finally \hyperlink{ratio-eq}{(4)} transfers the three separated values $1,z_{2},z_{4}$ and the strict gap below $z_{4}$ to the ball sizes for large $n$. Evaluating \hyperlink{rectangle}{(6)} at $j = 2$ gives the second formula in \hyperlink{leaders}{(1)}. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\section[5 Which fractions of the maximum can survive?]{\FMtarget{spectrum}5\enspace{}Which fractions of the maximum can survive?}
+
+Still fix $r \geq 1$ and half-full lines. Let $\mathcal{S}$ be the possible limits of $B_{r}(X)/B_{r}\left( X_{0} \right)$ as the even order tends to infinity, with the center allowed to vary. For example, \hyperlink{rectangle}{(6)} gives infinitely many different elements, tending to $\left( {\left( {r + 1} \right)^{- 2} + 4^{- r}} \right)/2$. For example at radius one the two columns must both have zero labels in the limit, giving $\frac{1}{4}$. In general this last limit is the largest accumulation point of $\mathcal{S}$.
+
+To describe all the limits use a finite simple bipartite graph $G$. Give each vertex a sign and mark some rows and columns, with two rules.
+
+\begin{enumerate}
+\item The neighbors of each vertex have sign sum zero.
+\item On each side the marked set is empty or contains both signs.
+\end{enumerate}
+
+Write $P\left( {G;R,C} \right)$ for the same probability as in \hyperlink{weights}{\S{}3}, requiring also that all marked rows $R$ and marked columns $C$ receive the letter zero. In one orientation the price for these letters is $\left( {r + 1} \right)^{- {|R|}}2^{- r{|C|}}$. After paying it, only the graph on the unmarked vertices matters.
+
+\begin{fmstatement}
+\textbf{\color{ink}Theorem 5.1.}\enspace Put $\mathcal{S}_{0} = \mathcal{S}$ and let $\mathcal{S}_{j + 1}$ be the set of limits of sequences of distinct elements of $\mathcal{S}_{j}$. For $j \geq 0$, $\mathcal{S}_{j}$ consists of zero and exactly those probabilities admitting a representation $P\left( {G;R,C} \right)$ under the two rules above with
+
+\begin{equation*}
+\FMdisplay{335}{0pt}{h = \left( {|R| - 1} \right)_{+} + \left( {|C| - 1} \right)_{+} \geq j.}
+\end{equation*}
+
+Every limit is rational. For $j \geq 1$ the largest remaining value is
+
+\begin{equation*}
+\FMtarget{derived-max}\FMdisplay{337}{3.9em}{\frac{\left( {r + 1} \right)^{- j - 1} + 2^{- r{({j + 1})}}}{2}.} \tag*{(7)}
+\end{equation*}
+\end{fmstatement}
+
+\emph{Proof.}~ \textbf{A positive limit gives finitely many marks.} By \hyperlink{ratio}{Theorem 3.1} the matching numbers are bounded. Take the endpoints of a largest matching as a cover. Pass to a subsequence of constant cover size and order its vertices first on each side. Pass again so that each cover degree stays bounded or tends to infinity. Mark precisely those tending to infinity. All other vertices outside the cover have bounded degree. Removing the marks leaves boundedly many edges. Up to isolated vertices and permutations we can therefore take the remaining graph to be fixed.
+
+A nonzero letter at a marked vertex of degree $d'$ is compatible with its neighbors with probability at most $\left( {1 - 2^{- r}} \right)^{d'}$, since each alphabet has at most $2^{r}$ letters. Thus the limit is the probability for the remaining graph with all marked labels zero, averaged over the two orientations.
+
+\textbf{Arranging both signs on the marks.} The minimizing signs need not themselves satisfy the two rules. Put $p = \sum_{i}\sigma_{i}^{0}/2$. In each column the sum of the row signs at the errors is $p$, by the line sum condition. All but boundedly many columns see errors only at marked rows. Hence $p = 0$ if there are none. Otherwise, writing $R_{+},R_{-}$ for the two signs of the marked rows,
+
+\begin{equation*}
+\FMdisplay{345}{0pt}{- \left| R_{-} \right| < p < \left| R_{+} \right|.}
+\end{equation*}
+
+Equality at either end would force each marked row to meet all or none of those columns. Its degree tends to infinity and is at most $\frac{n}{2}$, excluding both.
+
+Make exactly $\left| R_{+} \right| - p$ of the marked rows positive. This balances the entire row sign list and leaves both signs among the marks. Do the same independently for the columns. Recompute disagreements with this new sign product. Each neighborhood now has sign sum zero, and only edges incident to marks have changed. Take the resulting graph at any sufficiently late finite order. Its marked probability is the limit just obtained.
+
+\textbf{Realizing a marked graph.} For every pair of oppositely signed marked rows, add $\left\lfloor \sqrt{n} \right\rfloor$ pairs of new unmarked columns with opposite signs, adjacent just to those rows. Do the same for marked columns. The first rule persists. Pad both sides with isolated vertices to length $n$ and balance the sign lists. Reverse the sign product on the edges to obtain $S$. The first rule gives half-full lines. This product is uniquely minimizing for large $n$ since only $O_{G}\left( \sqrt{n} \right)$ cells were changed. Every marked degree tends to infinity, all new edges touch marks and \hyperlink{ratio}{Theorem 3.1} gives the required limit. Zero is also a limit. For instance take a slowly growing number of disjoint four-cycles with both signs on both sides and $o(n)$ edges in total, and pad as above.
+
+\textbf{Adding marks.} Induct on $j$, starting with the characterization of $\mathcal{S}$ just proved. A positive limit of distinct values bounds the old mark counts and the matching number away from the marks, by the same disjoint-edge estimate. Fix the old mark counts on a subsequence. Repeat the bounded-cover argument on the unmarked graph. At least one new degree must tend to infinity, since otherwise there would be only finitely many values. Add these vertices to the marks.
+
+If a side acquires its first marks, say the rows, they include both signs. A newly marked row meets an unbounded number of previously unmarked columns. Choose one such column outside the new marks and the endpoints of the boundedly many remaining unmarked edges. All its neighbors are newly marked rows. By the first rule their signs sum to zero. Hence the two rules persist and $h$ increases. As before, taking one late finite graph gives the limiting marked value.
+
+\textbf{Releasing marks.} Conversely, release one mark on a side with at least three, retaining both signs, or release both marks on a side with exactly two. This decreases $h$ by one. Take a released vertex and a partner of opposite sign among the original marks on that side. If two were released, pair them together. Attach more and more pairs of oppositely signed unmarked common neighbors, just as in the construction above. The probabilities decrease strictly to the original value. When every old mark is zero, all these edges are automatic. A released nonzero letter costs a factor strictly below one per new neighbor, and assigning just one released vertex a nonzero letter was possible. This proves the reverse inclusion. Zero persists by taking arbitrarily many marks on one side of an edgeless graph.
+
+Finally $h \geq j \geq 1$ needs at least $j + 1$ marks. The averaged probability of zero labels at a given total number of marks is largest when they all lie on one side, by convexity in the number on the row side. With $j + 1$ on one side and no edges this gives \hyperlink{derived-max}{(7)}. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\subsection[5.1 Evaluating a finite pattern]{\FMtarget{partition}5.1\enspace{}Evaluating a finite pattern}
+
+Here is a way to evaluate $P(G)$ at several radii with the same finite sum. Suppose the $a$ row vertices take letters from $A$. Group those taking a common nonzero letter. With $k$ nonempty groups the sets $U_{1},\ldots,U_{k}$ are disjoint and unordered. Every other row gets zero. Each group prevents the corresponding bit from being one at every column in its neighborhood $N\left( U_{i} \right)$. Restrictions from distinct groups use different bits, even at a common column. The probability in this orientation is therefore
+
+\begin{equation*}
+\FMdisplay{368}{0pt}{\frac{1}{\left( {r + 1} \right)^{a}}\sum\limits_{k = 0}^{\min{({a,r})}}{{(r)}}_{k}\sum\limits_{\{{U_{1},\ldots,U_{k}}\}}2^{- \sum_{i}{|{N{(U_{i})}}|}},}
+\end{equation*}
+
+where ${{(r)}}_{k} = r\left( {r - 1} \right)\ldots\left( {r - k + 1} \right)$ assigns distinct letters to the groups. Count the empty family once. Transpose and average. For marked vertices first pay for their zero letters and delete them within each orientation, before averaging.
+
+At radius one this simply counts independent sets of $G$ and divides by $2^{|{V{(G)}}|}$. For four forbidden cells on a square, there are seven independent sets on the four incident vertices. For two squares sharing just one row there are 29 independent sets on seven vertices. If the common row is chosen, its four neighbors are forbidden and the other two rows are free. If it is absent the remaining graph is two disjoint two-edge stars, with five choices each. This gives $4 + 5^{2} = 29$.
+
+\section[6 Radius one at every degree]{\FMtarget{degrees}6\enspace{}Radius one at every degree}
+
+We now leave half density. Take any order $n$ and require every line sum to equal $d$. Complementing the bits preserves all distances, so we may take $d \leq \frac{n}{2}$. At $d = 0$ only one table exists. For the rest of the paper suppose $d \geq 1$ and put
+
+\begin{equation*}
+\FMdisplay{378}{0pt}{M\left( {n,d} \right) = \max\limits_{X}B_{1}(X),\quad q = n - d,\quad z = n - 2d,\quad R = \sqrt{qz}.}
+\end{equation*}
+
+\begin{fmstatement}
+\FMtarget{degrees-thm}\textbf{\color{ink}Theorem 6.1.}\enspace At every degree in this range,
+
+\begin{equation*}
+\FMtarget{anchor-bound}\FMdisplay{379}{3.9em}{M\left( {n,d} \right) - 1 \leq \frac{nq}{2d^{2}}\left( {\binom{2d}{d} - 1} \right)^{2}.} \tag*{(8)}
+\end{equation*}
+
+Equality holds exactly when $d$ divides $n$. The only centers attaining equality consist of all-one diagonal blocks of side $d$ with zeros elsewhere, up to permutations.
+
+More generally, with absolute comparison constants,
+
+\begin{equation*}
+\FMtarget{universal}\FMdisplay{383}{3.9em}{M\left( {n,d} \right) - 1 \asymp n^{2}d^{- 3}e^{G},} \tag*{(9)}
+\end{equation*}
+
+where $F\left( {u,v} \right) = \left( {u + v} \right)\log\left( {u + v} \right) - u\log u - v\log v$ and
+
+\begin{equation*}
+\FMtarget{branches}\FMdisplay{385}{3.9em}{G = \left\{ \begin{matrix}
+{4d\log 2\quad} & {d \leq \frac{n}{3}\ \text{or}\ d = \frac{n}{2}} \\
+{\max\left\{ {4\left( {q - R/\sqrt{2}} \right)\log 2,2F\left( {d,q - \sqrt{dz}} \right)} \right\}\quad} & {\frac{n}{3} < d < \frac{n}{2}.}
+\end{matrix} \right.} \tag*{(10)}
+\end{equation*}
+\end{fmstatement}
+
+At $n = 2d$ the exact answer is $1 + \left( {\binom{n}{d} - 1} \right)^{2}$. At $d = o(n)$ the upper bound in \hyperlink{anchor-bound}{(8)} is asymptotically sharp. In the middle interval the power of $n$ in \hyperlink{universal}{(9)} reduces to $\frac{1}{n}$. \hyperlink{branches}{(10)} takes the larger of two explicit expressions because there are two ways to fit a large alternating rectangle into a regular table.
+
+\subsection[6.1 Mark four cells]{\FMtarget{anchors}6.1\enspace{}Mark four cells}
+
+\emph{Proof of \hyperlink{anchor-bound}{(8)} and the outer cases of \hyperlink{universal}{(9)}.}~ A nonzero difference of rank one has the form $Y - X = uv^{\top}$ with $u,v$ ternary, unique up to joint negation. Use any nonzero entry as pivot. The line sums require equally many plus and minus signs in each vector. On the selected rows and columns, where these signs are nonzero, $X$ must have zeros at equal signs and ones at opposite signs. Conversely any such choice works. We call the resulting change a move.
+
+Mark one selected row and one selected column of each sign. These four lines are the \emph{anchors}. If we use $k$ rows of each sign and $l$ columns of each sign, a move has $2k^{2}l^{2}$ choices of signed anchors, including reversal.
+
+Write $N_{i}$ for the support of row $i$ and $t_{ij} = \left| {N_{i} \smallsetminus N_{j}} \right| = t_{ji}$. The number of anchor choices is
+
+\begin{equation*}
+\FMdisplay{400}{0pt}{\sum\limits_{i,j}t_{ij}^{2} \leq d\sum\limits_{i,j}t_{ij} = nd^{2}q.}
+\end{equation*}
+
+Indeed for given positive and negative rows the columns can be chosen in $t_{ij}^{2}$ ways. Each column contributes $dq$ to the sum of $t_{ij}$.
+
+The two marked columns determine the candidate rows and their signs. For example a positive row must show $\left( {0,1} \right)$ on them. The marked rows determine the candidate columns. Each of these four classes has size at most $d$. Enlarge each to all $d$ lines with a one on the opposite marked line, dropping the zero requirement on its own marked sign. Allow the four choices independently even if lists now overlap. For fixed anchors at most
+
+\begin{equation*}
+\FMdisplay{407}{0pt}{\binom{d - 1}{k - 1}^{2}\binom{d - 1}{l - 1}^{2}}
+\end{equation*}
+
+choices remain. Divide by the marking multiplicity and sum using $\binom{d - 1}{k - 1}/k = \binom{d}{k}/d$ and Vandermonde\textquoteright{}s identity. This gives \hyperlink{anchor-bound}{(8)}.
+
+Equality requires every $t_{ij}$ to be zero or $d$. Hence row supports are identical or disjoint. Each distinct support occurs exactly $d$ times by the column sums. Conversely any two of the indicated blocks give $\left( {\binom{2d}{d} - 1} \right)^{2}$ moves by choosing nonempty row sets of equal size in the two blocks and independently doing the same for columns. This gives equality.
+
+For $n \geq 3d$ take $\left\lfloor {n/d} \right\rfloor - 1$ full blocks and a $d$-regular remainder, for instance one with $d$ consecutive ones per row shifted cyclically. The pairs of full blocks give a lower bound within an absolute factor of \hyperlink{anchor-bound}{(8)}, with ratio tending to one for $d = o(n)$. Use $\binom{2d}{d} \asymp 4^{d}/\sqrt{d}$ to finish these cases. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\begin{fmstatement}
+\FMtarget{stability}\textbf{\color{ink}Proposition 6.2.}\enspace If a center gives at least a fraction $1 - \delta$ of the right side of \hyperlink{anchor-bound}{(8)} in nonzero moves, at most $25\delta n$ rows are outside full blocks.
+\end{fmstatement}
+
+\emph{Proof.}~ The assertion is immediate for $d = 1$. Write $H = \binom{2d}{d} - 1$ and
+
+\begin{equation*}
+\FMdisplay{424}{0pt}{U = \sum\limits_{k = 1}^{d}\frac{k - 1}{d - 1}\binom{d}{k}^{2} = \frac{\left( {d/2 - 1} \right)\binom{2d}{d} + 1}{d - 1} \geq H/5,}
+\end{equation*}
+
+by symmetry of the binomial coefficients. The inequality is exact at $d = 2$ and follows from $\left( {\frac{d}{2} - 1} \right)/\left( {d - 1} \right) \geq \frac{1}{5}$ at $d \geq 3$. Unless both ones of an anchor square lie in full blocks, some anchored one at $\left( {i,j} \right)$ lies in no such block. The rows meeting column $j$ in a one and the columns meeting row $i$ in a one then contain a zero at their intersection. This zero is off both marked lines of that block. Among the enlarged choices used in the count, a fraction $\left( {k - 1} \right)\left( {l - 1} \right)/\left( {d - 1} \right)^{2}$ include that cell in a rectangle required to be all ones.
+
+If there are $t$ full blocks, just $2\binom{t}{2}d^{4}$ signed anchor choices have both ones in full blocks. Repeating the sum gives
+
+\begin{equation*}
+\FMdisplay{434}{0pt}{B_{1}(X) - 1 \leq \frac{nq}{2d^{2}}\left( {H^{2} - U^{2}} \right) + \binom{t}{2}U^{2}.}
+\end{equation*}
+
+Since $\binom{t}{2} \leq \left( {td/n} \right)nq/\left( {2d^{2}} \right)$, the assertion follows. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\subsection[6.2 Exact switch counts and the error in (4)]{\FMtarget{switch}6.2\enspace{}Exact switch counts and the error in \hyperlink{ratio-eq}{(4)}}
+
+For even $s \geq 0$ put $c_{s} = \binom{s}{s/2} - 1$, $a_{s} = c_{s} + c_{n - s}$. For $X_{j}$ with $j$ even we have
+
+\begin{equation*}
+\FMdisplay{442}{0pt}{B_{1}\left( X_{j} \right) = 1 + c_{n}\left( {a_{j} + a_{2}} \right) - a_{j}a_{2}.}
+\end{equation*}
+
+To see this, let $I \times J$ be the rectangle turned over in $X_{0}$. A move must use rows wholly inside $I$ or wholly outside it, or columns wholly inside $J$ or wholly outside it. Otherwise its support contains a two-by-two submatrix with just one flipped bit. The four entry signs there multiply to $- 1$, impossible for an outer product.
+
+When the rows are on one side of this cut, the selected rows must balance in the original signs. There are $a_{j}$ such choices. Across them the column signs are unchanged or reversed on all of $J$. They still balance because $J$ was balanced, giving $c_{n}$ column choices. The column-first count is $c_{n}a_{2}$ and the intersection is $a_{j}a_{2}$. This proves the formula and the three numbers in \hyperlink{three}{Figure~1}.
+
+Since $a_{2} = \binom{n - 2}{n/2 - 1}$, substitution gives
+
+\begin{equation*}
+\FMdisplay{455}{0pt}{\frac{B_{1}\left( X_{2} \right)}{B_{1}\left( X_{0} \right)} = \frac{7}{16} + \frac{3}{8n} + O\left( {1/n^{2}} \right).}
+\end{equation*}
+
+Even for four errors, the order $\frac{1}{n}$ of the additive error in \hyperlink{ratio-eq}{(4)} is therefore necessary.
+
+\subsection[6.3 A search whose size depends only on the degree]{6.3\enspace{}A search whose size depends only on the degree}
+
+\begin{fmstatement}
+\FMtarget{finite-search}\textbf{\color{ink}Corollary 6.3.}\enspace For fixed $d$ we can compute $M\left( {n,d} \right)$ exactly and describe a maximizing center in $2^{O{(d^{2})}}\left( {\log n} \right)^{O{(1)}}$ bit operations. In each residue class modulo $d$, the answer is eventually a quadratic polynomial in $\left\lfloor {n/d} \right\rfloor$.
+\end{fmstatement}
+
+\emph{Proof.}~ For $d$ dividing $n$ use \hyperlink{anchor-bound}{(8)}. Otherwise write $n = hd + r$, $0 < r < d$, and $H = \binom{2d}{d} - 1$. Using $h - 1$ full blocks gives at least $\binom{h - 1}{2}H^{2}$ moves. This is within a fraction $4d/n$ of the upper bound. Indeed $h - 1 > n/d - 2$ and $h - 2 > n/d - 3$, and for $h = 2$ the assertion is immediate. Thus \hyperlink{stability}{Proposition 6.2} leaves fewer than $100d$ rows outside full blocks at any maximizer.
+
+Enumerate all $d$-regular remainder squares $Y$ without a full block of orders $m < 100d$, $m \leq n$, $m \equiv r\operatorname{mod}d$. Write $t = \left( {n - m} \right)/d$. Let $F_{Y}$ be the number of all-one rectangles in $Y$, weighting each $a \times b$ rectangle by $\binom{d}{a}\binom{d}{b}$ for $a,b \geq 1$. After adjoining $t$ full blocks the exact nonzero count is
+
+\begin{equation*}
+\FMtarget{residual}\FMdisplay{486}{3.9em}{\binom{t}{2}H^{2} + tF_{Y} + B_{1}(Y) - 1.} \tag*{(11)}
+\end{equation*}
+
+Indeed a move has two all-one rectangles of the same shape and zeros across them. Each all-one rectangle lies in one block or in $Y$. In distinct components the cross terms vanish automatically. This proves \hyperlink{residual}{(11)} by considering whether zero, one or both rectangles lie in $Y$.
+
+Testing all squares and counting all rectangles and moves by subsets requires $2^{O{(d^{2})}}$ operations with bit lengths polynomial in $d + \log n$. Return the winning remainder and the number of full blocks. For each residue the candidates have a common quadratic term. Their differences are integer affine functions of $h$, so the winning set eventually stabilizes. For instance all candidates are available at $h = 99$ and their move counts are between zero and $\binom{100}{2}H^{2}$ by \hyperlink{anchor-bound}{(8)}. Thus $h \geq 99 + 4950H^{2}$ suffices for the largest slope to win, breaking ties by the value at $99$. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\section[7 The two competing rectangles]{\FMtarget{shapes}7\enspace{}The two competing rectangles}
+
+Assume $\frac{n}{3} < d < \frac{n}{2}$. Mark four lines as in \hyperlink{anchors}{\S{}6.1}. Use the original disjoint candidate classes determined by $\left( {0,1} \right)$ and $\left( {1,0} \right)$ on the opposite anchors. The enlargement in the preceding count ends there. For a list $U$ of candidates, possibly thinned on either side, write $a_{+},a_{-}$ for its two row counts and $b_{+},b_{-}$ for its column counts. All are at most $d$. The number of balanced choices, allowing an empty choice on either side and ignoring the entries of $X$, is
+
+\begin{equation*}
+\FMtarget{balanced}\FMdisplay{505}{3.9em}{W(U) = \binom{a_{+} + a_{-}}{a_{+}}\binom{b_{+} + b_{-}}{b_{-}}} \tag*{(12)}
+\end{equation*}
+
+by Vandermonde. We no longer require the anchors themselves to be selected. Call a cell a conflict if $X$ has the wrong bit for the two signs there.
+
+\subsection[7.1 Paying for zeros in the outer corner]{\FMtarget{outside}7.1\enspace{}Paying for zeros in the outer corner}
+
+A large exact checkerboard has to leave a nonnegative number of zeros in the remaining corner. This prevents all four classes from reaching size $d$. Write $E$ for the number of conflicts and $C$ for the actual number of zeros in the corner \textbf{outside both} lists. Put
+
+\begin{equation*}
+\FMdisplay{510}{0pt}{u = \frac{a_{+} + b_{+}}{2},\quad v = \frac{a_{-} + b_{-}}{2},\quad x = q - u,\quad y = q - v.}
+\end{equation*}
+
+The two bounds we will use are
+
+\begin{equation*}
+\FMtarget{corner}\FMdisplay{511}{3.9em}{\begin{matrix}
+{C - E} & {\leq \sum\limits_{\sigma \in {\{{+ , -}\}}}\left( {q - a_{\sigma}} \right)\left( {q - b_{\sigma}} \right) - qz \leq x^{2} + y^{2} - R^{2},} \\
+{\log W(U)} & {\leq F\left( {a_{+},a_{-}} \right) + F\left( {b_{+},b_{-}} \right) \leq 2F\left( {u,v} \right).}
+\end{matrix}} \tag*{(13)}
+\end{equation*}
+
+Indeed count all $nq$ zeros, subtract the zeros on the specified rows and on the specified columns, then add back their intersection. It has at most $a_{+}b_{+} + a_{-}b_{-} + E$ zeros. Use the arithmetic-geometric mean inequality on each product in the first line. For the second line use the binomial bound and concavity of $F$, taking $0\log 0 = 0$.
+
+In particular when $E = 0$ the point $\left( {x,y} \right)$ lies on or outside a circle of radius $R$, with $x,y \geq z$. Since $F$ increases in both arguments, its maximum occurs on the arc itself. To see this move towards $\left( {z,z} \right)$, which is inside because $q > 2z$.
+
+\subsection[7.2 The maximum on the arc]{7.2\enspace{}The maximum on the arc}
+
+\begin{fmstatement}
+\FMtarget{two-ends}\textbf{\color{ink}Lemma 7.1.}\enspace The maximum of $2F\left( {q - x,q - y} \right)$ for $x^{2} + y^{2} = R^{2}$ and $x,y \geq z$ is the second case of \hyperlink{branches}{(10)}.
+\end{fmstatement}
+
+\emph{Proof.}~ Take $x \leq y$ by symmetry. Write $u = s + w$, $v = s - w$, $t = w/s$ and $v_{0} = q/s - 1$. Along the arc
+
+\begin{equation*}
+\FMdisplay{531}{0pt}{w^{2} = R^{2}/2 - \left( {q - s} \right)^{2},\quad\frac{dt^{2}}{ds} = \frac{q\left( {n - 2s} \right)}{s^{3}}.}
+\end{equation*}
+
+The largest deficit is $\sqrt{dz} \leq \frac{q}{2}$, so $\frac{q}{2} \leq s \leq \frac{n}{2}$. Thus $0 \leq v_{0} \leq 1$ decreases and $t$ increases. In the interior $w' = v_{0}/t$. Differentiate and expand the logarithms to get
+
+\begin{equation*}
+\FMdisplay{537}{0pt}{\frac{d}{ds}\frac{F\left( {s + w,s - w} \right)}{2} = \log 2 - v_{0} + \sum\limits_{j \geq 1}\left( {\frac{1}{2j} - \frac{v_{0}}{2j + 1}} \right)t^{2j}.}
+\end{equation*}
+Every summand is nondecreasing and $t < 1$, so $F\left( {s + w,s - w} \right)$ is convex along this parametrization. The endpoints are $x = y = R/\sqrt{2}$ and $\left( {x,y} \right) = \left( {z,\sqrt{dz}} \right)$. They give the two displayed candidates in \hyperlink{branches}{(10)}. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\subsection[7.3 Building both shapes]{\FMtarget{realize}7.3\enspace{}Building both shapes}
+
+At either endpoint put $A = \left\lfloor {q - x} \right\rfloor,B = \left\lfloor {q - y} \right\rfloor$ and $c = n - A - B$. Use the same sizes $A,B$ for the signs on each side. Put zeros on equal signs and ones on opposite signs. This prescribes a square of side $A + B$.
+
+\par\addvspace{.6em}\noindent\begin{minipage}{\linewidth}
+\FMtarget{two-tables}\includegraphics[width=\linewidth]{largest-balls-diagram-2.pdf}
+\par\smallskip{\small \textbf{Figure 2.} Order 12, line sum five. Inside the prescribed square the ones are teal. The remaining ones complete the margins. The two constructions guarantee 4,761 and 3,025 moves inside their squares. Counting all moves gives 11,119 and 17,762, respectively.\par}
+\end{minipage}\par\addvspace{.6em}
+
+Each specified row still needs $d - B$ or $d - A$ ones, between zero and $c$. Place these consecutively, cycling through the $c$ remaining columns and continuing from row to row. Transpose these placements for the other strip. The remaining row demands in the corner now differ by at most one, and so do the column demands. Their common total $m$ satisfies
+
+\begin{equation*}
+\FMdisplay{554}{0pt}{m = dz + 2\left( {d - A} \right)\left( {d - B} \right) \geq 0,\quad c^{2} - m = \left( {q - A} \right)^{2} + \left( {q - B} \right)^{2} - qz \geq 0}
+\end{equation*}
+
+by rounding down. Thus both lists fit the corner. Cycle through its columns once again to fill the row demands and permute columns within the corner if needed to match their demands.
+
+Independent nonempty balanced choices on both sides give $\left( {\binom{A + B}{A} - 1} \right)^{2}$ distinct moves. Each unrounded size is at least $\frac{n}{4}$, so rounding costs $O(1)$ in entropy. Stirling\textquoteright{}s formula at the better endpoint gives
+
+\begin{equation*}
+\FMdisplay{558}{0pt}{M\left( {n,d} \right) - 1 \geq c_{0}e^{G}/n}
+\end{equation*}
+
+for an absolute $c_{0} > 0$. This is the lower bound in \hyperlink{universal}{(9)}. A given center may contain many competing rectangles. \hyperlink{upper}{Appendix~A} counts all its moves together.
+
+\section[8 Where the preferred shape changes]{\FMtarget{limits}8\enspace{}Where the preferred shape changes}
+
+In \hyperlink{two-tables}{Figure~2} the rectangle guaranteeing more moves gives the smaller actual ball. The comparison of the two expressions in \hyperlink{branches}{(10)} concerns the leading exponential rates. Within the middle range they cross only once.
+
+\begin{fmstatement}
+\FMtarget{crossing}\textbf{\color{ink}Proposition 8.1.}\enspace There is a unique $p_{\ast} \in \left( {\frac{1}{3},\frac{1}{2}} \right)$ such that the first expression in the maximum in \hyperlink{branches}{(10)} is larger for $\frac{1}{3} < d/n < p_{\ast}$ and the second for $p_{\ast} < d/n < \frac{1}{2}$. Numerically $p_{\ast}$ is about $0.397364$.
+\end{fmstatement}
+
+\emph{Proof.}~ Put $u = \sqrt{z/d}$ and $w = u\left( {1 - u} \right)$, so $d/n = 1/\left( {2 + u^{2}} \right)$. Expanding $\log\left( {1 - w} \right)$ and $\log\left( {1 - w/2} \right)$ gives
+
+\begin{equation*}
+\FMdisplay{570}{0pt}{F\left( {1,1 - w} \right) = \left( {2 - w} \right)\log 2 - w^{2}C(w),\quad C(w) = \sum\limits_{j \geq 2}\frac{1 - 2^{1 - j}}{j\left( {j - 1} \right)}w^{j - 2}.}
+\end{equation*}
+
+Since $q - \sqrt{dz} = d\left( {1 - w} \right)$, subtract the first expression from the second and divide by $2d{u\left( {1 - u} \right)}^{2}$. Rationalizing the square root gives
+
+\begin{equation*}
+\FMdisplay{573}{0pt}{\frac{\log 2}{\sqrt{2 + 2u^{2}} + 1 + u} - uC(w).}
+\end{equation*}
+On $0 \leq w \leq \frac{1}{4}$ we have $C \geq \frac{1}{4}$ and $C' \leq 1/\left( {6\left( {1 - w} \right)} \right) \leq \frac{2}{9}$, using $\left( {j - 2} \right)/\left( {j\left( {j - 1} \right)} \right) \leq \frac{1}{6}$ for $j \geq 3$. Thus $uC\left( {u\left( {1 - u} \right)} \right)$ increases strictly. The difference after division decreases from a positive to a negative value as $u$ runs from zero to one. This proves uniqueness and the comparison. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+For $z = n - 2d = o(n)$, $z \geq 1$, the asymmetric shape gives the larger exponent. Its two capacities have sum $n - \sqrt{dz}$ and difference $\sqrt{dz} - z$. Taylor expansion of binary entropy about $\frac{1}{2}$ in \hyperlink{universal}{(9)} gives
+
+\begin{equation*}
+\FMdisplay{587}{0pt}{\log\left( {M\left( {n,d} \right) - 1} \right) = \left( {2n - \sqrt{2nz}} \right)\log 2 - z/2 - \log n + O\left( {1 + z^{3/2}/\sqrt{n}} \right).}
+\end{equation*}
+
+Indeed writing the sum and difference as $S,D$ gives $2F = 2S\log 2 - D^{2}/S + O\left( {D^{4}/S^{3}} \right)$. At odd order one can come within $\frac{1}{2}$ of the half degree, but the logarithm in bits still loses $\sqrt{2n} + O(1)$ against $2n - \log_{2}n$.
+
+For $d$ not dividing $n$, \hyperlink{finite-search}{Corollary 6.3} gives an exact algorithm. The search over remainder squares can be large. We lack a general closed formula for its answer. For radii above one the comparison in \hyperlink{ratio}{Theorem 3.1} uses half-full lines.
+
+\section[A Counting all compatible choices]{\FMtarget{upper}A\enspace{}Counting all compatible choices}
+
+We complete the upper bound in \hyperlink{universal}{(9)} for $\frac{n}{3} < d < \frac{n}{2}$. Put $T = e^{G}/n$. Fix anchors as in \hyperlink{anchors}{\S{}6.1}. It suffices to bound by $O(T)$ the number of compatible balanced choices in their four classes. The final paragraph cancels the cost of naming anchors.
+
+The issue is that a large candidate rectangle need not be free of conflicts. We first measure how much its extra size can gain. Conflicts spread across many vertices reduce the number of compatible choices directly. For the others we will remove part of the list and use the zeros left outside.
+
+\subsection[A.1 Allowing imperfect rectangles]{A.1\enspace{}Allowing imperfect rectangles}
+
+Let $t(U) = 4d - |U|$ for any sublist, where $|U|$ counts all its rows and columns. We use $W,E,C,x,y$ from \hyperlink{outside}{\S{}7.1}. For an absolute $\lambda > 0$,
+
+\begin{equation*}
+\FMtarget{coarse}\FMdisplay{602}{3.9em}{W(U) \leq C_{0}T\left\{ \begin{matrix}
+{e^{- \lambda t{(U)}}\quad} & {t(U) \geq 4R} \\
+{e^{- \lambda n}\quad} & {\text{a class has size at most}\ \frac{n}{16}.}
+\end{matrix} \right.} \tag*{(14)}
+\end{equation*}
+
+Each bound holds under its own condition. Indeed $G/\log 2$ is at least $4q - 2\sqrt{2}R$, which exceeds or equals $2d + q$ by $\left( {\sqrt{q} - \sqrt{2z}} \right)^{2}$. Use $W \leq 2^{4d - t{(U)}}$ in the first case and $R \geq \sqrt{\frac{n}{2}}$. In the second case one binomial in \hyperlink{balanced}{(12)} is at most $\left( {16e} \right)^{n/16} \leq 2^{3n/8}$, and the other at most $2^{2d}$. Both savings absorb the factor $n$.
+
+\begin{fmstatement}
+\FMtarget{price}\textbf{\color{ink}Lemma A.1.}\enspace If $t(U) < 8R$ and every class has size at least $\frac{n}{32}$, then
+
+\begin{equation*}
+\FMtarget{radial}\FMdisplay{614}{3.9em}{W(U) \leq C_{1}T\exp\left( {10E/R - C/\left( {100R} \right)} \right)} \tag*{(15)}
+\end{equation*}
+for an absolute $C_{1}$.
+\end{fmstatement}
+
+\emph{Proof.}~ Stirling in \hyperlink{balanced}{(12)} and \hyperlink{corner}{(13)} give $W(U) \leq C_{2}e^{2F{({u,v})}}/n$. Put $\rho = \sqrt{x^{2} + y^{2}}$.
+
+When $\rho < R$ move $\left( {x,y} \right)$ radially out to the arc of \hyperlink{two-ends}{Lemma 7.1}. Both coordinates stay at least $z$, hence finish at most $\sqrt{dz} \leq \frac{q}{2}$. The partial derivatives of $2F$ along the segment are at most $2\log 17 < 6$. The entropy lost is therefore at most
+
+\begin{equation*}
+\FMdisplay{624}{0pt}{9\left( {R - \rho} \right) \leq 9\left( {E - C} \right)/R}
+\end{equation*}
+
+by \hyperlink{corner}{(13)}. This proves the required upper estimate.
+
+When $\rho \geq R$ move toward $\left( {z,z} \right)$ up to the arc. Both capacities increase. Each partial derivative is at least $2\log\left( \frac{17}{16} \right) > \frac{1}{10}$, so the gain is at least $\left( {\rho - R} \right)/10$. Since $x,y \leq z + t(U)/2 < 5R$, we have $\rho + R < 9R$. If $C > E$, the gain is at least $\left( {C - E} \right)/\left( {90R} \right)$ by \hyperlink{corner}{(13)}. Otherwise the bound $2F\left( {u,v} \right) \leq G$ suffices. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\subsection[A.2 Removing lines with many conflicts]{A.2\enspace{}Removing lines with many conflicts}
+
+For fixed anchors let $N(U)$ count all balanced choices within $U$ avoiding conflicts, allowing empty choices. We explain how to discard lines with many conflicts without having to sum over all possible large sublists.
+
+Put $b = 2^{- 20}$ and let $H$ denote binary entropy. Fix $0 < \varepsilon < \frac{1}{64}$ so small that
+
+\begin{equation*}
+\FMdisplay{640}{0pt}{H(\varepsilon) + \varepsilon\log 32 < \min\left( {\frac{\lambda}{4},b/8192} \right).}
+\end{equation*}
+
+Set $D = \left( {4/\varepsilon} \right)^{1/b}$. Choose $U$ among all sublists maximizing
+
+\begin{equation*}
+\FMdisplay{643}{0pt}{N(U)D^{\min{({t{(U)}/R,9})}}.}
+\end{equation*}
+
+The weight rewards deleting lines. In particular, selecting a line with many conflicts will be rare, since it requires leaving all its conflicting neighbors unused. The weight lies between one and the absolute constant $D^{9}$. Thus it suffices to prove $N(U) = O(T)$ at this maximizer. By \hyperlink{coarse}{(14)} we can assume $t(U) < 8R$.
+
+Let $B$ consist of lines of $U$ with more than $bR$ conflicts within $U$, put $L = U \smallsetminus B$ and $s = |B|$. In a uniform compatible balanced choice on $U$, each line of $B$ is selected with probability at most $\frac{\varepsilon}{4}$. Selecting it forbids its conflict neighbors. Forgetting those absent neighbors injects such choices into the choices on the list with the neighbors deleted. This deletion raises the capped exponent by at least $b$ since $t(U) < 8R$. The maximizing property thus bounds the ratio of counts by $D^{- b}$.
+
+Let $B_{0}$ consist of lines in $B$ with fewer than $bR/4$ conflicts to $L$. Write $g = \left| B_{0} \right|$. By Markov\textquoteright{}s inequality at least half the choices have selected subset $J$ in $B$ satisfying
+
+\begin{equation*}
+\FMtarget{few}\FMdisplay{666}{3.9em}{|J| \leq \varepsilon s,\quad\left| {J \cap B_{0}} \right| \leq \varepsilon g.} \tag*{(16)}
+\end{equation*}
+
+It suffices to count these choices.
+
+There are at most $\exp\left( {sH(\varepsilon)} \right)$ choices of $J$. If $t(L) \geq 8R$, then $t\left( {L \cup J} \right) \geq \left( {1 - \varepsilon} \right)t(L) \geq 4R$. Use \hyperlink{coarse}{(14)} on $W\left( {L \cup J} \right)$ and sum, as $s \leq t(L)$. If some class of $L$ has size below $\frac{n}{32}$, that class in $L \cup J$ has size at most $\frac{n}{16}$ since $s \leq 2n$. Again \hyperlink{coarse}{(14)} suffices. We may now take $s \leq t(L) < 8R$ and every class of $L$ of size at least $\frac{n}{32}$.
+
+\subsection[A.3 The savings from a matching and from the outer corner]{A.3\enspace{}The savings from a matching and from the outer corner}
+
+Write $E,C$ for the conflicts and outside zeros of $L$. For fixed $J$ sample a uniform balanced choice in $L \cup J$, before imposing compatibility or requiring selection of all of $J$. We bound the joint event of compatibility and selection of $J$ under this law. There are at most $32^{|J|}W(L)$ unrestricted choices by binomial ratios.
+
+\textbf{An omission bound.} Within a single sign class the probability of omitting $k$ specified lines is at most $\left( {1 - \alpha} \right)^{k}$ for $\alpha = \frac{1}{32}$. Indeed on the row side take a uniform subset of size the negative class size. Select the positives inside it and the negatives outside it. This generates the uniform balanced choice. Both classes occupy at least an $\alpha$ fraction of that side. Apply sampling without replacement, and repeat independently on the column side.
+
+\textbf{Many disjoint conflicts.} In $L$ each line has at most $bR$ conflicts. Greedy matching gives at least $E/\left( {2bR} \right)$ disjoint conflicts since each choice removes at most $2bR$ edges. At least a quarter have the same sign pair. Use these $l$ edges. Given the selected rows, if $k$ of the matched rows were selected we must avoid $k$ specified columns, at cost at most $\left( {1 - \alpha} \right)^{k}$. Expand this as a product of $1 - \alpha + \alpha\mathbf{1}\left\lbrack \text{row omitted} \right\rbrack$ over the matched rows. Apply the omission bound term by term. This gives probability at most
+
+\begin{equation*}
+\FMdisplay{701}{0pt}{\left( {1 - \alpha^{2}} \right)^{l} \leq \exp\left( {- 128E/R} \right).}
+\end{equation*}
+
+\textbf{When $J$ meets $B \smallsetminus B_{0}$.} A specified vertex of this intersection requires the omission of at least $bR/8$ neighbors in a single sign class of $L$. This gives a second probability bound $\exp\left( {- bR/256} \right)$ under the same unrestricted law. Take the geometric mean with the matching bound. By \hyperlink{radial}{(15)} the number for fixed $J$ is at most
+
+\begin{equation*}
+\FMdisplay{708}{0pt}{C_{1}T32^{|J|}\exp\left( {- bR/512} \right).}
+\end{equation*}
+
+The sum is $O(T)$ by \hyperlink{few}{(16)}, $s < 8R$ and the choice of $\varepsilon$.
+
+\textbf{When $J \subseteq B_{0}$.} Now $C \geq bRg/8$. To see this take a row in $B_{0}$. It has more than $3bR/4$ conflicts to $B$. If at least $bR/4$ of these go to opposite signs, they are zeros outside $L$. Otherwise more than $bR/2$ go to the same sign. The same-sign column class of $L$ then has size at most $d - bR/2$. The row has at most $d - bR/2$ zeros on this class and fewer than $bR/4$ on the other class of $L$. Thus at least $q - d + bR/4$ zeros lie outside $L$. Apply the same argument to columns and divide by two for possible double counting.
+
+Thus \hyperlink{radial}{(15)} and the matching bound give at most $C_{1}T32^{|J|}\exp\left( {- bg/800} \right)$ choices per $J$. Summing over $|J| \leq \varepsilon g$ costs a factor at most $\exp\left( {g\left( {H(\varepsilon) + \varepsilon\log 32} \right)} \right)$ including the power of 32. We have proved $N(U) = O(T)$ and hence the same for the original list.
+
+\textbf{Forgetting the anchors.} Moves with $k,l \geq \frac{n}{64}$ each have at least a constant times $n^{4}$ markings, canceling the at most $n^{4}$ choices of anchors. The rest have at most
+
+\begin{equation*}
+\FMdisplay{735}{0pt}{2\exp\left( {2nH\left( \frac{1}{64} \right)} \right)2^{2d}}
+\end{equation*}
+
+choices per marking by counting the two small subsets on one side and allowing every subset on the other. Since $2H\left( \frac{1}{64} \right) < \frac{\log 2}{2}$ and $G \geq \left( {2d + q} \right)\log 2$, even after multiplication by $n^{4}$ this is $O(T)$. This finishes \hyperlink{degrees-thm}{Theorem 6.1}.\unskip\nobreak\hfill\(\square\)
+
+\section[B Why the fourth center depends on the radius]{\FMtarget{fourth}B\enspace{}Why the fourth center depends on the radius}
+
+The three largest balls in \hyperlink{main}{Theorem 1.1} have the same centers for every fixed radius once $n$ is large. That pattern ends with the third.
+
+\begin{fmstatement}
+\FMtarget{fourth-place}\textbf{\color{ink}Proposition B.1.}\enspace Under the hypotheses of \hyperlink{main}{Theorem 1.1}, fourth place goes to $X_{6}$ at $r = 1,2$. For $r \geq 3$ it goes to the result of two switches on $X_{0}$ sharing exactly one line. Each answer is unique up to permutations and transposition.
+\end{fmstatement}
+
+\emph{Proof.}~ Use $j = 6$ in \hyperlink{leaders-proof}{\S{}4}. Unbalanced signs or at least six active vertices on one side give a limiting ratio at most $z_{6}$, with a uniform gap unless the graph is the corresponding rectangle.
+
+Suppose then that the signs balance and there are at most five active vertices on each side. Direct the error edges with positive sign product from rows to columns and the others from columns to rows. At every vertex indegree equals outdegree. Decompose the edges into simple directed cycles. The signs alternate on the successive rows of a cycle. Thus the only possible lengths here are four and eight.
+
+Work in either orientation with $c\left( {x,y} \right)$ the fraction of column letters compatible with both row letters $x,y$. Put $z = E{c\left( {x,y} \right)}^{2} = z_{2}$ with independent uniform letters, using \hyperlink{rectangle}{(6)}. An eight-cycle has probability
+
+\begin{equation*}
+\FMdisplay{751}{0pt}{E_{x,w}\left( {E_{y}c\left( {x,y} \right)c\left( {y,w} \right)} \right)^{2} \leq z^{2}}
+\end{equation*}
+
+by Cauchy\textendash{}Schwarz. Two disjoint four-cycles also have probability $z^{2}$. Two four-cycles sharing just a row, as in the last example of \hyperlink{partition}{\S{}5.1}, have probability
+
+\begin{equation*}
+\FMdisplay{753}{0pt}{E_{x}\left( {E_{y}{c\left( {x,y} \right)}^{2}} \right)^{2} > z^{2}}
+\end{equation*}
+
+since the inner mean varies with $x$. The same comparison holds on sharing a column. Each extra edge reduces the probability strictly. If every two cycles share two vertices, they share a pair on one side since they are edge-disjoint. A third cycle sharing two vertices with each would have to use that pair too, requiring six vertices on the other side. This leaves only the earlier cases.
+
+Let $m = r + 1$. For a shared row labeled from $A$, the inner mean is $\left( {r + 4} \right)/\left( {4m} \right)$ at zero and $\left( {r + 7} \right)/\left( {16m} \right)$ otherwise. For a row from $Q$ with $u$ zero coordinates, sum over the common zeros with the other row to get $\left( {u + 1} \right)\left( {u + 4} \right)/\left( {4m^{2}} \right)$. Square and average, using $u \sim \operatorname{Bin}\left( {r,\frac{1}{2}} \right)$ in the latter case. The resulting average over orientations is
+
+\begin{equation*}
+\FMdisplay{763}{0pt}{f_{r} = \frac{2r^{4} + 57r^{3} + 402r^{2} + 883r + 512}{512m^{4}}.}
+\end{equation*}
+
+Expanding \hyperlink{rectangle}{(6)} gives
+
+\begin{equation*}
+\FMdisplay{764}{0pt}{\frac{8192m^{6}}{r}\left( {z_{6} - f_{r}} \right) = 6775 + 13031r + 1305r^{2} - 1937r^{3} - 712r^{4} - 30r^{5}.}
+\end{equation*}
+
+For example one may evaluate the binomial moments in these two expansions by writing powers as sums of falling factorials. The right side divided by $r^{2}$ decreases strictly and changes sign between two and three. The shared-line case is feasible by taking two rows opposite in sign to the common row and a disjoint pair of opposite columns for each switch. Their signs are forced up to permutations and simultaneous reversal. Apply \hyperlink{ratio-eq}{(4)} to finish. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\section[Verification]{Verification}
+
+Each Lean comparison named here is a folder in \FMcode{Review}. Its file \FMcode{Challenge.lean} states the results and imports only Mathlib, \FMcode{Solution.lean} proves them, and \FMcode{comparator.json} lists the statements to compare.
+
+\textbf{Checked in Lean.} In \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/RegularBalls/Challenge.lean}{\FMcode{RegularBalls}}, \FMcode{radius\_one} proves \hyperlink{anchor-bound}{(8)} at every table. The statement \FMcode{radius\_one\_eq} characterizes equality by identical or disjoint row supports. The other two statements, \FMcode{blocks\_dvd} and \FMcode{extremizer}, prove the divisibility condition and give a table attaining equality for every positive divisor. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsDegrees/Challenge.lean}{\FMcode{BallsDegrees}} proves \hyperlink{degrees-thm}{Theorem 6.1} in full, and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsOuter/Challenge.lean}{\FMcode{BallsOuter}} adds that the bound is sharp for $d = o(n)$. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsStability/Challenge.lean}{\FMcode{BallsStability}} proves \hyperlink{stability}{Proposition 6.2}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsSwitch/Challenge.lean}{\FMcode{BallsSwitch}} proves the counts in \hyperlink{switch}{\S{}6.2}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsFiniteSearch/Challenge.lean}{\FMcode{BallsFiniteSearch}} proves the reduction to a finite search in \hyperlink{finite-search}{Corollary 6.3} and the quadratic growth, and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsBitCount/Challenge.lean}{\FMcode{BallsBitCount}} proves its bound on bit operations for a program written out in the statement.
+
+\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsRectangle/Challenge.lean}{\FMcode{BallsRectangle}} proves \hyperlink{rect-value}{Lemma 4.1}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsCorner/Challenge.lean}{\FMcode{BallsCorner}} proves \hyperlink{corner}{(13)}, \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsTwoEnds/Challenge.lean}{\FMcode{BallsTwoEnds}} proves \hyperlink{two-ends}{Lemma 7.1}, \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsCrossing/Challenge.lean}{\FMcode{BallsCrossing}} proves \hyperlink{crossing}{Proposition 8.1} and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsPrice/Challenge.lean}{\FMcode{BallsPrice}} proves \hyperlink{price}{Lemma A.1}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsSharedLine/Challenge.lean}{\FMcode{BallsSharedLine}} proves the exact comparison of the two patterns behind \hyperlink{fourth-place}{Proposition B.1}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsTwoTables/Challenge.lean}{\FMcode{BallsTwoTables}} proves the counts for the two tables in \hyperlink{realize}{\S{}7.3}, and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsNearHalf/Challenge.lean}{\FMcode{BallsNearHalf}} proves the estimates near half density in \hyperlink{limits}{\S{}8}.
+
+\textbf{The half-full model.} \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsLeaders/Challenge.lean}{\FMcode{BallsLeaders}} proves \hyperlink{main}{Theorem 1.1} with \hyperlink{leaders}{(1)}, \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsFourthPlace/Challenge.lean}{\FMcode{BallsFourthPlace}} proves \hyperlink{fourth-place}{Proposition B.1}, and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsSpectrum/Challenge.lean}{\FMcode{BallsSpectrum}} proves the theorem in \hyperlink{spectrum}{\S{}5} with the display for the derived sets. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsSigns/Challenge.lean}{\FMcode{BallsSigns}} proves \hyperlink{one-pattern}{Theorem 2.1} with \hyperlink{fixed-signs}{(2)} and \hyperlink{product}{(3)}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsBalance/Challenge.lean}{\FMcode{BallsBalance}} proves the lemma in \hyperlink{fourier}{\S{}3.2}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsWeights/Challenge.lean}{\FMcode{BallsWeights}} proves the theorem in \hyperlink{weights}{\S{}3} with \hyperlink{ratio-eq}{(4)} and both inequalities. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsLabels/Challenge.lean}{\FMcode{BallsLabels}}, \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsRelative/Challenge.lean}{\FMcode{BallsRelative}} and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsFamilies/Challenge.lean}{\FMcode{BallsFamilies}} prove the other estimates there. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsConcentration/Challenge.lean}{\FMcode{BallsConcentration}}, \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsFourthPattern/Challenge.lean}{\FMcode{BallsFourthPattern}}, \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsPlaces/Challenge.lean}{\FMcode{BallsPlaces}} and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsUniformGap/Challenge.lean}{\FMcode{BallsUniformGap}} prove the comparisons of error patterns in \hyperlink{leaders-proof}{\S{}4} and \hyperlink{fourth}{Appendix~B}, with a gap that is uniform in $n$. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsCenters/Challenge.lean}{\FMcode{BallsCenters}} proves which tables have no errors or a rectangle of errors, and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsFinitePattern/Challenge.lean}{\FMcode{BallsFinitePattern}} the formulas in \hyperlink{partition}{\S{}5.1}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsPictures/Challenge.lean}{\FMcode{BallsPictures}}, \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsLogarithm/Challenge.lean}{\FMcode{BallsLogarithm}} and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsRandomCenter/Challenge.lean}{\FMcode{BallsRandomCenter}} prove the statements around \hyperlink{main}{Theorem 1.1} in \hyperlink{intro}{\S{}1}. Nothing is assumed. The inequality \hyperlink{ref-KW}{[KW, Theorem 1]} and the case of equality in \hyperlink{ref-KT}{[KT]} are taken from the Lean proofs of Paper 5.
+
+\textbf{Proved only on paper.} Every numbered result is in Lean. What remains are remarks and steps inside the proofs. The two scalar-product inputs to \hyperlink{pivot}{\S{}2.1} and \hyperlink{types}{\S{}3.1} are also the level-zero results in Paper 5.
+
+\textbf{Differences.} \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/RegularBalls/Challenge.lean}{\FMcode{RegularBalls}} takes arbitrary finite index sets for the square. It counts nonidentity changes with real difference rank at most one and clears the denominator $2d^{2}$. The upper bound holds even above half density. For $\frac{n}{2} < d < n$ complementation gives a sharper estimate. In \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/BallsBitCount/Challenge.lean}{\FMcode{BallsBitCount}} an operation on numbers with $s$ bits in all costs $\left( {s + 1} \right)^{2}$, while copying and branching are free.
+
+\textbf{Computed.} The programs \FMcode{largest\_balls.py} and \FMcode{line\_fibers.py} reproduce \hyperlink{three}{Figure~1} and \hyperlink{two-tables}{Figure~2} by counting balanced signed supports at radius one. The first also checks the sign change in \hyperlink{crossing}{Proposition 8.1} by rational bounds on the two series for $C$ and $\log 2$ and an integer square root enclosure. It puts the crossing in $\left( {0.39736395685,0.39736395686} \right)$. The program \FMcode{pattern\_ratios.py} evaluates the finite graph probabilities in \hyperlink{weights}{\S{}3} and \hyperlink{spectrum}{\S{}5} by grouping equal nonzero letters. The enclosure and the finite examples are illustrative. The proofs of the estimates and uniqueness use neither.
+
+\textbf{Checks.} The 33 comparisons have 88 statements in all. With Lean and Mathlib 4.37.0, Comparator matched every statement with its proof, and three kernels accepted the proofs: Lean\textquoteright{}s own, NanoDa and con-ron. The proofs use no axioms other than \FMcode{propext}, \FMcode{Quot.sound} and \FMcode{Classical.choice}. The runs were made on an existing build and without Comparator\textquoteright{}s inner sandbox, which the container does not allow. They do not show that a statement says what the paper claims.
+
+\section[AI disclosure]{AI disclosure}
+
+Large language models contributed ideas, drafted and checked proofs, and wrote code and text. Errors may remain in the arguments or in the translation of mathematical claims into formal statements. This paper has not been peer reviewed.
+
+\section[References]{References}
+
+\FMreference{\FMtarget{ref-KT}[KT]} Andrey Kupavskii and Dmitry Tsarev. \href{https://doi.org/10.1016/j.ejc.2026.104376}{\emph{Stability for binary scalar products}}. \emph{European J. Combin.} \textbf{135} (2026), 104376. \href{https://arxiv.org/pdf/2404.17933v1}{Preprint}.
+
+\FMreference{\FMtarget{ref-KW}[KW]} Andrey Kupavskii and Stefan Weltge. \href{https://doi.org/10.1016/j.jctb.2022.04.001}{\emph{Binary scalar products}}. \emph{J. Combin. Theory Ser. B} \textbf{156} (2022), 18\textendash{}30. \href{https://arxiv.org/pdf/2008.07153v1}{Preprint}.
+\end{document}

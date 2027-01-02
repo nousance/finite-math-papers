@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.SquaresSums.Challenge",
+  "solution_module": "Review.SquaresSums.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SquaresSums.distinct_sums"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

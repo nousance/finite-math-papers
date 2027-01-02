@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Review.ProductGrowing.Challenge",
+  "solution_module": "Review.ProductGrowing.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductGrowing.completion_properties",
+    "FiniteMath.Verification.ProductGrowing.one_more_row",
+    "FiniteMath.Verification.ProductGrowing.representatives_exist",
+    "FiniteMath.Verification.ProductGrowing.singletons",
+    "FiniteMath.Verification.ProductGrowing.growth",
+    "FiniteMath.Verification.ProductGrowing.ordering",
+    "FiniteMath.Verification.ProductGrowing.pivot_formula"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

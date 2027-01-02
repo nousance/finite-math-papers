@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Review.ProductTableFive.Challenge",
+  "solution_module": "Review.ProductTableFive.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductTableFive.joint_table",
+    "FiniteMath.Verification.ProductTableFive.table",
+    "FiniteMath.Verification.ProductTableFive.positions",
+    "FiniteMath.Verification.ProductTableFive.six_squares",
+    "FiniteMath.Verification.ProductTableFive.six_threshold",
+    "FiniteMath.Verification.ProductTableFive.six_gaps"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

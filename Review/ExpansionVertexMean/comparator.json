@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.ExpansionVertexMean.Challenge",
+  "solution_module": "Review.ExpansionVertexMean.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionVertexMean.nu_lt",
+    "FiniteMath.Verification.ExpansionVertexMean.vertex_mean",
+    "FiniteMath.Verification.ExpansionVertexMean.fair_vertex_mean"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

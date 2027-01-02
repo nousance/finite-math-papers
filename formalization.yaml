@@ -26,7 +26,7 @@ sources:
   type: paper
   relationship: formalizes
   location: papers/corank/paper.pdf
-  note: The author's affiliation is Nousance. The public proofs cover the bounds of Theorem 1.1,
+  note: The author's affiliation is Nousance. The proofs listed in this record cover the bounds of Theorem 1.1,
     the border identity in §1.2, Corollaries 10.1 and B.5, Theorem B.4 and the sharper cutoff
     immediately following it. The alignment notes identify the exact versions and consequences.
 - title: On random matrices with large corank
@@ -165,9 +165,12 @@ related_formalizations:
   note: A separate formal proof proposal for Tikhomirov’s singularity theorem and its corollaries, covering
     the special case k = 1.
 status:
-  scope: Fifteen statements in four public Comparator configurations cover the uniform rate,
+  scope: This record covers fifteen statements in four Comparator configurations on the uniform rate,
     the sign and bit border identity, and explicit bounds through the O(1/log n) error.
-    The counts of missing proofs below apply to the solutions and their dependencies.
+    The collection includes five further comparisons for this paper, giving 35 statements in nine
+    comparisons overall. They include the faster cutoff, two auxiliary lemmas, low rank, the transition
+    in the dominant orientation and finite counts. The counts of missing proofs below apply to the
+    solutions named in this record and their dependencies.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -283,10 +286,11 @@ fidelity:
     the coefficient proposed in the introduction of Hunter, Kwan, Sauermann and Sawhney. Their
     own Theorem 1.1 gives an unspecified exponential constant. For the logarithmic error, Lean
     chooses a real pivot containing a maximal minor modulo a fixed prime. This proves Theorem B.4
-    without the prescribed-pivot count in Appendix B.4.2. The public comparisons omit the leading
+    without the prescribed-pivot count in Appendix B.4.2. The four comparisons in this record omit the leading
     counts and span moments in §12, the low-rank results in Appendix C, the square restriction in
-    Theorem E.1, the counts in Appendices F–H and the biased sampling law in Theorem I.1.
-    Corollary 12.5 gives a uniform probability equivalent for fair signs on paper. The Lean comparison concerns the exponent.
+    Theorem E.1, the counts in Appendices F–H, the expansions, algorithm and sampling estimates
+    in Appendix I and the biased sampling law in Theorem J.1.
+    Theorem 1.2 gives a uniform probability equivalent for fair signs on paper. The two root statements concern the exponent.
 review:
   status: agent-reviewed
   reviewers:
@@ -302,6 +306,8 @@ review:
     explicit positivity, nonnegative loss and the bound for every n ≥ 2 in uniform_order. On 27 December
     2026, Comparator matched the fifteen public statements and checked their axioms. Lean, NanoDa
     and con-ron accepted the proofs on existing builds without Comparator's inner sandbox.
+    The bounds on bit relations and the two-column estimate in Appendix H, the relative expansions
+    and the maximizing-rank rule postdate those checks and lie outside the fifteen statements.
     Independent human review is pending. There is no claim of journal peer review, registry
     approval or established priority.
 alignment:

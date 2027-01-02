@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Review.DiagonalConditional.Challenge",
+  "solution_module": "Review.DiagonalConditional.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.DiagonalConditional.sum_T",
+    "FiniteMath.Verification.DiagonalConditional.sum_D",
+    "FiniteMath.Verification.DiagonalConditional.completions",
+    "FiniteMath.Verification.DiagonalConditional.inner_products",
+    "FiniteMath.Verification.DiagonalConditional.three_rows",
+    "FiniteMath.Verification.DiagonalConditional.residual_fourth",
+    "FiniteMath.Verification.DiagonalConditional.fourth_change"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

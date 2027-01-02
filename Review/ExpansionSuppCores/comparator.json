@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Review.ExpansionSuppCores.Challenge",
+  "solution_module": "Review.ExpansionSuppCores.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionSuppCores.table",
+    "FiniteMath.Verification.ExpansionSuppCores.complete",
+    "FiniteMath.Verification.ExpansionSuppCores.rows",
+    "FiniteMath.Verification.ExpansionSuppCores.counts",
+    "FiniteMath.Verification.ExpansionSuppCores.mem_upTo",
+    "FiniteMath.Verification.ExpansionSuppCores.fair",
+    "FiniteMath.Verification.ExpansionSuppCores.support",
+    "FiniteMath.Verification.ExpansionSuppCores.sharp",
+    "FiniteMath.Verification.ExpansionSuppCores.types",
+    "FiniteMath.Verification.ExpansionSuppCores.two",
+    "FiniteMath.Verification.ExpansionSuppCores.three"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

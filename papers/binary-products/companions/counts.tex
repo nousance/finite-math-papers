@@ -1,0 +1,814 @@
+% Editable pdfLaTeX export. The Typst manuscript is the authoritative text.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,textwidth=166mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{booktabs,array,graphicx,enumitem,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{21,52,65}
+\definecolor{lagoon}{RGB}{0,89,96}
+\definecolor{notice}{RGB}{120,41,9}
+\definecolor{paperwash}{RGB}{255,240,217}
+\newcommand{\FMnotice}[2]{%
+  \begingroup
+  \setlength{\fboxsep}{7pt}%
+  \noindent\colorbox{paperwash}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \sffamily\raggedright
+      {\color{notice}\bfseries\large #1\par}%
+      {\color{ink}\small #2\par}%
+    }%
+  }\par
+  \endgroup
+}
+\usepackage[unicode,pdfencoding=auto,colorlinks,linkcolor=lagoon,urlcolor=lagoon,
+  bookmarksopen=true,bookmarksopenlevel=0]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.41em plus .08em minus .04em}
+\setlength{\emergencystretch}{7.5em}
+\tolerance=1250
+\setlist{itemsep=.12em,topsep=.45em,leftmargin=1.95em,parsep=.14em}
+\setlist[enumerate]{label=\arabic*.}
+\setlist[itemize]{label=\textbullet}
+\renewcommand{\arraystretch}{1.16}
+\setcounter{MaxMatrixCols}{40}
+\setcounter{secnumdepth}{-1}
+\raggedbottom
+\frenchspacing
+\clubpenalty=6000
+\widowpenalty=6000
+\displaywidowpenalty=6000
+\newsavebox{\FMbox}
+\newcommand{\FMfit}[3]{%
+  \sbox{\FMbox}{#3}%
+  \ifdim\wd\FMbox>#2\relax
+    \typeout{FM fit #1 from \the\wd\FMbox\space to \the\dimexpr#2\relax}%
+    \resizebox{#2}{!}{\usebox{\FMbox}}%
+  \else\usebox{\FMbox}\fi}
+\newcommand{\FMdisplay}[3]{%
+  \FMfit{display #1}{\dimexpr\linewidth-#2\relax}{$\displaystyle #3$}}
+\DeclareRobustCommand{\FMtarget}[1]{\hypertarget{#1}{}}
+\newcommand{\FMcode}[1]{{\small\ttfamily #1}}
+\newenvironment{fmstatement}
+  {\par\addvspace{.8em}\begingroup\setlength{\parskip}{.35em}\noindent}
+  {\par\endgroup\addvspace{.65em}}
+\newcommand{\FMreference}[1]{%
+  \par
+  % Let a long citation key widen its own hanging indent. Measure the
+  % anchor with the label and insert that box just once.
+  \sbox{\FMbox}{\small\color{lagoon}\bfseries #1\hspace{.65em}}%
+  \hangindent=3.6em\relax
+  \ifdim\wd\FMbox>\hangindent \hangindent=\wd\FMbox\fi
+  \hangafter=1\relax
+  \makebox[\hangindent][l]{\usebox{\FMbox}}\ignorespaces}
+\hypersetup{pdftitle={Counting low-rank sign matrices by their row and column types},pdfauthor={David Remahl}}
+
+\begin{document}
+\FMnotice{EXPERIMENTAL AI PRODUCTION}{Not peer reviewed. Check the arguments before relying on them.}
+\smallskip
+{\sffamily\color{lagoon}\small Enumerative combinatorics\hfill Preprint \textperiodcentered{} Version 1 \textperiodcentered{} 2027-01-01\par}
+\vspace{1.15em}
+{\LARGE\bfseries\color{ink}\raggedright Counting low-rank sign matrices by their row and column types\par}
+\smallskip
+{\large David Remahl, Nousance \textperiodcentered{} \href{mailto:david@remahl.se}{david@remahl.se}\par}
+\medskip
+{\small\textbf{Abstract.}\enspace We count sign matrices through real rank seven by their observed row and column types up to sign. At ranks six and seven, given more types than the rank on both sides, when does a majority have just one extra type on at least one side? We give the exact threshold for every rectangle. Two enumerations agree on all 490 size pairs at rank seven. Recording the available sign columns gives 3,111 entries and both sixth Whitney numbers of the resonance arrangement in every dimension. We determine what square counts recover. At every rank we give the support, its asymptotic size with a periodic factor on the logarithmic scale, and labelled counts at maximal pairs and under the first column deletions.\par}
+{\footnotesize\textbf{Keywords}\quad binary scalar products \textperiodcentered{} real rank \textperiodcentered{} sign matrices \textperiodcentered{} extremal combinatorics\par}
+{\footnotesize \textbf{MSC 2020}\quad 05A15 \textperiodcentered{} 05B20 \textperiodcentered{} 15A03\par}
+{\footnotesize Text and figures: \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0} \textperiodcentered{} Source code: \href{https://opensource.org/license/mit}{MIT}\par}
+{\color{lagoon}\hrule height .55pt}
+
+\section[1 Introduction]{\FMtarget{intro}1\enspace{}Introduction}
+
+When does a random sign matrix of low rank use very few different rows or columns? Count a row and its negative as one type, and likewise for columns. Suppose the rank is seven and we see at least eight types on each side. Among such $52 \times 52$ matrices fewer than half have exactly eight types on at least one side. Among $52 \times 54$ matrices a majority do. For every shorter side at ranks six and seven we determine the first gap giving a majority.
+
+Draw an $m \times \left( {m + g} \right)$ sign matrix uniformly, with $m \geq r + 1$ and $g \geq 0$. Condition on real rank $r$ and more than $r$ observed types on each side. Let $\pi_{r}\left( {m,g} \right)$ be the conditional probability that the smaller type count is $r + 1$.
+
+\begin{fmstatement}
+\FMtarget{thmA}\textbf{\color{ink}Theorem A (computer-assisted).}\enspace At rank six on squares the probability exceeds one half precisely at $7 \leq m \leq 10$ and $62 \leq m \leq 93$. At rank seven on squares only $8 \leq m \leq 10$ survives. With two extra columns a second interval returns at $36 \leq m \leq 72$. At either rank and every shorter side $m$ there is an integer $g_{m}$ such that a strict majority occurs exactly for $g \geq g_{m}$. There are no ties. This uses the \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/binary-products/enumeration/inputs/upstream/coefficients.txt}{rank-five} and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/binary-products/enumeration/checks/next_coefficients.txt}{rank-six} binary counts $C_{5},C_{6}$. Lean proves the first table. The second is computed outside Lean.
+\end{fmstatement}
+
+\textbf{What this does not say.} We compare type counts at a fixed shape and rank, subject to the two restrictions on types. The probability of the rank itself is a separate question.
+
+\textbf{Why count repetitions exactly?} Each type must occur. On an $18 \times 18$ square of rank seven, replacing each surjection count $a!S\left( {18,a} \right)$ by $a^{18}$ gives 99.20\% in place of \textbf{14.42\%}. At large sizes two exponential terms locate the transition. We give a strict comparison even when their crossing lies close to an integer.
+
+\par\addvspace{.6em}\noindent\begin{minipage}{\linewidth}
+\FMtarget{fig-majority}\includegraphics[width=\linewidth]{counts-diagram-1.pdf}
+\par\smallskip{\small \textbf{Figure 1.} Each point is a ratio of two integer counts. At rank seven the second square peak reaches only $0.42817$ at $m = 52$. \hyperlink{majority}{Section~8} gives the thresholds for all gaps, including the final exception to each rounding rule.\par}
+\end{minipage}\par\addvspace{.6em}
+
+\subsection[1.1 Previous work]{1.1\enspace{}Previous work}
+
+The comparisons with earlier counts stand beside the results. \hyperlink{whitney}{Section~6} compares the Whitney numbers with the values of Chroman and Singhal \hyperlink{ref-CS}{[CS]} and of Grigoryants \hyperlink{ref-Gri}{[Gri]}, and the expansions with Kühne \hyperlink{ref-Kuh}{[Kuh]} and Zuev and Bludov \hyperlink{ref-ZB}{[ZB]}. \hyperlink{squares}{Section~7} compares the square counts with Živković \hyperlink{ref-Ziv}{[Ziv]} and with a formula in the OEIS. \hyperlink{capacity}{Section~10} points to Groenland and Johnston \hyperlink{ref-GJ}{[GJ]} on intersection sizes. \hyperlink{rankfive}{Section~11} compares our rank-five table with the certificate of Grigoryants.
+
+\subsection[1.2 Outline]{1.2\enspace{}Outline}
+
+For \hyperlink{thmA}{Theorem~A} start with the weights in \hyperlink{three}{\S{}2}. Sections \hyperlink{growing}{3}\textendash{}\hyperlink{finite}{5} compute the counts twice and check them. Continue to \hyperlink{majority}{\S{}8} for the thresholds and \hyperlink{allsizes}{\S{}9} for the rounding proof.
+
+The same counts give Whitney numbers (\hyperlink{whitney}{\S{}6}) and the constraints from squares (\hyperlink{squares}{\S{}7}). \hyperlink{capacity}{Section~10} treats large row counts and \hyperlink{rankfive}{\S{}11} compares multiplicities. For the support and the counts at maximal pairs go directly from \hyperlink{three}{\S{}2} to \hyperlink{support-shapes}{\S{}12} and \hyperlink{maximal-counts}{\S{}13}.
+
+\section[2 Three counts from one matrix]{\FMtarget{three}2\enspace{}Three counts from one matrix}
+
+Keep one representative per row and column type. Count these \emph{reduced} sign tables in binary coordinates, then restore the labels and signs.
+
+Let $C_{d}\left( {i,j} \right)$ count \emph{basic} $i \times j$ zero-one matrices of real rank $d$ on fixed labels. Their rows are distinct and nonzero, and so are their columns. Passing to binary coordinates removes one rank and one type on each side. For sign tables, rank $r$ and type counts $a,b$ correspond to $d = r - 1$, $i = a - 1$, $j = b - 1$.
+
+Write $J_{d}\left( {a,b,q} \right)$ for the part of $C_{d}\left( {i,j} \right)$ with exactly $q$ zero-one vectors in the column span, including zero. This \emph{capacity} $q$ depends on which side we call the columns.
+
+\begin{fmstatement}
+\FMtarget{thmB}\textbf{\color{ink}Theorem B (finite enumeration).}\enspace The table $C_{6}$ has 490 positive entries, 251 up to transposition. Its \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/binary-products/enumeration/checks/next_joint.txt}{refinement} $J_{6}$ has 3,111. The multiplicities in $C_{6}$ give 189 distinct nonzero exponential terms for the rank-six binary square count. Those in $J_{6}$ give 37 for each of the two sixth Whitney numbers. Sections \hyperlink{growing}{3}\textendash{}\hyperlink{finite}{5} give the computer-assisted proof and checks. \hyperlink{whitney}{Section~6} derives the Whitney numbers. The enumeration is not in Lean. The numbers of terms are derived there from the tables. The identities of \hyperlink{three}{\S{}2}, \hyperlink{normal}{\S{}4} and \hyperlink{whitney}{\S{}6} are.
+\end{fmstatement}
+
+Label partitions. Write $S\left( {m,a} \right)$ for a Stirling number of the second kind. Let $B_{d}\left( {m,n} \right)$ count all $m \times n$ zero-one matrices of rank $d$. On each side group equal lines into blocks. Add a fresh index to the zero block, creating it if necessary. Order the remaining blocks by their least labels to index the basic matrix. This reversible construction gives
+
+\begin{equation*}
+\FMdisplay{43}{0pt}{B_{d}\left( {m,n} \right) = \sum\limits_{i,j}C_{d}\left( {i,j} \right)S\left( {m + 1,i + 1} \right)S\left( {n + 1,j + 1} \right).}
+\end{equation*}
+Repeating a coordinate or inserting a zero coordinate preserves the number of binary vectors in the span. Duplicating or adding zero columns preserves the span itself.
+
+Border normalization. For a sign matrix with $m,n \geq 1$, flip rows and columns until the first row and column are positive. Each normalized array has $2^{m + n - 1}$ preimages. Subtract its first column from every other column, delete the first row and column and divide by $- 2$. The rank drops by one. Equality up to sign has become equality, with both distinguished types corresponding to zero.
+
+Each projective sign column in the span has a unique orientation with top entry positive. Subtract the positive first column and divide by $- 2$. This gives a bijection of projective sign columns in the span with its binary counterpart after the border is removed. Consequently the number of rank-$r$ sign matrices of capacity $q$ with $a,b$ observed types is
+
+\begin{equation*}
+\FMtarget{border}\FMdisplay{51}{3.9em}{2^{m + n - 1}J_{d}\left( {a,b,q} \right)S\left( {m,a} \right)S\left( {n,b} \right).} \tag*{(1)}
+\end{equation*}
+
+Sum \hyperlink{border}{(1)} over $q$ and cancel $2^{2m + g - 1}$. For \hyperlink{thmA}{Theorem~A} this gives
+
+\begin{equation*}
+\FMdisplay{54}{0pt}{\omega\left( {a,b} \right) = C_{r - 1}\left( {a - 1,b - 1} \right)S\left( {m,a} \right)S\left( {m + g,b} \right),\quad\pi_{r}\left( {m,g} \right) = \frac{\sum_{\min{({a,b})} = r + 1}\omega\left( {a,b} \right)}{\sum_{\min{({a,b})} > r}\omega\left( {a,b} \right)}.}
+\end{equation*}
+
+In \hyperlink{majority}{\S{}8} we compare the numerator with the rest of the denominator.
+
+Why keep $q$? We have $q \geq b$, sometimes strictly even without repetitions. One enumeration uses observed pivot columns. The other allows every basis of available columns.
+
+\textbf{A missing column.} The two columns of the order-two identity matrix span four binary vectors. After bordering, there are three observed types on each side and four possible column types. The extra one corresponds to the sum of the binary columns.
+
+\begin{equation*}
+\FMdisplay{57}{0pt}{\begin{pmatrix}
+1 & 0 \\
+0 & 1
+\end{pmatrix}\quad\Longrightarrow\quad\begin{pmatrix}
+{+ 1} & {+ 1} & {+ 1} \\
+{+ 1} & {- 1} & {+ 1} \\
+{+ 1} & {+ 1} & {- 1}
+\end{pmatrix}\quad\text{with a fourth possible type}\quad\begin{pmatrix}
+{+ 1} \\
+{- 1} \\
+{- 1}
+\end{pmatrix}.}
+\end{equation*}
+Three unordered pairs of binary vectors form bases of the span. Only one occurs in the matrix.
+
+\section[3 Growing the set of observed rows]{\FMtarget{growing}3\enspace{}Growing the set of observed rows}
+
+Choose $r$ independent columns of a reduced sign matrix. In these coordinates the rows give a spanning set $P$ of sign vectors up to reversal. Use the cube $U$ of $2^{r - 1}$ representatives with last coordinate positive.
+
+To grow $P$ one row at a time, allow deficient sets too. Let $Q(P)$ be the linear forms on $\operatorname{span}(P)$ taking sign values on $P$, up to reversal. Restricting to the span keeps $Q(P)$ finite. The \emph{completion}
+
+\begin{equation*}
+\FMdisplay{67}{0pt}{D(P) = \left\{ x \in U \cap \operatorname{span}(P): \middle| f(x) \middle| = 1\ \text{for all}\ f \in Q(P) \right\}}
+\end{equation*}
+
+contains $P$ and satisfies $Q\left( {D(P)} \right) = Q(P)$, so completing twice has no further effect.
+
+One more row. Every form accepting $P$ also accepts $D(P)$ by restriction. Thus to adjoin $x$ we need only $D(P)$. Inside the span, retain only forms that accept $x$ and take their common domain. Outside the span the new completion is exactly $D(P) \cup \left\{ x \right\}$. Indeed, every $f$ extends with either sign on $x$. For a putative new point $u + cx$, with $u$ in the old span and $c \neq 0$, both $f(u) + c$ and $f(u) - c$ must be signs. Thus $f(u) = 0$ and $\left. |c \middle| = 1 \right.$. The coordinate forms force $u = 0$.
+
+Work up to signed coordinate permutations. For a representative completion $D$ let $L_{a}(D)$ count unordered $a$-sets whose completion is in its orbit. Let $m\left( {E,D} \right)$ count the points outside one representative $E$ that extend it into the orbit of $D$. Starting with the $2^{r - 1}$ singleton choices, distinguish the last point to obtain
+
+\begin{equation*}
+\FMdisplay{93}{0pt}{aL_{a}(D) = \left( |D \middle| - a + 1 \right)L_{a - 1}(D) + \sum\limits_{|E| < |D|}m\left( {E,D} \right)L_{a - 1}(E).}
+\end{equation*}
+
+An unused point already in the completion gives the first term. Every other extension increases its size. Equivariance justifies using representatives with these multiplicities even for deficient sets.
+
+Ordering the columns. In full rank mark the columns encountered by scanning from left to right and retaining each increase in rank. Take these pivots as the coordinate axes, in any assignment. For an axis set $K$, let $e(K)$ count tests of $Q(D)$ supported on $K$ other than its axes. Let $A\left( {K,t} \right)$ count ordered lists of distinct projective tests whose pivots are precisely $K$ and that have $t$ dependent steps. Then
+
+\begin{equation*}
+\FMdisplay{101}{0pt}{A\left( {K,t} \right) = \sum\limits_{j \in K}A\left( {K \smallsetminus \left\{ j \right\},t} \right) + \left( {e(K) - t + 1} \right)A\left( {K,t - 1} \right).}
+\end{equation*}
+Start with $A\left( {\varnothing,0} \right) = 1$, using zero for $t$ outside $\left\lbrack {0,e(K)} \right\rbrack$. The last step either adds axis $j$ or chooses one of the unused dependent tests. Support in $K$ detects dependence on the pivots already seen.
+
+\textbf{Why the completion suffices.} Both the single-point extensions and the test supports depend only on $D$. Its size and test count alone lose information. For example, let $r = 4$. The four points of $U$ with at most one minus sign form a completion with eight tests, and adding the point with three minus signs leaves four of them. Replace $\left( {- 1,1,1,1} \right)$ by $\left( {- 1,1, - 1,1} \right)$. This again gives a completion of four points with eight tests, but now every further point leaves six.
+
+\section[4 Two normalizations and an inversion]{\FMtarget{normal}4\enspace{}Two normalizations and an inversion}
+
+Put $G = 2^{r - 1}r!$ and $\lbrack r\rbrack = \left\{ {1,\ldots,r} \right\}$. For $a$ rows and $b - r$ dependent steps, sum over full-rank completion orbits with $\left. |Q(D) \middle| = q \right.$ to get
+
+\begin{equation*}
+\FMtarget{pivots}\FMdisplay{117}{3.9em}{J_{d}\left( {a,b,q} \right) = \frac{a!}{G}\sum\limits_{D}L_{a}(D)A_{D}\left( {\lbrack r\rbrack,b - r} \right).} \tag*{(2)}
+\end{equation*}
+
+Indeed each row set has $a!$ orders and $2^{a}$ orientations. These fix the pivot entries. Give the other columns $2^{b - r}$ orientations. A reduced labelled matrix has one list of pivots and $r!$ assignments to the axes. Divide by $r!$ and the border factor $2^{a + b - 1}$ of \hyperlink{border}{(1)}. This first count marks observed pivots only.
+
+\subsection[4.1 Marking any basis]{4.1\enspace{}Marking any basis}
+
+For a spanning configuration $T$ let $N_{j}(T)$ count its spanning $j$-subsets. In a second count mark an ordered, oriented basis among \emph{all} compatible columns of the span. Each reduced matrix is marked $2^{r}r!N_{r}(Q)$ times. Conversely order and orient the rows of $P$, choose a spanning $b$-subset of $Q = Q(P)$, then order and orient the chosen columns. The change to basis coordinates preserves all linear dependences. Cancelling the multiplicities gives
+
+\begin{equation*}
+\FMtarget{bases}\FMdisplay{131}{3.9em}{J_{d}\left( {a,b,q} \right) = \frac{a!b!}{G}\sum\limits_{|P| = a,\ |Q| = q}\frac{N_{b}(Q)}{N_{r}(Q)}.} \tag*{(3)}
+\end{equation*}
+
+Count all spanning $P$, weighting representatives by orbit size. The denominator depends on $P$ and stays inside the sum.
+
+\subsection[4.2 Keeping only the shorter side]{4.2\enspace{}Keeping only the shorter side}
+
+Enumerate only $P$ with $\left. |Q \middle| \geq \middle| P| \right.$. Formula \hyperlink{bases}{(3)} gives $J_{d}\left( {a,b,q} \right)$ for $q \geq a$. Since $q \geq b$, transposition suffices to recover all of $C_{d}$. But it changes which span defines capacity. We still need $b \leq q < a$.
+
+For $b \leq k \leq a$, count extensions to $k$ observed columns. Appending $k - b$ ordered columns to a reduced sign matrix, keeping rank and distinct types, gives $2^{k - b}\left( {q - b} \right)_{k - b}$ choices, using a falling factorial. Now transpose and mark a basis as in \hyperlink{bases}{(3)}. Of the $k$ points the first $b$ must span. They and the remaining points can be ordered in $N_{b}(P)b!\left( {k - b} \right)!$ ways. Cancelling orientations and $\left( {k - b} \right)!$ gives
+
+\begin{equation*}
+\FMtarget{inversion}\FMdisplay{149}{3.9em}{\sum\limits_{q \geq k}\binom{q - b}{k - b}J_{d}\left( {a,b,q} \right) = \frac{a!b!}{G}\sum\limits_{|P| = k}\frac{N_{b}(P)N_{a}(Q)}{N_{r}(Q)}.} \tag*{(4)}
+\end{equation*}
+
+Every nonzero term on the right has $\left. |Q \middle| \geq a \geq k \right.$, so we have already enumerated it. At $k = a$ the left side is also known from \hyperlink{bases}{(3)}, an independent check. Descend one $k$ at a time. The sole new value $J_{d}\left( {a,b,k} \right)$ has coefficient one. At $k = b$ the left side sums over all capacities and recovers the count with roles interchanged. Direct marking gives 2,187 entries of $J_{6}$, inversion the other 924.
+
+\section[5 Finite verification]{\FMtarget{finite}5\enspace{}Finite verification}
+
+\subsection[5.1 Orbit coverage]{5.1\enspace{}Orbit coverage}
+
+The \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/binary-products/enumeration/arguments/Next.md}{first enumeration} groups row sets by completion. It processes 617,608 full-rank orbits of completions and 9,475 deficient ones at $r = 7$. To assign an orbit key, take a point to the all-positive point, sort axes by their incidence with the distance shells and try all permutations in the remaining ties. Keep the least mask over the eligible origins. Restricting to origins with lexicographically maximal counts at projective distances one and two preserves equivariance. Every trial is a signed permutation, so a common key proves equivalence. As checks, $L_{|D|}(D)$ is the orbit size, and the total at each size $a$ is $\binom{64}{a}$.
+
+The \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/binary-products/enumeration/arguments/Dual.md}{second enumeration} visits 12,988,838 orbits of actual spanning sets with $\left. |Q \middle| \geq \middle| P| \right.$ at $r = 7$. From a larger set remove any point whose deletion preserves rank. The number of tests cannot fall, so the smaller configuration remains eligible. Reversing this operation from spanning bases reaches every eligible set. Each spanning $j$-set survives exactly $\left. |P \middle| - j \right.$ deletions. This computes $N_{j}(P)$ by recurrence, starting at $N_{|P|}(P) = 1$.
+
+For $Q$, express each test by its signs on a row basis. The resulting points lie in a projective cube. Its hyperplanes come from cofactor vectors of independent rows. Intersections generate every flat because a basis of the flat extends to a basis of the cube. With $\mu(U) = 1$ and $\mu(F) = - \sum_{L \supsetneq F}\mu(L)$ we have
+
+\begin{equation*}
+\FMdisplay{169}{0pt}{N_{j}(Q) = \sum\limits_{F}\mu(F)\binom{|F \cap Q|}{j}.}
+\end{equation*}
+
+Indeed the total weight of the flats containing a given subset vanishes unless it spans. For $j \geq 7$ one can discard flats of size below seven. At rank seven the retained proper flats number 128,786, 92,064 and 2,800 in ranks six, five and four respectively.
+
+\subsection[5.2 Arithmetic and independent checks]{5.2\enspace{}Arithmetic and independent checks}
+
+For a basis of $k$ rows chosen from the support, take $k$ independent coordinates to obtain a square sign matrix $B$. Assign a sign vector $y$ on those rows. The value on a further row $u$ is a prescribed sign $z$ exactly when the bordered determinant
+
+\begin{equation*}
+\FMdisplay{177}{0pt}{\det\begin{pmatrix}
+B & y \\
+u & z
+\end{pmatrix} = \det(B)\left( {z - uB^{- 1}y} \right)}
+\end{equation*}
+
+vanishes. By row subtraction and Hadamard\textquoteright{}s inequality a sign determinant of order $h \leq 8$, divided by $2^{h - 1}$, is an integer of absolute value at most 32. Thus arithmetic modulo 37 detects vanishing exactly, also for the bordered test. Cramer\textquoteright{}s rule gives the same check for zero coefficients. The implementations use integer counts and exact fractions. The alternate runs change the primes to 41 and 43 respectively.
+
+\textbf{Checks and their limits.} Two further programs, one enumerating the smaller side and one ordering the pivots, agree on all 490 entries of $C_{6}$. A \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/binary-products/enumeration/arguments/Dual.md}{maximal-system calculation} checks 61 ordered counts and 247 capacity entries. A separate search recovers all 490 and 3,111 occupied positions. A classification of the equality cases checks the multiplicities at three extremal sizes and their transposes. The two further programs and these last two checks are not among the files that accompany the paper. The arithmetic checks assume the tables are complete and the multiplicities correct. The labelled counts in \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ProductCounts/Challenge.lean}{\FMcode{ProductCounts}}, a Lean comparison of the main paper, concern a special family above a product threshold.
+
+\section[6 Which hyperplanes contain a flat?]{\FMtarget{whitney}6\enspace{}Which hyperplanes contain a flat?}
+
+Capacity has a geometric meaning in the resonance arrangement in ${\mathbb{R}}^{n}$, whose normals are the nonzero binary vectors. Rank-$d$ flats correspond to $d$-dimensional spans of normals by orthogonal complementation. Write $w_{d}(n)$ for their total absolute Möbius weight and $f_{d}(n)$ for their number. A flat in the stratum $q$ lies on exactly $q - 1$ hyperplanes. There are
+
+\begin{equation*}
+\FMdisplay{188}{0pt}{S\left( {n + 1,a} \right)\frac{J_{d}\left( {a,b,q} \right)}{\left( {b - 1} \right)!}}
+\end{equation*}
+
+sets of $b - 1$ distinct normals of rank $d$ in this stratum with $a$ row types, counting the distinguished zero block. We divide by column orders. Summing with alternating signs gives the first weight. Indeed the alternating sum over all subsets of each nonempty flat of the normal matroid vanishes, giving the Möbius recursion. The second weight uses just $b = q$ since a span has a unique saturated set. Hence
+
+\begin{equation*}
+\FMdisplay{193}{0pt}{\begin{matrix}
+{w_{d}(n)} & {= \sum\limits_{a,b,q}S\left( {n + 1,a} \right)\left( {- 1} \right)^{b - r}\frac{J_{d}\left( {a,b,q} \right)}{\left( {b - 1} \right)!},} \\
+{f_{d}(n)} & {= \sum\limits_{a,q}S\left( {n + 1,a} \right)\frac{J_{d}\left( {a,q,q} \right)}{\left( {q - 1} \right)!}.}
+\end{matrix}}
+\end{equation*}
+
+Keeping $q$ in either answer refines the weight by incidence count.
+
+\par\addvspace{.6em}\noindent\begin{minipage}{\linewidth}
+
+\par\medskip\noindent\begingroup\small\centering
+\setlength{\tabcolsep}{5pt}
+\FMfit{table 1}{\linewidth}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+$n$ & \textbf{First kind $w_{6}(n)$} & \textbf{Second kind $f_{6}(n)$} \\
+\midrule
+6 & 371,909 & 1 \\
+7 & 169,824,305 & 4,793,733 \\
+8 & 30,623,870,732 & 2,244,857,503 \\
+9 & 3,829,831,100,340 & 523,095,824,475 \\
+10 & 391,868,440,890,003 & 83,929,022,113,167 \\
+\bottomrule
+\end{tabular}%
+}\par\endgroup\medskip
+
+\par\smallskip{\small \textbf{Table 1.} Chroman and Singhal \hyperlink{ref-CS}{[CS, }\href{https://arxiv.org/pdf/2106.09940v2\#page=2}{Theorem 1.3}] give the first-kind values for $n = 8,9$. Brysiewicz, Eble and Kühne \hyperlink{ref-BEK}{[BEK, Table 5]} computed all of them for $n \leq 9$ independently, and those for $n \leq 7$ are already in Kamiya, Takemura and Terao \hyperlink{ref-KTT}{[KTT, Lemma 5.3]}. The value for $n = 10$ and our $w_{6}(11) = 35,316,830,041,947,300$ agree with Grigoryants \hyperlink{ref-Gri}{[Gri, }\href{https://arxiv.org/pdf/2612.20979v1\#page=2}{Theorems 1 and 2}].\par}
+\end{minipage}\par\addvspace{.6em}
+
+Kühne \hyperlink{ref-Kuh}{[Kuh, }\href{https://arxiv.org/pdf/2008.10553\#page=3}{Theorem 1.4}] gives the Stirling form for the first kind. Applying inclusion and exclusion in $S\left( {n + 1,a} \right)$ gives the \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/binary-products/enumeration/checks/next_powers.txt}{full coefficients}. The first terms are
+
+\begin{equation*}
+\FMdisplay{204}{0pt}{\begin{matrix}
+{w_{6}(n)} & {= \frac{64^{n}}{720} - \frac{48^{n}}{24} + \frac{29 \cdot 40^{n}}{288} + O\left( 36^{n} \right),} \\
+{f_{6}(n)} & {= \frac{64^{n}}{720} - \frac{5 \cdot 48^{n}}{48} + \frac{157 \cdot 40^{n}}{288} + O\left( 36^{n} \right).}
+\end{matrix}}
+\end{equation*}
+
+In particular $\frac{w_{6}(n)}{f_{6}(n)} = 1 + 45\left( \frac{3}{4} \right)^{n} + O\left( \left( \frac{5}{8} \right)^{n} \right)$. The first two terms of $w_{6}$ are already in Zuev and Bludov \hyperlink{ref-ZB}{[ZB, }\href{https://arxiv.org/pdf/2611.41486\#page=12}{Theorem 22}], who give the leading term and the first correction at every fixed rank. Each list has exactly 37 nonzero bases. By Vandermonde independence this is the minimal order of a homogeneous recurrence with constant coefficients, even if it starts only eventually.
+
+\textbf{Two arrangements.} This table gives both kinds for one arrangement, resonance. \hyperlink{capacity}{Section~10} shows how to retain enough information to obtain both kinds for the threshold arrangement as well.
+
+\section[7 What can be inferred from squares?]{\FMtarget{squares}7\enspace{}What can be inferred from squares?}
+
+Which entries can the counts recover? Fix the occupied cells of $C_{d}$ and vary their values over symmetric rational tables. Put $D_{g} = \left( {B_{d}\left( {n,n + g} \right)} \right)_{n}$ and $W = \left( {w_{d}(n)} \right)_{n}$. Each map\textquoteright{}s rank counts the independent linear constraints it supplies.
+
+\par\addvspace{.6em}\noindent\begin{minipage}{\linewidth}
+\FMtarget{fig-maps}\includegraphics[width=\linewidth]{counts-diagram-3.pdf}
+\par\smallskip{\small \textbf{Figure 2.} Ranks of five observation maps at $d = 6$. The last pair determines the joint table. Recovering the directional capacities is a separate problem.\par}
+\end{minipage}\par\addvspace{.6em}
+
+\begin{fmstatement}
+\FMtarget{thmC}\textbf{\color{ink}Theorem C.}\enspace For $d = 5$ the maps $D_{0}$, $\left( {D_{0},W} \right)$ and $\left( {D_{0},D_{1}} \right)$ have ranks $65,76,82$ on the 82-dimensional space. For $d = 6$ the ranks are as in \hyperlink{fig-maps}{Figure~2}. Gaps zero and two together have rank 249.
+\end{fmstatement}
+
+\emph{Proof.}~ Make the invertible change of polynomial coordinates
+
+\begin{equation*}
+\FMdisplay{219}{0pt}{F\left( {x,y} \right) = \sum\limits_{i,j}\frac{C_{d}\left( {i,j} \right)}{i!j!}\left( {x - 1} \right)^{i}\left( {y - 1} \right)^{j} = \sum\limits_{u,v \geq 1}A_{uv}x^{u - 1}y^{v - 1}.}
+\end{equation*}
+
+Expanding the Stirling numbers gives
+
+\begin{equation*}
+\FMdisplay{220}{0pt}{D_{g}(n) = \sum\limits_{u,v}A_{uv}\left( {uv} \right)^{n}v^{g},\quad W(n) = \left( {- 1} \right)^{d}\sum\limits_{u}A_{u1}u^{n}.}
+\end{equation*}
+Squares combine terms with the same $uv$. A gap $g$ weights them by $v^{g}$. Distinct products are independent bases. This gives a finite matrix with rows indexed by observation and base. The \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/binary-products/enumeration/checks/projections.py}{rational elimination} computes its rank and records explicit dependences. At $d = 5$ even fixing all cells with one index five leaves two degrees of freedom for $\left( {D_{0},W} \right)$. The \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/binary-products/enumeration/Projections.md}{example} preserves positivity and both factorial divisibilities. Realizability of another table would be a stronger assertion. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+For any finite support let $M$ be the maximum number of possible unordered factor pairs at one product $p$. Gaps zero through $M - 1$ suffice. For fixed $p = uv$, the quantities $u^{g} + v^{g}$ are polynomials of successive degrees in $u + v$ by the recurrence $H_{g} = \left( {u + v} \right)H_{g - 1} - pH_{g - 2}$ with $H_{0} = 2$ and $H_{1} = u + v$. Distinct unordered pairs have different sums. Vandermonde inversion recovers every $A_{uv}$ after the diagonal multiplicity is accounted for.
+
+Square specialization. For $d = 6$ the full \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/binary-products/enumeration/checks/next_square.txt}{square formula} starts with
+
+\begin{equation*}
+\FMdisplay{238}{0pt}{B_{6}\left( {n,n} \right) = \frac{16 \cdot 448^{n} + 99 \cdot 396^{n} + 288 \cdot 384^{n} + 561 \cdot 374^{n}}{5760} + O\left( 363^{n} \right).}
+\end{equation*}
+Its 189 nonzero bases give minimal recurrence order 189. The first nonzero values at orders 6, 7 and 8 agree with Živković \hyperlink{ref-Ziv}{[Ziv, }\href{https://arxiv.org/pdf/math/0511636\#page=19}{Table 3}]. At $d = 5$ all 94 coefficients agree with Vladeta Jovovic\textquoteright{}s formula of 6 December 2026 for \href{https://github.com/oeis/oeisdata/blob/b5f459a426058137534dafd7641a5a414e40e758/seq/A401/A401077.seq}{OEIS A401077}, a sequence by Firdous Ahmad Mala.
+
+\section[8 The majority boundary in every rectangle]{\FMtarget{majority}8\enspace{}The majority boundary in every rectangle}
+
+Sum $\omega\left( {a,b} \right)$ after \hyperlink{border}{(1)} over $\min\left( {a,b} \right) = r + 1$ for $U$ and $\min\left( {a,b} \right) > r + 1$ for $V$. Scale both by $L = 23,040$ at rank six or $2,903,040$ at rank seven.
+
+Can a majority $U > V$ disappear as $g$ increases? We rule this out by comparing successive probabilities. The leading terms have ratio $BC^{g}/A^{m}$. With natural logarithms the crossing is
+
+\begin{equation*}
+\FMdisplay{250}{0pt}{x_{m} = \frac{m\log A - \log B}{\log C} = \alpha m - \beta.}
+\end{equation*}
+
+\par\medskip\noindent\begingroup\small\centering
+\setlength{\tabcolsep}{3pt}
+\FMfit{table 2}{\linewidth}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Rank} & $A$ & $B$ & $C$ & \textbf{Valid from} & \textbf{Exceptions} \\
+\midrule
+6 & $\frac{85}{84}$ & $\frac{10}{3}$ & $\frac{24}{17}$ & 394 & 134 \\
+7 & $\frac{33}{32}$ & $5$ & $\frac{16}{11}$ & 163 & 60 \\
+\bottomrule
+\end{tabular}%
+}\par\endgroup\medskip
+
+\begin{fmstatement}
+\textbf{\color{ink}Theorem A (continued).}\enspace From the indicated shortest side onward $g_{m} = \left\lfloor x_{m} \right\rfloor + 1$. The start is best possible at each rank. Below it, use $\max\left( {0,\left\lfloor x_{m} \right\rfloor + 1} \right)$ with the following exceptions. All intervals include both endpoints.
+\end{fmstatement}
+
+\par\addvspace{.6em}\noindent\begin{minipage}{\linewidth}
+\FMtarget{tab-gaps}
+\par\medskip\noindent\begingroup\small\centering
+\setlength{\tabcolsep}{3pt}
+\FMfit{table 3}{\linewidth}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Rank six, $m$} & $g_{m}$ & $m$ & $g_{m}$ & $m$ & $g_{m}$ \\
+\midrule
+11 & 3 & 53\textendash{}61 & 1 & 242\textendash{}247 & 6 \\
+12\textendash{}14 & 4 & 94\textendash{}101 & 1 & 274\textendash{}276 & 7 \\
+15\textendash{}21 & 5 & 111\textendash{}130 & 2 & 304\textendash{}305 & 8 \\
+22\textendash{}30 & 4 & 142\textendash{}160 & 3 & 334 & 9 \\
+31\textendash{}40 & 3 & 176\textendash{}189 & 4 & 393 & 11 \\
+41\textendash{}52 & 2 & 210\textendash{}218 & 5 &  &  \\
+\bottomrule
+\end{tabular}%
+}\par\endgroup\medskip
+
+\par\medskip\noindent\begingroup\small\centering
+\setlength{\tabcolsep}{3pt}
+\FMfit{table 4}{\linewidth}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Rank seven, $m$} & $g_{m}$ & $m$ & $g_{m}$ & $m$ & $g_{m}$ \\
+\midrule
+11 & 3 & 22\textendash{}27 & 4 & 73\textendash{}76 & 3 \\
+12 & 4 & 28\textendash{}35 & 3 & 88 & 4 \\
+13\textendash{}21 & 5 & 36\textendash{}64 & 2 & 162 & 9 \\
+\bottomrule
+\end{tabular}%
+}\par\endgroup\medskip
+
+\par\smallskip{\small Tables 2\textendash{}4. The last exception goes in opposite directions. At rank six on side 393 the leading terms suggest ten extra columns and eleven are necessary. At rank seven on side 162 they again suggest ten and nine suffice.\par}
+\end{minipage}\par\addvspace{.6em}
+
+\subsection[8.1 Proof of the threshold property]{8.1\enspace{}Proof of the threshold property}
+
+Expand both Stirling factors by inclusion and exclusion. For $1 \leq i \leq a$, $1 \leq j \leq b$, the cell $\left( {a,b} \right)$ contributes $p^{m}j^{g}$ at $p = ij$ with coefficient
+
+\begin{equation*}
+\FMdisplay{279}{0pt}{L\frac{C_{r - 1}\left( {a - 1,b - 1} \right)}{a!b!}\left( {- 1} \right)^{a + b - i - j}\binom{a}{i}\binom{b}{j}.}
+\end{equation*}
+
+Cross-multiply $\pi_{r} = \frac{U}{U + V}$ at successive gaps. The increment has the sign of
+
+\begin{equation*}
+\FMdisplay{281}{0pt}{U\left( {m,g + 1} \right)V\left( {m,g} \right) - U\left( {m,g} \right)V\left( {m,g + 1} \right).}
+\end{equation*}
+
+Pairing terms of $U,V$ at $\left( {p,j} \right),\left( {q,k} \right)$ therefore multiplies their coefficients by $j - k$ at base $\left( {pq,jk} \right)$.
+
+\section[9 From finite tests to all sizes]{\FMtarget{allsizes}9\enspace{}From finite tests to all sizes}
+
+Group terms by the second-base ranges below. In each range a positive term has both bases maximal. At $\left( {m_{0},1} \right)$ it dominates the absolute sum of negative terms by the \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/binary-products/enumeration/checks/boundary.py}{rank-six} and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/binary-products/enumeration/checks/transition7.py}{rank-seven} checks. Divide by that term. Every negative contribution can only shrink in magnitude as either variable increases. This proves positivity for $m \geq m_{0}$, $g \geq 1$.
+
+\par\medskip\noindent\begingroup\small\centering
+\setlength{\tabcolsep}{5pt}
+\FMfit{table 5}{\linewidth}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Rank} & $m_{0}$ & \textbf{Gap bases} & \textbf{Maximal pair} & \textbf{Coefficient} \\
+\midrule
+6 & 58 & 1\textendash{}408 & (28560, 408) & 840 \\
+6 & 58 & 409\textendash{}432 & (27216, 432) & 3600 \\
+6 & 58 & 433\textendash{}480 & (26880, 480) & 4800 \\
+7 & 60 & 1\textendash{}1584 & (152064, 1584) & 297675 \\
+7 & 60 & 1585\textendash{}1632 & (143616, 1632) & 1666980 \\
+7 & 60 & 1633\textendash{}1920 & (138240, 1920) & 3175200 \\
+\bottomrule
+\end{tabular}%
+}\par\endgroup\medskip
+
+At gap zero combine by first base. The largest terms, with coefficients 960 and 436,590, dominate from the same $m_{0}$.
+
+Below $m_{0}$ combine by second base. The largest term dominates from gap six or seven respectively, except at the smallest side where the probability is one. Compare earlier gaps directly. The few decreases at gaps zero or one never cross down through a half. These checks give the short-side thresholds and square intervals.
+
+\subsection[9.1 Why rounding eventually becomes exact]{9.1\enspace{}Why rounding eventually becomes exact}
+
+The two leading terms $P,Q$ in $U,V$ are
+
+\par\medskip\noindent\begingroup\small\centering
+\setlength{\tabcolsep}{5pt}
+\FMfit{table 6}{\linewidth}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Rank} & $P$ & $Q$ \\
+\midrule
+6 & $20 \cdot 168^{m}24^{g}$ & $6 \cdot 170^{m}17^{g}$ \\
+7 & $315 \cdot 384^{m}48^{g}$ & $63 \cdot 396^{m}33^{g}$ \\
+\bottomrule
+\end{tabular}%
+}\par\endgroup\medskip
+
+Since $\frac{P}{Q} = C^{g - x_{m}}$, monotonicity leaves two tests, $U < V$ at $\left\lfloor x_{m} \right\rfloor$ and $U > V$ one step later. We bound the correction $U - V - P + Q$ there and compare it with $|P - Q|$ in \hyperlink{separation}{\S{}9.2}.
+
+\textbf{Rank six.} For $m \geq 4000$ the relative error $|\frac{U - V - P + Q}{Q}|$ is at most $3\left( \frac{10}{17} \right)^{g} + 2 \cdot 10^{10}\left( \frac{27}{28} \right)^{m}$. Bound the two transposed terms separately and every remaining product by 162.
+
+\textbf{Rank seven.} For $m \geq 162$ the correction $U - V - P + Q$ lies strictly between $\frac{2T}{3}$ and $\frac{4T}{3}$ for $T = 63 \cdot 384^{m}32^{g}$. This can advance the first winning gap. The coefficient in $V$ at $\left( {384,32} \right)$ is $2016 - 33 \cdot 63 = - 63$ after including the next larger cell.
+
+To prove this estimate, use $g \geq 9$ and $g < \frac{m}{12}$ at the adjacent gaps. After removing the leaders and their transposes together with the two negative terms of product 384 in $V$, every remaining product is at most 374. Bound each absolute term relative to $T$ by
+
+\begin{equation*}
+\FMdisplay{321}{0pt}{\frac{|c_{pj}|}{63}\left( \frac{p}{384} \right)^{156}\left\{ \begin{matrix}
+\left( \frac{j}{32} \right)^{9} & {j \leq 32} \\
+\left( \frac{j}{32} \right)^{13} & {j > 32}
+\end{matrix} \right..}
+\end{equation*}
+
+For $j > 32$ use $p^{12}j < 384^{12} \cdot 32$ to reduce $m$ to 156 after replacing $g$ by $\frac{m}{12}$. The combined bound is below $\frac{1}{4}$. The other terms in $\frac{U - V - P + Q}{T}$ are $1 + \left( \frac{3}{8} \right)^{g} + 5\left( \frac{1}{4} \right)^{g} - \left( \frac{Q}{T} \right)\left( \frac{4}{11} \right)^{g}$, with the final subtraction smaller than $\frac{1}{24}$. This proves both strict inequalities.
+
+The prime 17 or 11 respectively prevents $\frac{P}{Q} = 1$. We still need to know how close this ratio can come to one.
+
+\subsection[9.2 A strict separation from equality]{\FMtarget{separation}9.2\enspace{}A strict separation from equality}
+
+At rank six we must compare $|\frac{P}{Q} - 1|$ with the relative error at $g = \left\lfloor x_{m} \right\rfloor$ and the next integer. The \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/binary-products/enumeration/checks/rounding.py}{finite check} evaluates both sides of the actual threshold below 4000. At rank seven the positive correction reinforces $P > Q$ at the upper gap whenever $m \geq 162$. At the lower gap it suffices to show
+
+\begin{equation*}
+\FMdisplay{336}{0pt}{\frac{Q - P}{T} = 5\left( \frac{3}{2} \right)^{g}\left( {\frac{Q}{P} - 1} \right) > 3.}
+\end{equation*}
+
+For $163 \leq m < 1600$ and each possible $g$ it suffices to check the first $m \geq 163$ with $33^{m + g} > 5 \cdot 32^{m}48^{g}$. There the integer comparison is $33^{m + g} > 32^{m}\left( {5 \cdot 48^{g} + 3 \cdot 32^{g}} \right)$ and it persists with $m$. At 162 direct comparison gives $0 < Q - P < \frac{2T}{3}$, explaining the last exceptional side.
+
+\textbf{Through $10^{20}$.} Let $\left\| x \right\|$ denote distance to the nearest integer. Starting at 4000 or 1600 respectively, choose $w$ with $w\alpha$ close to an integer and $w\beta$ far from one.
+
+\par\medskip\noindent\begingroup\small\centering
+\setlength{\tabcolsep}{5pt}
+\FMfit{table 7}{\linewidth}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Rank} & $w$ & \textbf{Upper bound for $\left\| {w\alpha} \right\|$} & \textbf{Lower bound for $\left\| {w\beta} \right\|$} \\
+\midrule
+6 & 9124123008845976162137 & $2 \cdot 10^{- 22}$ & $0.29$ \\
+7 & 560469449745968458334 & $5 \cdot 10^{- 22}$ & $0.36$ \\
+\bottomrule
+\end{tabular}%
+}\par\endgroup\medskip
+
+They give $w\left\| x_{m} \right\| \geq \left\| {w\beta} \right\| - m\left\| {w\alpha} \right\|$, strictly above $0.27$ and $0.31$ respectively. To check the logs of the rational arguments put $z = \frac{a - b}{a + b}$ for $a > b > 0$. Use
+
+\begin{equation*}
+\FMdisplay{361}{0pt}{0 < \log\left( \frac{a}{b} \right) - 2\sum\limits_{i = 0}^{199}\frac{z^{2i + 1}}{2i + 1} \leq \frac{2z^{401}}{401\left( {1 - z^{2}} \right)}.}
+\end{equation*}
+
+At rank six $g \geq 125$ and $\left. |\frac{P}{Q} - 1 \middle| > 10^{- 24} \right.$ by the mean value theorem, while the stated relative error is below $10^{- 25}$. At rank seven $g \geq 125$, $x_{m} - g > 5 \cdot 10^{- 22}$ and $\log C > \frac{1}{3}$, giving $5\left( \frac{3}{2} \right)^{g}\left( {\frac{Q}{P} - 1} \right) > 3$.
+
+\textbf{Beyond $10^{20}$.} For $m \geq 10^{20}$ apply Matveev\textquoteright{}s real-field estimate as given by Bugeaud, Mignotte and Siksek \hyperlink{ref-BMS}{[BMS, }\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v163-n3-p05.pdf\#page=21}{Theorem 9.4}]. Use the three rational bases $B,\frac{1}{A},C$ with exponents $1,m,g$ for $\frac{P}{Q}$, and their reciprocals for $\frac{Q}{P}$. Modified heights are bounded by $\left( {3,5,4} \right)$ at rank six and $\left( {2,4,3} \right)$ at rank seven. With $H$ the product of these bounds, the logarithm of the absolute difference from one exceeds
+
+\begin{equation*}
+\FMdisplay{378}{0pt}{- 1.4 \cdot 30^{6} \cdot 3^{4.5}H\left( {1 + \log m} \right).}
+\end{equation*}
+
+This exceeds $- \frac{m}{128}$ and $- \frac{m}{80}$ respectively, first at $10^{20}$ and then by monotonicity of $\frac{m}{1 + \log m}$. At rank six use $g > \frac{m}{32}$ to bound the error by $3\exp\left( {- \frac{m}{64}} \right) + 2 \cdot 10^{10}\exp\left( {- \frac{m}{28}} \right) < \exp\left( {- \frac{m}{128}} \right)$. At rank seven $g > \frac{m}{13}$ gives $5\exp\left( {\frac{m}{39} - \frac{m}{80}} \right) > 3$. This proves \hyperlink{thmA}{Theorem~A} together with the finite checks.\nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\section[10 The capacity calculation at every rank]{\FMtarget{capacity}10\enspace{}The capacity calculation at every rank}
+
+We now leave the fixed ranks of \hyperlink{thmA}{Theorem~A}. For many observed row types we can compute the contribution of an entire domain at once. The identity in \hyperlink{thmD}{Theorem~D} gives both the large-row part of the count and four Whitney expansions. It needs no classification of the domains.
+
+To evaluate the identity we use the classification in the \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/binary-products/enumeration/Independent.md}{observed pivots note}, proved by a finite enumeration, and the families in the \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/binary-products/enumeration/Capacity.md}{capacity note}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ProductCapacity/Challenge.lean}{\FMcode{ProductCapacity}} proves the part with at least five extra forms. The rest is outside Lean and enters only the finite calculation at the end of this section. See Groenland and Johnston \hyperlink{ref-GJ}{[GJ, }\href{https://arxiv.org/abs/1810.02729}{Theorems 1\textendash{}2}] on possible intersection sizes.
+
+Let $r \geq 2$, $N = 2^{r - 1}$, $G = Nr!$. Write $I$ for the coordinate tests. Let $F$ range over sets of other projective linear forms whose common sign domain $D_{F} \subseteq U$ spans. These are finite in number since the values of a form on a basis chosen from its domain determine it. Write $h_{F}$ for the number of pair equalities $x_{i} = \pm x_{j}$ whose entire half-cube lies in $D_{F}$. Put
+
+\begin{equation*}
+\FMdisplay{397}{0pt}{\begin{matrix}
+{P_{T}(z)} & {= \sum\limits_{u = 0}^{|T|}N_{r + u}\left( {I \cup T} \right)z^{u},} \\
+{\mathrm{\Delta}(F)} & {= \sum\limits_{T \subseteq F}\left( {- 1} \right)^{|F| - |T|}y^{|T|}\frac{P_{T}(z)}{P_{T}(0)}.}
+\end{matrix}}
+\end{equation*}
+
+The exponent of $y$ records how many extra types are \emph{available}. The exponent of $z$ records how many of them are \emph{observed}.
+
+\begin{fmstatement}
+\FMtarget{thmD}\textbf{\color{ink}Theorem D.}\enspace For $a \geq \frac{15N}{32}$, $0 \leq u \leq t$,
+
+\begin{equation*}
+\FMdisplay{402}{0pt}{\frac{GJ_{r - 1}\left( {a,r + u,r + t} \right)}{a!\left( {r + u} \right)!} = \left\lbrack {y^{t}z^{u}} \right\rbrack\sum\limits_{F}\mathrm{\Delta}(F)\left( {\binom{|D_{F}|}{a} - h_{F}\binom{\frac{N}{2}}{a}} \right).}
+\end{equation*}
+Only domains of size at least $\frac{15N}{32}$ need be included.
+\end{fmstatement}
+
+\emph{Proof.}~ Fix a spanning $a$-set of rows with extra forms $E$. Formula \hyperlink{bases}{(3)} uses its normalized spanning polynomial $y^{|E|}\frac{P_{E}(z)}{P_{E}(0)}$. This is precisely $\sum_{F \subseteq E}\mathrm{\Delta}(F)$ by subset inversion. Interchange sums. We must count spanning $a$-subsets of each $D_{F}$.
+
+Every nonspanning set that large lies in a unique pair hyperplane. Indeed a hyperplane involving at least three coordinates meets at most $\frac{3}{8}$ of the cube. Condition on all but three involved bits, flip signs to make the three coefficients positive and use the antichain bound on three elements. Two different pair hyperplanes meet in at most a quarter. On a pair hyperplane the remaining bits are free. A form failing somewhere on it accepts at most three quarters of it, by fixing all but two nonzero coefficients and checking four sums. A form supported on a single axis has constant absolute value. Thus a pair hyperplane contributes precisely when it lies wholly in $D_{F}$. This proves the correction and the identity. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+Write $L_{x}\left( {y,z} \right)$ for the coefficient of $\binom{x}{a}$ in this sum, including the subtraction at $x = \frac{N}{2}$, and $L_{x,t}(z) = \left\lbrack y^{t} \right\rbrack L_{x}\left( {y,z} \right)$. This convention keeps each number of incident hyperplanes separate.
+
+\subsection[10.1 Two arrangements and two weights]{10.1\enspace{}Two arrangements and two weights}
+
+The threshold arrangement has projective sign normals in ${\mathbb{R}}^{n + 1}$. In the following table take its rank-$r$ flats incident with $q = r + t$ hyperplanes and divide the counts by $2^{n}$. For resonance take rank $r - 1$ and $q - 1$ hyperplanes, with no rescaling. For every $x \geq \frac{15N}{32}$ write $L = L_{x,t}$.
+
+\par\medskip\noindent\begingroup\small\centering
+\setlength{\tabcolsep}{5pt}
+\FMfit{table 8}{\linewidth}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Coefficient of $x^{n}$} & \textbf{First kind} & \textbf{Second kind} \\
+\midrule
+Resonance & $\frac{x}{G}\left( {rL\left( {- 1} \right) - L'\left( {- 1} \right)} \right)$ & $\frac{qx}{G}\left\lbrack z^{t} \right\rbrack L(z)$ \\
+Rescaled threshold & $\frac{x}{G}L\left( {- 1} \right)$ & $\frac{x}{G}\left\lbrack z^{t} \right\rbrack L(z)$ \\
+\bottomrule
+\end{tabular}%
+}\par\endgroup\medskip
+
+For threshold, order the chosen normals and orient their signs. The divisor for order is $\left( {r + u} \right)!$ and the residual orientation factor is $2^{n}$. For resonance the divisor is $\left( {r + u - 1} \right)!$ as in \hyperlink{whitney}{Section~6}. Both first-kind signs are $\left( {- 1} \right)^{u}$ and both second-kind counts take only the saturated set $u = t$. Now use $\sum_{a}\binom{x}{a}a!S\left( {n + 1,a} \right) = x^{n + 1}$. The omitted small indices cannot affect the claimed bases since $S\left( {n + 1,a} \right)$ has no base larger than $a$.
+
+\subsection[10.2 When at least five extra columns are available]{10.2\enspace{}When at least five extra columns are available}
+
+The classification leaves just a star for $t \geq 5$. Up to signed permutations its extra forms are $x_{1} + x_{2} + x_{i}$ on distinct leaves $i$. Thus $5 \leq t \leq r - 2$ and at $r \geq 7$ the maximum capacity over $a \geq \frac{15N}{32}$ is $2r - 2$. Each spanning subset of tests uses at least one member of each of $t + 1$ pairs, with both members in at least one pair. Pair the two core coordinates, then each leaf with its test. Modulo the core sum these pairs give independent directions. A doubled pair restores the sum. Thus $zP_{T}(z) = \left( {2 + z} \right)^{t + 1} - 2^{t + 1}$, omitting compulsory unused axes.
+
+For $h = \frac{N}{2}$, the number of spanning $a$-sets with exactly $t$ extra forms is
+
+\begin{equation*}
+\FMdisplay{450}{0pt}{A_{t} = 2^{t + 1}\binom{r}{2}\binom{r - 2}{t}\sum\limits_{j = 0}^{r - 2 - t}\left( {- 2} \right)^{j}\binom{r - 2 - t}{j}\left( {\binom{h + \frac{h}{2^{t + j}}}{a} - \binom{h}{a}} \right).}
+\end{equation*}
+
+A star on $t + j$ leaves gives $\binom{t + j}{t}$ subfamilies of size $t$. Its domain has the main deficient half and a further $\frac{h}{2^{t + j}}$ points. Inverting the count of contained subfamilies gives the expression. Consequently the left side of \hyperlink{thmD}{Theorem~D} equals $A_{t}\frac{\binom{t}{u}}{\left( {u + 1} \right)2^{u}}$.
+
+When $t = r - 2 \geq 5$, every leaf is used. The exceptional slice of the star is then a single projective point, and the main half cannot span without it. Thus an $a$-set attaining this capacity has at most $h + 1$ points. The complete domain realizes that bound. In rank seven $h = 32$, so twelve compatible types can occur on at most 33 observed rows up to sign. In the stipulated large-row range those sizes are 30, 31, 32 and 33.
+
+\textbf{Finite calculation.} The companion note \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/binary-products/enumeration/Capacity.md}{enumeration/Capacity.md} gives the full list, including smaller extra counts. The terms on four, five and six active axes were computed by two methods. All 37 nonzero boundary coefficients agree. At $r = 7$ the result predicts all 183 positive triples at $a \geq 30$ and every zero in this range before comparison to the rank-seven table.
+
+\section[11 A direct comparison with prior results at rank five]{\FMtarget{rankfive}11\enspace{}A direct comparison with prior results at rank five}
+
+An alternate way of marking observed points yields a binary support $S$ and a set of compatible nonzero binary-valued linear forms. For a spanning support write $n_{j}$ for the number of spanning $j$-subsets of these forms. If the rank is $d$, the basis correction is $B = n_{d}$ and the absolute Möbius weight is $\mu = \sum_{j}\left( {- 1} \right)^{j - d}n_{j}$. This construction gives
+
+\begin{equation*}
+\FMdisplay{468}{0pt}{\frac{C_{d}\left( {i,j} \right)}{i!j!} = \frac{1}{d!}\sum\limits_{|S| = i}\frac{n_{j}(S)}{B(S)}.}
+\end{equation*}
+
+Here $S$ ranges over spanning subsets of the nonzero binary cube. Indeed one orders the $i$ points and $j$ forms and then divides out the $d!B(S)$ ordered bases in the entire compatible column space. The \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/binary-products/enumeration/Pointed.md}{marked calculation} gives the contraction from sign coordinates.
+
+Grigoryants \hyperlink{ref-Gri}{[Gri, }\href{https://arxiv.org/pdf/2612.20979v1\#page=12}{Theorem 4 and Section 4}] uses greedy bases, compatible forms and a distinguished zero block. At $d = 5$ the \href{https://github.com/vardang/resonance-counts/tree/1c3c1276262efee4c952b62c29334bb5a8560df8}{direct certificate} and our recomputation agree in all 509 occupied histogram cells, with 128 pairs $\left( {\mu,B} \right)$. All 27 Stirling coefficients agree as well. Exactly one pair combines two spanning profiles. It occurs at $i = 11$ with $\left( {\mu,B} \right) = \left( {25,69} \right)$.
+
+\par\medskip\noindent\begingroup\small\centering
+\setlength{\tabcolsep}{3pt}
+\FMfit{table 9}{\linewidth}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Supports} & $n_{5}$ & $n_{6}$ & $n_{7}$ & $n_{8}$ & $n_{9}$ \\
+\midrule
+3,105 & 69 & 70 & 34 & 9 & 1 \\
+8,280 & 69 & 71 & 35 & 9 & 1 \\
+\bottomrule
+\end{tabular}%
+}\par\endgroup\medskip
+
+All later counts vanish. The profiles differ by one at each of two adjacent indices, so the alternating sum cancels their difference. Once the remaining profiles and the two possibilities are known, transposition $C_{5}\left( {11,6} \right) = C_{5}\left( {6,11} \right)$ recovers the split. This example explains the value of retaining the observed sizes.
+
+\section[12 Which entries can be nonzero at higher ranks?]{\FMtarget{support-shapes}12\enspace{}Which entries can be nonzero at higher ranks?}
+
+There are two questions even when we cannot compute the whole table. Which positions can be positive? How many labelled matrices occupy a position on the boundary? Theorem S of the main paper gives the sizes for the first question and the entries for the second. Neither needs the enumerations in \hyperlink{finite}{\S{}5}.
+
+\subsection[12.1 The support and the largest capacity]{12.1\enspace{}The support and the largest capacity}
+
+Begin with $\left( {1,1} \right)$. At each of $d$ steps replace a pair $\left( {a,b} \right)$ by both $\left( {2a,b + 1} \right)$ and $\left( {a + 1,2b} \right)$, keeping the coordinatewise maximal pairs of the new list. Call the final list $\mathcal{F}_{d}$ and put
+
+\begin{equation*}
+\FMdisplay{489}{0pt}{B(a) = \max\left\{ {q:\left( {u,q} \right) \in \mathcal{F}_{d},u \geq a} \right\}\quad\left( {d + 1 \leq a \leq 2^{d}} \right).}
+\end{equation*}
+
+\begin{fmstatement}
+\FMtarget{all-support}\textbf{\color{ink}Theorem E.}\enspace For $d \geq 1$ the positive entries $C_{d}\left( {a - 1,b - 1} \right)$ are exactly those with $d + 1 \leq a \leq 2^{d}$ and $d + 1 \leq b \leq B(a)$. At each such entry, the largest $q$ with $J_{d}\left( {a,b,q} \right) > 0$ is $B(a)$. If $\left( {a_{i},q_{i}} \right)$ are the members of $\mathcal{F}_{d}$ in increasing order of $a_{i}$ and $a_{0} = d$, the number of positive entries is
+
+\begin{equation*}
+\FMdisplay{501}{0pt}{N_{d} = \sum\limits_{i \geq 1}\left( {a_{i} - a_{i - 1}} \right)\left( {q_{i} - d} \right),}
+\end{equation*}
+summing over the list.
+\end{fmstatement}
+
+\emph{Proof.}~ The first part is Corollary 4 of the main paper. Adjoining every available column type preserves the rank. This gives the upper bound on $q$. Conversely, take a basic matrix of size $\left( {a - 1} \right) \times \left( {B(a) - 1} \right)$ and rank $d$. Keep a basis of columns and enough other columns to reach $b - 1$ before bordering. Every omitted column is a linear combination of those kept. Thus the rows remain distinct and nonzero, and the capacity is unchanged. Finally $B(a) = q_{i}$ for $a_{i - 1} < a \leq a_{i}$ in the required range. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\par\medskip\noindent\begingroup\small\centering
+\setlength{\tabcolsep}{3pt}
+\FMfit{table 10}{\linewidth}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+$d$ & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 \\
+\midrule
+$N_{d}$ & 46 & 157 & 490 & 1,431 & 3,948 & 10,421 & 26,648 & 66,307 & 161,919 \\
+$\left| \mathcal{F}_{d} \right|$ & 8 & 14 & 22 & 34 & 52 & 72 & 104 & 140 & 178 \\
+\bottomrule
+\end{tabular}%
+}\par\endgroup\medskip
+
+For example, sign matrices of rank eight have 1,431 possible ordered pairs of type counts. To estimate how quickly this number grows, interpret the sum in \hyperlink{all-support}{Theorem~E} as an area.
+
+\subsection[12.2 The leading coefficient varies with rank]{12.2\enspace{}The leading coefficient varies with rank}
+
+\begin{fmstatement}
+\FMtarget{support-profile}\textbf{\color{ink}Theorem F.}\enspace Put $l = 2^{\lfloor{\log_{2}{({2d/3})}}\rfloor}/d$, so $1/3 < l \leq 2/3$. Then
+
+\begin{equation*}
+\FMdisplay{514}{0pt}{\frac{N_{d}}{d^{2}2^{d}} = \frac{3}{8} + \frac{\left( {1 - 2l} \right)^{2}}{24l}\left\{ \begin{matrix}
+{7l - 2\ } & {\text{if}\ l \leq 1/2} \\
+{4 - 5l\ } & {\text{if}\ l \geq 1/2}
+\end{matrix} \right. + O\left( {\left( {\log d} \right)/d} \right).}
+\end{equation*}
+In particular the limits along $d = 2^{j}$ and $d = 3 \cdot 2^{j}$ are respectively $3/8$ and $41/108$.
+\end{fmstatement}
+
+\emph{Proof.}~ \textbf{Replacing graphs by two runs.} Give each pair $\left( {a,b} \right)$ the rectangle $\left\lbrack {0,a} \right\rbrack \times \left\lbrack {0,b} \right\rbrack$. The union for $\mathcal{F}_{d}$ has area $N_{d} + O\left( {d2^{d}} \right)$, since the first $d$ rows and columns are omitted from $N_{d}$. A graph obtained by adding $k$ isolated and then $d - k$ universal vertices has pair $\left( {\left( {k + 1} \right)2^{d - k},2^{k} + d - k} \right)$. Its complement reverses the pair. These are the two-run rectangles.
+
+Every maximal pair has $ab \geq d2^{d}/4$. Indeed let $a \geq b$ and $k = \left\lceil {\log_{2}a} \right\rceil$. Then $k \geq d/2$, since otherwise the two-run pair with $\left\lceil {d/2} \right\rceil$ initial isolates would dominate both coordinates strictly. The reversed two-run pair at $k$ gives $b \geq \left( {k + 1} \right)2^{d - k}$ by maximality. Use $a > 2^{k - 1}$.
+
+Lemma 13 of the main paper now puts the full union inside the two-run union dilated about the origin by $1 + O\left( {\left( {\log d} \right)/d} \right)$, and the reverse inclusion holds without dilation. Simplify the two-run pairs and their reversals to
+
+\begin{equation*}
+\FMdisplay{537}{0pt}{\left( {2^{k},k2^{d - k}} \right),\quad\left( {k2^{d - k},2^{k}} \right),\quad 1 \leq k \leq d.}
+\end{equation*}
+
+The sum of the areas removed is $O\left( {d2^{d}} \right)$, by $\sum_{k \geq 0}\left( {k + 1} \right)2^{- k} = 4$. Each simplified family has union area $O\left( {d^{2}2^{d}} \right)$, by summing the areas in vertical strips for the first and transposing for the second. Hence the error so far is $O\left( {d\left( {\log d} \right)2^{d}} \right)$.
+
+\textbf{One vertical strip.} The two families overlap, so we need the larger of their heights at each point. Let $2^{j - 1} < x \leq 2^{j}$, $1 \leq j \leq d$, $t = d - j$, and $z = x/2^{j}$. The first family has height $j2^{t}$. In the second, the rectangle with $k = t + r$ contributes height $2^{t + r}$ when $2^{r}z \leq t + r$. Let $L = \left\lceil {\log_{2}\left( {2d} \right)} \right\rceil$. When $j,t \geq L$, $r = 0$ is feasible and the largest feasible $r$ is at most $L$. Replace $t + r$ in the test by $t$. For any $0 \leq r \leq L$ this changes the eligible interval of $z$ by at most $r2^{- r}$, costing at most $r2^{d}$ in area. A loss needs $t \leq 2^{r} \leq 2\left( {t + L} \right) \leq 4t$, so there are at most three such indices. The end strips with $j < L$ or $t < L$ cost $O\left( {d2^{d}} \right)$ each because the area of each rectangle is at most $d2^{d}$ and the union height at $x$ is at most $d2^{d}/x$. The strip $x \leq 1$ costs at most $2^{d}$.
+
+\textbf{Integrating.} The largest admissible power of two in the new test can drop at most once within a strip. Put $u = t/d$ and $w = 2^{\lceil{\log_{2}{({du})}}\rceil}/d$. The new second height, divided by $d2^{t}$, is $w$ up to $z = u/w$, then $w/2$. Thus the strip contributes $d2^{d}g(u)$ where
+
+\begin{equation*}
+\FMdisplay{577}{0pt}{g(u) = \left( {u/w - 1/2} \right)\max\left( {1 - u,w} \right) + \left( {1 - u/w} \right)\max\left( {1 - u,w/2} \right).}
+\end{equation*}
+
+For $u \leq 1/3$ this is $\left( {1 - u} \right)/2$ and for $u \geq 2/3$ it is $u/2$, since $u \leq w \leq 2u$. Use the limiting value at zero. On the middle third $w$ changes from $l$ to $2l$ at $u = l$. Simplifying, $g(u)$ equals $\left( {1 - u} \right)/2$ up to $\min\left( {l,1 - l} \right)$ and $u/2$ from $\max\left( {l,1 - l} \right)$ on. Between those two points its formula is
+
+\begin{equation*}
+\FMdisplay{592}{0pt}{\left\{ \begin{matrix}
+{\left( {1 - u} \right)/2 + \left( {u/l - 1/2} \right)\left( {u + l - 1} \right)\ } & {\text{if}\ l \geq 1/2} \\
+{u/2 + \left( {1 - u/\left( {2l} \right)} \right)\left( {1 - l - u} \right)\ } & {\text{if}\ l \leq 1/2.}
+\end{matrix} \right.}
+\end{equation*}
+
+These pieces join continuously and their slopes are bounded independently of $d$. Replacing the average over strips by the integral from zero to one costs $O\left( {1/d} \right)$, with a further $O\left( {L/d} \right)$ to restore the end strips. The integral of $\max\left( {u,1 - u} \right)/2$ is $3/8$. Integrating the difference on the middle interval gives the displayed correction. The two subsequences have $l = 1/2$ and $l = 2/3$. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\section[13 Counting at a maximal pair]{\FMtarget{maximal-counts}13\enspace{}Counting at a maximal pair}
+
+Counting positions used only the sizes of a maximal table. Keeping the labels requires its symmetries. Fix $\left( {a,q} \right) \in \mathcal{F}_{d}$, $d \geq 1$. A word $w$ of length $d$ builds a threshold graph $H$ by adding isolated vertices for $I$ and universal vertices for $U$. Take all words giving $\left( {c(H),i(H)} \right) = \left( {a,q} \right)$. The first letter has no effect. To count once, make it the same as the second letter for $d \geq 2$ and take $I$ for $d = 1$. The word is then determined by the isomorphism class. Indeed, with at least two vertices the graph has isolated or universal vertices, never both. All choices of the last vertex are interchangeable. Delete one and repeat.
+
+For each word let $r_{1},\ldots,r_{k}$ be the lengths of its consecutive constant runs. Set
+
+\begin{equation*}
+\FMdisplay{613}{0pt}{A(w) = 2^{d}\left( {r_{1} + 1} \right)!\prod\limits_{j = 2}^{k}\left( r_{j} \right)!.}
+\end{equation*}
+
+Let $L_{w}(b)$ count the unordered choices of $b$ stable sets $D$ for which the vectors $\left( {1,\mathbf{1}_{D}} \right)$ span ${\mathbb{R}}^{d + 1}$, with $\mathbf{1}_{D}$ the incidence vector.
+
+\begin{fmstatement}
+\FMtarget{boundary-formula}\textbf{\color{ink}Theorem G.}\enspace For $d + 1 \leq b \leq q$,
+
+\begin{equation*}
+\FMdisplay{621}{0pt}{J_{d}\left( {a,b,q} \right) = a!b!\sum\limits_{w}\frac{L_{w}(b)}{A(w)},\quad C_{d}\left( {a - 1,q - 1} \right) = a!q!\sum\limits_{w}\frac{1}{A(w)}.}
+\end{equation*}
+\end{fmstatement}
+
+\emph{Proof.}~ \textbf{The complete table.} A binary matrix counted on the left gives a reduced sign table on $a,b$ types by the border normalization in \hyperlink{three}{\S{}2}. Adjoin all available projective column types. Its shape is now the maximal pair $\left( {a,q} \right)$. Theorem S of the main paper identifies it, up to signs and permutations, with the table of a threshold graph $H$. The entry in row $C$ and column $D$ is $1 - 2\left| {C \cap D} \right|$, for cliques $C$ and stable sets $D$. By the empty row and the singleton rows the spanning condition on columns is exactly that defining $L_{w}(b)$. The other rows are linear combinations of these. Conversely retaining any such choice preserves all row distinctions, and the capacity is $q$ since a further type would violate maximality.
+
+\textbf{Symmetries.} Use the realization in the proof of Theorem D of the main paper. The row vectors with both signs are the vertices of a sequentially Hanner polytope, and the column forms with both signs are the facet normals at right hand side one. This holds for the segment and is maintained by the prism and bipyramid operations, which exchange roles for the normals. See also Freij et al. \hyperlink{ref-FHSZ}{[FHSZ, }\href{https://arxiv.org/pdf/1201.5790v1\#page=3}{proof of Theorem~3.3}]. Different words give inequivalent tables because the sign table determines the graph up to isomorphism, as shown in \textquotedblleft{}Recognizing the graph\textquotedblright{} in the proof of Theorem S. Every linear symmetry of the polytope permutes the two lists up to signs. Conversely two full rank factorizations of the same matrix differ by an invertible map. Hence the signed permutations preserving the table are exactly these symmetries.
+
+The first run gives a cube or cross-polytope of dimension $r_{1} + 1$, with $2^{r_{1} + 1}\left( {r_{1} + 1} \right)!$ symmetries. Each further run of length $r$ multiplies the order by $2^{r}r!$. To see this for a prism run, the base $Q$ is then a bipyramid of dimension at least three. It cannot be a prism, by the degree comparison of the main paper. In $Q \times \left\lbrack {- 1,1} \right\rbrack^{r}$ the only pairs of translated facets covering all vertices are the $r$ coordinate pairs. Any other such pair would project to a pair of translated facets covering the vertices of $Q$, making it a prism. A symmetry acts by a signed permutation on these $r$ coordinates. After undoing that permutation it has the form $\left( {x,t} \right)\mapsto\left( {Bx + Ct,t} \right)$, since the centre is fixed. Varying $t$ cannot translate a bounded base into itself, so $C = 0$. All the indicated symmetries occur. For bipyramid runs take polars. The order obtained is $2A(w)$.
+
+\textbf{Labels.} We must divide by the symmetries of the complete table even when we observe only $b$ columns. Order the $a$ rows and the $b$ chosen columns, normalize the first row and column, and delete the border. An equality of the resulting labelled arrays gives a signed equivalence of the restricted sign tables. It extends to the full tables because the chosen columns span and the complete set is exactly the sign columns in that span up to sign. The underlying permutations of the full table have order $A(w)$ as a group, since simultaneous negation is the only nonidentity switch fixing every entry. The action of this permutation group on the ordered choices is free. A stabilizer fixes all the rows and the chosen columns. One fixed column already forces all row signs equal, so the remaining projective columns are fixed as well. Dividing $a!b!L_{w}(b)$ by $A(w)$ and summing gives the first formula. Take $b = q$ for the second, since at this maximal pair no larger capacity can occur. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\subsection[13.1 How many columns may be omitted?]{\FMtarget{first-loss}13.1\enspace{}How many columns may be omitted?}
+
+Deleting columns is harmless until the remaining indicators cease to span affinely. We will find the first deletion size $\lambda$ where this can happen and the number $e$ of ways it happens. For the word of all $I$ set $\lambda = 2^{d - 1}$ and $e = d\left( {d + 1} \right)$. Otherwise write the word as $w'U^{r}I^{t}$ with $r \geq 1$, $t \geq 0$ and $w'$ empty or ending in $I$. Set $\lambda = 2^{t}$ and let $e = r$ when $w'$ is nonempty, $e = r + 1$ otherwise.
+
+\begin{fmstatement}
+\FMtarget{deletion-count}\textbf{\color{ink}Corollary 13.1.}\enspace For $0 \leq j \leq \lambda$ we have
+
+\begin{equation*}
+\FMdisplay{668}{0pt}{L_{w}\left( {q - j} \right) = \binom{q}{j} - \left\{ \begin{matrix}
+0 & {j < \lambda} \\
+e & {j = \lambda}
+\end{matrix} \right..}
+\end{equation*}
+\end{fmstatement}
+
+\emph{Proof.}~ The stable set indicators are built by taking a product with $\left\{ {0,1} \right\}$ at $I$ and adjoining an apex in a fresh coordinate at $U$. The rank drops when the retained indicators lie in an affine hyperplane. For the full cube a largest hyperplane intersection has half the points. Solving for a coordinate shows that equality requires an affine function that is binary on the whole smaller cube. These functions are the constants zero and one, the coordinates and their complements, by varying one coordinate at a time. The distinct hyperplanes are $x_{i} = 0,1$, $x_{i} = x_{j}$ and $x_{i} = 1 - x_{j}$, giving $e = d\left( {d + 1} \right)$.
+
+In the other case the set just after the final run of $U$ has size $q_{0} \geq 3$. Its largest hyperplane intersections omit a single point. The $r$ apices can be omitted this way, and if the word begins with that run the whole set is an affine basis. Otherwise the preceding product has at least two points in each layer. Each of its points lies on a parallelogram and hence in the affine span of the others. This proves the count $e$. In each of the $t$ product steps a hyperplane involving the new coordinate contains at most one point per fibre. Lifting a largest intersection from the base gives strictly more than half and doubles its size. Thus only the lifts are largest, so the minimum loss doubles and the number of ways to attain it stays $e$. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\textbf{Example.} At $d = 6$, $\left( {a,q} \right) = \left( {18,20} \right)$ comes from $U^{4}I^{2}$. Here $A(w) = 2^{6} \cdot 5! \cdot 2! = 15360$, $\lambda = 4$ and $e = 5$. Thus $C_{6}\left( {17,19} \right) = 18!\, 20!/15360$. Omitting three columns allows all $\binom{20}{3}$ choices. Omitting four leaves $\binom{20}{4} - 5$. Both answers refer to unordered choices before applying the label factor in \hyperlink{boundary-formula}{Theorem~G}.
+
+\section[Verification]{Verification}
+
+Each Lean comparison named here is a folder in \FMcode{Review}. Its file \FMcode{Challenge.lean} states the results and imports only Mathlib, \FMcode{Solution.lean} proves them, and \FMcode{comparator.json} lists the statements to compare. None of these folders is in the public repository.
+
+\textbf{Checked in Lean.} \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ProductSpanning/Challenge.lean}{\FMcode{ProductSpanning}} has twelve statements. Six lead to \hyperlink{thmD}{Theorem~D}: formula \hyperlink{bases}{(3)}, two on finiteness, the count of spanning sets in one domain, and the theorem with and without the restriction to large domains. Six are about \hyperlink{squares}{\S{}7}: all ranks in \hyperlink{thmC}{Theorem~C} from exact integer certificates, the two degrees of freedom at $d = 5$, the two maps as counts of matrices and Whitney numbers, and that gaps zero through $M - 1$ suffice.
+
+\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ProductTables/Challenge.lean}{\FMcode{ProductTables}} has eighteen. Nine are identities at every rank: the symmetry and refinement of $C_{d}$, label partitions, \hyperlink{border}{(1)}, \hyperlink{inversion}{(4)}, and the formulas for $w_{d}(n)$ and $f_{d}(n)$ with their refinements by $q$. One says that the Möbius function used there exists and is unique. Seven are about \hyperlink{thmA}{Theorem~A}: the intervals on squares and with two extra columns, a threshold $g_{m}$ for every $m$, and its exact value for $m \leq 406$ at rank six and $m \leq 207$ at rank seven, without ties there. This includes all exceptions in \hyperlink{tab-gaps}{Tables~2\textendash{}4}. One gives the positions of the positive entries in the two tables.
+
+\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ProductCapacity/Challenge.lean}{\FMcode{ProductCapacity}} has seventeen, at every rank and without a table: the coefficients of $x^{n}$ for the two arrangements in \hyperlink{capacity}{\S{}10}, and the case of at least five extra columns with its classification.
+
+\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ProductSequences/Challenge.lean}{\FMcode{ProductSequences}} has seventeen. Fourteen are about $B_{5}\left( {n,n} \right)$, $B_{6}\left( {n,n} \right)$, $w_{6}$ and $f_{6}$: their exponential terms, first terms and values, the recurrence orders except that of $B_{5}\left( {n,n} \right)$, and the ratio of $w_{6}$ to $f_{6}$. The others are the least recurrence order of any such sum of powers, the numbers of listed terms, and the example with positive entries at $d = 5$ in \hyperlink{squares}{\S{}7}.
+
+\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ProductGrowing/Challenge.lean}{\FMcode{ProductGrowing}} has seven statements about the method of \hyperlink{growing}{\S{}3}, at every rank: the completion, one more row, the orbits, both recurrences, and formula \hyperlink{pivots}{(2)}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ProductTableFive/Challenge.lean}{\FMcode{ProductTableFive}} has six: the table $C_{5}$ for all sizes, its refinement $J_{5}$ with 567 positive entries, the positions of the positive entries, and three parts of \hyperlink{thmA}{Theorem~A} at rank six without a hypothesis. These are the intervals on squares, a threshold for every $m$, and its exact value for $m \leq 406$. The proof checks a list of 1,547 completions with all their extensions by one point. A program outside Lean wrote this list, but the proof does not rely on the program.
+
+\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ProductRounding/Challenge.lean}{\FMcode{ProductRounding}} has eight statements, about long sides. Two give the rule $g_{m} = \left\lfloor x_{m} \right\rfloor + 1$ from side 394 or 163 on, the numbers 134 and 60 of exceptional sides, and that the start is best possible. Two prove for every side up to $10^{20}$ that this $g_{m}$ is the first gap with a strict majority, and that there are no ties. One gives the two integer witnesses in \hyperlink{separation}{\S{}9.2}. Two extend this to all longer sides, from Matveev\textquoteright{}s estimate, and one gives the bounds on logarithms behind its modified heights.
+
+Three more cover \hyperlink{support-shapes}{\S{}12} and \hyperlink{maximal-counts}{\S{}13}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ProductSupport/Challenge.lean}{\FMcode{ProductSupport}} has five statements: \hyperlink{all-support}{Theorem~E} in three parts, that the maximum $B(a)$ exists for $a \leq 2^{d}$, and the table after it. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ProductProfile/Challenge.lean}{\FMcode{ProductProfile}} has five about \hyperlink{support-profile}{Theorem~F}: that there are finitely many positive entries, the range of $l$, the leading term with its error, and the two limits. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ProductBoundary/Challenge.lean}{\FMcode{ProductBoundary}} has six: that each isomorphism class of graphs at a maximal pair has exactly one word, the two formulas of \hyperlink{boundary-formula}{Theorem~G}, that every word has the numbers $\lambda$ and $e$ of \hyperlink{first-loss}{\S{}13.1}, \hyperlink{deletion-count}{Corollary 13.1}, and the example after it.
+
+The four statements of \FMcode{ProductTables} and the two of \FMcode{ProductRounding} about majorities at rank seven have the table $C_{6}$ as a hypothesis. For sides beyond $10^{20}$, Matveev\textquoteright{}s estimate for $\frac{P}{Q}$ with the bases $B,\frac{1}{A},C$ is a hypothesis at both ranks. The form for $\frac{Q}{P}$ in \hyperlink{separation}{\S{}9.2} is not used in Lean. Those of \FMcode{ProductSequences} about $B_{6}$, $w_{6}$ and $f_{6}$ assume $C_{6}$ or the 389 entries of $J_{6}$ with $b = q$. The statements of \FMcode{ProductTables} about rank six and that of \FMcode{ProductSequences} about $B_{5}$ are written with $C_{5}$ as a hypothesis, which \FMcode{ProductTableFive} proves. The Lean files list all these values, and they equal the output of the enumeration. \hyperlink{thmC}{Theorem~C} uses only the positions of the positive entries.
+
+\textbf{Proved only on paper.} The order of the group of symmetries in the proof of \hyperlink{boundary-formula}{Theorem~G}, the error estimates in \hyperlink{allsizes}{\S{}9}, the two formulas for $N_{j}$ and the argument for arithmetic modulo 37 in \hyperlink{finite}{\S{}5}, the expansion in the numbers $A_{uv}$ in the proof of \hyperlink{thmC}{Theorem~C}, and the formula for $C_{d}\left( {i,j} \right)$ with $n_{j}/B$ in \hyperlink{rankfive}{\S{}11}. No comparison states that the two enumerations in \hyperlink{finite}{\S{}5} reach every case.
+
+\textbf{Differences.} Lean proves the rounding rule with other bounds than those in \hyperlink{allsizes}{\S{}9}.
+
+\textbf{Computed.} The program \FMcode{boundary\_counts.py} evaluates the formulas in \hyperlink{support-shapes}{\S{}12} and \hyperlink{maximal-counts}{\S{}13}. Its tests compare every position of $C_{d}$ and the entries at maximal pairs through $d = 6$. For $J_{6}$ they check the largest capacity at all 490 positions, 108 entries by \hyperlink{deletion-count}{Corollary 13.1} and 33 more by direct tests of spanning. The general proofs use no computation.
+
+The tables $C_{6}$ and $J_{6}$ in \hyperlink{thmB}{Theorem~B}, and the lists of coefficients and triples in the note at the end of \hyperlink{capacity}{\S{}10}, come from the enumerations. The percentages in \hyperlink{intro}{\S{}1}, the peak in \hyperlink{fig-majority}{Figure~1} and the comparison with the certificate of Grigoryants in \hyperlink{rankfive}{\S{}11} are computed as well. The program for the percentages is \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/binary-products/enumeration/checks/surjections.py}{enumeration/checks/surjections.py}.
+
+Run bash replay.sh new-build in the accompanying enumeration directory with Python 3.10 or later and a C++20 compiler supporting 128-bit integers. The \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/binary-products/enumeration/README.md}{data and comparison guide} gives the file formats and the optional comparisons to earlier work. The \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/binary-products/enumeration/replay.sh}{replay script} rebuilds both tables before comparing the entries and includes the tests for \hyperlink{thmD}{Theorem~D}. The \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/binary-products/enumeration/arguments/Rounding.md}{rank-six} and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/binary-products/enumeration/arguments/SevenBoundary.md}{rank-seven} notes give the complete estimates underlying \hyperlink{thmA}{Theorem~A}. The finite checks are part of the arguments.
+
+\textbf{Checks.} The 10 comparisons have 101 statements in all. With Lean and Mathlib 4.37.0, Comparator matched every statement with its proof, and three kernels accepted the proofs: Lean\textquoteright{}s own, NanoDa and con-ron. The proofs use no axioms other than \FMcode{propext}, \FMcode{Quot.sound} and \FMcode{Classical.choice}. The runs were made on an existing build and without Comparator\textquoteright{}s inner sandbox, which the container does not allow. They do not show that a statement says what the paper claims.
+
+\section[AI disclosure]{AI disclosure}
+
+Large language models contributed ideas, drafted and checked proofs, and wrote code and text. Errors may remain in the arguments or in the translation of mathematical claims into formal statements. This paper has not been peer reviewed.
+
+\section[References]{References}
+
+\FMreference{\FMtarget{ref-BEK}[BEK]} T. Brysiewicz, H. Eble and L. Kühne. \href{https://doi.org/10.1007/s00454-023-00557-2}{\emph{Computing Characteristic Polynomials of Hyperplane Arrangements with Symmetries}}. \emph{Discrete Comput. Geom.} \textbf{70} (2023), 1356\textendash{}1377. \href{https://arxiv.org/pdf/2105.14542v3}{Preprint}, whose numbering is used here.
+
+\FMreference{\FMtarget{ref-BMS}[BMS]} Yann Bugeaud, Maurice Mignotte and Samir Siksek. \href{https://doi.org/10.4007/annals.2006.163.969}{\emph{Classical and modular approaches to exponential Diophantine equations I. Fibonacci and Lucas perfect powers}}. \emph{Ann. of Math.} \textbf{163} (2006), 969\textendash{}1018. \href{https://annals.math.princeton.edu/wp-content/uploads/annals-v163-n3-p05.pdf}{PDF}.
+
+\FMreference{\FMtarget{ref-CS}[CS]} Zachary Chroman and Mihir Singhal. \href{https://arxiv.org/abs/2106.09940}{\emph{Computations associated with the resonance arrangement}}. arXiv:2106.09940v2 (2021).
+
+\FMreference{\FMtarget{ref-FHSZ}[FHSZ]} Ragnar Freij, Matthias Henze, Moritz W. Schmitt and Günter M. Ziegler. \href{https://doi.org/10.37236/3315}{\emph{Face Numbers of Centrally Symmetric Polytopes Produced from Split Graphs}}. \emph{Electron. J. Combin.} \textbf{20}(2) (2013), P32. \href{https://arxiv.org/abs/1201.5790v1}{Preprint}, whose numbering is used here.
+
+\FMreference{\FMtarget{ref-GJ}[GJ]} C. Groenland and T. Johnston. \href{https://doi.org/10.1016/j.jcta.2019.105142}{\emph{Intersection sizes of linear subspaces with the hypercube}}. \emph{J. Combin. Theory Ser. A} \textbf{170} (2020), 105142. \href{https://arxiv.org/pdf/1810.02729v1}{Preprint}.
+
+\FMreference{\FMtarget{ref-Gri}[Gri]} V. Grigoryants. \href{https://arxiv.org/abs/2612.20979}{\emph{The Resonance Arrangement in Dimensions Ten and Eleven}}. arXiv:2612.20979v1 (2026).
+
+\FMreference{\FMtarget{ref-KTT}[KTT]} H. Kamiya, A. Takemura and H. Terao. \href{https://eprints.lib.hokudai.ac.jp/repo/huscap/all/46876/AAM47-2_379-400.pdf}{\emph{Ranking patterns of unfolding models of codimension one}}. \emph{Adv. in Appl. Math.} \textbf{47} (2011), 379\textendash{}400.
+
+\FMreference{\FMtarget{ref-Kuh}[Kuh]} L. Kühne. \href{https://doi.org/10.1007/s00493-023-00006-x}{\emph{The Universality of the Resonance Arrangement and Its Betti Numbers}}. \emph{Combinatorica} \textbf{43} (2023), 277\textendash{}298. \href{https://arxiv.org/pdf/2008.10553}{Preprint}.
+
+\FMreference{\FMtarget{ref-ZB}[ZB]} N. K. Zuev and M. V. Bludov. \href{https://arxiv.org/abs/2611.41486}{\emph{Asymptotic of Betti numbers of the resonance arrangement}}. arXiv:2611.41486v1 (2026).
+
+\FMreference{\FMtarget{ref-Ziv}[Ziv]} M. Živković. \href{https://doi.org/10.1016/j.laa.2005.10.010}{\emph{Classification of small $\left( {0,1} \right)$ matrices}}. \emph{Linear Algebra Appl.} \textbf{414} (2006), 310\textendash{}346. \href{https://arxiv.org/pdf/math/0511636v1}{Preprint}.
+\end{document}

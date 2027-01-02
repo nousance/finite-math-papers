@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.BallsStrip.Challenge",
+  "solution_module": "Review.BallsStrip.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsStrip.strip_relative",
+    "FiniteMath.Verification.BallsStrip.strip_bounded",
+    "FiniteMath.Verification.BallsStrip.strip_many"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.SymmLawsGroup.Challenge",
+  "solution_module": "Review.SymmLawsGroup.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmLawsGroup.zero_or_free",
+    "FiniteMath.Verification.SymmLawsGroup.smaller_zero",
+    "FiniteMath.Verification.SymmLawsGroup.no_zero"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

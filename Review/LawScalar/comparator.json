@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.LawScalar.Challenge",
+  "solution_module": "Review.LawScalar.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LawScalar.constants",
+    "FiniteMath.Verification.LawScalar.large_enough",
+    "FiniteMath.Verification.LawScalar.scalar",
+    "FiniteMath.Verification.LawScalar.scalar_large"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

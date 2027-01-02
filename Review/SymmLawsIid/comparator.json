@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Review.SymmLawsIid.Challenge",
+  "solution_module": "Review.SymmLawsIid.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmLawsIid.independent",
+    "FiniteMath.Verification.SymmLawsIid.criterion",
+    "FiniteMath.Verification.SymmLawsIid.obstruction",
+    "FiniteMath.Verification.SymmLawsIid.limiting_cost",
+    "FiniteMath.Verification.SymmLawsIid.cost_lower"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.BallsOverlap.Challenge",
+  "solution_module": "Review.BallsOverlap.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsOverlap.overlap",
+    "FiniteMath.Verification.BallsOverlap.strict"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

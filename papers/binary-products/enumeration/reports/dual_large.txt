@@ -1,0 +1,6 @@
+Verified 52777 signed equivalences, 174 maximal representatives, 41701 pivot partitions, maximum cost 12.
+rank 6 flat orbits 16 total 128786
+rank 5 flat orbits 14 total 92064
+rank 4 flat orbits 3 total 2800
+7:87360 8:80080 9:11200 10:28448 11:2688 12:7280 14:3360 15:448 16:2240 20:224 24:280 32:42 64:1
+Large-system check: 61 ordered counts and 247 capacity cells agree

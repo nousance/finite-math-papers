@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Review.ExpansionLinkSupport.Challenge",
+  "solution_module": "Review.ExpansionLinkSupport.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionLinkSupport.maximal_iff_partition",
+    "FiniteMath.Verification.ExpansionLinkSupport.partition_space",
+    "FiniteMath.Verification.ExpansionLinkSupport.number_of_spaces",
+    "FiniteMath.Verification.ExpansionLinkSupport.equal_chance",
+    "FiniteMath.Verification.ExpansionLinkSupport.lazy_equality",
+    "FiniteMath.Verification.ExpansionLinkSupport.strict_example"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

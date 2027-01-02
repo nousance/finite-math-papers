@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Review.LawSplitting.Challenge",
+  "solution_module": "Review.LawSplitting.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LawSplitting.group_finite",
+    "FiniteMath.Verification.LawSplitting.two_weights",
+    "FiniteMath.Verification.LawSplitting.two_weights_terms",
+    "FiniteMath.Verification.LawSplitting.two_weights_rare",
+    "FiniteMath.Verification.LawSplitting.one_two",
+    "FiniteMath.Verification.LawSplitting.balance",
+    "FiniteMath.Verification.LawSplitting.rare_letter",
+    "FiniteMath.Verification.LawSplitting.unbiased",
+    "FiniteMath.Verification.LawSplitting.two_coefficient"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

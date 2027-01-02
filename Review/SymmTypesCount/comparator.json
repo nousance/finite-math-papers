@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.SymmTypesCount.Challenge",
+  "solution_module": "Review.SymmTypesCount.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmTypesCount.prescribed_counts"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.BallsRandomCenter.Challenge",
+  "solution_module": "Review.BallsRandomCenter.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsRandomCenter.random_center"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

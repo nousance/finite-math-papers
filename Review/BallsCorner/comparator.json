@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.BallsCorner.Challenge",
+  "solution_module": "Review.BallsCorner.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsCorner.outer_corner",
+    "FiniteMath.Verification.BallsCorner.entropy"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

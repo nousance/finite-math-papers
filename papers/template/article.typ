@@ -1,6 +1,5 @@
 // Shared article template. Typst 0.15.2, Libertinus Serif (embedded) and Liberation Sans/Mono.
-// Usage: see example.typ and README.md. Build with ../build.py, which sets the root
-// to the top of the repository.
+// Use the repository root as the Typst project root.
 
 // ---- Palette and small text helpers ----
 #let teal = rgb("#0a625d")
@@ -16,7 +15,7 @@
 // ---- Wording that must be the same in every paper ----
 #let default-author = (name: "David Remahl", affiliation: "Nousance", email: "david@remahl.se")
 #let statuses = (
-  draft: "Private draft",
+  draft: "Working draft",
   review: "Revision for review",
   published: "Preprint",
 )
@@ -103,7 +102,6 @@
 //   reached: content   what exists from it. Say so if nothing was returned.
 //   reason: string     as reported, without a guess. Leave it out while it is not known.
 //   affects: content   the claims that stay open because of it
-// `build.py --unexplored` lists the entries of all Typst documents under areas/.
 #let unexplored-states = ("stopped": "Stopped", "not started": "Not started", "set aside": "Set aside")
 #let unexplored(..routes) = {
   let rows = routes.pos()
@@ -130,8 +128,7 @@
 // Introduction, body, appendices, Verification, Acknowledgements (optional),
 // AI disclosure, References. Within the introduction: opening, main statement,
 // caveats, previous work, outline. `article` refuses to build a paper that departs
-// from this unless its status is draft. `build.py --structure` lists the
-// departures of drafts too.
+// from this unless its status is draft.
 #let back-parts = ("Verification", "AI disclosure", "References")
 #let optional-part = "Acknowledgements"
 #let back-heading(body) = heading(level: 1, numbering: none, body)
@@ -144,7 +141,7 @@
 #let private-hosts = ("github.com/chmod007/",)
 #let check-public-links() = context {
   let bad = query(link).map(l => l.dest).filter(d => type(d) == str and private-hosts.any(h => h in d)).dedup()
-  assert(bad.len() == 0, message: str(bad.len()) + " link(s) to a private repository, first: " + bad.at(0, default: ""))
+  assert(bad.len() == 0, message: str(bad.len()) + " nonpublic link(s), first: " + bad.at(0, default: ""))
 }
 // The words of a heading, without formulas and references.
 #let heading-text(it) = if type(it) == str { it } else if it.has("text") { heading-text(it.text) } else if it.has("children") { it.children.map(heading-text).join("") } else if it.has("body") { heading-text(it.body) } else if it == [ ] { " " } else { "" }
@@ -203,11 +200,10 @@
   }
 }
 // Link to a file in the public release that this paper belongs to. The tag must
-// never move. scripts/layout.py checks that each file is in the release.
-#let release = "finite-math-v3"
-// Keep the original links in editions already published at corank-v2. New
-// papers bind the two helpers to their own tag immediately after importing.
-#let original-release = "corank-v2"
+// never move. The linked files accompany the papers.
+#let release = "finite-math-v4"
+// Every comparison cited by this edition is distributed under the same tag.
+#let original-release = release
 #let release-file(path, body, tag: original-release) = link("https://github.com/nousance/finite-math-papers/blob/" + tag + "/" + path, body)
 // Permanent link to a file in the public repository. `rev` must be a full commit hash.
 #let repo-file(rev, path, body) = {
@@ -219,9 +215,9 @@
 // ---- Lean ----
 // A comparison is a folder Review/NAME with the statements in Challenge.lean, the proofs
 // in Solution.lean and comparator.json. #comparison("LawPairs") prints its name. With
-// public: true, for those that layout.toml lists for the release, the name links to the
+// public: true, the name links to the
 // statements. Say once in the paper what a comparison is: #lean-intro does.
-#let comparison(name, public: false, shown: auto, tag: original-release) = {
+#let comparison(name, public: true, shown: auto, tag: original-release) = {
   let label = if shown == auto { raw(name) } else { shown }
   [#metadata(public)<article-comparison>]
   if public { release-file((if name != "Signs" { "Review/" + name + "/" }) + "Challenge.lean", label, tag: tag) } else { label }
@@ -231,8 +227,7 @@
   if true in public and false in public [ A name that is a link leads to the public repository. The other comparisons are not in it.]
 }]
 // How the proofs were checked, in the same words in every paper. Name every comparison that
-// this document reports, and give the total number of statements in them. build.py --structure
-// recounts both. "Signs" is the comparison at the root of the Lean project.
+// this document reports, and give the total number of statements in them. "Signs" is the comparison at the root of the Lean project.
 #let lean-checks(statements: none, ..names) = {
   let n = names.pos().len()
   [#metadata((names: names.pos(), statements: statements))<article-lean>
@@ -241,14 +236,27 @@
 // Thanks to people and funders only. AI systems belong in the disclosure.
 #let acknowledgements(body) = [#back-heading[Acknowledgements] #body]
 // A visible gap. Any gap stops a build whose status is not draft.
-#let todo(body) = [#metadata("todo")<article-todo>#highlight(fill: rgb("#fbe3c0"))[\[To complete: #body\]]]
-// The same short paragraph in every paper. What a paper still lacks is listed in GAPS.md beside it.
+#let todo(body) = [#metadata("todo")<article-todo>#highlight(fill: rgb("#fbe3c0"))[\[Open item. #body\]]]
+// The same short paragraph in every paper.
 #let production-notice = "EXPERIMENTAL AI PRODUCTION"
 #let production-caution = "Not peer reviewed. Check the arguments before relying on them."
 
-#let ai-disclosure() = [
+// The first paragraph is the same in every paper. A main paper adds what was checked and what was not.
+// read, of: Lean statements with both independent readings in the reading aids, out of those in lean-checks
+// written: the principal results without a Lean statement. Verification has the full list
+// assumed: outside theorems that the Lean statements or the written proofs take as given
+// open: what only the author can confirm, beyond the author's own checks.
+#let ai-disclosure(read: none, of: none, written: none, assumed: none, open: none) = [
   #back-heading[AI disclosure]
   Large language models contributed ideas, drafted and checked proofs, and wrote code and text. Errors may remain in the arguments or in the translation of mathematical claims into formal statements. This paper has not been peer reviewed.
+  #if of != none [
+
+    *What was checked.* Verification describes the Lean checks of #of statements. For #read of them AI sessions made two readings, one describing the statement without the paper and one looking for differences from the paper. The text has been revised since some of these readings. No such pair of readings is recorded for the other #(of - read).
+
+    *What was not checked.* #written #if assumed != none [#assumed ]No person has recorded a comparison of the Lean statements with the paper. No review of the proofs by an independent expert is recorded.
+
+    *The author’s checks.* There is no record yet of what the author has read or checked in this paper. #open
+  ]
 ]
 // Every work cited in any paper is entered once, in library.typ.
 #import "library.typ": library
@@ -260,16 +268,11 @@
   link(label("ref-" + key))[\[#key#if where.pos().len() > 0 [, #where.pos().first()]\]]
 }
 // Lists the works cited in this paper, sorted by key.
-// Only editions that opt in cite other articles as posted in the same release.
-#let references(tag: none) = {
+// The bibliography supplies a permanent link to each cited manuscript.
+#let references() = {
   back-heading[References]
   context for key in query(<article-cite>).map(m => m.value).dedup().sorted() {
     let e = library.at(key)
-    if tag != none and "preprint" in e {
-      let p = e.preprint
-      e.url = "https://github.com/nousance/finite-math-papers/blob/" + tag + "/papers/" + p.slug + "/paper.pdf"
-      e.source = [Companion paper, version #p.version (2026).]
-    }
     let work = if e.url == none { emph(e.title) } else { link(e.url, emph(e.title)) }
     let stop = if type(e.title) == str and e.title.ends-with("?") [] else [.]
     block(above: .6em, below: .55em, breakable: false)[

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.SquaresEndpoints.Challenge",
+  "solution_module": "Review.SquaresEndpoints.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SquaresEndpoints.endpoint_answer",
+    "FiniteMath.Verification.SquaresEndpoints.endpoint_no_link"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

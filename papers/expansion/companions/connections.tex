@@ -1,0 +1,539 @@
+% Editable pdfLaTeX export. The Typst manuscript is the authoritative text.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,textwidth=166mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{booktabs,array,graphicx,enumitem,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{21,52,65}
+\definecolor{lagoon}{RGB}{0,89,96}
+\definecolor{notice}{RGB}{120,41,9}
+\definecolor{paperwash}{RGB}{255,240,217}
+\newcommand{\FMnotice}[2]{%
+  \begingroup
+  \setlength{\fboxsep}{7pt}%
+  \noindent\colorbox{paperwash}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \sffamily\raggedright
+      {\color{notice}\bfseries\large #1\par}%
+      {\color{ink}\small #2\par}%
+    }%
+  }\par
+  \endgroup
+}
+\usepackage[unicode,pdfencoding=auto,colorlinks,linkcolor=lagoon,urlcolor=lagoon,
+  bookmarksopen=true,bookmarksopenlevel=0]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.41em plus .08em minus .04em}
+\setlength{\emergencystretch}{7.5em}
+\tolerance=1250
+\setlist{itemsep=.12em,topsep=.45em,leftmargin=1.95em,parsep=.14em}
+\setlist[enumerate]{label=\arabic*.}
+\setlist[itemize]{label=\textbullet}
+\renewcommand{\arraystretch}{1.16}
+\setcounter{MaxMatrixCols}{40}
+\setcounter{secnumdepth}{-1}
+\raggedbottom
+\frenchspacing
+\clubpenalty=6000
+\widowpenalty=6000
+\displaywidowpenalty=6000
+\newsavebox{\FMbox}
+\newcommand{\FMfit}[3]{%
+  \sbox{\FMbox}{#3}%
+  \ifdim\wd\FMbox>#2\relax
+    \typeout{FM fit #1 from \the\wd\FMbox\space to \the\dimexpr#2\relax}%
+    \resizebox{#2}{!}{\usebox{\FMbox}}%
+  \else\usebox{\FMbox}\fi}
+\newcommand{\FMdisplay}[3]{%
+  \FMfit{display #1}{\dimexpr\linewidth-#2\relax}{$\displaystyle #3$}}
+\DeclareRobustCommand{\FMtarget}[1]{\hypertarget{#1}{}}
+\newcommand{\FMcode}[1]{{\small\ttfamily #1}}
+\newenvironment{fmstatement}
+  {\par\addvspace{.8em}\begingroup\setlength{\parskip}{.35em}\noindent}
+  {\par\endgroup\addvspace{.65em}}
+\newcommand{\FMreference}[1]{%
+  \par
+  % Let a long citation key widen its own hanging indent. Measure the
+  % anchor with the label and insert that box just once.
+  \sbox{\FMbox}{\small\color{lagoon}\bfseries #1\hspace{.65em}}%
+  \hangindent=3.6em\relax
+  \ifdim\wd\FMbox>\hangindent \hangindent=\wd\FMbox\fi
+  \hangafter=1\relax
+  \makebox[\hangindent][l]{\usebox{\FMbox}}\ignorespaces}
+\hypersetup{pdftitle={Which relations explain a rank deficiency?},pdfauthor={David Remahl}}
+
+\begin{document}
+\FMnotice{EXPERIMENTAL AI PRODUCTION}{Not peer reviewed. Check the arguments before relying on them.}
+\smallskip
+{\sffamily\color{lagoon}\small Probability and combinatorics\hfill Preprint \textperiodcentered{} Version 1 \textperiodcentered{} 2027-01-01\par}
+\vspace{1.15em}
+{\LARGE\bfseries\color{ink}\raggedright Which relations explain a rank deficiency?\par}
+\smallskip
+{\large David Remahl, Nousance \textperiodcentered{} \href{mailto:david@remahl.se}{david@remahl.se}\par}
+\medskip
+{\small\textbf{Abstract.}\enspace We ask which row or column relations are likely once we know the rank of a random matrix. For independent fair signs and fixed deficiency, the leading possibilities are nearly uniform. We identify them with signed partitions and use a comparison with lazy walks to distinguish disjoint pairs. Rare zeros can give a triple more weight than two pairs. For small rank we count matrices exactly, including the first cases with no signed partition on either side.\par}
+{\footnotesize\textbf{Keywords}\quad random matrices \textperiodcentered{} corank \textperiodcentered{} rank deficiency \textperiodcentered{} anticoncentration\par}
+{\footnotesize \textbf{MSC 2020}\quad 60B20 \textperiodcentered{} 15B52 \textperiodcentered{} 60C05\par}
+{\footnotesize Text and figures: \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0} \textperiodcentered{} Source code: \href{https://opensource.org/license/mit}{MIT}\par}
+{\color{lagoon}\hrule height .55pt}
+
+\section[1 Introduction]{\FMtarget{intro}1\enspace{}Introduction}
+
+Suppose a random square sign matrix has lost two dimensions. Are we more likely to find two disjoint pairs of equal or opposite rows, or three rows equal up to sign? We count the same patterns on columns. With fair signs each specified pattern has the same probability, so the more numerous pairs dominate for large matrices. Zeros can reverse the answer. If entries are zero with probability $\frac{\log n}{n}$ and otherwise fair signs, a triple has limiting share $\frac{4}{7}$ (\hyperlink{zeros}{\S{}5}). Logarithms are natural.
+
+Let $M$ have $m$ rows and $n$ columns, $m \leq n$, and set $D = m - \operatorname{rank}M$ over the reals. Fix $1 \leq k < m$. We condition on either $E = \left\{ {D = k} \right\}$ or $E = \left\{ {D \geq k} \right\}$. Put $c = 2$ for a square and $c = 1$ otherwise. Write $S\left( {m,d} \right)$ for the number of partitions of $m$ labels into $d$ nonempty blocks.
+
+\begin{fmstatement}
+\FMtarget{leading}\textbf{\color{ink}Proposition 1.}\enspace There is a $0 < \gamma_{k} < 2^{- k}$ such that, for independent equiprobable entries from the indicated set, uniformly in $k < m \leq n$ as $n\rightarrow\infty$,
+
+\begin{equation*}
+\FMdisplay{19}{0pt}{\begin{matrix}
+{\Pr_{\{{- 1,1}\}}(E)} & {= c2^{k}S\left( {m,m - k} \right)2^{- kn} + O_{k}\left( \gamma_{k}^{n} \right),} \\
+{\Pr_{\{{0,1}\}}(E)} & {= cS\left( {m + 1,m + 1 - k} \right)2^{- kn} + O_{k}\left( \gamma_{k}^{n} \right).}
+\end{matrix}}
+\end{equation*}
+The bit estimate holds also for $m = k$. A fixed short side is allowed.
+\end{fmstatement}
+
+\emph{Proof.}~ Apply the rectangular expansion \hyperlink{ref-RR}{[RR, Theorem 2]} at rank $m - k$ and cutoff $\theta = 2^{- k}$. For deficits $a = k$ and $b = k + n - m$ its condition $2^{1 - a - b} \leq \theta$ is strict except when $m = n$ and $k = 1$. Only that case needs the strict square singularity gap of Paper 4 \hyperlink{ref-RG}{[RG]}.
+
+The expansion keeps column spaces of codimension at least $k$ with fair mass at least $2^{- k}$. Projection onto independent coordinates bounds the mass at codimension $d$ by $2^{- d}$. Hence every survivor has codimension $k$ and maximal mass. Each has weight one since no survivor strictly contains another. The transposed list contributes only for $b = k$, and both next-tail lists are empty. \hyperlink{support}{Section~2} gives the count on one side.
+
+For bits, make the first row and column of an $\left( {m + 1} \right) \times \left( {n + 1} \right)$ fair sign matrix all ones by sign changes. Given the original border, the interior signs remain independent and fair. Subtract the first row from the others. The remaining block is $- 2$ times a fair bit matrix. The pivot adds one to its rank, preserving deficiency. The extra column contributes $2^{- k}$, canceling the $2^{k}$ relative sign choices. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+At $k = 1$, Xie \hyperlink{ref-X}{[X, Theorem 7]} gives the sign formula for $m < n$, and Hu, Song and Wu \hyperlink{ref-HSW}{[HSW, Corollary 1.2]} give the leading term for both laws on squares.
+
+\textbf{What this does not say.} \hyperlink{leading}{Proposition~1} fixes $k$ before choosing the error base and the common threshold in $n$. Paper 1 \hyperlink{ref-RB}{[RB, \S{}12, The copy law at small deficiency]} gives the same exponential saving for fair signs through $k \leq cn$ with an absolute $c > 0$.
+
+\subsection[1.1 Relation to Papers 1\textendash{}4]{1.1\enspace{}Relation to Papers 1\textendash{}4}
+
+Paper 1 \hyperlink{ref-RB}{[RB, Theorem 1.1 and Corollary 10.1]} gives the exponential rate. At fixed $k$, \hyperlink{leading}{Proposition~1} recovers the full coefficient, including lower powers of $m$.
+
+Paper 2 \hyperlink{ref-RF}{[RF, \S{}\S{}21\textendash{}22]} treats variable weights, including both fair laws. Here \hyperlink{zeros}{\S{}5} evaluates the competing contributions along a sequence of changing laws.
+
+The equality criterion in Paper 3 \hyperlink{ref-RS}{[RS, \S{}7]} singles out the matchings. The remaining signed partitions supply the first correction in \hyperlink{matching}{\S{}4}.
+
+Paper 4 \hyperlink{ref-RG}{[RG, \S{}19]} and its rectangular addendum \hyperlink{ref-RR}{[RR, Theorems 1\textendash{}2]} supply the probability estimates for \hyperlink{leading}{Proposition~1}. The finite counts in \hyperlink{condition}{\S{}3} are independent of both.
+
+\subsection[1.2 Outline]{1.2\enspace{}Outline}
+
+\textbf{The count.} \hyperlink{support}{Section~2} identifies the signed partitions and tests them with lazy walks. \hyperlink{condition}{Section~3} controls overlaps and counts small ranks exactly.\textbf{The distribution.} \hyperlink{matching}{Section~4} finds the chance of seeing no matching. \hyperlink{zeros}{Section~5} shows when a triple overtakes two pairs.
+
+\section[2 The equality cases count the largest supports]{\FMtarget{support}2\enspace{}The equality cases count the largest supports}
+
+To finish the proof of \hyperlink{leading}{Proposition~1}, consider a codimension-$k$ subspace $V$ of ${\mathbb{R}}^{m}$ containing $2^{m - k}$ sign vectors. Project injectively onto $m - k$ coordinates. The accepted signs fill the smaller cube, so each remaining coordinate is a linear form $L$ taking values $\pm 1$ everywhere on that cube.
+
+Average $L^{2}$ times the product of two distinct coordinates over the cube. The average vanishes since $L^{2} = 1$, yet expansion gives twice the product of their coefficients. At most one coefficient is nonzero. Thus $L$ copies a free coordinate up to sign.
+
+Group labels whose coordinates on $V$ agree up to sign. In each of the $m - k$ blocks keep the least label as representative. The remaining $k$ labels each need one relative sign, giving
+
+\begin{equation*}
+\FMdisplay{60}{0pt}{A_{k}(m) = 2^{k}S\left( {m,m - k} \right)}
+\end{equation*}
+
+distinct labelled spaces. Conversely each such signed partition defines a space spanned by its accepted signs, so it belongs to the list in \hyperlink{intro}{\S{}1}.
+
+\subsection[2.1 From the sign cube to a lazy walk]{2.1\enspace{}From the sign cube to a lazy walk}
+
+To distinguish the spaces of equal fair mass, test them with another law. A lazy step takes values $1, - 1,0$ with probabilities $p,p,1 - 2p$. Let $L_{p}(V)$ be the probability that a vector of independent steps lies in $V$, and put $\alpha = \left( {1 - 2p} \right)^{2} + 2p^{2}$. A label $i$ is active if $e_{i}$ lies outside $V$.
+
+\begin{fmstatement}
+\FMtarget{equality}\textbf{\color{ink}Proposition 2.}\enspace For $0 < p \leq \frac{1}{32}$ we have $L_{p}(V) \geq \alpha^{k}$. Equality holds exactly when $V$ uses $2k$ active labels, equivalently when its nonsingleton blocks are $k$ disjoint pairs. At $p = 0$ every such maximal sign section gives equality.
+\end{fmstatement}
+
+\emph{Proof.}~ Compare each copy with its block representative. The resulting $k$ equations give a rational matrix of rank $k$ whose kernel has fair mass $2^{- k}$. Paper 3 \hyperlink{ref-RS}{[RS]} gives the lower bound. Equality for positive $p$ requires $k$ independent signed pairs of nonzero columns and zeros elsewhere. The nonzero columns are precisely the active labels.
+
+A block of size $s \geq 2$ uses $s$ labels and contributes $s - 1$ equations. As $s \leq 2\left( {s - 1} \right)$, equality in the total support bound forces every such block to have size two. Conversely those pairs give independent equations and lazy mass $\alpha^{k}$. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\subsection[2.2 A test on real matrices]{2.2\enspace{}A test on real matrices}
+
+For a real matrix $A$ of rank $k$, the zero-target comparison of Paper 3 bounds the lazy mass of $\ker A$ below by $\left( {2\alpha} \right)^{k}$ times its fair mass. In the positive-$p$ range, equality requires both maximal fair mass and exactly $2k$ nonzero columns.
+
+Indeed, express the columns in a basis of their rational span. This preserves both zero events. The rational matrix has rank $d \geq k$, so its comparison uses the factor $\left( {2\alpha} \right)^{d}$. Since $2\alpha > 1$ and the lazy mass is positive, equality at exponent $k$ forces $d = k$. The rational equality theorem gives pairs and hence maximal fair mass. Conversely apply \hyperlink{equality}{Proposition~2} to $\ker A$.
+
+\textbf{A strict example.} Both a triple and two disjoint pairs have fair mass $\frac{1}{4}$. The excess of the triple\textquoteright{}s lazy mass over the paired value is
+
+\begin{equation*}
+\FMdisplay{99}{0pt}{\left( {1 - 2p} \right)^{3} + 2p^{3} - \alpha^{2} = 2p\left( {1 - 2p} \right)\left( {1 - 3p} \right)^{2}.}
+\end{equation*}
+The random matrix in \hyperlink{intro}{\S{}1} through \hyperlink{matching}{\S{}4} still has fair entries. The parameter $p$ tests the space.
+
+\section[3 Conditioning on the observed rank]{\FMtarget{condition}3\enspace{}Conditioning on the observed rank}
+
+Return to independent fair signs. A \textbf{row witness} is a space of allowed columns from \hyperlink{support}{\S{}2}. It occurs if it contains every column of the matrix. On a square also count column witnesses, defined by transposition. Keep the two sides distinct. The resulting list $\mathcal{A}$ has $cA_{k}(m)$ members.
+
+\begin{fmstatement}
+\FMtarget{selection}\textbf{\color{ink}Proposition 3.}\enspace There is a $0 < r_{k} < 1$ such that for every selection $\mathcal{B} \subseteq \mathcal{A}$,
+
+\begin{equation*}
+\FMdisplay{105}{0pt}{\Pr\left( {\text{a member of}\ \mathcal{B}\ \text{occurs} \mid E} \right) = \frac{|\mathcal{B}|}{|\mathcal{A}|} + O_{k}\left( r_{k}^{n} \right).}
+\end{equation*}
+The same estimate holds for the event that $D = k$, exactly one member of $\mathcal{A}$ occurs, and it lies in $\mathcal{B}$. For fixed $k$ the constants work simultaneously for every selection, both rank events and all $k < m \leq n$.
+\end{fmstatement}
+
+\emph{Proof.}~ Each witness has probability $2^{- kn}$. The question is how often counting witnesses counts a matrix more than once. Let $N$ count all occurring witnesses and $N_{\mathcal{B}}$ those in the selection $\mathcal{B}$. First bound
+
+\begin{equation*}
+\FMdisplay{115}{0pt}{\mathrm{\Delta} = {\mathbb{E}}N - \Pr\left( {D = k,N \geq 1} \right) \geq 0.}
+\end{equation*}
+
+Two kinds of excess contribute to $\mathrm{\Delta}$. First, $\Pr\left( {D > k} \right)$ has base strictly below $2^{- k}$ by \hyperlink{leading}{Proposition~1} at $k + 1$ (and is zero if $m = k + 1$). Multiplication by $|\mathcal{A}| = O_{k}\left( n^{2k} \right)$ preserves the saving after a small increase in the error base. This covers every count at deeper deficiencies.
+
+Second, when $D = k$, any occurring space equals the column span on its side by equality of dimensions. Only opposite sides of a square can count the same matrix twice. Fix one system on each side and leave $k$ dependent rows unexposed. On the other $n - k$ rows the column system costs $2^{- k{({n - k})}}$. Given those rows, the row system prescribes all $kn$ remaining signs. Summing over polynomially many choices still gives $\mathrm{\Delta} = O_{k}\left( \eta_{k}^{n} \right)$ with $\eta_{k} < 2^{- k}$.
+
+Let $J_{\mathcal{B}}$ mean that $D = k$ and the unique witness in the full list belongs to $\mathcal{B}$. Pointwise,
+
+\begin{equation*}
+\FMdisplay{132}{0pt}{0 \leq N_{\mathcal{B}} - \mathbb{1}_{J_{\mathcal{B}}} \leq 2\left( {N - \mathbb{1}_{\{{D = k,N \geq 1}\}}} \right).}
+\end{equation*}
+
+For $N \geq 2$ use $N \leq 2\left( {N - 1} \right)$. The other cases are immediate. Both joint probabilities in \hyperlink{selection}{Proposition~3} lie between $\Pr\left( J_{\mathcal{B}} \right)$ and ${\mathbb{E}}N_{\mathcal{B}}$. Divide by $\Pr(E)$ using \hyperlink{leading}{Proposition~1} and $|\mathcal{A}| \geq 1$. The error is uniform because we never sum over selections. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\subsection[3.1 A small matrix with substantial overlap]{3.1\enspace{}A small matrix with substantial overlap}
+
+Of the $65\, 536$ fair $4 \times 4$ sign arrays, $6\, 400$ have $D \geq 2$. Each of these has a witness on both sides. Counting occurrences over both sides gives $8\, 192$ triples and $6\, 144$ matchings. At this size those totals substantially overcount the matrices.
+
+\textbf{The full list.} Taking $\mathcal{B} = \mathcal{A}$ shows that with conditional probability $1 - O_{k}\left( r_{k}^{n} \right)$ the deficiency is exactly $k$ and exactly one leading space occurs. This is a statement about large $n$, with no numerical threshold asserted.
+
+\subsection[3.2 An exact finite law after conditioning on uniqueness]{3.2\enspace{}An exact finite law after conditioning on uniqueness}
+
+Conditioning on uniqueness removes the overlap exactly. Fix $d = m - k > 0$ and $k \geq 1$. Let $Q\left( {d,n} \right)$ count full-rank $d \times n$ sign matrices and put $U(d) = Q\left( {d,d} \right)$. Write $A = A_{k}(m)$ and $b = c - 1$, so $b$ is one on a square and zero otherwise. Select $f$ row witnesses and $g$ column witnesses, with $g = 0$ on a proper rectangle.
+
+\begin{fmstatement}
+\FMtarget{unique}\textbf{\color{ink}Proposition 3a.}\enspace Among arrays of exact rank $d$, the number having at least one selected witness is
+
+\begin{equation*}
+\FMdisplay{162}{0pt}{\left( {f + g} \right)Q\left( {d,n} \right) - fgU(d).}
+\end{equation*}
+
+The number having a unique witness on the full list, with that witness selected, is
+
+\begin{equation*}
+\FMdisplay{163}{0pt}{\left( {f + g} \right)\left( {Q\left( {d,n} \right) - bAU(d)} \right).}
+\end{equation*}
+Given exact rank and a unique witness, the chance of a selected witness is therefore exactly $\frac{f + g}{cA}$ whenever $m < n$ or $d \geq 3$. These are precisely the cases in which this conditioning is possible.
+\end{fmstatement}
+
+\emph{Proof.}~ A row witness leaves $d$ representative rows free. Deleting the copies and their negatives preserves rank and all relations among columns, so each witness has $Q\left( {d,n} \right)$ realizations. On a square a column witness has the same count.
+
+Prescribing both sides leaves a full-rank $d \times d$ matrix. Its entries determine the array and every full-rank choice works. At rank $d$ at most one witness occurs per side, so inclusion\textendash{}exclusion gives the first formula. For the second exclude all $A$ opposite witnesses from each selected one.
+
+On a proper rectangle, independent representative rows exist because the sign cube spans. On a square take a row witness, transposing if necessary. It is unique exactly when the representative matrix has more than $d$ column types up to sign. For $d = 1,2$ there are only $2^{d - 1} = d$ possible types. For $d \geq 3$ start with $d$ independent sign columns and add a new type. This works since $2^{d - 1} > d$ and $n \geq d + 1$. Fill the remaining positions arbitrarily. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\par\addvspace{.6em}\noindent\begin{minipage}{\linewidth}
+\FMtarget{counts}
+\par\medskip\noindent\begingroup\small\centering
+\setlength{\tabcolsep}{5pt}
+\FMfit{table 1}{\linewidth}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Size} & \textbf{Exact $D = 2$} & \textbf{One side} & \textbf{Both sides} & \textbf{Neither} \\
+\midrule
+$4 \times 4$ & 6,272 & 0 & 6,272 & 0 \\
+$5 \times 5$ & 3,456,000 & 1,536,000 & 1,920,000 & 0 \\
+$6 \times 6$ & 6,471,168,000 & 4,025,548,800 & 1,505,587,200 & 940,032,000 \\
+\bottomrule
+\end{tabular}%
+}\par\endgroup\medskip
+
+\par\smallskip{\small \textbf{Table 1.} \textbf{Finite counts.} \textquotedblleft{}One side\textquotedblright{} counts both choices of the unique side. The three rightmost columns partition the exact-rank event. For $5 \times 5$ the conditional chance of uniqueness is $\frac{4}{9}$. Given uniqueness, each of the $200$ possible witnesses has probability $\frac{1}{200}$.\par}
+\end{minipage}\par\addvspace{.6em}
+
+\par\addvspace{.6em}\noindent\begin{minipage}{\linewidth}
+\includegraphics[width=\linewidth]{connections-diagram-2.pdf}
+\par\smallskip{\small \textbf{Figure 1.} \textbf{Condition on exact deficiency two.} The same counts viewed as proportions. At size six, arrays with no witness appear alongside the one-sided and two-sided cases.\par}
+\end{minipage}\par\addvspace{.6em}
+
+\subsection[3.3 A rank threshold at the other end of the range]{3.3\enspace{}A rank threshold at the other end of the range}
+
+Now hold the rank fixed and let the deficiency grow. We change the counting convention for \hyperlink{lowrank}{Proposition~3b} and \hyperlink{types}{Proposition~3c}. Include both sides on \textbf{every} rectangle, with deficiencies $m - d$ and $n - d$, possibly zero. \hyperlink{matching}{Section~4} returns to the leading list of \hyperlink{intro}{\S{}1}.
+
+\begin{fmstatement}
+\FMtarget{lowrank}\textbf{\color{ink}Proposition 3b.}\enspace For $1 \leq d \leq 3$ and $d \leq m \leq n$, let $R = 2^{m - d}S\left( {m,d} \right)$ and $C = 2^{n - d}S\left( {n,d} \right)$. The number of real-rank-$d$ sign arrays of shape $m \times n$ equals
+
+\begin{equation*}
+\FMdisplay{202}{0pt}{RQ\left( {d,n} \right) + CQ\left( {d,m} \right) - RCU(d).}
+\end{equation*}
+Rank four already permits an array with neither kind of witness.
+\end{fmstatement}
+
+\emph{Proof.}~ Rank $d$ requires at least $d$ row types up to sign. Exactly $d$ types give a row witness. With more, the row span contains at least $2\left( {d + 1} \right)$ sign vectors. For $d \leq 3$ this reaches or exceeds the projection bound $2^{d}$, so whenever this case occurs the row span is a maximal sign section. That gives a column witness. These two events cover all rank-$d$ arrays, and counting their union as in \hyperlink{unique}{Proposition~3a} gives the formula.
+
+For rank four take
+
+\begin{equation*}
+\FMdisplay{210}{0pt}{\begin{pmatrix}
+1 & 1 & 1 & {- 1} & {- 1} \\
+1 & {- 1} & {- 1} & 1 & 1 \\
+{- 1} & 1 & {- 1} & 1 & {- 1} \\
+{- 1} & {- 1} & 1 & {- 1} & 1 \\
+1 & 1 & 1 & 1 & 1
+\end{pmatrix}.}
+\end{equation*}
+
+The first four rows sum to zero. Rows $1,2,3,5$ on columns $1,2,3,4$ give a minor of determinant $8$. The five rows are pairwise distinct up to sign, and so are the five columns. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\subsection[3.4 Computing the full-row counts]{3.4\enspace{}Computing the full-row counts}
+
+Write $N_{s}\left( {m,n} \right)$ for the count in \hyperlink{lowrank}{Proposition~3b} at rank $s$. Then for $1 \leq d \leq 4$ and $n \geq d$,
+
+\begin{equation*}
+\FMdisplay{219}{0pt}{Q\left( {d,n} \right) = 2^{dn} - \sum\limits_{s = 1}^{d - 1}N_{s}\left( {d,n} \right).}
+\end{equation*}
+
+Every nonempty sign matrix has positive rank. Starting with $Q\left( {1,n} \right) = 2^{n}$, the subtraction computes each full-row count from the smaller ranks in \hyperlink{lowrank}{Proposition~3b}. In particular $U(1),\ldots,U(4)$ are $2,8,192,22272$.
+
+\subsection[3.5 Why the square count changes at size six]{3.5\enspace{}Why the square count changes at size six}
+
+At exact deficiency two the ranks in \hyperlink{counts}{Table~1} are two, three and four. Rank two forces a witness on both sides, while rank three forces at least one. At rank four both sides can fail. Repeating a row and a column of the example above gives a $6 \times 6$ array of rank four with five types on each side.
+
+\textbf{Existing square counts.} Removing a normalized border lowers rank $d$ to $d - 1$. The square cases at ranks three and four have binary counterparts in \href{https://oeis.org/A401073}{OEIS A401073} and \href{https://oeis.org/A401074}{OEIS A401074}. Firdous Ahmad Mala contributed both entries with their formulas on 14 October 2026. Jianing Song added an expanded form of the second the next day. Živković \hyperlink{ref-Ziv}{[Ziv, Theorem 8]} had proved the first formula. The second is stated without proof as a sum of five products. After restoring the border it agrees with \hyperlink{types}{Proposition~3c} at $m = n$. Evaluating the two factors of each product at $m - 1$ and $n - 1$ gives agreement for all $m,n \geq 4$. \href{https://oeis.org/A064231}{OEIS A064231} lists small square sign counts by rank.
+
+We give the rectangular statement and a proof counting labelled explanations and overlaps. These finite arguments use no asymptotic estimate. One step, excluding six types on both sides of a reduced rank-four matrix, also follows from Parnas and Shraibman \hyperlink{ref-PSh}{[PSh, Lemma 17]}. They exclude a $5 \times 5$ zero-one matrix of real rank three with distinct nonzero rows and distinct nonzero columns.
+
+\subsection[3.6 Exactly what is missing at rank four]{3.6\enspace{}Exactly what is missing at rank four}
+
+Rows have the same type if they agree up to sign, and likewise for columns. Call a matrix reduced if all row types and all column types are distinct. Let $H_{d}\left( {a,b} \right)$ count reduced labelled $a \times b$ sign matrices of rank $d$. To restore copies write $W_{a}(t) = 2^{t - a}S\left( {t,a} \right)$ for $t \geq a$, and zero otherwise.
+
+\begin{fmstatement}
+\FMtarget{types}\textbf{\color{ink}Proposition 3c.}\enspace For every $d \geq 1$ the number with rank $d$ and exactly $a,b$ types on the two sides is
+
+\begin{equation*}
+\FMdisplay{239}{0pt}{W_{a}(m)W_{b}(n)H_{d}\left( {a,b} \right).}
+\end{equation*}
+
+For $m,n \geq 4$, the total at rank four is the expression from \hyperlink{lowrank}{Proposition~3b} evaluated at $d = 4$, plus the correction
+
+\begin{equation*}
+\FMdisplay{242}{0pt}{921600\left( {W_{5}(m)W_{5}(n) + 2W_{5}(m)W_{6}(n) + 2W_{6}(m)W_{5}(n)} \right).}
+\end{equation*}
+\end{fmstatement}
+
+\emph{Proof.}~ Order the classes on each side by their least labels. Keep the least label in each class and record the sign of every deleted copy. This preserves rank and all type distinctions on the opposite side. The reduced matrix and the two signed partitions recover the array, proving the first formula. Summing over $a,b$ gives the total.
+
+The arrays missed at rank four have $a,b \geq 5$. Keep four basis rows of a reduced array. Its $b$ column types remain distinct since every other row is a linear combination of these four. Both orientations together occupy more than half the four-cube.
+
+Each additional row gives a linear form taking signs on these inputs. For each coordinate some two accepted inputs differ only there. Subtract their outputs. Every coefficient must be $0$ or $\pm 1$. The support is odd and a single term would copy a basis row. Thus each new row is a signed sum of three inputs.
+
+One triple fails on four of the sixteen points, leaving six column types. Up to global sign, its two failed points form an edge along the unused bit. Representatives at distance one determine this bit and the relative signs of the other three, hence the row type. Distinct additional rows therefore exclude distinct edges. Together two such edges cover at least three projective points, leaving at most five column types. Transposition also gives $a \leq 6$. The only possible shapes are
+
+\begin{equation*}
+\FMdisplay{249}{0pt}{\left( {a,b} \right) = \left( {5,5} \right),\quad\left( {5,6} \right),\quad\left( {6,5} \right).}
+\end{equation*}
+
+With five rows there is one signed four-term equation. Choose the omitted row and the signs up to reversal in $5 \cdot 8 = 40$ ways. For each equation choose $b$ distinct types from six in order, with arbitrary orientations. They span the hyperplane since dimension three allows at most four sign types. A repeated row would give a second equation. Thus $H_{4}\left( {5,b} \right) = 40 \cdot 2^{b}{{(6)}}_{b}$, where ${{(6)}}_{b}$ is a falling factorial. This gives $921600$ at $b = 5$ and $1843200$ at $b = 6$. Transpose for the third count.~ ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\subsection[3.7 Why the product of the type counts matters]{3.7\enspace{}Why the product of the type counts matters}
+
+For fixed $a \geq 1$, the fraction of maps from $t$ labels to $a$ blocks missing any block is at most ${a\left( {1 - \frac{1}{a}} \right)}^{t}$. Counting surjections therefore gives $W_{a}(t) \sim \left( {2a} \right)^{t}/\left( {2^{a}a!} \right)$ as $t\rightarrow\infty$. On squares, the count for fixed $a,b$ with $H_{d}\left( {a,b} \right) > 0$ has exponential base $4ab$. On rectangles the factor $\left( {2a} \right)^{m}\left( {2b} \right)^{n}$ can give the two orientations very different weights.
+
+\textbf{A check on the table.} Since $W_{5}(6) = 30$ and $W_{6}(6) = 1$, the correction at $6 \times 6$ is $921600\left( {900 + 60 + 60} \right) = 940\, 032\, 000$. For the related product question see \hyperlink{ref-KT}{[KT, }\href{https://arxiv.org/pdf/2404.17933v1\#page=3}{preprint v1, Conjecture 1}]. No proposed general product inequality is used here.
+
+\section[4 The chance of missing a matching]{\FMtarget{matching}4\enspace{}The chance of missing a matching}
+
+Return to fixed deficiency $k$ and the list of \hyperlink{condition}{\S{}3}. Write ${{(m)}}_{s} = m\left( {m - 1} \right)\cdots\left( {m - s + 1} \right)$, zero for $s > m$. To count matchings on one side, order $2k$ distinct labels and pair consecutive labels. Forget the order of the pairs and the order within each pair. The $2^{k}$ relative sign choices cancel the second division, giving $B_{k}(m) = {{(m)}}_{2k}/k!$.
+
+\begin{fmstatement}
+\textbf{\color{ink}Corollary 4.}\enspace Let $H$ mean that no counted side has $k$ disjoint pairs of equal or opposite rows or columns. Then
+
+\begin{equation*}
+\FMdisplay{281}{0pt}{\Pr\left( {H \mid E} \right) = 1 - \frac{{{(m)}}_{2k}}{k!2^{k}S\left( {m,m - k} \right)} + O_{k}\left( r_{k}^{n} \right).}
+\end{equation*}
+
+Uniformly for $n \geq m$, as $m\rightarrow\infty$,
+
+\begin{equation*}
+\FMdisplay{284}{0pt}{m\Pr\left( {H \mid E} \right)\rightarrow\frac{2k\left( {k - 1} \right)}{3}.}
+\end{equation*}
+\end{fmstatement}
+
+\emph{Proof.}~ In \hyperlink{selection}{Proposition~3} take all witnesses attaining equality in \hyperlink{equality}{Proposition~2}, exactly the matchings. The side factor $c$ cancels. To find the first correction for $k \geq 2$, consider the largest possible support of a nonmatching witness. A support of size $2k - 1$ requires one triple and $k - 2$ pairs, with signed count
+
+\begin{equation*}
+\FMdisplay{289}{0pt}{4\binom{m}{3}\frac{\left( {m - 3} \right)_{2k - 4}}{\left( {k - 2} \right)!} = \frac{2{{(m)}}_{2k - 1}}{3\left( {k - 2} \right)!}.}
+\end{equation*}
+Every other nonmatching shape uses at most $2k - 2$ labels. There are boundedly many shapes and orientations at fixed $k$, hence $O_{k}\left( m^{2k - 2} \right)$ further terms. Divide by $A_{k}(m) \sim m^{2k}/k!$. For $k = 1$ all spaces are matching spaces. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\subsection[4.1 Deficiency two]{4.1\enspace{}Deficiency two}
+
+One side has $4\binom{m}{3}$ signed triples and $12\binom{m}{4}$ signed matchings. The exact fraction of triples on the list is $\frac{4}{3m - 5}$. The conditional probability of missing a matching differs from this fraction by $O\left( r_{2}^{n} \right)$.
+
+\par\addvspace{.6em}\noindent\begin{minipage}{\linewidth}
+
+\par\medskip\noindent\begingroup\small\centering
+\setlength{\tabcolsep}{5pt}
+\FMfit{table 2}{\linewidth}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$m$ & \textbf{Triples} & \textbf{Matchings} & \textbf{Triple / matching} & \textbf{Triple share} \\
+\midrule
+$3$ & 4 & 0 &  & $4/4$ \\
+$4$ & 16 & 12 &  & $16/28$ \\
+$5$ & 40 & 60 &  & $40/100$ \\
+$10$ & 480 & 2520 &  & $480/3000$ \\
+$20$ & 4560 & 58140 &  & $4560/62700$ \\
+\bottomrule
+\end{tabular}%
+}\par\endgroup\medskip
+
+\par\smallskip{\small \textbf{Table 2.} \textbf{Counts per side.} The bars show the fractions of labelled spaces. They are exact for the list, even at small sizes where the probabilities can differ substantially.\par}
+\end{minipage}\par\addvspace{.6em}
+
+\subsection[4.2 What the first correction counts]{4.2\enspace{}What the first correction counts}
+
+For $k \geq 2$, the triple and $k - 2$ pairs contribute a positive count as soon as $m \geq 2k - 1$. The coefficient of $m^{2k - 1}$ in $A_{k}(m)$ also contains a negative contribution from expanding the falling factorial in $B_{k}(m)$. Counting by support first separates these two contributions.
+
+\subsection[4.3 The events proposed for fair bits]{\FMtarget{proposed}4.3\enspace{}The events proposed for fair bits}
+
+In the paragraph after Conjecture 1.2, Jain, Sah and Sawhney \hyperlink{ref-JSS}{[JSS, }\href{https://arxiv.org/pdf/2103.02467v1\#page=2}{preprint v1, p. 2}] propose a single block as a cause of corank $k$. For some $0 \leq t \leq k$ there are $t$ zero rows and $k - t + 1$ further equal rows, or the same holds for columns. For fair bits and $k \geq 2$, Paper 2 \hyperlink{ref-RF}{[RF, Proposition 13.1]} bounds their share by $O_{k}\left( n^{1 - k} \right)$. With \hyperlink{leading}{Proposition~1} we can compute the leading constant.
+
+\begin{fmstatement}
+\FMtarget{single-block}\textbf{\color{ink}Proposition 4a.}\enspace Let $B_{k}$ be the union of these events for an $n \times n$ matrix of independent fair bits, with $k \geq 2$ fixed, and put
+
+\begin{equation*}
+\FMdisplay{326}{0pt}{H_{k}(n) = \binom{n}{k} + \binom{n}{k + 1}\left( {2^{k + 1} - k - 2} \right).}
+\end{equation*}
+
+Then $\Pr\left( B_{k} \right) \sim 2H_{k}(n)2^{- kn}$ as $n\rightarrow\infty$, and
+
+\begin{equation*}
+\FMdisplay{329}{0pt}{\frac{\Pr\left( B_{k} \right)}{\Pr\left( {D \geq k} \right)} \sim \frac{H_{k}(n)}{S\left( {n + 1,n + 1 - k} \right)} \sim \frac{2^{k}\left( {2^{k + 1} - k - 2} \right)}{k + 1}n^{1 - k}.}
+\end{equation*}
+At $k = 2$ the share is asymptotic to $\frac{16}{3n}$.
+\end{fmstatement}
+
+\emph{Proof.}~ For the rows, choose either $k$ zero rows, or $k + 1$ rows with a designated block of at least two equal rows and all others zero. This gives $H_{k}(n)$ patterns. Each requires every column to belong to a codimension-$k$ subspace over ${\mathbb{F}}_{2}$. Distinct patterns give distinct subspaces. Hence one pattern has probability $2^{- kn}$ and two row patterns together have probability at most $2^{- {({k + 1})}n}$.
+
+A row pattern and a column pattern leave $\left( {n - k} \right)^{2}$ free bits and thus have joint probability $2^{- 2kn + k^{2}}$. With only $O_{k}\left( n^{2k + 2} \right)$ pairs, these overlaps give an exponentially smaller error. This proves the first formula.
+
+Divide by the square bit estimate in \hyperlink{leading}{Proposition~1}, with main term $2S\left( {n + 1,n + 1 - k} \right)2^{- kn}$. Counting $k$ disjoint pairs gives $S\left( {n + 1,n + 1 - k} \right) \sim n^{2k}/\left( {2^{k}k!} \right)$, yielding the second formula. At $k = 2$ we have $S\left( {n + 1,n - 1} \right) - H_{2}(n) = 3\binom{n}{4}$ exactly. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\section[5 When a triple competes with two pairs]{\FMtarget{zeros}5\enspace{}When a triple competes with two pairs}
+
+For a square at deficiency two, allow zeros and a bias in the signs. Let the entries be i.i.d. with masses $\rho$, $a = \left( {1 - \rho} \right)\left( {\frac{1}{2} + \delta} \right)$ and $b = \left( {1 - \rho} \right)\left( {\frac{1}{2} - \delta} \right)$ at $0, + 1, - 1$ respectively. Write
+
+\begin{equation*}
+\FMdisplay{352}{0pt}{\begin{matrix}
+u_{+} & {= \rho^{2} + a^{2} + b^{2},} & {\quad u_{-}} & {= \rho^{2} + 2ab,} \\
+v_{0} & {= \rho^{3} + a^{3} + b^{3},} & {\quad v_{1}} & {= \rho^{3} + ab\left( {a + b} \right).}
+\end{matrix}}
+\end{equation*}
+
+The pair masses $u_{+},u_{-}$ correspond to equality and opposition. A signed triple consists of three distinct rows or columns agreeing up to sign. Its four orientations have mass $v_{0}$ for equal signs and $v_{1}$ for each of the three mixed choices. Summing over supports and sides gives
+
+\begin{equation*}
+\FMdisplay{356}{0pt}{\begin{matrix}
+P_{n} & {= 6\binom{n}{4}\left( {u_{+}^{n} + u_{-}^{n}} \right)^{2},} \\
+T_{n} & {= 2\binom{n}{3}\left( {v_{0}^{n} + 3v_{1}^{n}} \right).}
+\end{matrix}}
+\end{equation*}
+
+\begin{fmstatement}
+\FMtarget{window}\textbf{\color{ink}Proposition 5.}\enspace Fix $L \geq 0$. For some $\varepsilon_{L} > 0$, uniformly for $0 \leq \rho \leq \varepsilon_{L}$ and $n\delta^{2} \leq L$ as $n\rightarrow\infty$,
+
+\begin{equation*}
+\FMdisplay{362}{0pt}{\Pr(E) = P_{n} + T_{n} + O\left( \gamma^{n} \right),\quad 0 < \gamma < \frac{1}{4}.}
+\end{equation*}
+Intersecting $E$ with the matching event gives $P_{n} + O\left( \gamma^{n} \right)$. Intersecting it with the triple event gives $T_{n} + O\left( \gamma^{n} \right)$. Their intersection costs $O\left( \gamma^{n} \right)$.
+\end{fmstatement}
+
+\emph{Proof.}~ Apply the rectangular expansion as in \hyperlink{intro}{\S{}1} at cutoff $\frac{1}{4}$. It retains the fair maximizers with their actual masses. At deficiency three both lists are empty, since every eligible codimension gives fair mass at most $\frac{1}{8}$. Thus $\Pr\left( {D > 2} \right)$ has base strictly below $\frac{1}{4}$, uniformly in the stated window.
+
+As in \hyperlink{condition}{\S{}3}, distinct witnesses on the same side force $D > 2$. For witnesses on opposite sides, leave two dependent rows unexposed. Each of the other $n - 2$ rows must pass two column tests. Then all $2n$ entries of the remaining rows are prescribed. This costs at most $u^{4n - 4}$ where $u = \max\left( {\rho,a,b} \right)$. For small enough $\varepsilon_{L}$ and large $n$ we have $u \leq \frac{3}{5}$ and $\left( \frac{3}{5} \right)^{4} < \frac{1}{4}$. Polynomially many choices preserve a strict saving. Apply the estimate to each selection and their union. Inclusion\textendash{}exclusion gives the overlap bound.
+
+To see when the two mechanisms compete, let $n\rho - \log n\rightarrow y$, $n\delta^{2}\rightarrow t$ and $q = \exp\left( {- y} \right)$. For the four masses $w = u_{+},u_{-},v_{0},v_{1}$ in order, take $s = 2,2,3,3$ and $\lambda = 4, - 4,12, - 4$. Then
+
+\begin{equation*}
+\FMdisplay{386}{0pt}{2^{s - 1}w = 2^{s - 1}\rho^{s} + \left( {1 - \rho} \right)^{s}\left( {1 + \lambda\delta^{2}} \right).}
+\end{equation*}
+
+Since $n\rho^{2}\rightarrow 0$, taking logarithms gives $n^{s}\left( {2^{s - 1}w} \right)^{n}\rightarrow q^{s}\exp\left( {\lambda t} \right)$. Consequently
+
+\begin{equation*}
+\FMdisplay{389}{0pt}{4^{n}P_{n}\rightarrow q^{4}\cosh^{2}\left( {4t} \right),\quad 4^{n}T_{n}\rightarrow\frac{q^{3}}{3}\left( {\exp\left( {12t} \right) + 3\exp\left( {- 4t} \right)} \right).}
+\end{equation*}
+
+Both limits are positive. Divide the triple limit by their sum to get the conditional triple share
+
+\begin{equation*}
+\FMdisplay{390}{0pt}{\frac{q_{c}(t)}{q + q_{c}(t)},\quad q_{c}(t) = \frac{\exp\left( {12t} \right) + 3\exp\left( {- 4t} \right)}{3\cosh^{2}\left( {4t} \right)}.}
+\end{equation*}
+
+The matching share tends to its complement. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\textbf{At the center.} For $y = t = 0$ a triple has limiting share $\frac{4}{7}$ and two pairs $\frac{3}{7}$. At $t = 0$ they tie when $q = \frac{4}{3}$. This is the leading transition in the supplement to Paper 4 \hyperlink{ref-RE}{[RE, Theorem C]}. The fixed-law multiplicity theorem in Paper 2 \hyperlink{ref-RF}{[RF]} gives no uniform error along this changing law.
+
+At small sizes both shares can be much lower. In a simulation with $n = 10$, $\delta = 0$ and $\rho = \frac{\log n}{n}$, 6512 of 224 million matrices had corank at least two. Of these, 3\% had a signed triple and 13\% two disjoint pairs.
+
+\section[Verification]{Verification}
+
+Each Lean comparison named here is a folder in \FMcode{Review}. Its file \FMcode{Challenge.lean} states the results and imports only Mathlib, \FMcode{Solution.lean} proves them, and \FMcode{comparator.json} lists the statements to compare.
+
+\textbf{Checked in Lean.} Thirteen comparisons state the results of this note. The table gives the number of statements in each and the sections they belong to.
+
+\par\medskip\noindent\begingroup\small\centering
+\setlength{\tabcolsep}{5pt}
+\FMfit{table 3}{\linewidth}{%
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{111.25pt}>{\raggedright\arraybackslash}p{39.67pt}>{\raggedright\arraybackslash}p{58.5pt}>{\raggedright\arraybackslash}p{230.08pt}@{}}
+\toprule
+\textbf{Comparison} & \textbf{Count} & \S{} & \textbf{What it proves} \\
+\midrule
+\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionFixed/Challenge.lean}{\FMcode{ExpansionFixed}} & 3 & \hyperlink{intro}{1} & Border and both coefficients \\
+\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionEquality/Challenge.lean}{\FMcode{ExpansionEquality}} & 8 & \hyperlink{support}{2}, \hyperlink{matching}{4} & Active labels and counts \\
+\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionConditioning/Challenge.lean}{\FMcode{ExpansionConditioning}} & 6 & \hyperlink{condition}{3}, \hyperlink{matching}{4} & Selections and matching errors \\
+\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionFibers/Challenge.lean}{\FMcode{ExpansionFibers}} & 9 & \hyperlink{condition}{3} & Exact laws and low ranks \\
+\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionRankFour/Challenge.lean}{\FMcode{ExpansionRankFour}} & 7 & \hyperlink{condition}{3} & Compression and the first exceptions \\
+\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionCrossover/Challenge.lean}{\FMcode{ExpansionCrossover}} & 5 & \hyperlink{zeros}{5} & Joint events and limiting shares \\
+\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionLinkSupport/Challenge.lean}{\FMcode{ExpansionLinkSupport}} & 6 & \hyperlink{support}{2} & Supports, partitions and the strict example \\
+\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionLinkRank/Challenge.lean}{\FMcode{ExpansionLinkRank}} & 11 & \hyperlink{condition}{3} & Tables, examples and full-row counts \\
+\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionLinkMatching/Challenge.lean}{\FMcode{ExpansionLinkMatching}} & 7 & \hyperlink{matching}{4} & Counts of shapes and the second coefficient \\
+\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionSingleBlock/Challenge.lean}{\FMcode{ExpansionSingleBlock}} & 6 & \hyperlink{proposed}{4.3} & \hyperlink{single-block}{Proposition~4a} and the exact difference at $k = 2$ \\
+\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionLinkZeros/Challenge.lean}{\FMcode{ExpansionLinkZeros}} & 7 & \hyperlink{zeros}{5} & Finite sums, errors and the opening shares \\
+\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionLinkSteps/Challenge.lean}{\FMcode{ExpansionLinkSteps}} & 20 & \hyperlink{intro}{1}, \hyperlink{condition}{3}, \hyperlink{zeros}{5} & Steps in the proofs of \hyperlink{leading}{Proposition~1}, \hyperlink{selection}{Proposition~3} and \hyperlink{window}{Proposition~5}, and the count of surjections \\
+\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionLinkSquares/Challenge.lean}{\FMcode{ExpansionLinkSquares}} & 7 & \hyperlink{condition}{3} & The square counts and the formulas of OEIS A401073 and A401074 \\
+\bottomrule
+\end{tabular}%
+}\par\endgroup\medskip
+
+\textbf{Proved only on paper.} No numbered result. The bound $O_{k}\left( n^{1 - k} \right)$ quoted in \hyperlink{proposed}{\S{}4.3} is in \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/LawPairs/Challenge.lean}{\FMcode{LawPairs}} of Paper 2. The remarks on Papers 1\textendash{}4 and the remark on the closest-pair proposal in \hyperlink{condition}{\S{}3} have no Lean statement.
+
+\textbf{Differences.} \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionFixed/Challenge.lean}{\FMcode{ExpansionFixed}} counts all Boolean $m \times n$ arrays, read as signs or as bits, and divides by $2^{mn}$. It has one error base and one threshold in $n$ for both laws, both events and all shapes. In \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionLinkZeros/Challenge.lean}{\FMcode{ExpansionLinkZeros}} one error base serves all bounds of \hyperlink{window}{Proposition~5}.
+
+\textbf{Computed.} No proof rests on a computation outside Lean. That the products of OEIS A401074 agree with \hyperlink{types}{Proposition~3c} at unequal sizes was checked by exact symbolic computation, with \FMcode{rank\_four\_counts.py} in \FMcode{code/scripts}. The simulation in the last note of \hyperlink{zeros}{\S{}5} was made with \FMcode{shares.cpp} in \FMcode{archive/2026-12-23/coverage-round}.
+
+\textbf{Checks.} The 13 comparisons have 102 statements in all. With Lean and Mathlib 4.37.0, Comparator matched every statement with its proof, and three kernels accepted the proofs: Lean\textquoteright{}s own, NanoDa and con-ron. The proofs use no axioms other than \FMcode{propext}, \FMcode{Quot.sound} and \FMcode{Classical.choice}. The runs were made on an existing build and without Comparator\textquoteright{}s inner sandbox, which the container does not allow. They do not show that a statement says what the paper claims.
+
+\section[AI disclosure]{AI disclosure}
+
+Large language models contributed ideas, drafted and checked proofs, and wrote code and text. Errors may remain in the arguments or in the translation of mathematical claims into formal statements. This paper has not been peer reviewed.
+
+\section[References]{References}
+
+\FMreference{\FMtarget{ref-HSW}[HSW]} X. Hu, Z. Song and X. Wu. \href{https://arxiv.org/abs/2609.39463v2}{\emph{Sharp singularity asymptotics for discrete random matrices}}. arXiv:2609.39463v2 (2026).
+
+\FMreference{\FMtarget{ref-JSS}[JSS]} V. Jain, A. Sah and M. Sawhney. \href{https://doi.org/10.1214/22-ECP455}{\emph{Rank deficiency of random matrices}}. \emph{Electron. Commun. Probab.} \textbf{27} (2022), no. 14. \href{https://arxiv.org/pdf/2103.02467v1}{Preprint}.
+
+\FMreference{\FMtarget{ref-KT}[KT]} Andrey Kupavskii and Dmitry Tsarev. \href{https://doi.org/10.1016/j.ejc.2026.104376}{\emph{Stability for binary scalar products}}. \emph{European J. Combin.} \textbf{135} (2026), 104376. \href{https://arxiv.org/pdf/2404.17933v1}{Preprint}.
+
+\FMreference{\FMtarget{ref-PSh}[PSh]} Michal Parnas and Adi Shraibman. \href{https://doi.org/10.1016/j.dam.2026.02.014}{\emph{A study of the binary and Boolean rank of matrices with small constant real rank}}. \emph{Discrete Appl. Math.} \textbf{386} (2026), 264\textendash{}278. \href{https://arxiv.org/pdf/2507.05824v2\#page=10}{Preprint} (2025), whose numbering is used here.
+
+\FMreference{\FMtarget{ref-RB}[RB]} D. Remahl. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/corank/paper.pdf}{\emph{Beyond singularity: the uniform exponential rate for corank tails of random sign matrices}}. Paper 1, version 3 (2027).
+
+\FMreference{\FMtarget{ref-RE}[RE]} D. Remahl. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/expansion/companions/supplement.pdf}{\emph{A finite expansion for rank deficiency with rare zeros and biased signs}}. Companion to Paper 4, version 1 (2027).
+
+\FMreference{\FMtarget{ref-RF}[RF]} D. Remahl. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/finite-laws/paper.pdf}{\emph{Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured by Jain, Sah and Sawhney}}. Paper 2, version 3 (2027).
+
+\FMreference{\FMtarget{ref-RG}[RG]} D. Remahl. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/expansion/paper.pdf}{\emph{A strict exponential gap for sign matrix singularity and a finite expansion for corank}}. Paper 4, version 2 (2027).
+
+\FMreference{\FMtarget{ref-RR}[RR]} D. Remahl. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/expansion/companions/rectangles.pdf}{\emph{A uniform rank expansion for rectangular sign matrices}}. Companion to Paper 4, version 1 (2027).
+
+\FMreference{\FMtarget{ref-RS}[RS]} D. Remahl. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/lazy-walks/paper.pdf}{\emph{A sharp comparison for fair signs and lazy walks}}. Paper 3, version 2 (2027).
+
+\FMreference{\FMtarget{ref-X}[X]} X. Xie. \href{https://arxiv.org/abs/2609.29756v2}{\emph{Boolean threshold functions, neuron capacity, and memory retrieval}}. arXiv:2609.29756v2 (2026).
+
+\FMreference{\FMtarget{ref-Ziv}[Ziv]} M. Živković. \href{https://doi.org/10.1016/j.laa.2005.10.010}{\emph{Classification of small $\left( {0,1} \right)$ matrices}}. \emph{Linear Algebra Appl.} \textbf{414} (2006), 310\textendash{}346. \href{https://arxiv.org/pdf/math/0511636v1}{Preprint}.
+\end{document}

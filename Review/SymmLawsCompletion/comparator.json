@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.SymmLawsCompletion.Challenge",
+  "solution_module": "Review.SymmLawsCompletion.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmLawsCompletion.completion",
+    "FiniteMath.Verification.SymmLawsCompletion.visible_zero"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

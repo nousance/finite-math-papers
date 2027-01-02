@@ -1,0 +1,615 @@
+% Editable pdfLaTeX export. The Typst manuscript is the authoritative text.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,textwidth=166mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{booktabs,array,graphicx,enumitem,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{21,52,65}
+\definecolor{lagoon}{RGB}{0,89,96}
+\definecolor{notice}{RGB}{120,41,9}
+\definecolor{paperwash}{RGB}{255,240,217}
+\newcommand{\FMnotice}[2]{%
+  \begingroup
+  \setlength{\fboxsep}{7pt}%
+  \noindent\colorbox{paperwash}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \sffamily\raggedright
+      {\color{notice}\bfseries\large #1\par}%
+      {\color{ink}\small #2\par}%
+    }%
+  }\par
+  \endgroup
+}
+\usepackage[unicode,pdfencoding=auto,colorlinks,linkcolor=lagoon,urlcolor=lagoon,
+  bookmarksopen=true,bookmarksopenlevel=0]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.41em plus .08em minus .04em}
+\setlength{\emergencystretch}{7.5em}
+\tolerance=1250
+\setlist{itemsep=.12em,topsep=.45em,leftmargin=1.95em,parsep=.14em}
+\setlist[enumerate]{label=\arabic*.}
+\setlist[itemize]{label=\textbullet}
+\renewcommand{\arraystretch}{1.16}
+\setcounter{MaxMatrixCols}{40}
+\setcounter{secnumdepth}{-1}
+\raggedbottom
+\frenchspacing
+\clubpenalty=6000
+\widowpenalty=6000
+\displaywidowpenalty=6000
+\newsavebox{\FMbox}
+\newcommand{\FMfit}[3]{%
+  \sbox{\FMbox}{#3}%
+  \ifdim\wd\FMbox>#2\relax
+    \typeout{FM fit #1 from \the\wd\FMbox\space to \the\dimexpr#2\relax}%
+    \resizebox{#2}{!}{\usebox{\FMbox}}%
+  \else\usebox{\FMbox}\fi}
+\newcommand{\FMdisplay}[3]{%
+  \FMfit{display #1}{\dimexpr\linewidth-#2\relax}{$\displaystyle #3$}}
+\DeclareRobustCommand{\FMtarget}[1]{\hypertarget{#1}{}}
+\newcommand{\FMcode}[1]{{\small\ttfamily #1}}
+\newenvironment{fmstatement}
+  {\par\addvspace{.8em}\begingroup\setlength{\parskip}{.35em}\noindent}
+  {\par\endgroup\addvspace{.65em}}
+\newcommand{\FMreference}[1]{%
+  \par
+  % Let a long citation key widen its own hanging indent. Measure the
+  % anchor with the label and insert that box just once.
+  \sbox{\FMbox}{\small\color{lagoon}\bfseries #1\hspace{.65em}}%
+  \hangindent=3.6em\relax
+  \ifdim\wd\FMbox>\hangindent \hangindent=\wd\FMbox\fi
+  \hangafter=1\relax
+  \makebox[\hangindent][l]{\usebox{\FMbox}}\ignorespaces}
+\hypersetup{pdftitle={Low rank at fixed edge density and prescribed entry counts},pdfauthor={David Remahl}}
+
+\begin{document}
+\FMnotice{EXPERIMENTAL AI PRODUCTION}{Not peer reviewed. Check the arguments before relying on them.}
+\smallskip
+{\sffamily\color{lagoon}\small Random matrices and enumerative combinatorics\hfill Preprint \textperiodcentered{} Version 4 \textperiodcentered{} 2027-01-01\par}
+\vspace{1.15em}
+{\LARGE\bfseries\color{ink}\raggedright Low rank at fixed edge density and prescribed entry counts\par}
+\smallskip
+{\large David Remahl, Nousance \textperiodcentered{} \href{mailto:david@remahl.se}{david@remahl.se}\par}
+\medskip
+{\small\textbf{Abstract.}\enspace How many labelled graphs have both a prescribed edge count and a prescribed adjacency rank? We determine the leading exponent uniformly for densities bounded away from zero and one and ranks above a constant. At rank fraction $\frac{3}{5}$ the exponent stays constant from density $0.255$ to $0.745$. We pair the edges needed for rank with edges that can take the opposite value. For finite alphabets we obtain an entropy formula for prescribed entry counts. For i.i.d. entries above a zero diagonal, Bukh\textquoteright{}s primitive linear relations characterize when the largest atom gives the exponential rate at every positive rank fraction. The upper bounds use Paper 11.\par}
+{\footnotesize\textbf{Keywords}\quad random graphs \textperiodcentered{} rank \textperiodcentered{} edge count \textperiodcentered{} symmetric matrices \textperiodcentered{} large deviations\par}
+{\footnotesize \textbf{MSC 2020}\quad 05C80 \textperiodcentered{} 15B52 \textperiodcentered{} 60F10 \textperiodcentered{} 05A16\par}
+{\footnotesize Text and figures: \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0} \textperiodcentered{} Source code: \href{https://opensource.org/license/mit}{MIT}\par}
+{\color{lagoon}\hrule height .55pt}
+
+\section[1 Introduction]{1\enspace{}Introduction}
+
+How many graphs of low rank do we lose by fixing the edge count? Take adjacency rank equal to three fifths of the number of vertices. At edge densities of 30 and 50 percent the counts have the same leading exponent. In fact it stays level from 25.5 to 74.5 percent. We can sample about 51 percent of the positions independently, aiming for an equal split between edges and nonedges, and adjust the rest to meet the total.
+
+Let $M = \binom{n}{2}$ and let $G\left( {n,m} \right)$ be uniform on the graphs with vertex set $\lbrack n\rbrack$ and exactly $m$ edges. The rank of a graph is the real rank of its adjacency matrix. Let $N\left( {n,m,\Diamond t} \right)$ count the graphs of rank $\Diamond t$, with $\Diamond \in \left\{ {= , \leq} \right\}$. Put
+
+\begin{equation*}
+\FMdisplay{11}{0pt}{F\left( {n,t} \right) = \max\left( {\frac{t^{2}}{2},n\frac{t}{2} - \frac{t^{2}}{8}} \right),\quad f = \min\left( {M,F\left( {n,t} \right)} \right),\quad\mu = \frac{m}{M}.}
+\end{equation*}
+
+Write $H$ for entropy in bits and $H_{2}(x) = H\left( {x,1 - x} \right)$, with $0\log_{2}0 = 0$. Logarithms are natural unless a base is shown. Let $T_{t} = \log_{2}\left( {t + 2} \right)$ and $\omega_{t} = \sqrt{\frac{\log_{2}\left( {2T_{t}} \right)}{T_{t}}}$.
+
+\begin{fmstatement}
+\FMtarget{main}\textbf{\color{ink}Theorem 1.1 (a fixed number of edges).}\enspace Fix $0 < \eta < \frac{1}{2}$. There is a constant $t_{0}(\eta)$ for which the following holds uniformly over $\eta \leq \mu \leq 1 - \eta$, $t_{0}(\eta) \leq t \leq n$ and either rank relation. Put
+
+\begin{equation*}
+\FMtarget{binary-E}\FMdisplay{21}{3.9em}{E = fH_{2}\left( {\min\left( {\frac{1}{2},\frac{m}{f},\frac{M - m}{f}} \right)} \right).} \tag*{(1)}
+\end{equation*}
+
+Then $\log_{2}N\left( {n,m,\Diamond t} \right) = E + O_{\eta}\left( {nt\omega_{t}} \right)$. In particular,
+
+\begin{equation*}
+\FMdisplay{23}{0pt}{- \log_{2}\Pr\left( {\operatorname{rank}G\left( {n,m} \right)\Diamond t} \right) = MH_{2}(\mu) - E + O_{\eta}\left( {nt\omega_{t}} \right).}
+\end{equation*}
+\end{fmstatement}
+
+\textbf{What this does not say.} The error is $o\left( {nt} \right)$ as $t$ grows. Even a zero leading cost allows a small probability. We give no numerical cutoff, leading multiplicative factor or ratio of exact to cumulative probabilities.
+
+\subsection[1.1 Where edge density matters]{1.1\enspace{}Where edge density matters}
+
+At $\frac{t}{n}\rightarrow\rho \in \left( {0,1} \right\rbrack$ write
+
+\begin{equation*}
+\FMdisplay{27}{0pt}{g = \max\left( {\rho^{2},\rho - \frac{\rho^{2}}{4}} \right) = \lim\limits_{n\rightarrow\infty}\frac{f}{M}.}
+\end{equation*}
+
+For limiting densities in $\left\lbrack {\frac{g}{2},1 - \frac{g}{2}} \right\rbrack$ the count tends to $g$ bits per possible edge. At other limiting densities in $\left( {0,1} \right)$ the scarcer of edges and nonedges runs out. Divide its density by $g$, take binary entropy and multiply by $g$. Complementation can change rank despite this symmetry.
+
+\par\addvspace{.6em}\noindent\begin{minipage}{\linewidth}
+\FMtarget{rates-fig}\includegraphics[width=\linewidth]{symmetric-laws-diagram-1.pdf}
+\par\smallskip{\small \textbf{Figure 1.} Logarithmic counts in bits per possible edge at rank fraction $\frac{3}{5}$. The upper curve is the entropy of the edge density. The lower curve counts graphs of the required rank. The vertical difference is the cost in the probability exponent. The endpoints are limiting values of the curves.\par}
+\end{minipage}\par\addvspace{.6em}
+
+At $\rho = 0.6$, $g = 0.51$. Raising the density from $0.1$ to $0.5$ raises the count per edge from about $0.36415$ to $0.51$ bits and the cost from $0.10485$ to $0.49$. More graphs qualify, but they form a smaller fraction of all graphs.
+
+\subsection[1.2 Previous work]{1.2\enspace{}Previous work}
+
+Paper 11 \hyperlink{ref-RSR}{[RSR, Theorem 1.1, Proposition 9.1]} counts without prescribing density and gives a weighted upper bound. Its constructions leave edges free within $t$ vertices or incident to about $\frac{t}{2}$ vertices. The challenge is to meet the edge count with the remaining entries. Conditioning an independent-edge law at its mean gives no assurance of enough low-rank mass there.
+
+Han \hyperlink{ref-Han}{[Han, preprint v2, Theorems 1.1 and 1.3]} and Liang, Yu and Yu \hyperlink{ref-LYYS}{[LYYS, Theorem 1.1]} give bounds on large rank deficiencies for random symmetric matrices. The latter allow independent entries above the diagonal with a common upper bound below one on their largest atoms, and an independent diagonal vector. Bukh \hyperlink{ref-Buk}{[Buk, }\href{https://arxiv.org/pdf/1508.00145v5\#page=5}{Theorem 3}] characterized alphabets allowing hollow matrices of order superlinear in rank. We use his obstruction and symmetric constructions to study counts and probabilities at prescribed order and rank. We make no priority claim.
+
+\subsection[1.3 Outline of the proof]{1.3\enspace{}Outline of the proof}
+
+\hyperlink{entropy}{Section~2} bounds entropy and \hyperlink{graphs}{\S{}3} attains the bound for graphs, completing \hyperlink{main}{Theorem 1.1}. For several symbols we state results in \hyperlink{colours}{\S{}4}, fix rank in \hyperlink{padding}{\S{}5} and meet all quotas in \hyperlink{types}{\S{}6}. \hyperlink{laws}{Section~7} treats independent entries at smaller ranks.
+
+\section[2 Paying for the prescribed counts]{\FMtarget{entropy}2\enspace{}Paying for the prescribed counts}
+
+The $f$ free positions would have highest entropy if they could share all symbols equally. What if some symbols run out? The weighted bound answers this even without specifying which positions are free.
+
+Take $L = \left\{ {l_{1},\ldots,l_{k}} \right\} \subset {\mathbb{C}}$, $k \geq 2$ fixed. Prescribe multiplicities $m_{i}$ summing to $M$ above the diagonal. Reflect symmetrically with diagonal in a fixed finite pool, or by negative transpose with zero diagonal. Count each matrix once.
+
+\begin{fmstatement}
+\FMtarget{upper}\textbf{\color{ink}Lemma 2.1 (optimal weights).}\enspace Suppose $2 \leq t \leq n$ and $m_{i} \geq \eta M$ for fixed $\eta > 0$. Choose the least $\lambda \geq 0$ with
+
+\begin{equation*}
+\FMtarget{cut}\FMdisplay{53}{3.9em}{\sum\limits_{i}\min\left( {m_{i},\lambda} \right) = f,\quad x_{i} = \min\left( {m_{i},\lambda} \right),\quad E = fH\left( \frac{x}{f} \right).} \tag*{(2)}
+\end{equation*}
+
+Then the number of such matrices of rank at most $t$ is at most
+
+\begin{equation*}
+\FMdisplay{55}{0pt}{2^{E + O_{L,\eta}{({nt\omega_{t}})}}.}
+\end{equation*}
+The constant also allows for a fixed diagonal pool. Among $y$ with $\sum_{i}y_{i} = f$ and $0 \leq y_{i} \leq m_{i}$, the maximum of $fH\left( \frac{y}{f} \right)$ is $E$.
+\end{fmstatement}
+
+\emph{Proof.}~ Give symbol $l_{i}$ weight $w_{i} = \frac{x_{i}}{\lambda}$, totalling $a = \frac{f}{\lambda}$ per position. Some weight is one and all are at least $\eta$ since $\lambda \leq M$. Thus $1 + \eta \leq a \leq k$.
+
+By \hyperlink{ref-RSR}{[RSR, Proposition 9.1]}, for either transpose rule and any fixed finite complex pool, weights at most one with sum at most $a$ at each position above the diagonal give total product weight at most $a^{F{({n,t})} + O{({nt\omega_{t}})}}$ at rank at most $t$. Constants are uniform on compact subintervals of $1 < a < \infty$. Since $0 \leq F - f \leq \frac{n}{2}$, replacing $F$ by $f$ costs $O(n)$ bits.
+
+The product is constant on the prescribed counts. After division, the leading exponent is
+
+\begin{equation*}
+\FMdisplay{75}{0pt}{f\log_{2}a - \sum\limits_{i}m_{i}\log_{2}w_{i} = f\log_{2}a - \sum\limits_{i}x_{i}\log_{2}w_{i} = E.}
+\end{equation*}
+
+The first equality uses $m_{i} = x_{i}$ whenever $w_{i} < 1$. For any feasible $y$, nonnegativity of relative entropy against $\left( \frac{w_{i}}{a} \right)_{i}$ gives
+
+\begin{equation*}
+\FMdisplay{80}{0pt}{fH\left( \frac{y}{f} \right) \leq f\log_{2}a - \sum\limits_{i}y_{i}\log_{2}w_{i} \leq E,}
+\end{equation*}
+
+with equality at $x$. The first inequality follows from $\log u \leq u - 1$. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+For graphs the feasible edge count among $f$ positions lies in $\left\lbrack {0,f} \right\rbrack \cap \left\lbrack {m - \left( {M - f} \right),m} \right\rbrack$. The value nearest $\frac{f}{2}$ gives \hyperlink{binary-E}{(1)}. Divide by $\binom{M}{m}$ for probabilities, using Stirling\textquoteright{}s estimate $\log_{2}\binom{M}{m} = MH_{2}(\mu) + O\left( {\log_{2}n} \right)$.
+
+\section[3 A direct construction for graphs]{\FMtarget{graphs}3\enspace{}A direct construction for graphs}
+
+The rank condition and the edge count compete for the last few free positions. We will pair each edge needed for rank with an edge which can absorb the opposite choice. Every pair then contributes one edge.
+
+\begin{fmstatement}
+\FMtarget{edges}\textbf{\color{ink}Proposition 3.1 (a finite family).}\enspace Take $2 \leq t \leq n$ and put $N_{0} = n - 2$, $r = t - 2$. Use a complete $h$-partite graph on $b = N_{0} - a$ vertices, with $h \geq 2$ nonempty parts. There are two choices for the $a$ active vertices.
+
+\begin{enumerate}
+\item \textbf{Internal.} Take $a = r - h \geq 3$. Each active vertex is joined to all $b$ vertices or to none, by any fixed rule. The $f' = \binom{a}{2}$ internal positions are free.
+\item \textbf{Incident.} Take $a = \frac{r - h}{2}$ a positive integer. All $f' = \binom{a}{2} + ab$ positions meeting an active vertex are free.
+\end{enumerate}
+
+Let $z$ be the number of prescribed edges among the $N_{0}$ vertices. With out-of-range binomials interpreted as zero,
+
+\begin{equation*}
+\FMdisplay{103}{0pt}{N\left( {n,m, = t} \right) \geq \binom{W}{y},\quad W = f' + N_{0} - 2a,\quad y = m - z - 1 - a.}
+\end{equation*}
+\end{fmstatement}
+
+\subsection[3.1 Positions that can be filled last]{\FMtarget{gain}3.1\enspace{}Positions that can be filled last}
+
+\textbf{The general principle.} Suppose a function on a finite product is nonzero somewhere and a sum of terms, each depending on at most $d$ positions. There is a fixed set of at most $d$ positions which can be filled last to give a nonzero result, however we fill the others. Even two fixed options at each selected position suffice.
+
+Take a longest sequence of single-coordinate differences giving a function that is nonzero somewhere, allowing the empty sequence. A difference evaluates at two fixed values of one coordinate and subtracts. Every surviving term loses one coordinate, so the length is at most $d$. By maximality the final function is a nonzero constant. For every choice elsewhere, some term in this iterated difference must therefore give a nonzero value of the original function.
+
+An order-$d$ minor is such a sum whenever each entry is fixed or depends on one position. This includes reflected entries. Starting at a matrix of maximum attainable rank $d$, keep the corresponding minor nonzero. This fixes at most $d$ positions to fill last. We call them \emph{pivotal}. In the two graph constructions we can specify them explicitly.
+
+\subsection[3.2 A hub with one private leaf]{\FMtarget{adjust}3.2\enspace{}A hub with one private leaf}
+
+\emph{Proof of \hyperlink{edges}{Proposition 3.1}.}~ On the first $N_{0}$ vertices we claim that the maximum rank is $r$ and $a$ pivotal positions suffice. First see why this will finish the count. Append a hub joined to a private leaf, giving
+
+\begin{equation*}
+\FMdisplay{113}{0pt}{\begin{pmatrix}
+P & w & 0 \\
+w^{T} & 0 & 1 \\
+0 & 1 & 0
+\end{pmatrix}.}
+\end{equation*}
+
+For every neighborhood vector $w$ the kernel consists of $\left( {v,0, - w^{T}v} \right)$ with $Pv = 0$. Thus we gain two ranks whatever the $N_{0}$ bits of $w$.
+
+Pair each pivotal bit with a different bit of $w$. Among the $W$ unpaired positions choose $y$ ones. Complete the pivotal bits for rank $r$, then give each partner the complementary value. The final edge count is $z + y + a + 1 = m$. Reading the unpaired positions recovers the choice, so the construction is injective.
+
+\textbf{Internal positions.} Collapse each part to one representative, deleting duplicate rows and columns. The inactive matrix $J_{h} - I_{h}$ is invertible. Its Schur complement is the active adjacency matrix plus a fixed symmetric matrix. In its determinant take differences between one and zero on the edges of a cycle through the $a$ active vertices. Only the two orientations use all the edges. The result is $2\left( {- 1} \right)^{a - 1}$, so these $a$ positions suffice for rank $a + h$.
+
+There is a short way to choose the bits. Number the cycle in order. For $i = 1,\ldots,a - 2$ choose edge $\left( {i,i + 1} \right)$ to make the minor on rows $1,\ldots,i$ and columns $2,\ldots,i + 1$ nonzero. Its slope is the preceding minor, initially one. The mixed difference in the last two edges of the full determinant is, up to sign, twice the last of these minors. The two orientations of the path through vertex $a$ give these terms. Try the four settings.
+
+\textbf{Incident positions.} Adding $a$ vertices can raise rank by at most $2a$. Besides one representative per part, choose $a$ extra inactive vertices, possible since $b - h \geq a$. Subtract each extra vertex\textquoteright{}s representative row and column from its own. The extras now meet only the active vertices, by an $a \times a$ matrix of differences. Its diagonal incidence bits can make it invertible, one leading minor at a time. The block on the active vertices, representatives and extras is then nonsingular. In a kernel vector the extra rows first force the active coordinates to vanish, then the representatives force their own coordinates to vanish, and finally the active rows force the extras to vanish. This gives rank $h + 2a$. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\textbf{A graph at a chosen index.} On 100 vertices prescribe 1,485 edges and rank 60. Take 29 active vertices and $K_{4,67}$ on the other 71. In the incident construction the active internal edges have no effect on the difference matrix. Use 29 of them as partners, dispensing with the hub and leaf. Of 2,465 free positions, $2,407$ are unpaired and need $1,485 - 268 - 29 = 1,188$ ones. Thus $\binom{2407}{1188} > 2^{2400}$ labelled graphs can be selected by index using \FMcode{rank\_edges.py}.
+
+\subsection[3.3 What the construction costs]{3.3\enspace{}What the construction costs}
+
+\begin{fmstatement}
+\FMtarget{better}\textbf{\color{ink}Proposition 3.2 (loss in the lower construction).}\enspace Fix $0 < \eta < \frac{1}{2}$ and $\eta \leq \frac{m}{M} \leq 1 - \eta$. Put $d = n - t$. For some $t_{0}(\eta)$ and all $t_{0}(\eta) \leq t \leq n$,
+
+\begin{equation*}
+\FMdisplay{150}{0pt}{\log_{2}N\left( {n,m, = t} \right) \geq E - O_{\eta}\left( {n + d\sqrt{n}} \right).}
+\end{equation*}
+For $m \leq M - \frac{f}{2}$ the loss improves to $O_{\eta}\left( {n + d^{\frac{4}{3}}} \right)$. It is $O_{\eta,\tau}(n)$ if $m \leq M - \frac{f}{2} - \tau M$ for fixed $\tau > 0$, and $O_{\eta}(n)$ if $m \leq \frac{f}{2}$.
+\end{fmstatement}
+
+\emph{Proof.}~ Let $x$ be the feasible free count nearest $\frac{f}{2}$, as after \hyperlink{upper}{Lemma 2.1}. Then $0 \leq m - x \leq M - f$, $\eta \leq \frac{x}{f} \leq 1 - \eta$ and $E = fH_{2}\left( \frac{x}{f} \right)$. Use the branch of \hyperlink{edges}{Proposition 3.1} attaining the maximum in $F$, taking $h$ of the parity of $r$ in the incident case.
+
+\textbf{Controlling the two errors.} Direct substitution gives $0 \leq f - f' \leq \left( {h + 3} \right)n$, so $\left| {W - f} \right| \leq \left( {h + 4} \right)n$. To vary $z$, start with $h - 1$ singleton parts. Move one vertex at a time from a largest part to a smallest until balanced. Each increase is the difference of the sizes minus one, at most $n$. In the internal branch next add the complete joins one at a time. The endpoints are
+
+\begin{equation*}
+\FMdisplay{171}{0pt}{z_{0} = \left( {h - 1} \right)b - \binom{h}{2},\quad z_{1} = \binom{N_{0}}{2} - f' - D,\quad 0 \leq D \leq \frac{b^{2}}{2h},}
+\end{equation*}
+
+where $D$ counts the missing pairs inside balanced parts. In the internal branch $b = d + h$, and in the incident branch $t \leq 4n/5$, so $b \leq 5d$. Thus $D = O\left( {\frac{d^{2}}{h} + h} \right)$. Choose $z$ nearest $m - x$. Since $z_{0} \leq hn$ and $z_{1} \geq M - f - 2n - D$,
+
+\begin{equation*}
+\FMdisplay{181}{0pt}{\left| {y - x} \right| = O\left( {nh + D} \right).}
+\end{equation*}
+
+We can omit $D$ here when $m - x \leq M - f - D$.
+
+\textbf{Converting to bits.} We use $\log_{2}\binom{W}{y} \geq WH_{2}\left( \frac{y}{W} \right) - \log_{2}\left( {W + 1} \right)$ from the mass of a binomial mode. When $f \leq \eta M$ take $h \geq \frac{4}{\eta}$ bounded. Then $m - x \leq M - f - \eta\frac{M}{2}$ and $D \leq \eta\frac{M}{2}$. Because $f \geq 3nt/8$, a sufficiently large constant cutoff on $t$ keeps $\frac{y}{W}$ in $\left\lbrack {\frac{\eta}{2},1 - \frac{\eta}{2}} \right\rbrack$. Bounded entropy derivatives give loss $O_{\eta}(n)$.
+
+Now $f > \eta M$, so $t$ is linear in $n$. For $m \leq \frac{f}{2}$ use the smallest $h$ and $z = z_{0}$. Up to $M - \frac{f}{2} - \tau M$ choose bounded $h$ large enough that $D \leq \tau M$. The same argument gives the two linear estimates. A threshold depending on $\tau$ in this last estimate can be absorbed in its constant by the general bound below.
+
+\begin{enumerate}
+\item On the plateau $\frac{f}{2} \leq m \leq M - \frac{f}{2}$, take $h = 2 + \left\lceil \frac{d^{\frac{4}{3}}}{n} \right\rceil$, adjusting parity. Here $x = \frac{f}{2}$. Since $1 - H_{2}(u) \leq 4\left( {u - \frac{1}{2}} \right)^{2}/\log 2$ by $\log u \leq u - 1$, the loss is $O_{\eta}\left( {nh + \frac{D^{2}}{n^{2}}} \right) = O_{\eta}\left( {n + d^{\frac{4}{3}}} \right)$.
+\item Above the plateau take $h = 2 + \left\lceil \frac{d}{\sqrt{n}} \right\rceil$, again adjusting parity. Bounded derivatives give loss $O_{\eta}\left( {nh + D} \right) = O_{\eta}\left( {n + d\sqrt{n}} \right)$.
+\end{enumerate}
+
+In both cases $nh + D = o(f)$, so the required integer $y$ is in range for large $n$. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+When $f \leq \eta M$ the linear loss is absorbed by $O_{\eta}\left( {nt\omega_{t}} \right)$. Otherwise $t$ is linear in $n$ and the same holds even for $O_{\eta}\left( n^{\frac{3}{2}} \right)$. Together with \hyperlink{upper}{Lemma 2.1} this proves \hyperlink{main}{Theorem 1.1}.
+
+\section[4 Prescribed multiplicities and independent entries]{\FMtarget{colours}4\enspace{}Prescribed multiplicities and independent entries}
+
+How can we meet every quota when zero is unavailable for unused positions? Keep the conventions of \hyperlink{upper}{Lemma 2.1}. The hollow and alternating diagonals vanish and the free symmetric diagonal ranges over $L$. Only strict upper entries count toward quotas.
+
+Call an integer vector $\left( {z_{1},\ldots,z_{k}} \right)$ a \emph{primitive linear relation} on $L$ if
+
+\begin{equation*}
+\FMtarget{primitive}\FMdisplay{224}{3.9em}{\sum\limits_{i}z_{i} = 1,\quad\sum\limits_{i}z_{i}l_{i} = 0.} \tag*{(3)}
+\end{equation*}
+
+This is Bukh\textquoteright{}s terminology \hyperlink{ref-Buk}{[Buk]}. The relation is automatic if $0 \in L$. For example $\left( {2, - 1} \right)$ works for $\left\{ {1,2} \right\}$, while $\left\{ {1,3} \right\}$ has no relation, by reduction modulo two.
+
+\begin{fmstatement}
+\FMtarget{given}\textbf{\color{ink}Theorem 4.1 (prescribed entry counts).}\enspace Consider any one of the following models.
+
+\begin{enumerate}
+\item Symmetric, free diagonal, with any $L$.
+\item Symmetric, zero diagonal, with \hyperlink{primitive}{(3)}.
+\item Alternating with $0 \in L$.
+\end{enumerate}
+
+Take $m_{i} \geq \eta M$ for all $i$, $t \geq \eta n$, $t \leq n$ and $\eta > 0$ fixed. Write $N$ for the number of matrices of the given multiplicities and rank $\Diamond t$, with $\Diamond \in \left\{ {= , \leq} \right\}$. Exclude exact odd alternating rank. Then uniformly for $n \geq n_{0}\left( {L,\eta} \right)$, with $E$ from \hyperlink{cut}{(2)},
+
+\begin{equation*}
+\FMtarget{types-rate}\FMdisplay{241}{3.9em}{E - O_{L,\eta}\left( n^{\frac{19}{10}} \right) \leq \log_{2}N \leq E + O_{L,\eta}\left( {n^{2}\omega_{t}} \right).} \tag*{(4)}
+\end{equation*}
+
+In particular the exponential cost in bits for a uniformly random assignment of the prescribed counts, with independent uniform diagonal in the free case, is
+
+\begin{equation*}
+\FMdisplay{242}{0pt}{MH\left( \left( \frac{m_{i}}{M} \right)_{i} \right) - E + O_{L,\eta}\left( {n^{2}\omega_{t}} \right).}
+\end{equation*}
+\end{fmstatement}
+
+Stirling\textquoteright{}s formula gives the second assertion after division by $M!/\prod_{i}m_{i}!$ and, for free diagonal, by $k^{n}$. The upper bound follows from \hyperlink{upper}{Lemma 2.1} and the lower from \hyperlink{types}{\S{}6}. For odd cumulative alternating thresholds decrease $t$ by one. This changes $f$ by $O(n)$, so scaling down an optimal allocation loses $O\left( {n\log_{2}k} \right)$ bits. We can thus take even alternating thresholds.
+
+The threshold $n_{0}$ must grow as $\eta$ decreases. For $L = \left\{ {0,1} \right\}$ and zero diagonal, a matrix with a nonzero entry has rank at least two. So no matrix has rank at most $t = 1$, a value allowed with balanced multiplicities for $3 \leq n \leq \frac{1}{\eta}$.
+
+\begin{fmstatement}
+\FMtarget{iid}\textbf{\color{ink}Theorem 4.2 (independent entries).}\enspace In the same three models take the strict upper entries i.i.d. with fixed support $L$ and masses $p_{i} > 0$, and let the free diagonal have independent entries of the same law. Write $q = \max_{i}p_{i}$. For every fixed $\eta > 0$ there is $n_{0}\left( {L,p,\eta} \right)$ such that uniformly for $n \geq n_{0}\left( {L,p,\eta} \right)$ and $\eta n \leq t \leq n$, with the same parity qualification,
+
+\begin{equation*}
+\FMtarget{mass}\FMdisplay{261}{3.9em}{- \log_{2}\Pr\left( {\operatorname{rank}A\Diamond t} \right) = \left( {M - F\left( {n,t} \right)} \right)\log_{2}\left( \frac{1}{q} \right) + O_{L,p,\eta}\left( {n^{2}\omega_{t}} \right).} \tag*{(5)}
+\end{equation*}
+For the hollow symmetric model, validity of this conclusion at every fixed positive rank fraction is equivalent to \hyperlink{primitive}{(3)}.
+\end{fmstatement}
+
+\emph{Proof.}~ Apply \hyperlink{ref-RSR}{[RSR, Proposition 9.1]} directly with weights $\frac{p_{i}}{q}$ and $a = \frac{1}{q}$. Multiplying by $q^{M}$ bounds the probability from above, since the probability of each diagonal choice is at most one. For the reverse bound use the original law on the free positions and a most likely symbol elsewhere. Choose $j$ with $p_{j} = q$ and round
+
+\begin{equation*}
+\FMdisplay{267}{0pt}{fp_{i} + \left( {M - f} \right)\mathbf{1}_{i = j}}
+\end{equation*}
+
+to counts summing to $M$ with individual errors at most one. For large $n$ all fractions stay bounded away from zero. Clip $\left( {fp_{i}} \right)_{i}$ at these caps and redistribute the bounded discrepancy. Thus $E \geq fH(p) - O_{L,p}(1)$ by \hyperlink{upper}{Lemma 2.1}. Every matrix counted in \hyperlink{given}{Theorem 4.1} has probability at least
+
+\begin{equation*}
+\FMdisplay{272}{0pt}{2^{- fH{(p)}}q^{M - f}2^{- O_{L,p}{(n)}},}
+\end{equation*}
+
+including a possible diagonal cost. Multiplication gives the lower probability bound because $n^{\frac{19}{10}} = O\left( {n^{2}\omega_{t}} \right)$ in this range.
+
+For necessity, if $0 \notin L$ and \hyperlink{primitive}{(3)} fails, Bukh \hyperlink{ref-Buk}{[Buk, }\href{https://arxiv.org/pdf/1508.00145v5\#page=5}{Theorem 3}] gives $n \leq k\left( {t + 1} \right)$ for every hollow matrix of rank at most $t$ with off-diagonal entries in $L$, even without symmetry. At a fixed rank fraction less than $\frac{1}{k}$ there are eventually no such matrices. This proves the equivalence. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+In particular if $\frac{t}{n}\rightarrow\rho > 0$, the limiting cost in \hyperlink{mass}{(5)} per $n^{2}$ is
+
+\begin{equation*}
+\FMdisplay{282}{0pt}{\log_{2}\left( \frac{1}{q} \right)\min\left( {\frac{1 - \rho^{2}}{2},\frac{\left( {1 - \frac{\rho}{2}} \right)^{2}}{2}} \right).}
+\end{equation*}
+
+The support criterion is for the entire range of positive fractions. It need not decide the law at a single larger fraction where Bukh\textquoteright{}s obstruction no longer applies.
+
+\textbf{Small orders.} For $L = \left\{ {1,2} \right\}$ and zero diagonal every matrix of order three has nonzero determinant, twice the product of its upper entries. So rank at most two has probability zero, and \hyperlink{mass}{(5)} needs a threshold. With a free diagonal, or with $0 \in L$ and $t \geq 2$, it needs none. There the event in \hyperlink{mass}{(5)} has positive probability at every order, by \hyperlink{independent}{Proposition 7.1} or a constant nonzero matrix if $t = 1$. The finitely many orders below $n_{0}$ then change only the constant.
+
+\section[5 Making the rank exact]{\FMtarget{padding}5\enspace{}Making the rank exact}
+
+Without a zero symbol even the joins to a reserve block affect rank. A few constant joins set the parity. Further vertices then add two ranks each, leaving their internal entries free for the last adjustment.
+
+\subsection[5.1 Low rank within groups]{\FMtarget{background}5.1\enspace{}Low rank within groups}
+
+For every order $b$ there is an allowed matrix of rank $O_{L}\left( b^{\frac{2}{3}} \right)$ in any model in \hyperlink{given}{Theorem 4.1}, without count restrictions. If zero is available take the zero matrix, and for the free diagonal take any constant matrix. Otherwise use Bukh \hyperlink{ref-Buk}{[Buk, }\href{https://arxiv.org/pdf/1508.00145v5\#page=16}{Theorem 25}]. His symmetric construction under \hyperlink{primitive}{(3)} has order at least a constant times the $\frac{3}{2}$ power of its rank parameter. Taking principal submatrices gives the claim for every $b$. For rational $L$ we can scale to integers. The same argument using \hyperlink{ref-Buk}{[Buk, }\href{https://arxiv.org/pdf/1508.00145v5\#page=15}{Theorem 22 and Corollary 24}] then gives $O_{L}\left( \sqrt{b} \right)$.
+
+For example, for $L = \left\{ {1,2} \right\}$ assign a vertex to each two-element subset of $\lbrack d\rbrack$ and use the entry $\left. 2 - \middle| S \cap T| \right.$. The resulting matrix is hollow and has rank at most $d$ since the constant vector lies in the column span of the set versus element incidence matrix. For $L = \left\{ {1,3} \right\}$ every allowed hollow matrix reduces modulo two to $J - I$, of rank at least $n - 1$. More generally, for rational $L$ excluding zero first scale to integers of greatest common divisor one. Then \hyperlink{primitive}{(3)} holds precisely when the differences have greatest common divisor one. Indeed a relation is equivalent to expressing $- l_{1}$ in their integer span. If the condition fails, reduction at a prime divisor of their common divisor leaves a nonzero multiple of $J - I$.
+
+\subsection[5.2 Joining a few vertices]{\FMtarget{join}5.2\enspace{}Joining a few vertices}
+
+When the joining entries all equal $c$, the rank already visible on the old rows includes the constant joining column. Choose $c = 0$ if available, and any $c \in L$ otherwise. In the symmetric cases let
+
+\begin{equation*}
+\FMdisplay{307}{0pt}{h(P) = \operatorname{rank}\left\lbrack {P - cJ,c\mathbf{1}} \right\rbrack}
+\end{equation*}
+
+for a square matrix $P$, using horizontal concatenation. Adding the last column to each earlier one gives $\left\lbrack {P,c\mathbf{1}} \right\rbrack$. In the alternating case put $c = 0$ and $h(P) = \operatorname{rank}P$. Appending one vertex to $P$ increases $h$ by zero, one or two. This follows by deleting the added row and column.
+
+\begin{fmstatement}
+\FMtarget{complete}\textbf{\color{ink}Lemma 5.1 (a short completion).}\enspace In a symmetric model join $u \geq 3$ new vertices to $P$ with all crossing entries equal to $c$. The rank is at most $h(P) + u$. One can choose the new principal block to attain this bound. With a zero symbol, the alternating case needs only the identity $h(P) = \operatorname{rank}P$, and we add no vertices in this step.
+\end{fmstatement}
+
+\emph{Proof.}~ For $c = 0$ use a nonzero multiple of $J_{u} - I_{u}$ as the new block. Otherwise put $B = P - cJ$ and write the joined matrix as
+
+\begin{equation*}
+\FMdisplay{322}{0pt}{\operatorname{diag}\left( {B,C} \right) + cJ,\quad C = A - cJ_{u},}
+\end{equation*}
+
+where $A$ is the new block. Restricting all columns to the old rows gives the upper bound.
+
+The rank-one term $cJ$ could lower the rank by one. To avoid this we exhibit two invertible choices for $C$ with distinct values of $\mathbf{1}^{T}C^{- 1}\mathbf{1}$. Choose $d \in L$ different from $c$.
+
+\begin{enumerate}
+\item For a hollow matrix start with $C = - cI$. Change a clique of size $j = 2$ or $3$ in $A$ from $c$ to $d$. The changed block of $C$ has eigenvalue $- d$ on the zero-sum subspace and eigenvalue $\left( {j - 1} \right)d - jc$ on the constant vector. The latter is nonzero for at least one of these two $j$. Use that $j$. Its contribution to the inverse sum changes from $- \frac{j}{c}$ to $\frac{j}{\left( {j - 1} \right)d - jc}$, a different value.
+\item For a free diagonal use $C = \left( {d - c} \right)I$. In the second choice replace its leading two-by-two block by $\left( {d - c} \right)\begin{pmatrix}
+0 & 1 \\
+1 & 1
+\end{pmatrix}$. The contribution to the sum changes from $\frac{2}{d - c}$ to $\frac{1}{d - c}$.
+\end{enumerate}
+
+If $\mathbf{1} \notin \operatorname{col}B$, then the all-ones vector is outside the column space of $D = \operatorname{diag}\left( {B,C} \right)$. The new kernel is $\ker D \cap \mathbf{1}^{\perp}$. This intersection has codimension one in $\ker D$ by symmetry, so the rank rises by one.
+
+If $Bx = \mathbf{1}$, all solutions have the same sum of coordinates, again by symmetry. With $z = \left( {x,C^{- 1}\mathbf{1}} \right)$ we have $Dz = \mathbf{1}$. Multiplication on the right by $I + cz\mathbf{1}^{T}$ gives the joined matrix. This factor is invertible when $1 + c\mathbf{1}^{T}z \neq 0$. At most one of our choices fails that test. This proves attainment in both cases. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\subsection[5.3 Leaving the last edges undecided]{\FMtarget{hubs}5.3\enspace{}Leaving the last edges undecided}
+
+If $P$ has nullity $D \geq H$, append $H$ vertices. Choose their columns on the old rows independently with all entries uniform in $L$, using the prescribed transpose sign. Modulo $\operatorname{col}P$, their images are independent with probability at least
+
+\begin{equation*}
+\FMdisplay{361}{0pt}{\prod\limits_{j = 0}^{H - 1}\left( {1 - k^{- {({D - j})}}} \right) \geq \prod\limits_{j \geq 1}\left( {1 - k^{- j}} \right) > 0.}
+\end{equation*}
+
+Project onto pivot coordinates of the subspace before exposing the remaining independent entries. At codimension $d$ their $d$ required values cost at most $k^{- d}$. If the images are independent, rank increases by $2H$ \textbf{whatever the entries inside the new block}. Indeed the new columns add $H$ ranks even on the old rows. In any dependence among rows, projection onto the quotient by the old row space after restriction to the old columns forces all new row coefficients to vanish. The old rows themselves have rank $\operatorname{rank}P + H$ on the enlarged set of columns. This last freedom will let us prescribe all remaining multiplicities.
+
+\section[6 Hitting all multiplicities simultaneously]{\FMtarget{types}6\enspace{}Hitting all multiplicities simultaneously}
+
+To prove \hyperlink{given}{Theorem 4.1} we use the maximum rank of a large core to choose the hub count. Many fillings reach that rank and approach the quotas. The hubs absorb the errors. Constants may depend on $L,\eta$.
+
+\par\medskip\noindent\begingroup\small\centering
+\setlength{\tabcolsep}{5pt}
+\FMfit{table 1}{\linewidth}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Choice} & \textbf{Order} & \textbf{What it controls} \\
+\midrule
+Vertices set aside & $n^{\frac{9}{10}}$ & The last rank changes \\
+Group size & $n^{\frac{3}{4}}$ & The rank of a prescribed array \\
+Error in a symbol count & $n^{\frac{7}{4}}$ & Rounding and grouping \\
+Positions among the last hubs & $n^{\frac{9}{5}}$ & Any remaining errors \\
+\bottomrule
+\end{tabular}%
+}\par\endgroup\medskip
+
+We need $\frac{7}{4} < \frac{9}{5}$ so the triangle has room for the errors. Take an even $B = n^{\frac{9}{10}} + O(1)$ for the number of vertices set aside. The core has order $N = n - B$ and target rank $r = t - B > 0$ for large $n$. Set the group size to $b = \left\lceil n^{\frac{3}{4}} \right\rceil$.
+
+\subsection[6.1 Allocating the free positions]{6.1\enspace{}Allocating the free positions}
+
+On the first $N$ vertices choose one of two sets of free positions in the strict upper triangle. Take the larger.
+
+\begin{enumerate}
+\item All positions within the first $r$ vertices.
+\item All positions meeting the first $\left\lfloor \frac{r}{2} \right\rfloor$ vertices.
+\end{enumerate}
+
+Call the first $r$ or $\left\lfloor \frac{r}{2} \right\rfloor$ vertices active, respectively. The number $f'$ of free positions satisfies $f' = f + O\left( {nB} \right)$ and $f' = \mathrm{\Theta}\left( n^{2} \right)$, directly from the two counts in \hyperlink{edges}{Proposition 3.1}. In a free-diagonal model prescribe a fixed allowed symbol on the active diagonal.
+
+Budget $a_{0} = \frac{B}{2}$ hubs to supply the missing $B$ units of rank. Allow symbol $c$ from \hyperlink{join}{\S{}5.2} at all positions added between orders $N$ and $n - a_{0}$, then a uniform split among the $k$ symbols. The core quotas become
+
+\begin{equation*}
+\FMdisplay{393}{0pt}{m_{i}' = m_{i} - \mathbf{1}_{l_{i} = c}\left( {\binom{n - a_{0}}{2} - \binom{N}{2}} \right) - \frac{1}{k}\left( {M - \binom{n - a_{0}}{2}} \right).}
+\end{equation*}
+
+These real numbers sum to $\binom{N}{2}$ and are at least $\eta\frac{M}{2}$ for large $n$.
+
+Choose $0 \leq x_{i}' \leq m_{i}'$ summing to $f'$ and satisfying $\left. \sum_{i} \middle| x_{i}' - x_{i} \middle| = O\left( {nB} \right) \right.$. Indeed clip the optimal allocation of \hyperlink{cut}{(2)} at the new caps, then distribute or remove the discrepancy, which is $O\left( {nB} \right)$. The caps have sufficient total. Each $x_{i}$ is at least $\min\left( {\eta M,\frac{f}{k}} \right)$, hence the vector $p' = \frac{x'}{f'}$ stays in a fixed compact subset of the open probability simplex. Entropy has bounded derivatives there, so
+
+\begin{equation*}
+\FMtarget{loss}\FMdisplay{404}{3.9em}{f'H\left( p' \right) = E + O\left( {nB} \right).} \tag*{(6)}
+\end{equation*}
+
+\subsection[6.2 Prescribing the background]{\FMtarget{groups}6.2\enspace{}Prescribing the background}
+
+To approximate $z_{i} = m_{i}' - x_{i}'$, partition the active and inactive vertices separately into consecutive groups of size $b$ except possibly the last of each kind. Each rectangle between groups is entirely free or entirely prescribed. Use one symbol per prescribed upper rectangle, \hyperlink{background}{\S{}5.1} inside inactive groups and the chosen transpose sign below the diagonal.
+
+Line up the prescribed rectangles followed by the remaining individual positions inside groups. Mark intervals of lengths $z_{i}$. Rounding each cut to a rectangle boundary changes at most $b^{2}$ entries. Internal positions affect at most $Nb$ more. Thus each error is $O\left( {nb} \right) = O\left( n^{\frac{7}{4}} \right)$.
+
+Setting free entries and the active diagonal to zero for this rank calculation, the resulting array has rank $O\left( n^{\frac{3}{4}} \right)$. The constant rectangles together give at most the number of groups in rank. The internal blocks contribute at most
+
+\begin{equation*}
+\FMdisplay{412}{0pt}{O_{L}\left( {\left( {\frac{n}{b} + 1} \right)b^{\frac{2}{3}}} \right) = O_{L}\left( n^{\frac{3}{4}} \right).}
+\end{equation*}
+
+\textbf{Maximum rank before imposing counts.} We claim that the largest rank of a filled core is $r + O\left( n^{\frac{3}{4}} \right)$. For the upper bound, a matrix supported on rows or columns meeting $a$ vertices has rank at most $2a$. For the first choice of free positions the support is a principal $r$-block, of rank at most $r$.
+
+For the matching lower bound in the first case fill the active block with one off-diagonal symbol distinct from the fixed diagonal, of rank at least $r - 1$. For alternating matrices use a nonzero matching there, covering all but at most one vertex.
+
+In the second case put $a = \left\lfloor \frac{r}{2} \right\rfloor$. The free $a$ by $\left( {N - a} \right)$ rectangle can have rank at least $a - 1$, by using two different symbols on and off the diagonal of its first $a$ columns. With a zero inactive block this gives rank at least $2\left( {a - 1} \right)$ by row and column independence, regardless of the active block. Restoring the inactive block costs at most $O\left( n^{\frac{3}{4}} \right)$ ranks.
+
+\subsection[6.3 Choosing the number of hubs]{6.3\enspace{}Choosing the number of hubs}
+
+On the $B$ extra vertices take a fixed sequence of further groups as above, putting the same symbol $c$ between all different new groups and between them and the core. The alternating case uses $c = 0$. Consider all initial segments of this extension. For $0 \leq a \leq B$, let $h_{a}$ be the largest $h(P)$ of \hyperlink{join}{\S{}5.2} over all fillings of the core, with $P$ the table of order $n - a$ on the corresponding initial segment.
+
+Uniformly, $h_{a} = t - B + O\left( n^{\frac{3}{4}} \right)$. Indeed the new internal groups contribute at most the same rank bound as in \hyperlink{groups}{\S{}6.2}, the crossing block is constant, and passing to $h(P)$ changes rank by at most one. Each filling gives a nested sequence as $a$ decreases. Each extension raises $h$ by zero, one or two, and taking maxima preserves both bounds. Thus
+
+\begin{equation*}
+\FMdisplay{438}{0pt}{g(a) = 2a + h_{a} = t + 2\left( {a - a_{0}} \right) + O\left( n^{\frac{3}{4}} \right)}
+\end{equation*}
+
+is nondecreasing with jumps at most two. In the symmetric case choose the first $a$ with $g(a) \geq t + 3$, so $u = g(a) - t$ is three or four. Giving $u$ vertices one unit of rank each instead of two corrects this overshoot. In the alternating case the sequence is even, so choose $g(a) = t$ and put $u = 0$. Both choices exist for large $n$ since $B$ dominates the error. In either case
+
+\begin{equation*}
+\FMdisplay{447}{0pt}{H_{\ast} = a - u = a_{0} + O\left( n^{\frac{3}{4}} \right).}
+\end{equation*}
+
+Fix one filling attaining $h_{a}$. Join $u$ vertices by \hyperlink{complete}{Lemma 5.1} if $u > 0$, choosing their entries to attain rank $h_{a} + u$ for this witness. Fix those entries for \textbf{every} filling. The resulting rank is always at most $h_{a} + u$ and equals it for at least one filling. This fixes the positions of all vertices except the last $H_{\ast}$ hubs. Moreover
+
+\begin{equation*}
+\FMtarget{target}\FMdisplay{454}{3.9em}{h_{a} + u + 2H_{\ast} = t.} \tag*{(7)}
+\end{equation*}
+
+\subsection[6.4 Many fillings attain the maximum]{\FMtarget{many}6.4\enspace{}Many fillings attain the maximum}
+
+We need the rank maximum to occur more often than large fluctuations in the symbol counts. On the original $f'$ free positions use independent draws with distribution $p'$. Some minor of order $h_{a} + u$ is nonzero at the witness. Its determinant is a polynomial of degree at most $n$ in these entries, even with reflected entries. It is nonzero with probability at least $\exp\left( {- O(n)} \right)$.
+
+To see this last fact, suppose a polynomial of degree $d$ is nonzero at a given assignment and every designated value has probability in $\left\lbrack {\delta,1 - \delta} \right\rbrack$. Independently draw an alternative in each position conditional on avoiding the designated value. With these alternatives fixed, use independent bits to select either the designated value or the alternative with the appropriate probabilities. The polynomial on this binary cube has a nonzero multilinear representative of degree at most $d$. A highest-degree monomial keeps its coefficient however the other variables are fixed. At least one assignment of the variables in that monomial works. Its probability is at least $\delta^{d}$. This argument of \hyperlink{ref-RSR}{[RSR, Appendix B.6]} works over $\mathbb{C}$.
+
+With probability $1 - \exp\left( {- \mathrm{\Omega}\left( n^{\frac{6}{5}} \right)} \right)$, all symbol counts on the free positions are within $n^{\frac{8}{5}}$ of their means $x_{i}'$. Indeed for an indicator $Z$, the second derivative of $\log{\mathbb{E}}\exp\left( {uZ} \right)$ is a variance at most $\frac{1}{4}$. Centering gives the moment bound $\exp\left( \frac{u^{2}}{8} \right)$. Multiply over the $f'$ trials and optimize the exponential Markov bound in either tail. The failure probability is at most $2k\exp\left( {- 2\frac{n^{\frac{16}{5}}}{f'}} \right)$.
+
+The count failure probability is negligible compared with the rank success probability. The two requirements hold together with probability at least $\exp\left( {- O(n)} \right)$. Any filling in the indicated count range has probability at most $2^{- f'H{(p')} + O{(n^{\frac{8}{5}})}}$. By \hyperlink{loss}{(6)} there are at least
+
+\begin{equation*}
+\FMdisplay{476}{0pt}{2^{E - O{({nB})}}}
+\end{equation*}
+
+different successful core fillings.
+
+\subsection[6.5 The final adjustment]{6.5\enspace{}The final adjustment}
+
+For each successful filling, the nullity before adding the $H_{\ast}$ hubs is $n - H_{\ast} - \left( {h_{a} + u} \right) = n - t + H_{\ast} \geq H_{\ast}$. Choose the crossing entries independently and uniformly. By \hyperlink{hubs}{\S{}5.3} a positive fraction of these choices give rank $t$ for \textbf{every} filling inside the hub block, using \hyperlink{target}{(7)}.
+
+Each crossing count differs from $\frac{H_{\ast}\left( {n - H_{\ast}} \right)}{k}$ by at most $n^{\frac{8}{5}}$ with high probability by the same estimate. Fix a choice satisfying both.
+
+Changing the hub count by $O\left( n^{\frac{3}{4}} \right)$ shifts the budgets for $c$ and the crossing by $O\left( n^{\frac{7}{4}} \right)$. Group interiors affect $O\left( {nb} \right)$ positions and the $u$ special vertices $O(n)$ more. Including rounding and sampling, each remaining quota is
+
+\begin{equation*}
+\FMdisplay{488}{0pt}{\frac{1}{k}\binom{a_{0}}{2} + O\left( n^{\frac{7}{4}} \right).}
+\end{equation*}
+
+The main term has order $n^{\frac{9}{5}}$. The quotas are nonnegative integers summing to $\binom{H_{\ast}}{2}$, so we can realize them in the last triangle. Different labelled core fillings stay distinct. Since $nB = O\left( n^{\frac{19}{10}} \right)$, this proves \hyperlink{given}{Theorem 4.1}.
+
+\section[7 Independent entries at smaller ranks]{\FMtarget{laws}7\enspace{}Independent entries at smaller ranks}
+
+At smaller ranks the fractions used in \hyperlink{iid}{Theorem 4.2} can vanish. How much must we pay above the cost of prescribing a most likely symbol outside the free set? A direct construction also recovers \hyperlink{iid}{Theorem 4.2} at positive rank fractions.
+
+Put $L_{q} = \log_{2}\left( \frac{1}{q} \right)$, $I = - \log_{2}\Pr\left( {\operatorname{rank}A\Diamond t} \right)$ and $I_{0} = \left( {M - F\left( {n,t} \right)} \right)L_{q}$. Throughout, \hyperlink{ref-RSR}{[RSR, Proposition 9.1]} with weights $\frac{p_{i}}{q}$ gives $I \geq I_{0} - O_{L,p}\left( {nt\omega_{t}} \right)$. We state the other direction separately. Keep the conventions and parity restriction of \hyperlink{iid}{Theorem 4.2}.
+
+\begin{fmstatement}
+\FMtarget{independent}\textbf{\color{ink}Proposition 7.1 (cost of grouping).}\enspace In the free symmetric model, or with a zero of maximum probability in the other models, $I \leq I_{0} + O_{L,p}(n)$ for $2 \leq t \leq n$. If zero is present but has smaller probability in the hollow or alternating model, then
+
+\begin{equation*}
+\FMdisplay{499}{0pt}{I \leq I_{0} + O_{L,p}\left( {nh + \frac{n^{2}}{h}} \right)}
+\end{equation*}
+
+for any $2 \leq h \leq t$ with $t - h$ even when exact rank is sought. In the alternating case take $h$ even.
+
+In the hollow symmetric model with $0 \notin L$ and \hyperlink{primitive}{(3)}, put $e = \frac{1}{3}$, or take $e = \frac{1}{2}$ if $L$ consists of rationals. For a sufficiently large $C_{L}$ and $C_{L}n^{1 - e} \leq t \leq n$,
+
+\begin{equation*}
+\FMtarget{cost}\FMdisplay{509}{3.9em}{I \leq I_{0} + O_{L,p}\left( {n^{\frac{2 + e}{1 + e}} + n\left( \frac{n}{t} \right)^{\frac{1}{e}}} \right).} \tag*{(8)}
+\end{equation*}
+\end{fmstatement}
+
+\emph{Proof.}~ For cumulative alternating rank with odd $t$, first decrease $t$ by one. This changes $I_{0}$ by $O_{L,p}(n)$ and keeps every allowable even $h$ in range.
+
+Choose a most likely symbol $c$, taking zero in a tie when available. Prescribing a strict upper entry as $c$ costs $L_{q}$ bits. Any change from this prescription costs at most an additional constant depending on the fixed law. Prescribing an entire diagonal costs $O_{L,p}(n)$. In each case we need enough free entries and a probability at least $2^{- O_{L,p}{(n)}}$ of reaching the exact rank given the prescriptions.
+
+\textbf{A zero of maximum probability.} Use the two constructions of \hyperlink{ref-RSR}{[RSR, Appendix B.6]}. In the first, put zeros outside the $t$-block. An assignment of nonzero edges to a matching, together with one triangle if the rank is odd, witnesses an invertible minor. Apply the polynomial argument of \hyperlink{many}{\S{}6.4}. In the second, add $\frac{t}{2}$ hubs to zeros at even rank. At odd rank take $\frac{t - 3}{2}$ hubs and one triangle in the old block. The projection argument of \hyperlink{hubs}{\S{}5.3} gives probability at least $\prod_{j \geq 1}\left( {1 - q^{j}} \right)$ of the required gain, with any independent columns whose entries have maximum atom at most $q$.
+
+\textbf{Free diagonal and $c \neq 0$.} For the first branch leave a principal block of order $t - 1$ free with all remaining entries $c$. Collapse the identical outside vertices to one. After Schur complementation the free block is shifted by $- cJ$. Setting the entries on its diagonal to a second symbol and all other entries to $c$ witnesses invertibility, so \hyperlink{many}{\S{}6.4} applies. For the second branch choose $h = 1$ at odd $t$, $h = 2$ at even $t$. Put $cJ$ on the complementary block, changing just one diagonal entry to a second symbol for $h = 2$. This block has rank $h$. Use $\frac{t - h}{2}$ hubs. In these first two cases the two numbers of free strict upper entries differ from the corresponding branches of $F$ by $O(n)$.
+
+\textbf{A less likely zero with prescribed zero diagonal.} Use $h$ balanced consecutive parts on the vertices outside the active set. Put zeros within the parts and $c$ above the diagonal between different parts. The block has rank $h$. For symmetry collapse to $c\left( {J_{h} - I_{h}} \right)$. For the alternating rule the collapsed matrix has $c$ above the diagonal, $- c$ below it and zero diagonal. Consecutive equations for a kernel vector force successive coordinates to be opposite, and the first equation forces zero in even order.
+
+On the first branch take $t - h$ active vertices first in the order, joined to the rest with symbol $c$ above the diagonal. The active edges are free. Assign them all $c$ to get the same nonsingular collapsed matrix of order $t$. Repetition bounds rank by $t$ on every assignment. On the second branch take $\left\lfloor \frac{t - h}{2} \right\rfloor$ hubs. These constructions and the exposure estimates give the claim, since the number of forced zeros is at most $\frac{n^{2}}{2h}$ and the free counts lose $O\left( {nh} \right)$. If $t - h$ is odd on the symmetric second branch, the unpaired unit of rank is unused for cumulative rank.
+
+\textbf{Zero absent from the hollow alphabet.} Choose group size $b$ and form a fixed order-$n$ matrix with the groups of \hyperlink{background}{\S{}5.1}, using $c$ between groups. Write $P_{m}$ for its first $m$ vertices. Use $h_{m} = h\left( P_{m} \right)$ of \hyperlink{join}{\S{}5.2} with the modal $c$. Uniformly for $0 \leq m \leq n$ we have
+
+\begin{equation*}
+\FMdisplay{563}{0pt}{0 \leq h_{m} \leq Cnb^{- e},}
+\end{equation*}
+
+since the shifted matrix is block diagonal. There are at most $nb$ strict upper entries within groups. Require $Cnb^{- e} \leq \frac{t}{4}$.
+
+For the first branch choose $m$ with $m - h_{m} = n - t$. This is possible because the left side starts at zero, reaches at least $n - t$ and increases by at most one per step. Take $u = n - m = t - h_{m} \geq 3$ free vertices joined with $c$ to $P_{m}$. By \hyperlink{complete}{Lemma 5.1} rank is at most $t$, and a witness of rank $t$ exists. The argument of \hyperlink{many}{\S{}6.4} applies to a witnessing determinant.
+
+For the second branch choose the least $a$ with $2a + h_{n - a} \geq t + 3$. This expression increases by zero, one or two per step, from at most $\frac{t}{4}$ to $2n$. Thus $u = 2a + h_{n - a} - t$ is three or four. For large $n$ we have $a \geq u$. Complete $P_{n - a}$ by $u$ fixed vertices using \hyperlink{complete}{Lemma 5.1} and add $a - u$ hubs. Their gain reaches $t$ with probability bounded below as before.
+
+Both free counts are within $O_{L}\left( {n + n^{2}b^{- e}} \right)$ of the indicated branches, as $h_{m} = O_{L}\left( {nb^{- e}} \right)$. The total extra cost is $O_{L,p}\left( {nb + n^{2}b^{- e}} \right)$. Take
+
+\begin{equation*}
+\FMdisplay{588}{0pt}{b = \left\lceil {\max\left( {n^{\frac{1}{1 + e}},\left( {4C\frac{n}{t}} \right)^{\frac{1}{e}}} \right)} \right\rceil.}
+\end{equation*}
+
+The hypothesis on $t$ ensures $b \leq n$ for sufficiently large $C_{L}$. Substitution proves \hyperlink{cost}{(8)}. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\textbf{Square-root groups.} Bukh\textquoteright{}s general construction gives error $O_{L,p}\left( {n^{\frac{7}{4}} + \frac{n^{4}}{t^{3}}} \right)$ in \hyperlink{cost}{(8)}. The rational improvement extends to every hollow symmetric alphabet satisfying \hyperlink{primitive}{(3)} with zero absent. OpenAI Codex and Davis \hyperlink{ref-CoDa}{[CoDa]} construct symmetric hollow matrices of every order $b$ with entries off the diagonal in $L$ and rank $O_{L}\left( \sqrt{b} \right)$. See also Hossain\textquoteright{}s Lean proof \hyperlink{ref-HosF}{[HosF]}. After subtracting $cJ$ each group has rank at most one more. Thus $h_{m} = O_{L}\left( \frac{n}{\sqrt{b}} \right)$ for every prefix, including a possible partial group and the extra column. Taking $e = \frac{1}{2}$ in the proof gives error $O_{L,p}\left( {n^{\frac{5}{3}} + \frac{n^{3}}{t^{2}}} \right)$ for $C_{L}\sqrt{n} \leq t \leq n$. This is $o\left( n^{2} \right)$ when $\frac{t}{\sqrt{n}}\rightarrow\infty$. The weighted estimate of Paper 11 controls the other side.
+
+\section[8 Scope and further questions]{8\enspace{}Scope and further questions}
+
+\textbf{Sparse histograms.} The lower bound of \hyperlink{given}{Theorem 4.1} uses a positive proportion of every symbol. At small multiplicities, the correction on the last vertices could require more copies of a symbol than exist. The upper bound is still useful after removing unused symbols, but uniformity as a weight base approaches one would need separate estimates.
+
+\textbf{Other supports.} For a hollow alphabet without \hyperlink{primitive}{(3)} one can ask for the exponent at higher rank fractions where matrices exist. For the alternating rule with zero absent, the order of the vertices matters for assigning signs. No criterion for all such alphabets is asserted.
+
+\textbf{Finer probabilities.} The gap between the two error bounds in \hyperlink{types-rate}{(4)} leaves open the leading correction in most cases. Neither the relative sizes of the contributing families near $\frac{t}{n} = \frac{4}{5}$ nor the ratio of exact and cumulative probabilities follows from this calculation.
+
+\section[Verification]{Verification}
+
+Each Lean comparison named here is a folder in \FMcode{Review}. Its file \FMcode{Challenge.lean} states the results and imports only Mathlib, \FMcode{Solution.lean} proves them, and \FMcode{comparator.json} lists the statements to compare.
+
+\textbf{Finite steps.} In \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/SymmetricRepair/Challenge.lean}{\FMcode{SymmetricRepair}}, \FMcode{repair\_sum}, \FMcode{repair\_det} and \FMcode{repair\_rank} give the fixed sets of positions in \hyperlink{gain}{\S{}3.1}. The last statement restores at least the rank of any witness, hence exactly the maximum for a maximizing witness. The statement \FMcode{attach\_rank} proves the increase by two in \hyperlink{adjust}{\S{}3.2}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/SymmLawsCompletion/Challenge.lean}{\FMcode{SymmLawsCompletion}} proves \hyperlink{complete}{Lemma 5.1}, over every field of characteristic zero.
+
+\textbf{Graphs with a fixed number of edges.} \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/SymmLawsEdges/Challenge.lean}{\FMcode{SymmLawsEdges}} proves \hyperlink{edges}{Proposition 3.1} and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/SymmLawsLoss/Challenge.lean}{\FMcode{SymmLawsLoss}} proves \hyperlink{better}{Proposition 3.2}, both without a hypothesis. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/SymmLawsMain/Challenge.lean}{\FMcode{SymmLawsMain}} proves \hyperlink{main}{Theorem 1.1} in both directions and for both rank relations. It assumes the theorem of Gowers, Green, Manners and Tao at one prime, as the hypothesis \FMcode{FreimanRuzsa} of the Lean proofs for \hyperlink{ref-RSR}{[RSR]}.
+
+\textbf{Other multiplicities and independent entries.} \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/SymmLawsWeights/Challenge.lean}{\FMcode{SymmLawsWeights}} proves \hyperlink{upper}{Lemma 2.1} for every finite complex alphabet, \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/SymmTypesCount/Challenge.lean}{\FMcode{SymmTypesCount}} proves \hyperlink{given}{Theorem 4.1} and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/SymmLawsIid/Challenge.lean}{\FMcode{SymmLawsIid}} proves \hyperlink{iid}{Theorem 4.2} in both directions, all three under \FMcode{FreimanRuzsa}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/SymmLawsGroup/Challenge.lean}{\FMcode{SymmLawsGroup}} proves \hyperlink{independent}{Proposition 7.1} without a hypothesis.
+
+\textbf{Differences.} The Lean proof of \hyperlink{given}{Theorem 4.1} uses one fixed set of positions that repairs the rank of every filling. It does not need the random hubs in \hyperlink{hubs}{\S{}5.3} or the count in \hyperlink{many}{\S{}6.4}. The groups come from the companion \textquotedblleft{}A square-root rank bound for prescribed off-diagonal entries\textquotedblright{}, which gives rank $O\left( \sqrt{b} \right)$ for every alphabet with a primitive relation. The Lean theorem \FMcode{SymmLawsGroup.no\_zero} allows every $0 < e \leq \frac{1}{2}$ in \hyperlink{cost}{(8)} under the same alphabet hypotheses. The necessity in \hyperlink{iid}{Theorem 4.2} has a direct proof, without \hyperlink{ref-Buk}{[Buk]}.
+
+\textbf{Checks.} The 9 comparisons have 21 statements in all. With Lean and Mathlib 4.37.0, Comparator matched every statement with its proof, and three kernels accepted the proofs: Lean\textquoteright{}s own, NanoDa and con-ron. The proofs use no axioms other than \FMcode{propext}, \FMcode{Quot.sound} and \FMcode{Classical.choice}. The runs were made on an existing build and without Comparator\textquoteright{}s inner sandbox, which the container does not allow. They do not show that a statement says what the paper claims.
+
+\textbf{Written proofs.} The probability estimate for random hubs in \hyperlink{hubs}{\S{}5.3}, the count in \hyperlink{many}{\S{}6.4} and the remarks between the results have written proofs only. In the text the upper bounds use \hyperlink{ref-RSR}{[RSR, Proposition 9.1]} including its uniformity in the weight base. The direct graph lower bound is independent of this estimate. The necessity in \hyperlink{iid}{Theorem 4.2} and the general nonzero hollow constructions use \hyperlink{ref-Buk}{[Buk]}.
+
+\textbf{Examples.} The curves in \hyperlink{rates-fig}{Figure~1} evaluate \hyperlink{binary-E}{(1)}. The accompanying \FMcode{entry\_counts.py} computes the optimal allocation with rational arithmetic. It also gives a finite lower bound for one placement of a graph and searches for individual matrices. The tests in \FMcode{test\_rank\_edges.py} check the count of more than $2^{2400}$ graphs after \hyperlink{edges}{Proposition 3.1}, decode examples and check entire smaller families. The two test suites use separate rational elimination for rank. They also test \hyperlink{complete}{Lemma 5.1} on small matrices over $\left\{ {1,2} \right\}$ with each diagonal convention. None of the asymptotic assertions depends on those computations.
+
+\section[AI disclosure]{AI disclosure}
+
+Large language models contributed ideas, drafted and checked proofs, and wrote code and text. Errors may remain in the arguments or in the translation of mathematical claims into formal statements. This paper has not been peer reviewed.
+
+\section[References]{References}
+
+\FMreference{\FMtarget{ref-Buk}[Buk]} B. Bukh. \href{https://doi.org/10.1007/s11856-017-1586-8}{\emph{Ranks of matrices with few distinct entries}}. Israel J. Math. 222 (2017), 165\textendash{}200. \href{https://arxiv.org/pdf/1508.00145v5}{Preprint with the numbering used here}.
+
+\FMreference{\FMtarget{ref-CoDa}[CoDa]} OpenAI Codex and Cinna Davis. \href{https://github.com/1337isnot1337/solved-conjectures/blob/ae6a6773bf8adf959f0c0c1d259c8d3033445189/results/bukh-primitive-relations/PROOF.md}{\emph{Bukh\textquoteright{}s conjecture on quadratic growth for matrices with few distinct entries}}. Written proof, 27 December 2026, in the GitHub repository \emph{solved-conjectures}.
+
+\FMreference{\FMtarget{ref-Han}[Han]} Y. Han. \href{https://doi.org/10.1112/jlms.70581}{\emph{On the rank of a random symmetric matrix in the large-deviation regime}}. \emph{J. London Math. Soc.} \textbf{113} (2026), no. 6, e70581. \href{https://arxiv.org/pdf/2506.01155v2}{Preprint}.
+
+\FMreference{\FMtarget{ref-HosF}[HosF]} Farzan Ahmed Hossain. \href{https://github.com/1337isnot1337/solved-conjectures/blob/fb56e23f313c186bcc94de11abc9482ebf0a48b1/results/bukh-primitive-relations/FORMALIZATION.md}{\emph{Lean formalization of quadratic growth from a primitive linear relation}}. Lean proof, 28 December 2026, in the GitHub repository \emph{solved-conjectures}.
+
+\FMreference{\FMtarget{ref-LYYS}[LYYS]} H. Liang, K. Yu and T. Yu. \href{https://arxiv.org/abs/2610.39424v1}{\emph{Exponential singularity and rank bounds for random symmetric matrices}}. arXiv:2610.39424v1 (2026).
+
+\FMreference{\FMtarget{ref-RSR}[RSR]} D. Remahl. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/symmetric-rank/paper.pdf}{\emph{Low-rank symmetric 0/1 matrices: the exponential count}}. Paper 11, version 4 (2027).
+\end{document}

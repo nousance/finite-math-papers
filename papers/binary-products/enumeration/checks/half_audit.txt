@@ -1,0 +1,36 @@
+  overlap 5/8 (3, 3, 2, 0)
+  overlap 9/16 (3, 3, 0, 0) (3, 3, 1, 0) (3, 5, 3, 0)
+  overlap 1/2 (3, 3, 2, 1) (3, 3, 3, 1) (3, 5, 2, 0) (5, 5, 4, 0)
+  overlap 15/32 (3, 5, 0, 0) (3, 5, 1, 0) (3, 7, 3, 0) (5, 7, 5, 0)
+r=2 generated 3 closed domains in 2 orbits
+  coefficient at 1/2 is (-1, -1)
+r=3 generated 11 closed domains in 3 orbits
+  coefficient at 1/2 is (-1, 1)
+r=4 generated 135 closed domains in 7 orbits
+  coefficient at 1/2 is (-7/2, -23/2)
+r=5 generated 3327 closed domains in 15 orbits
+  coefficient at 1/2 is (-119/2, -965/2)
+r=6 generated 42501 closed domains in 26 orbits
+   eta support 6 domains 32 P (7, 1) affine -1/7 -1/7 -6/7 1/7
+   eta support 6 domains 192 P (7, 1) affine -1/7 -1/7 -6/7 1/7
+   eta support 6 domains 5760 P (44, 31, 9, 1) affine -37/660 -5/44 -293/660 127/330
+   eta support 6 domains 5760 P (44, 31, 9, 1) affine -49/2640 -19/264 -387/880 173/440
+   eta support 6 domains 5760 P (44, 31, 9, 1) affine -1/44 -7/110 -337/660 221/660
+   eta support 6 domains 1920 P (44, 31, 9, 1) affine -1/528 -29/1320 -431/880 497/1320
+   eta support 6 domains 1920 P (44, 31, 9, 1) affine 29/660 13/660 -127/220 47/165
+  coefficient at 1/2 is (-220, -2115)
+  coefficient at 15/32 is (-355, -8425/2)
+  total / C(r,k) times r for k = 6 -240 -690 -4815 3615
+r=7 generated 250469 closed domains in 32 orbits
+   eta support 7 domains 6720 P (23, 9, 1) affine 19/276 31/276 173/276 -91/276
+   eta support 7 domains 2240 P (23, 9, 1) affine 5/184 13/184 123/184 -53/184
+   eta support 7 domains 1344 P (23, 9, 1) affine -31/552 -7/552 415/552 -113/552
+   eta support 7 domains 6720 P (48, 36, 10, 1) affine -1/48 -1/16 -7/16 19/48
+  coefficient at 1/2 is (-851/2, -9649/2)
+  coefficient at 15/32 is (-8775/4, -28350)
+  total / C(r,k) times r for k = 6 -240 -690 -4815 3615
+  total / C(r,k) times r for k = 7 1155/8 1785/8 14175/8 -1785/8
+All bases 30 through 64 agree with the retained joint census at each excess.
+Half coefficient table for d=1,...,8 [('-1', '-1'), ('-1', '1'), ('-7/2', '-23/2'), ('-119/2', '-965/2'), ('-220', '-2115'), ('-851/2', '-9649/2'), ('-336', '-6041'), ('899', '1929')]
+Probability balance, parity, half and 63/128 formulas agree for r=2,...,65.
+Book support identity passed for 6 <= d <= n <= 39.

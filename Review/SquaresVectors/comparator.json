@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.SquaresVectors.Challenge",
+  "solution_module": "Review.SquaresVectors.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SquaresVectors.centered_rank",
+    "FiniteMath.Verification.SquaresVectors.left_vector",
+    "FiniteMath.Verification.SquaresVectors.right_vector"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

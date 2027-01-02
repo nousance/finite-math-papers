@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.ExpansionTwoTerms.Challenge",
+  "solution_module": "Review.ExpansionTwoTerms.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionTwoTerms.theta_lt",
+    "FiniteMath.Verification.ExpansionTwoTerms.two_terms",
+    "FiniteMath.Verification.ExpansionTwoTerms.varying_law"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

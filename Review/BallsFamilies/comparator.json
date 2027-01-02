@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.BallsFamilies.Challenge",
+  "solution_module": "Review.BallsFamilies.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsFamilies.positive_fraction"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.SymmLawsMain.Challenge",
+  "solution_module": "Review.SymmLawsMain.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmLawsMain.fixed_edges"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

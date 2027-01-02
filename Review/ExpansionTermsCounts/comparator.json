@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Review.ExpansionTermsCounts.Challenge",
+  "solution_module": "Review.ExpansionTermsCounts.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionTermsCounts.joint_formula",
+    "FiniteMath.Verification.ExpansionTermsCounts.two_forms",
+    "FiniteMath.Verification.ExpansionTermsCounts.two_survivors",
+    "FiniteMath.Verification.ExpansionTermsCounts.table",
+    "FiniteMath.Verification.ExpansionTermsCounts.complete",
+    "FiniteMath.Verification.ExpansionTermsCounts.pairs_support",
+    "FiniteMath.Verification.ExpansionTermsCounts.gap",
+    "FiniteMath.Verification.ExpansionTermsCounts.rows",
+    "FiniteMath.Verification.ExpansionTermsCounts.counts",
+    "FiniteMath.Verification.ExpansionTermsCounts.three_terms"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

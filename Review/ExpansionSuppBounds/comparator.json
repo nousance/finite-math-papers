@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Review.ExpansionSuppBounds.Challenge",
+  "solution_module": "Review.ExpansionSuppBounds.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionSuppBounds.identity",
+    "FiniteMath.Verification.ExpansionSuppBounds.column",
+    "FiniteMath.Verification.ExpansionSuppBounds.copies_gain",
+    "FiniteMath.Verification.ExpansionSuppBounds.joins",
+    "FiniteMath.Verification.ExpansionSuppBounds.upper",
+    "FiniteMath.Verification.ExpansionSuppBounds.five_facts",
+    "FiniteMath.Verification.ExpansionSuppBounds.average_facts",
+    "FiniteMath.Verification.ExpansionSuppBounds.placed",
+    "FiniteMath.Verification.ExpansionSuppBounds.conditional",
+    "FiniteMath.Verification.ExpansionSuppBounds.lower_count",
+    "FiniteMath.Verification.ExpansionSuppBounds.lower",
+    "FiniteMath.Verification.ExpansionSuppBounds.compare",
+    "FiniteMath.Verification.ExpansionSuppBounds.diverge",
+    "FiniteMath.Verification.ExpansionSuppBounds.closing"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

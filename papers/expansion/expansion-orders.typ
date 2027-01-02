@@ -19,37 +19,80 @@ Thus $cal(E)_0$ is empty. All limits and bounds for the varying law concern each
      lim_(n→infinity) R_(E,k,n)^(1/n)
      = lim_(n→infinity) pr(M " singular", cal(E)_4^c)^(1/n)=1/4 .
   $
-  For fair signs put $e=1$ for singularity and $e=0$ for exact corank one. For every fixed $epsilon>0$,
+  For fair signs put $e=1$ for singularity and $e=0$ for exact corank one. Write $Q_n^*=pr(M " singular with every cofactor nonzero")$ and let $S_n$ be the sum of the eleven terms of base below $1/4$ in @term-sizes. Then
   $
-    4^n R_(E,k,n) &= frac(4,3)n^5 + c_4 n^4 + c_3 n^3 + O_epsilon (n^(5/2+epsilon)), \
-    (c_4,c_3) &= cases(
-      (e-58/3,(212-14e)/3) & quad k=0,
-      (-46/3,176/3) & quad k=1,
-      (-40/3,140/3) & quad 2≤k≤4.
+    R_(E,k,n) &= 4^(-n) (160 C_5 + L_(e,k)) + S_n + Q_n^* + O(n^7 (3/16)^n), \
+    L_(e,k) &= cases(
+      24(e-4) C_4+8(e-3) C_3-8 C_2^2 & quad k=0,
+      -48 C_4 & quad k=1,
+      0 & quad 2≤k≤4 ,
     )
   $
+  and $Q_n^*=O_epsilon (n^(5/2+epsilon)4^(-n))$ for every fixed $epsilon>0$. Hence $R_(E,k,n)=(4/3+O(1/n))n^5 4^(-n)$.
 ] <four-result>
 
-For fair signs $k=0$ gives @four-formula. At $k=1$ the term $16 C_4 (3/8)^n$ of #cited("RS2")[Theorem 1.1] is followed by the terms for six and eight labels. The distinction between an exclusion and a subtraction matters at $1/4$. For fair signs two prescribed disjoint row pairs already meet with probability $4^(-n)$. So does the single equation #box[$2X_1+X_2+X_3+X_4+X_5=0$] on five rows.
+#figure(
+  kind: table,
+  caption: [Every term of base above $3/16$ in the singularity probability of a fair sign matrix, apart from $Q_n^*$. The type lists the magnitudes in the relation, with multiplicities as exponents. The row at $1/4$ includes $L_(1,0)$.],
+  {
+    set text(size: 9.6pt)
+    let row(type, base, term, ..sizes) = (type, base, term, ..sizes.pos())
+    table(
+      columns: (62pt, 62pt, 86pt, 44pt, 46pt, 50pt, 56pt),
+      inset: (x: 4pt, y: 2.6pt),
+      align: (left, center, left, right, right, right, right),
+      table.header(
+        table.cell(rowspan: 2, tcell[Type]), table.cell(rowspan: 2, tcell[Base]), table.cell(rowspan: 2, tcell[Polynomial]),
+        table.cell(colspan: 4, align: center, tcell[Decimal logarithm of the term at $n$]),
+        tcell[$20$], tcell[$100$], tcell[$1000$], tcell[$10000$],
+      ),
+      ..row($1^2$, $1 slash 2$, $4 C_2$, $-3.14$, $-25.81$, $-294.73$, $-3002.00$),
+      ..row($1^4$, $3 slash 8$, $16 C_4$, $-3.63$, $-34.80$, $-414.15$, $-4243.86$),
+      ..row($1^6$, $5 slash 16$, $64 C_6$, $-3.71$, $-39.63$, $-488.21$, $-5028.55$),
+      ..row($1^8$, $35 slash 128$, $256 C_8$, $-3.75$, $-42.64$, $-541.35$, $-5601.62$),
+      ..row($2 1^4$, $1 slash 4$, $160 C_5+L_(1,0)$, $-5.78$, $-50.14$, $-586.94$, $-6000.48$),
+      ..row($1^10$, $63 slash 256$, $1024 C_10$, $-3.90$, $-44.64$, $-582.47$, $-6052.55$),
+      ..row($2 1^6$, $15 slash 64$, $896 C_7$, $-4.76$, $-49.85$, $-609.85$, $-6273.64$),
+      ..row($1^12$, $231 slash 1024$, $4096 C_12$, $-4.22$, $-46.04$, $-615.78$, $-6423.95$),
+      ..row($2^2 1^4$, $7 slash 32$, $960 C_6$, $-5.63$, $-53.95$, $-641.93$, $-6576.40$),
+      ..row($2 1^8$, $7 slash 32$, $4608 C_9$, $-4.31$, $-50.06$, $-634.96$, $-6566.42$),
+      ..row($1^14$, $429 slash 2048$, $16384 C_14$, $-4.77$, $-47.03$, $-643.64$, $-6739.46$),
+      ..row($2 1^10$, $105 slash 512$, $22528 C_11$, $-4.18$, $-50.30$, $-658.35$, $-6840.06$),
+      ..row($2^2 1^6$, $13 slash 64$, $7168 C_8$, $-4.89$, $-54.10$, $-669.00$, $-6891.12$),
+      ..row($1^16$, $6435 slash 32768$, $65536 C_16$, $-5.64$, $-47.74$, $-667.46$, $-7013.52$),
+      ..row($2 1^12$, $99 slash 512$, $106496 C_13$, $-4.36$, $-50.48$, $-679.44$, $-7089.12$),
+      ..row($2^2 1^8$, $49 slash 256$, $46080 C_10$, $-4.43$, $-53.90$, $-689.96$, $-7142.34$),
+    )
+  },
+) <term-sizes>
+
+*Which terms matter at a given size?* The term with ten labels exceeds $(4/3)n^5 4^(-n)$ exactly for $14≤n≤1849$, by a factor above $2.7 dot 10^5$ at $n=100$. Nine other terms of $S_n$ do so on shorter ranges within $13≤n≤259$ and $2^2 1^4$ never does. For the term with ten labels the comparison also holds for the probability itself, for $25≤n≤1849$.
+
+#statement("At a given size", number: none)[
+  For fair signs and every $25≤n≤1849$,
+  $
+    pr(M " singular", cal(E)_4^c) > frac(4,3) n^5 4^(-n) .
+  $
+  For $40≤n≤1849$ this probability is at least $(1-2 dot 10^(-7)) 1024 C_10 (63/256)^n$.
+] <finite-sizes>
+
+#proof[
+  Let $N_j$ count the vanishing signed sums of $j$ rows or $j$ columns, up to reversal. Off $cal(E)_4$ we have $bold(1)_(N_10≥1)≥N_10-binom(N_10,2)$, and on $cal(E)_4$ some $N_(2i)$ with $i≤4$ is at least one. Hence
+  $
+    pr(M " singular", cal(E)_4^c) ≥ bb(E) N_10 - bb(E) binom(N_10,2) - sum_(i=1)^4 bb(E) N_10 N_(2i).
+  $
+  Two sums on one side have a joint probability $h^n$ with $h$ determined by the size of the overlap and the number of agreeing signs there. For $10$ rows and $j$ columns the strips outside the corner cost $mu_10^(n-j) mu_j^(n-10)$, and the corner at most $min(mu_10^j,mu_j^10)$. The right side is thus bounded below by an explicit rational number, evaluated exactly for each $n$ (see #verification-link).
+]
+
+The table is not a numerical approximation at small sizes. At $n=24$ its rows sum to $1.04 dot 10^(-4)$, about a third of the frequency of singular matrices in the sample of #verification-link. The rest is in $Q_n^*$, the relations of mass at most $3/16$ and the overlaps of the listed ones, and the constant in the error is not explicit.
 
 == What is left at one quarter? <quarter>
 
-Write $Q_n^*=pr(M " singular with every cofactor nonzero")$. This event implies exact corank one. Starting in @two-inputs we prove $expBase(Q^*)≤1/4$. For fair signs @fair-quarter uses @polynomial-atom from #cited("HSW")[Lemma 5.3] to sharpen this to $Q_n^*=O_epsilon (n^(5/2+epsilon)4^(-n))$ for every fixed $epsilon>0$. The count below separates $Q_n^*$ before either estimate.
-
-With $e$ as in @four-result, for fair signs and some $0<theta<1/4$,
-$
-  R_(E,k,n) &= Q_n^* + 4^(-n) (160 C_5 + L_(e,k)) + O(theta^n), \
-  L_(e,k) &= cases(
-    24(e-4) C_4+8(e-3) C_3-8 C_2^2 & quad k=0,
-    -48 C_4 & quad k=1,
-    0 & quad 2≤k≤4 .
-  )
-$
-For example $R_(E,4,n)-R_(E,1,n)=48 C_4 dot 4^(-n)+O(theta^n)$. Every difference cancels the common $Q_n^*$. For the individual probabilities expand $160 C_5+L_(e,k)$ through degree three and apply the sharper bound on $Q_n^*$.
+The event defining $Q_n^*$ implies exact corank one. We first separate it, using no estimate of its probability. Starting in @two-inputs we prove $expBase(Q^*)≤1/4$. For fair signs @fair-quarter uses @polynomial-atom from #cited("HSW")[Lemma 5.3] to sharpen this to $Q_n^*=O_epsilon (n^(5/2+epsilon)4^(-n))$. Apart from this bound and the resulting limit $4/3$, nothing in @four-result uses that lemma. Every difference of two remainders cancels $Q_n^*$ and $S_n$.
 
 *Why this one event remains.* A singular square has a zero cofactor exactly when some row or column deletion leaves rank at most $n-2$. Indeed if all such deletions preserve rank $n-1$, deleting a row preserves the entire row span, even after restriction to any $n-1$ columns. Conversely a deletion of lower rank immediately gives a zero cofactor.
 
-After any fixed row deletion apply @local at deficits $(1,2)$. Outside an error with base strictly below $1/4$, rank at most $n-2$ gives a bounded row relation or two independent column relations on a bounded set. A nonzero combination of the latter also kills the deleted row. Transpose for a column deletion and sum over positions. Conversely a bounded relation forces a zero cofactor for large $n$, by deleting a label outside its support. Thus, up to an error of base strictly below $1/4$, the event contributing to $Q_n^*$ is all that remains outside the bounded relations.
+After any fixed row deletion apply @local at deficits $(1,2)$. By the proof of @deeper-list its error there has upper base at most $1/8$. Outside this error, rank at most $n-2$ gives a bounded row relation or two independent column relations on a bounded set. A nonzero combination of the latter also kills the deleted row. Transpose for a column deletion and sum over positions. Conversely a bounded relation forces a zero cofactor for large $n$, by deleting a label outside its support. Thus, up to an error of upper base at most $1/8$, the event contributing to $Q_n^*$ is all that remains outside the bounded relations.
 
 *One side.* We count also for the varying law. Apply the incidence argument of @probabilities to ternary-closed spaces at cutoff $1/4$. Increase the support bound to contain the whole list. Unlisted bounded relations and failures of incidence cost $O(theta^n)$ by finiteness, increasing $theta<1/4$ as needed.
 
@@ -82,9 +125,27 @@ $
      + sum_(H in cal(N)(W)) (h_n (H)^n-h_n (W)^n)) \
    &quad + O(theta^n).
 $
-For fair signs the differences vanish. On each side there are $80 C_5$ lines of type $21111$, $4 C_3$ triples and $12 C_4$ systems of two pairs. Each of the $(2 C_2)^2$ opposite pairs leaves $(n-1)^2$ independent signs, since its two copy rules agree at the common corner. Hence $J_n=8 C_2^2 4^(-n)$, giving the polynomial above.
+For fair signs the differences vanish. On each side there are $80 C_5$ lines of type $21111$, $4 C_3$ triples and $12 C_4$ systems of two pairs. Each of the $(2 C_2)^2$ opposite pairs leaves $(n-1)^2$ independent signs, since its two copy rules agree at the common corner. Hence $J_n=8 C_2^2 4^(-n)$, giving $160 C_5+L_(e,k)$.
 
-For the union of the eight events of #cited("AD")[#link("https://arxiv.org/pdf/1105.2834v2#page=5")[preprint v2, Theorem 1]] this same count applies with $e=1,k=0$ and without $Q_n^*$. Their last three templates have masses $63 slash 256$, $15 slash 64$ and $231 slash 1024$, all below $1 slash 4$ #cited("AD")[#link("https://arxiv.org/pdf/1105.2834v2#page=16")[Table 1, rows 6–8], #link("https://arxiv.org/pdf/1105.2834v2#page=17")[Lemma 1]]. Thus we get
+*Between $3/16$ and $1/4$ for fair signs.* Now use closure on signs and list all lines of mass above $3/16$. A plane other than a copy system has a normalized equation on at least three labels, hence mass at most $mu_3/2=3/16$. This bounds the joint mass of any two listed lines outside a common $W$. No line of mass below $1/4$ lies in a $W$, by monotonicity. Thus each added line has weight one for every $k$ and the other weights do not change. Spaces of dimension three have mass at most $1/8$. Opposite sides cost at most $1/2 dot 3/8$ in upper base except for two pairs.
+
+It remains to classify the added lines. Take positive coprime magnitudes.
+
++ If all magnitudes agree, their number is even and the mass is $mu_(2j)$. It exceeds $3/16$ exactly for $2j≤16$.
++ Suppose $p>q>r$ occur. The signed sums $±p±q±r$ are distinct except that two of them vanish if $p=q+r$. Hence the mass is at most $(1+P)/8$, where $P$ is the probability that the signed sum of the other labels vanishes. With no other label only two copies succeed and the line is not closed. Otherwise $P≤1/2$, with equality only for two equal magnitudes. The mass is at most $3/16$, attained at most on five labels.
++ Suppose just $p>q$ occur, on $u$ and $v$ labels, and put $s=u+v$. Fix one label of each kind. The sum of the others must take one of four values. Its successful words form four antichains, so the mass is at most $2^(-s)$ times the sum of the four largest $binom(s-2,i)$. This is below $3/16$ for $s≥14$. On a success the signs sum to $q i$ over the first block and to $-p i$ over the second, for some integer $i$. Closure requires a success with $i≠0$, hence $q≤u$ and $p≤v$. Among the finitely many remaining cases, checking masses and that the successes span the hyperplane leaves the lines $2^u 1^v$ of @term-sizes above $3/16$ and only $2^3 1^4$ at $3/16$. For example $211$ has just two opposite successes and is not closed on signs.
+
+On each side a type $p^u q^v$ gives $2^(s-1) binom(s,u) C_s$ lines, whence the polynomials in the table. Arratia and DeSalvo #cited("AD")[#link("https://arxiv.org/pdf/1105.2834v2#page=16")[Table 1]] list the same types above $3/16$ in rows 1–16 of a table they conjecture to be complete down to $38/256$.
+
+For the error it suffices to count the omitted spaces of mass exactly $3/16$, since on bounded support the smaller masses have a strict gap. Where such a space occurs, any further listed space not contained in it lowers the mass strictly, so up to a smaller base the miscount there is bounded. The lines use at most seven labels. By the table in @sixth the planes are those of shapes $(2,4)$ and $(1,1,3)$, on at most six. Across sides a pair meets a line of mass $3/8$, on six labels in all. For exact corank one, @local at deficits $(2,2)$ leaves only the systems $W$ and these planes. Altogether the error is $O(n^7 (3/16)^n)$.
+
+*Smaller bases.* For fair signs the same reduction applies down to any fixed $T>1/8$. On each side take the list and weights $w_1$ of @finite-sum with cutoff $T$ in place of $B$. Up to miscounts, the weights of the occurring spaces on a side add up to the indicator that some listed relation occurs there. Miscounts and unlisted bounded relations have a strict gap below $T$ by finiteness. Multiplying the two weighted counts gives the overlap of the sides. Thus for some $theta<T$ the difference $pr(M " singular")-Q_n^*$ equals
+$
+  2 sum_H w_1 (H) h(H)^n - sum_(H,K) w_1 (H) w_1 (K) pr(H " and " K " occur") + O(theta^n),
+$
+with $H$ on rows and $K$ on columns. The two strips outside the common corner are independent, so each joint probability is $c(H,K) (h(H)h(K))^n$ for a rational $c(H,K)$. In particular the signed sums of $2j$ labels contribute $4^j C_(2j) mu_(2j)^n$ for all $2j≤40$, since $mu_40>1/8$.
+
+For the union of the eight events of #cited("AD")[#link("https://arxiv.org/pdf/1105.2834v2#page=5")[preprint v2, Theorem 1]] the count at base $1/4$ applies with $e=1,k=0$ and without $Q_n^*$. Their last three templates have masses $63 slash 256$, $15 slash 64$ and $231 slash 1024$, all below $1 slash 4$ #cited("AD")[#link("https://arxiv.org/pdf/1105.2834v2#page=16")[Table 1, rows 6–8], #link("https://arxiv.org/pdf/1105.2834v2#page=17")[Lemma 1]]. Thus we get
 $
     160 C_5 -8 C_2^2 -72 C_4 -16 C_3
 $
@@ -354,7 +415,7 @@ Given $n-1$ linearly independent columns, a completion to $cal(Q)$ requires an e
   On $H/2<u(x)≤H$ take $r=4 V/H^2$. Sum over powers of two from one through the first at least $U$ and over both orientations. The $H^2$ terms sum to $O(U^2)$ and the other terms cost $O(sqrt(n) V)$ per level. In both bounds add $pr(E)$ just once.
 ]
 
-Apply @polynomial-atom from #cited("HSW")[Lemma 5.3] to the full square and its transpose. Outside the compressible cases and a base-zero exception each hyperplane contains at most $L(n+1)^(1+epsilon/2)$ sign vectors. The first bound above gives $Q_n^*=O_epsilon (n^(5/2+epsilon) 4^(-n))$, completing @four-result.#qed
+Apply @polynomial-atom from #cited("HSW")[Lemma 5.3] to the full square and its transpose. Outside the compressible cases and a base-zero exception each hyperplane contains at most $L(n+1)^(1+epsilon/2)$ sign vectors. The first bound above gives $Q_n^*=O_epsilon (n^(5/2+epsilon) 4^(-n))$, completing @four-result. Expanding $160 C_5+L_(e,k)$ gives the coefficients $4/3$, $c_4$ and $c_3$ of $n^5$, $n^4$ and $n^3$ in $4^n (R_(E,k,n)-S_n)$, where $(c_4,c_3)$ is $(e-58/3,(212-14e)/3)$ for $k=0$, $(-46/3,176/3)$ for $k=1$ and $(-40/3,140/3)$ for $k≥2$. For the limit $4/3$ alone any fixed exponent $D<9/4$ in @polynomial-atom would do.#qed
 
 *Dependences among the extra directions.* A large set of sign directions can contribute at the unresolved order only under a further restriction. A circuit is a minimally dependent set of directions.
 

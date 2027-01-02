@@ -5,9 +5,9 @@
   title: "Identifying mixtures when the lost labels change from group to group",
   short: "Mixtures with changing lost labels",
   category: "Probability",
-  issued: datetime(year: 2026, month: 12, day: 28),
+  issued: datetime(year: 2027, month: 1, day: 1),
   status: "published",
-  version: 1,
+  version: 2,
   keywords: ("mixture models", "identifiability", "grouped samples", "symmetric groups", "reflection groups"),
   msc: ("62E10", "20C30", "20F55", "44A60"),
   abstract: [
@@ -85,7 +85,7 @@ Their induction uses Lemma 4.5, which requires at least as many different last e
 
 On permutations of one list of distinct entries, Werby #cited("Wer")[Theorem 1.3 and Corollary 5.2] proves the support bound for every partition. For our $lambda$ his argument also gives $F(m,b) slash 2$ points of _each sign_. Here zero outside marginals are equivalent to zero block averages, since the outside entries determine the remaining multiset. By his Corollary 5.2, multiplying each weight by the sign of its permutation lets us apply his Theorem 3.4(a) for the conjugate partition $lambda'$. The support is unchanged, so some slot takes at least $lambda'_1=ceil(m slash (b-1))$ values. Slice the _original_ weights by that slot. For $m>b$ each nonzero slice has zero outside marginals for blocks avoiding the slot. Induct using $F(m,b)=lambda'_1 F(m-1,b)$. At $m=b$ both signs must occur.
 
-*Earlier support bounds.* A nonzero finite signed array with zero outside marginals has at least $2^t$ points of each sign. See Kahle #cited("Kah")[Theorem 5 and Lemmas 9 and 12]. We have not seen the erratum #cited("KahE"). Nunley #cited("Nun")[proof of Theorem 14, pp. 17–18] gives a short argument. Take a smallest set of slots with nonzero marginal, say $j>t$ slots. In that marginal record agreement with a fixed nonzero cell by one bit per slot. The all-ones weight is nonzero and all proper marginals vanish. Flipping any bit therefore negates the weight, giving $2^(j-1)$ patterns of each sign.
+*Earlier support bounds.* A nonzero finite signed array with zero outside marginals has at least $2^t$ points of each sign. For the connection with degrees of generators see Kahle #cited("Kah")[Theorem 5 and Lemmas 9 and 12]. His erratum #cited("KahE") corrects the comparison with Ay and Knauf and the implication between corollaries in the remark on maximizing multiinformation. It leaves these results unchanged. Nunley #cited("Nun")[proof of Theorem 14, pp. 17–18] gives a short argument. Take a smallest set of slots with nonzero marginal, say $j>t$ slots. In that marginal record agreement with a fixed nonzero cell by one bit per slot. The all-ones weight is nonzero and all proper marginals vanish. Flipping any bit therefore negates the weight, giving $2^(j-1)$ patterns of each sign. Each positive pattern comes from at least one positive entry of the original array, and likewise for negative patterns.
 
 This gives the sharp counts for pooling when $2b>=m+2$, and on the $m-1$ free coordinates in Part 2 of @star. For permutations of one list of distinct entries with $m=2t+1$, Nunley also obtains $3 dot 2^(t-1)=F(m,b) slash 2$ points of each sign. For $2b>=m+2$ the survey of Sotnikova and Valyuzhenich #cited("SV")[Theorem 1, parts 2 and 4] gives the total count for any finite alphabet. See also Valyuzhenich and Vorob’ev #cited("VV")[Theorem 3] for at least four letters. For binary points Hirao et al. #cited("HIN")[p. 1] credit Frankl and Pach with the total bound for null designs and Deza, Frankl and Singhi with the bound for each sign.
 
@@ -115,9 +115,11 @@ In general a pooled marginal can mix rearrangement classes. In @values-lemma we 
 
 For $t=1$ and $m>=4$ their Example II-C.1 gives the sharp collision at $F(m,b) slash 2=2$. Mix the identity and $(1 thin 2)(3 thin 4)$ equally, or mix $(1 thin 2)$ and $(3 thin 4)$ equally. The mean permutation matrices agree. The visible entry determines the remaining multiset, so even unordered reports agree at every size.
 
-For $m=3$ taking complements identifies pairs with singletons. By a result of Onn #cited("Onn") as reported by Maksimenko #cited("Mak")[p. 2], any two vertices of the polytope of permutations acting on pairs form an edge. An edge misses the convex hull of the remaining vertices, so any nonzero cancellation needs at least three positive weights.
+For $m=3$ taking complements identifies pairs with singletons. Any two distinct permutation matrices form an edge by the criterion recalled in Onn #cited("Onn")[Proposition 3.3], since their relative permutation has exactly one nontrivial cycle. An edge misses the convex hull of the remaining vertices, so any nonzero cancellation needs at least three weights of each sign.
 
-*The invisible pairs.* The alternating sum in Part 2 of @main is the signed column sum used to make polytabloids in symmetric group modules. For $b=2$ and for signed permutations in @reflections the two point sets occur in Ghiglione’s thesis on discrete tomography #cited("Ghi")[Theorems 3.9.2 and 3.9.7]. For arbitrary $b$, Nunley #cited("Nun")[proof of Theorem 10] uses the same even and odd permutations within $b-1$ columns for partially observed rankings.
+For $t=2$ the action on _ordered_ pairs of distinct slots gives the quadratic assignment polytope. Indeed, for a permutation matrix $X$ these entries are the products $X_(i j) X_(k l)$ with $i!=k$ and $j!=l$. The omitted products are zero or single entries. Summing over $l!=j$ for fixed $k!=i$ recovers $X_(i j)$. Thus the action matrices and the tensors $X ⊗ X$ determine one another linearly. Every three vertices form a face by Maksimenko #cited("Mak")[p. 2, after Lemma 1]. This gives at least four weights of each sign, sharp on this orbit for $m>=6$.
+
+*The invisible pairs.* The alternating sum in Part 2 of @main is the signed column sum used to make polytabloids in symmetric group modules. For the shape $(b,1^t)$, Onn #cited("Onn")[Lemma 4.6] already balances the even and odd permutations of $t+2$ names, fixing the rest. Indeed, the $t$ singleton rows specify an ordered list. At least two of the chosen names are absent from the list. Composing on the right with their transposition pairs terms of opposite sign with the same image of the list. For $b=2$ this gives our construction. For $b=2$ and for signed permutations in @reflections the two point sets occur in Ghiglione’s thesis on discrete tomography #cited("Ghi")[Theorems 3.9.2 and 3.9.7]. For arbitrary $b$, Nunley #cited("Nun")[proof of Theorem 10] uses the same even and odd permutations within $b-1$ columns for partially observed rankings.
 
 *Exponents and rates.* Koide #cited("Koi")[Theorem 2.1 and Corollary 3.2] shows that if a fixed finite family of linear maps identifies every law on at most $h$ points among all laws, its Wasserstein distance to any competitor is bounded by a constant times the largest projected distance, at every transport order. For the outside maps on the zero-sum hyperplane it suffices to test finite supports. A common translation and scaling place them in $Delta$, where @main applies for $2h<F(m,b)$. This compares distances between _type laws_. @approx compares total variation of _count laws_ at the observed size.
 
@@ -215,6 +217,14 @@ How many different blocks must occur? Restrict the design to all blocks containi
 ]
 
 For $m=3$ and $b=2$ the cube is a rectangle in the coordinates $(p_2,p_3)$. So two types are confused with two others, although $F(3,2) slash 2=3$.
+
+*How many mixtures can agree?* Use all pooled blocks containing slot $1$ as in @star. Consider mixtures obtained by giving mass $1 slash s$ to each of $s$ types, allowing repetitions. For $t>=2$ and $n>=s$, three distinct such mixtures can have the same reports exactly when $s>=3 dot 2^(t-1)$. This follows from Kaneko’s bound for labelled binary tables #cited("Kan")[Lemma 2] and his construction in Section 5. His Sections 2–3 trace the minimum volume and the first gap for trades to earlier work.
+
+Indeed, on any $t$ free coordinates the reports determine the multiset of the $s$ projected points. By @reports we know the power sums through degree $s$ of every linear form on these coordinates. Newton’s identities give its multiset of values. For any two proposed multisets a form separating all distinct points in their union exists by avoiding finitely many hyperplanes. Equality of the values with multiplicity then gives equality of the multisets.
+
+Given three candidates, record each type as a binary column with a row for each free coordinate and each of its possible values across the candidates. The bit indicates equality to that value. Counts of columns with ones on any specified set of at most $t$ rows are now known, since these rows test at most $t$ coordinates. The columns determine the types as slot $1$ is fixed by the sum. Kaneko’s lemma therefore excludes three distinct mixtures below the stated size, with the row labels kept throughout.
+
+At the threshold use two values in each of $t$ free coordinates and three distinct values in one further free coordinate. There is room since $m-1>=t+1$. Choose all free entries small and positive, fixing the unused ones. For each of the three values take one parity half of the binary cube, using the odd half once and the even half twice. Vary which value gets the odd half. Projections omitting the three-valued coordinate see the same two even halves and one odd half. Those including it omit a binary coordinate, so within each layer they cannot distinguish parity. Thus the three mixtures agree at every size $n$. Adding the same extra types to each list gives all larger $s$.
 
 == Types chosen at random
 Restore all blocks. Can a typical set of types realise the cancellations behind the bound $F(m,b) slash 2$?
@@ -788,7 +798,7 @@ By Rouché’s theorem $f(x+s_x w)=f(x)+delta$ has just one root inside, countin
 
 Where each $y_i$ is within $rho$ of $f(S)$, compose $G$ with these inverses. On the product of the discs the inverse values $z_i$ satisfy $abs(z_i-p_i)<=eta s_(p_i)$. Summing the absolute Poisson series gives
 $ abs(G(z))<=exp(2n sum_i (abs(z_i)-"Re" z_i))<=exp(6n m eta slash K)<=exp(12 A eta)<2 $
-since $n slash K<=2r<=2k$. Cauchy’s estimate in each variable bounds the derivative of orders $j_1,dots,j_m$ at the centre by $2 V^j product_i j_i!<=2 j! V^j$, $j=sum_i j_i$.
+since $n slash K<=2r<=2k$. Cauchy’s estimate in each variable bounds the derivative of orders $j_1,dots,j_m$ at the centre by $2 V^j product_i j_i !<=2 j! V^j$, $j=sum_i j_i$.
 
 On $f([0,1])^m$ form $H$ by multiplying $G(f^(-1)(y))$ by a cutoff in each coordinate equal to one within $rho slash 4$ of $f(S)$ and zero beyond $3rho slash 4$. Convolve the indicator of the $rho slash 2$ neighbourhood with $k+2$ uniform densities on $[-w,w]$, $w=rho slash (4(k+2))$. Each differentiation replaces one average by an endpoint difference divided by $2w$, leaving continuous derivatives through order $k$. Thus at order $j<=k$ the product of cutoffs has mixed derivatives bounded by $w^(-j)$, with $1 slash w=512 A(k+2)<=512 A^2<=V$. Outside the region of inversion $H$ vanishes locally. Inside, the product rule gives $2^j$ terms each bounded by $2 j! V^j$, hence the bound $2 j! U^j$ with $U=2V$.
 
@@ -1378,6 +1388,9 @@ Start at a fixed sufficiently large $u$ and replace it by $6u$ repeatedly while 
   #lean-checks(statements: 59, "ChangingBlocks", "ChangingBlocksSpan", "ChangingBlocksGrowth", "ChangingBlocksRandom", "ChangingBlocksHull", "ChangingBlocksError", "ChangingBlocksLinear", "ChangingBlocksThree", "ChangingBlocksReflections", "ChangingBlocksAlgebra", "ChangingBlocksNear", "ChangingBlocksRates", "ChangingBlocksTransfer", "ChangingBlocksSampling", "ChangingBlocksRisk", "ChangingBlocksBudgetEqual", "ChangingBlocksBudget", "ChangingBlocksRemarks", "ChangingBlocksFour", "ChangingBlocksThrough")
 ]
 
-#ai-disclosure()
+#ai-disclosure(
+  read: 10, of: 59,
+  written: [The comparison uniform in group size in @uniform, the transport rates in @higher-rates, @count-risk, the dependence on the visible fraction in @visible-factor, @visible-estimator and the algorithms have written proofs only. So have the results on adaptive sizes and the lower bounds for randomised designs in @variable-budget.],
+)
 
-#references(tag: release)
+#references()

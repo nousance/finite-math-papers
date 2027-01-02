@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.LawEveryError.Challenge",
+  "solution_module": "Review.LawEveryError.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LawEveryError.half_corank",
+    "FiniteMath.Verification.LawEveryError.no_common_error"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Review.ExpansionRectSteps.Challenge",
+  "solution_module": "Review.ExpansionRectSteps.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionRectSteps.pad_relation",
+    "FiniteMath.Verification.ExpansionRectSteps.pad_rows",
+    "FiniteMath.Verification.ExpansionRectSteps.padded_probability",
+    "FiniteMath.Verification.ExpansionRectSteps.padding_example",
+    "FiniteMath.Verification.ExpansionRectSteps.uniform_long",
+    "FiniteMath.Verification.ExpansionRectSteps.large_defects",
+    "FiniteMath.Verification.ExpansionRectSteps.strips_independent",
+    "FiniteMath.Verification.ExpansionRectSteps.exceptions_equal",
+    "FiniteMath.Verification.ExpansionRectSteps.fixed_square",
+    "FiniteMath.Verification.ExpansionRectSteps.square_union",
+    "FiniteMath.Verification.ExpansionRectSteps.no_witness_rate",
+    "FiniteMath.Verification.ExpansionRectSteps.opposite_strips"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

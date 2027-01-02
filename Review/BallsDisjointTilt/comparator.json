@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.BallsDisjointTilt.Challenge",
+  "solution_module": "Review.BallsDisjointTilt.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsDisjointTilt.disjoint_tilt"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

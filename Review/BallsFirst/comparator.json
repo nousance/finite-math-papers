@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.BallsFirst.Challenge",
+  "solution_module": "Review.BallsFirst.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsFirst.first_scale",
+    "FiniteMath.Verification.BallsFirst.covered"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

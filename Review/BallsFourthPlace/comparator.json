@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.BallsFourthPlace.Challenge",
+  "solution_module": "Review.BallsFourthPlace.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsFourthPlace.fourth_small",
+    "FiniteMath.Verification.BallsFourthPlace.fourth_large",
+    "FiniteMath.Verification.BallsFourthPlace.two_switches_exist"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

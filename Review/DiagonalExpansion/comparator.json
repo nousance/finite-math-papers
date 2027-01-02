@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.DiagonalExpansion.Challenge",
+  "solution_module": "Review.DiagonalExpansion.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.DiagonalExpansion.first_correction"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

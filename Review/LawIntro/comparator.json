@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.LawIntro.Challenge",
+  "solution_module": "Review.LawIntro.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LawIntro.complex_inequality",
+    "FiniteMath.Verification.LawIntro.error_not_uniform",
+    "FiniteMath.Verification.LawIntro.no_common_saving"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

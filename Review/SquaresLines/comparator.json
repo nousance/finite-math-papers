@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.SquaresLines.Challenge",
+  "solution_module": "Review.SquaresLines.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SquaresLines.lines"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

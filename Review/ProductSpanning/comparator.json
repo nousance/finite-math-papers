@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Review.ProductSpanning.Challenge",
+  "solution_module": "Review.ProductSpanning.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductSpanning.tests_finite",
+    "FiniteMath.Verification.ProductSpanning.bases",
+    "FiniteMath.Verification.ProductSpanning.families_finite",
+    "FiniteMath.Verification.ProductSpanning.spanning_subsets",
+    "FiniteMath.Verification.ProductSpanning.formula",
+    "FiniteMath.Verification.ProductSpanning.formula_large",
+    "FiniteMath.Verification.ProductSpanning.diagonal_counts",
+    "FiniteMath.Verification.ProductSpanning.whitney_counts",
+    "FiniteMath.Verification.ProductSpanning.information_five",
+    "FiniteMath.Verification.ProductSpanning.information_six",
+    "FiniteMath.Verification.ProductSpanning.five_fixed",
+    "FiniteMath.Verification.ProductSpanning.gaps_suffice"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

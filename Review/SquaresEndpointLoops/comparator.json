@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.SquaresEndpointLoops.Challenge",
+  "solution_module": "Review.SquaresEndpointLoops.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SquaresEndpointLoops.endpoint_loops"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

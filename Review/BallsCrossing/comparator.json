@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.BallsCrossing.Challenge",
+  "solution_module": "Review.BallsCrossing.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsCrossing.crossing"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

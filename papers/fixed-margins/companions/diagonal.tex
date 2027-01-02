@@ -1,0 +1,1000 @@
+% Editable pdfLaTeX export. The Typst manuscript is the authoritative text.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,textwidth=166mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{booktabs,array,graphicx,enumitem,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{21,52,65}
+\definecolor{lagoon}{RGB}{0,89,96}
+\definecolor{notice}{RGB}{120,41,9}
+\definecolor{paperwash}{RGB}{255,240,217}
+\newcommand{\FMnotice}[2]{%
+  \begingroup
+  \setlength{\fboxsep}{7pt}%
+  \noindent\colorbox{paperwash}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \sffamily\raggedright
+      {\color{notice}\bfseries\large #1\par}%
+      {\color{ink}\small #2\par}%
+    }%
+  }\par
+  \endgroup
+}
+\usepackage[unicode,pdfencoding=auto,colorlinks,linkcolor=lagoon,urlcolor=lagoon,
+  bookmarksopen=true,bookmarksopenlevel=0]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.41em plus .08em minus .04em}
+\setlength{\emergencystretch}{7.5em}
+\tolerance=1250
+\setlist{itemsep=.12em,topsep=.45em,leftmargin=1.95em,parsep=.14em}
+\setlist[enumerate]{label=\arabic*.}
+\setlist[itemize]{label=\textbullet}
+\renewcommand{\arraystretch}{1.16}
+\setcounter{MaxMatrixCols}{40}
+\setcounter{secnumdepth}{-1}
+\raggedbottom
+\frenchspacing
+\clubpenalty=6000
+\widowpenalty=6000
+\displaywidowpenalty=6000
+\newsavebox{\FMbox}
+\newcommand{\FMfit}[3]{%
+  \sbox{\FMbox}{#3}%
+  \ifdim\wd\FMbox>#2\relax
+    \typeout{FM fit #1 from \the\wd\FMbox\space to \the\dimexpr#2\relax}%
+    \resizebox{#2}{!}{\usebox{\FMbox}}%
+  \else\usebox{\FMbox}\fi}
+\newcommand{\FMdisplay}[3]{%
+  \FMfit{display #1}{\dimexpr\linewidth-#2\relax}{$\displaystyle #3$}}
+\DeclareRobustCommand{\FMtarget}[1]{\hypertarget{#1}{}}
+\newcommand{\FMcode}[1]{{\small\ttfamily #1}}
+\newenvironment{fmstatement}
+  {\par\addvspace{.8em}\begingroup\setlength{\parskip}{.35em}\noindent}
+  {\par\endgroup\addvspace{.65em}}
+\newcommand{\FMreference}[1]{%
+  \par
+  % Let a long citation key widen its own hanging indent. Measure the
+  % anchor with the label and insert that box just once.
+  \sbox{\FMbox}{\small\color{lagoon}\bfseries #1\hspace{.65em}}%
+  \hangindent=3.6em\relax
+  \ifdim\wd\FMbox>\hangindent \hangindent=\wd\FMbox\fi
+  \hangafter=1\relax
+  \makebox[\hangindent][l]{\usebox{\FMbox}}\ignorespaces}
+\hypersetup{pdftitle={Forbidding loops in a dense regular digraph},pdfauthor={David Remahl}}
+
+\begin{document}
+\FMnotice{EXPERIMENTAL AI PRODUCTION}{Not peer reviewed. Check the arguments before relying on them.}
+\smallskip
+{\sffamily\color{lagoon}\small Probability and combinatorics\hfill Preprint \textperiodcentered{} Version 1 \textperiodcentered{} 2027-01-01\par}
+\vspace{1.15em}
+{\LARGE\bfseries\color{ink}\raggedright Forbidding loops in a dense regular digraph\par}
+\smallskip
+{\large David Remahl, Nousance \textperiodcentered{} \href{mailto:david@remahl.se}{david@remahl.se}\par}
+\medskip
+{\small\textbf{Abstract.}\enspace In a uniform regular digraph on $n$ vertices with degree fraction bounded away from zero and one, forbidding loops changes the singularity probability by a factor $1 + O\left( n^{- 3/2} \right)$. More generally we estimate the effect of prescribing a common symbol on a diagonal of a regular rectangular table. For events invariant under column permutations the estimate depends on the logarithm of the event probability. For comparable dimensions we identify the first relative correction at fixed positive deficiency. The correction comes from overlaps of rows or columns. The theorem here restricts the event only for deficiency one in a square. We give examples at both extremes and a permanent expansion to every fixed order.\par}
+{\footnotesize\textbf{Keywords}\quad regular digraphs \textperiodcentered{} binary matrices \textperiodcentered{} fixed margins \textperiodcentered{} permanents \textperiodcentered{} rank\par}
+{\footnotesize \textbf{MSC 2020}\quad 05C80 \textperiodcentered{} 15B52 \textperiodcentered{} 15A15 \textperiodcentered{} 05C70\par}
+{\footnotesize Text and figures: \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0} \textperiodcentered{} Source code: \href{https://opensource.org/license/mit}{MIT}\par}
+{\color{lagoon}\hrule height .55pt}
+
+\section[1 Introduction]{1\enspace{}Introduction}
+
+Take two uniform digraph models, one allowing loops and one forbidding them. In both, every vertex has in-degree and out-degree $n/2$. If loops are allowed, forbidding them amounts to conditioning the adjacency matrix on a rare event. How much does that change the chance that the matrix is singular? By Corollary 6.2 of the square companion the relative increase is asymptotic to $1/\left( {2n^{2}} \right)$, even though the probability of having no loops is about $e^{1/2}2^{- n}$. The distinction between ranks matters. At the same density, forbidding loops \emph{increases} the probability of rank two by a factor asymptotic to $\sqrt{\pi n/\left( {2e} \right)}$. On six vertices the singularity probability rises from 92.73\% to 93.26\%, while the probability of rank two nearly doubles. We will see both effects by counting where a diagonal can go.
+
+Choose a uniform binary $m \times n$ matrix $H$ with row sums $\delta n$ and column sums $\delta m$. Assume $m \leq n$, both sums integral, and $\eta \leq \delta \leq 1 - \eta$ for a fixed $\eta > 0$. Let $Z$ require a one in each of $m$ fixed positions, one per row in distinct columns. To forbid loops in a square adjacency matrix take $H$ to be its complement and use the ordinary diagonal. For digraph degree $d_{0}$ this gives $\delta = 1 - d_{0}/n$ and $a = d_{0}/\left( {n - d_{0}} \right)$. Unless stated otherwise, $F$ is a nonempty event invariant under all column permutations. Write
+
+\begin{equation*}
+\FMdisplay{21}{0pt}{L = - \log\Pr(F),\quad M(F) = \frac{\Pr\left( F \middle| Z \right)}{\Pr(F)},\quad a = \frac{1 - \delta}{\delta},\quad v = \frac{am}{n}.}
+\end{equation*}
+
+Logarithms are natural. All limits are as $n\rightarrow\infty$.
+
+\begin{fmstatement}
+\FMtarget{main}\textbf{\color{ink}Theorem 1.1.}\enspace If $L = o\left( n^{2} \right)$, uniformly over the indicated margins and events,
+
+\begin{equation*}
+\FMtarget{transfer}\FMdisplay{24}{3.9em}{M(F) = 1 + O_{\eta}\left( {\frac{m\sqrt{1 + L}}{n^{3}} + \frac{L}{n^{3}} + \frac{L^{2}}{n^{4}}} \right).} \tag*{(1)}
+\end{equation*}
+
+For every such table model, without a restriction on $L$,
+
+\begin{equation*}
+\FMtarget{floor}\FMdisplay{26}{3.9em}{M(F) \geq 1 - \frac{v^{2}}{4n} - O_{\eta}\left( {m/n^{3}} \right).} \tag*{(2)}
+\end{equation*}
+\end{fmstatement}
+
+\textbf{What this does not say.} The bounds give no numerical cutoff. The first allows events much rarer than a single repeated row, but need not give a relative equivalent for a rank loss proportional to $n$. The second limits how much a probability can \emph{decrease}. Even in a square the increase can be unbounded.
+
+\subsection[1.1 Consequences for rank]{1.1\enspace{}Consequences for rank}
+
+Write $D = m - \operatorname{rank}H$ over the reals. Complementation preserves rank. Both matrices have rank one on constants and are negatives of each other on the zero-sum subspace, which maps to the zero-sum subspace.
+
+\begin{fmstatement}
+\FMtarget{cor-rank}\textbf{\color{ink}Corollary 1.2.}\enspace If $m\rightarrow\infty$ and $1 \leq k = o(n)$ is attainable, either event $D = k$ or $D \geq k$ has
+
+\begin{equation*}
+\FMdisplay{33}{0pt}{M(F) = 1 + O_{\eta}\left( {\frac{m\sqrt{k}}{n^{5/2}} + \frac{k^{2}}{n^{2}}} \right).}
+\end{equation*}
+In particular, allowing or forbidding loops gives the same singularity probability to relative error $O_{\eta}\left( n^{- 3/2} \right)$.
+\end{fmstatement}
+
+\emph{Proof.}~ Theorem 1.1 of Paper 8 gives $L = O_{\eta}\left( {nk} \right)$. Apply \hyperlink{main}{Theorem 1.1}. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+At fixed $k$ and $m/n$ bounded below, Theorem 14.1 of Paper 8 determines the leading factor for rectangles with $m < n$ and for squares with $k \geq 2$. A prescribed diagonal leaves each equivalent unchanged by \hyperlink{transfer}{(1)}, since $L = O(n)$. When the loss comes from row or column pairs we can go further and compute the first change in the probability.
+
+\textbf{The exception at $m = n$, $k = 1$.} For this finer comparison we restrict to singularity with some minor of order $n - 2$ of $H - \delta J$ vanishing, where $J$ is all ones. This event is invariant under column permutations. The next theorem also holds with the alternative restriction $S_{\tau}$ of Paper 8. The row or column space of $H - \delta J$ must then contain a nonzero vector in $\left\{ {- 1,0,1} \right\}^{n}$ with support at most $\tau n$. The error may depend on $\tau$, fixed as in Theorem 14.1 there. The estimate in \hyperlink{cor-rank}{Corollary 1.2} covers singularity from all causes.
+
+\begin{fmstatement}
+\FMtarget{exact-ranks}\textbf{\color{ink}Theorem 1.3.}\enspace Fix a positive integer $k$ and $\lambda > 0$, with $\lambda n \leq m \leq n$. Take $F$ to be $D = k$ or $D \geq k$. Only when $m = n$ and $k = 1$, intersect $F$ with one of the two events just described. Then
+
+\begin{equation*}
+\FMtarget{relative}\FMdisplay{61}{3.9em}{M(F) = 1 + \frac{ka^{2}}{2n^{2}} + o_{\eta,\lambda,k}\left( n^{- 2} \right).} \tag*{(3)}
+\end{equation*}
+\end{fmstatement}
+
+The denominator in \hyperlink{relative}{(3)} is the actual probability with no prescribed diagonal. Replacing it by its leading asymptotic from Paper 8 would lose the precision of this comparison.
+
+\textbf{When is the restriction unnecessary?} Corollary 6.2 and Appendix A of \emph{What makes a dense random regular digraph singular?} apply \hyperlink{exact-ranks}{Theorem 1.3} to remove the restriction in a range including $\frac{1}{6} \leq \delta \leq \frac{5}{6}$. We can also use the wider range of Paper 8, Theorem A.1. Put $s = \delta\left( {1 - \delta} \right)$ and $H_{0} = - \delta\log\delta - \left( {1 - \delta} \right)\log\left( {1 - \delta} \right)$. For a sufficiently large $C_{\eta}$, it suffices that some $0 < t < 3\sqrt{2}$ satisfy
+
+\begin{equation*}
+\FMdisplay{67}{0pt}{H_{0} - 3s\log 3 \leq ts\left( {\log 3} \right)\sqrt{\left( {\log n} \right)/n},\quad n^{3 - t^{2}/6} \geq C_{\eta}\left( {\log n} \right)^{3/2}.}
+\end{equation*}
+
+Take $F$ to be $D = 1$ or $D \geq 1$ in a square. Let $E$ be the part of $F$ on which every centered minor of order $n - 2$ is nonzero. No table in $E$ has a linked pair for $n \geq 4$, since the two centered rows or columns of a link are proportional. The no-link bound in that theorem gives $\Pr(E) \leq 2e^{- nH_{0}}$ under the displayed conditions, while $\Pr(F)$ has order $n^{5/2}e^{- nH_{0}}$. Thus $\Pr(E) = o\left( n^{- 2} \right)\Pr(F)$.
+
+Also $\Pr\left( E \middle| Z \right) = o\left( n^{- 2} \right)\Pr(F)$. Indeed, if $\Pr(E) \geq e^{- 2n}$ then \hyperlink{transfer}{(1)} gives $M(E) = 1 + o(1)$ since $E$ is column-invariant. Otherwise the polynomial bound after \hyperlink{two}{(14)} gives $\Pr\left( E \middle| Z \right) \leq n^{O_{\eta{(1)}}}e^{- 2n}$, which suffices since $H_{0} \leq \log 2$. Applying \hyperlink{exact-ranks}{Theorem 1.3} to $F \cap E^{c}$ now gives \hyperlink{relative}{(3)} for $F$.
+
+If $m = o(n)$, then $L \leq mn\log 2$ gives $M(F) = 1 + O_{\eta}\left( \left( {m/n} \right)^{2} \right)$ for every $F$. Column invariance matters. At half density with $m \leq n/2$, the event that the first $m$ columns are identical is possible and invariant under row permutations. A prescribed one in each row among those columns is impossible.
+
+\subsection[1.2 Relation to Paper 8 and previous work]{1.2\enspace{}Relation to Paper 8 and previous work}
+
+Paper 8, \emph{The singularity probability of dense random regular digraphs}, uses column permutations and permanent bounds to preserve the exponent. This companion asks for the probability ratio. The general comparison is independent of the rank estimates in Paper 8. We use those estimates for \hyperlink{cor-rank}{Corollary 1.2}, \hyperlink{exact-ranks}{Theorem 1.3} and one example.
+
+McCullagh \hyperlink{ref-McC}{[McC]} gave the determinantal approximation to a doubly stochastic permanent and studied its corrections. Divoux and Wang \hyperlink{ref-DW}{[DW, Proposition 3.1]} gave a uniform proof of the leading equivalent under entry and spectral bounds, using a Gaussian representation. Manners reported joint work with Zhu \hyperlink{ref-MZ}{[MZ]} on the number of perfect matchings in dense regular bipartite graphs.
+
+Pouly \hyperlink{ref-Pou}{[Pou, Theorem 8.1]} gives a permanent expansion to every fixed order. His Corollary 10.2 gives the first correction in the dense stochastic case and credits Mejia for that case. Our derivation in \hyperlink{expansion}{Appendix~A} tracks the number of nonconstant rows. We then use the binary entries and fixed margins to identify which terms cancel in the ratio of conditional and unconditional means.
+
+Ilinca and Kahn \hyperlink{ref-IK}{[IK, after Conjecture 3.1]} record the upper bound for matchings saturating one side of a biregular graph. We give its entropy proof and equality discussion in \hyperlink{extremes}{\S{}4}. For square regular tables, Sheng \hyperlink{ref-Sheng}{[Sheng, Part I, (1)\textendash{}(2)]} relates near-minimal permanent to the fourth moment of the singular values of the centered normalized table. In \hyperlink{minimum-result}{Proposition 4.2} we compare the permanent with its mean and retain terms of order $1/n$.
+
+\subsection[1.3 Outline]{1.3\enspace{}Outline}
+
+Counting column permutations turns the ratio into a comparison of two mean injection counts (\hyperlink{mean}{\S{}2}). The terms fixed by the margins cancel. Pairing rows controls the first remaining term, the spread of row intersections, even after conditioning (\hyperlink{fluct}{\S{}3}). This proves \hyperlink{transfer}{(1)}. We prove \hyperlink{floor}{(2)} in \hyperlink{extremes}{\S{}4} and give examples requiring each error term in \hyperlink{examples}{\S{}5}. For \hyperlink{exact-ranks}{Theorem 1.3}, \hyperlink{fixed}{\S{}6} compares two tables that differ on few entries and then prices the effect of prescribing a few rows. The longer deterministic arguments are separate. \hyperlink{expansion}{Appendix~A} gives the permanent formula and \hyperlink{endpoint}{Appendix~B} handles matrices close to splitting into disconnected blocks.
+
+\section[2 Permute the columns first]{\FMtarget{mean}2\enspace{}Permute the columns first}
+
+For a fixed table $H$ let $R(H)$ be the probability that a uniform column permutation gives $Z$, divided by $\delta^{m}$. With ${{(n)}}_{m} = n\left( {n - 1} \right)\ldots\left( {n - m + 1} \right)$ we have
+
+\begin{equation*}
+\FMtarget{permute}\FMdisplay{100}{3.9em}{R(H) = \frac{\operatorname{inj}(H)}{{{(n)}}_{m}\delta^{m}},\quad M(F) = \frac{{\mathbb{E}}\left\lbrack R(H) \middle| F \right\rbrack}{{\mathbb{E}}R(H)}.} \tag*{(4)}
+\end{equation*}
+
+Here $\operatorname{inj}(H)$ counts the injections choosing a one in each row. The second identity follows by permuting before testing for $Z$. This operation preserves both the uniform law and $F$.
+
+\subsection[2.1 The statistic that varies]{\FMtarget{spread}2.1\enspace{}The statistic that varies}
+
+Write $W = H - \delta J$ and $T = W/\left( {\delta n} \right)$. The squared singular values of $T$ sum to $v$. For $j \geq 1$ put $\tau_{2j} = \operatorname{tr}\left( \left( {TT^{\top}} \right)^{j} \right)$, so $\tau_{2} = v$. We will use
+
+\begin{equation*}
+\FMdisplay{111}{0pt}{Y = \operatorname{tr}\left( \left( {WW^{\top}} \right)^{2} \right),\quad\tau_{4} = \frac{Y}{\left( {\delta n} \right)^{4}},\quad\mathrm{\Delta} = \tau_{4} - \frac{v^{2}}{m - 1}.}
+\end{equation*}
+
+Why subtract this particular quantity? Write $d = \delta n$, $e_{0} = \delta m$, and $c_{ij}$ for the number of columns in which rows $i,j$ both have ones. Subtract from $TT^{\top}$ the matrix $v\left( {I - J/m} \right)/\left( {m - 1} \right)$ and take the squared Frobenius norm. Since the diagonal entries cancel and the line sums vanish, we get
+
+\begin{equation*}
+\FMtarget{intersections}\FMdisplay{118}{3.9em}{\mathrm{\Delta} = \frac{1}{\left( {\delta n} \right)^{4}}\sum\limits_{i \neq j}\left( {c_{ij} - \frac{d\left( {e_{0} - 1} \right)}{m - 1}} \right)^{2}.} \tag*{(5)}
+\end{equation*}
+
+The sum runs over ordered pairs. Thus $\mathrm{\Delta}$ measures the variation in intersection sizes about their prescribed mean.
+
+\begin{fmstatement}
+\FMtarget{response}\textbf{\color{ink}Theorem 2.1.}\enspace For $L = o\left( n^{2} \right)$,
+
+\begin{equation*}
+\FMtarget{signed}\FMdisplay{121}{3.9em}{M(F) = 1 + \frac{1}{4}\left( {{\mathbb{E}}\left\lbrack \mathrm{\Delta}\  \middle| \ F \right\rbrack - \frac{v^{2}}{n}} \right) + O_{\eta}\left( {\frac{m}{n^{3}} + \frac{L^{3}}{n^{6}}} \right).} \tag*{(6)}
+\end{equation*}
+
+The probability of the diagonal itself satisfies
+
+\begin{equation*}
+\FMtarget{unrestricted}\FMdisplay{122}{3.9em}{\log\frac{\Pr(Z)}{\delta^{m}} = \frac{v}{2} + \frac{\left( {a - 1} \right)v}{6n} + \frac{av}{4n\left( {m - 1} \right)} + O_{\eta}\left( {m/n^{3}} \right).} \tag*{(7)}
+\end{equation*}
+\end{fmstatement}
+
+The second formula retains a term that matters when $m$ is small. For $m = 2$ we have $\delta = \frac{1}{2}$ and $\Pr(Z)/\delta^{2} = n/\left( {n - 1} \right)$ exactly. The right side of \hyperlink{unrestricted}{(7)} gives $1/n + 1/\left( {2n^{2}} \right) + O\left( n^{- 3} \right)$.
+
+\subsection[2.2 The two estimates]{2.2\enspace{}The two estimates}
+
+\begin{fmstatement}
+\FMtarget{det-form}\textbf{\color{ink}Lemma 2.2.}\enspace Fix $\rho < 1$. For any table with $\left\| T \right\|_{\text{op}} \leq \rho$, put
+
+\begin{equation*}
+\FMdisplay{130}{0pt}{G = {\det\left( {I - TT^{\top}} \right)}^{- 1/2},\quad b = \frac{v}{2} - \frac{v\left( {2 + a + 3v} \right)}{12n}.}
+\end{equation*}
+
+Then
+
+\begin{equation*}
+\FMtarget{cycle-log}\FMdisplay{131}{3.9em}{\log R(H) = b + \log G - \frac{v}{2} + O_{\eta,\rho}\left( {\frac{m}{n^{3}} + \frac{\tau_{4}}{n}} \right).} \tag*{(8)}
+\end{equation*}
+In particular $\log G = v/2 + \tau_{4}/4 + O_{\rho}\left( \tau_{6} \right)$, with a nonnegative remainder.
+\end{fmstatement}
+
+This is the binary case of the expansion proved in \hyperlink{expansion}{Appendix~A}. The constant term in \hyperlink{cycle-log}{(8)} depends only on the margins. The next lemma concerns the random part. Use $s = \delta\left( {1 - \delta} \right)$ and $s_{0} = 1 - 2s$.
+
+\begin{fmstatement}
+\FMtarget{concentration}\textbf{\color{ink}Lemma 2.3.}\enspace For $u \geq 1$, except on a set of probability at most $Ce^{- u}$, all singular values in decreasing order satisfy
+
+\begin{equation*}
+\FMtarget{sing-values}\FMdisplay{137}{3.9em}{\sigma_{i}{{(W)}}^{2} \leq C\left( {n + u/i} \right)\quad\left( {1 \leq i \leq m} \right).} \tag*{(9)}
+\end{equation*}
+
+With
+
+\begin{equation*}
+\FMdisplay{138}{0pt}{Y_{0} = \frac{m^{2}n^{2}s^{2} + m^{2}ns\left( {ms - s_{0}} \right)}{m - 1},}
+\end{equation*}
+
+conditioning on \emph{any} event $F$ of probability $e^{- L}$ gives
+
+\begin{equation*}
+\FMtarget{fourth}\FMdisplay{141}{3.9em}{{\mathbb{E}}\left\lbrack \left| {Y - Y_{0}} \right| \middle| F \right\rbrack \leq C\left( {mn\sqrt{1 + L} + L\left( {n + L} \right)} \right).} \tag*{(10)}
+\end{equation*}
+\end{fmstatement}
+
+We prove \hyperlink{concentration}{Lemma 2.3} in \hyperlink{fluct}{\S{}3}. The leading term $Y_{0}$ is chosen to make the comparison by row pairs exact. It need not equal ${\mathbb{E}}Y$.
+
+\subsection[2.3 From the estimates to the ratio]{\FMtarget{division}2.3\enspace{}From the estimates to the ratio}
+
+\emph{Proof of \hyperlink{response}{Theorem 2.1} and \hyperlink{transfer}{(1)}.}~ In \hyperlink{sing-values}{(9)} take $u = C_{\eta}\left( {n + L} \right)$ large enough that the exception, even conditional on $F$, has probability at most $e^{- 2n}\eta^{m}$. On the remaining set $\left\| T \right\|_{\text{op}} = o(1)$ and, for $j = 2,3$,
+
+\begin{equation*}
+\FMdisplay{149}{0pt}{\tau_{2j} \leq C_{\eta}\left( {\frac{m}{n^{j}} + \frac{L^{j}}{n^{2j}}} \right).}
+\end{equation*}
+
+Indeed sum the $j$th powers of \hyperlink{sing-values}{(9)} after dividing by $\left( {\delta n} \right)^{2}$, using $\sum_{i \geq 1}i^{- j} < \infty$. In \hyperlink{det-form}{Lemma 2.2} we can take $\rho = \frac{1}{2}$. Exponentiating gives
+
+\begin{equation*}
+\FMdisplay{154}{0pt}{e^{- b}R(H) = 1 + \tau_{4}/4 + O_{\eta}\left( {m/n^{3} + L^{3}/n^{6}} \right),}
+\end{equation*}
+
+since $\tau_{4}^{2}$, $\tau_{4}/n$ and $\tau_{6}$ are each of the indicated order or smaller. For the middle term split at $L = n$. On the exceptional set use $R(H) \leq \eta^{- m}$ and $\tau_{4} \leq v^{2}$. Thus this same estimate holds after taking conditional expectations.
+
+With no conditioning, \hyperlink{fourth}{(10)} and direct substitution give
+
+\begin{equation*}
+\FMdisplay{161}{0pt}{{\mathbb{E}}\tau_{4} = \frac{Y_{0}}{\left( {\delta n} \right)^{4}} + O_{\eta}\left( {m/n^{3}} \right) = \frac{v^{2}}{m - 1} + \frac{v^{2}}{n} + O_{\eta}\left( {m/n^{3}} \right).}
+\end{equation*}
+
+Taking the logarithm of the mean gives \hyperlink{unrestricted}{(7)}. Dividing the conditional mean by this mean in \hyperlink{permute}{(4)} gives \hyperlink{signed}{(6)}. The product errors are absorbed by the same bounds as for $\tau_{4}^{2}$.
+
+Finally \hyperlink{fourth}{(10)} gives
+
+\begin{equation*}
+\FMdisplay{163}{0pt}{\left| {{\mathbb{E}}\left\lbrack \mathrm{\Delta}\  \middle| \ F \right\rbrack - v^{2}/n} \right| \leq C_{\eta}\left( {\frac{m\sqrt{1 + L}}{n^{3}} + \frac{L\left( {n + L} \right)}{n^{4}}} \right).}
+\end{equation*}
+
+Since $L = o\left( n^{2} \right)$, this and \hyperlink{signed}{(6)} prove \hyperlink{transfer}{(1)}. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\section[3 Fluctuations with both margins fixed]{\FMtarget{fluct}3\enspace{}Fluctuations with both margins fixed}
+
+The entries in a row are dependent. For our purpose the useful independence appears after grouping the rows into pairs. Condition on the vector sum of the two rows in each pair and on all unpaired rows. The column sums are then automatic. The splits of different pairs are independent. In each pair the difference is zero at positions where the rows agree. On the remaining positions it is a uniform balanced sign vector, since the two row sums agree.
+
+We will use this observation twice. Pair all available rows to control linear forms. Then keep some rows unpaired to measure the squared inner products of the differences with them.
+
+\subsection[3.1 Linear forms and singular values]{3.1\enspace{}Linear forms and singular values}
+
+For any fixed real $m \times n$ matrix $B$, with Frobenius inner product and norm,
+
+\begin{equation*}
+\FMtarget{mgf}\FMdisplay{168}{3.9em}{{\mathbb{E}}\exp\left( {t\left\langle {B,W} \right\rangle} \right) \leq \exp\left( {2t^{2}\left\| B \right\|_{F}^{2}} \right)\quad\left( {t \in {\mathbb{R}}} \right).} \tag*{(11)}
+\end{equation*}
+
+Indeed sum $\left\langle {B_{i} - B_{j},W_{i} - W_{j}} \right\rangle$ over a uniform pairing of the rows, leaving one unpaired if $m$ is odd. Summed over \emph{all} unordered pairs the expression gives $m\left\langle {B,W} \right\rangle$ because the columns of $W$ sum to zero. A given pair is selected with probability $1/\left( {m - 1} \right)$ for even $m$, $1/m$ for odd $m$. Thus the original inner product is the pairing average times a factor at most one.
+
+For a fixed pairing use the conditional law above. Generate a balanced sign vector by pairing the positions uniformly and giving each pair opposite signs in an independent fair orientation. With $b = B_{i} - B_{j}$, the moment generating function for one row pair is at most $\exp\left( {t^{2}\left\| b \right\|^{2}} \right)$ by $\cosh x \leq e^{x^{2}/2}$ and $\sum\left( {b_{u} - b_{v}} \right)^{2} \leq 2\left\| b \right\|^{2}$ over disjoint pairs. Now $\sum\left\| {B_{i} - B_{j}} \right\|^{2} \leq 2\left\| B \right\|_{F}^{2}$ over the row pairs. Multiply and apply Jensen\textquoteright{}s inequality to the pairing average to get \hyperlink{mgf}{(11)}.
+
+The square root of $\sum_{i \leq r}\sigma_{i}{{(W)}}^{2}$ is the supremum of $\left\langle {UV,W} \right\rangle$ for $U$ of shape $m \times r$ with $\left\| U \right\|_{\text{op}} \leq 1$ and $V$ of shape $r \times n$ with $\left\| V \right\|_{F} \leq 1$. For fixed $U$ the supremum over $V$ is $\left\| {U^{\top}W} \right\|_{F}$. Projecting onto the first $r$ left singular vectors attains the maximum. Take a $1/4$-net in each unit ball in its own norm. Volume comparison using disjoint balls of radius $1/8$ gives at most $9^{r{({m + n})}}$ pairs. Replacing one factor at a time loses at most half the supremum in total. By \hyperlink{mgf}{(11)}, the probability that this supremum exceeds $y$ is at most
+
+\begin{equation*}
+\FMdisplay{198}{0pt}{2 \cdot 9^{r{({m + n})}}e^{- y^{2}/32}.}
+\end{equation*}
+
+Take $y^{2} = C\left( {rn + u} \right)$ and sum over $r$. Since $r\sigma_{r}{{(W)}}^{2}$ is at most the sum of the first $r$ squares, this proves \hyperlink{sing-values}{(9)}.
+
+\subsection[3.2 A fourth moment from three rows]{\FMtarget{triples}3.2\enspace{}A fourth moment from three rows}
+
+Set $A = WW^{\top}$. For distinct $i,j,k$ with $i < j$ put
+
+\begin{equation*}
+\FMdisplay{206}{0pt}{T_{ijk} = \left( {A_{ik} - A_{jk}} \right)^{2},\quad D_{ijk} = \sum\limits_{l \in I_{ij}}W_{kl}^{2},\quad I_{ij} = \left\{ {l:H_{il} \neq H_{jl}} \right\}.}
+\end{equation*}
+
+The first term is the squared inner product with row $k$. The second is the diagonal part of the same quadratic form in the signs on $I_{ij}$. Their difference satisfies the exact identity
+
+\begin{equation*}
+\FMtarget{triple-id}\FMdisplay{209}{3.9em}{\sum\limits_{i < j}\sum\limits_{k \notin {\{{i,j}\}}}\left( {T_{ijk} - D_{ijk}} \right) = \left( {m - 1} \right)\left( {Y - Y_{0}} \right).} \tag*{(12)}
+\end{equation*}
+
+Indeed summing the first term with all $k$ allowed gives $mY$, by the zero line sums. Removing $k = i,j$ subtracts
+
+\begin{equation*}
+\FMdisplay{213}{0pt}{2\sum\limits_{i < j}\left( {ns - A_{ij}} \right)^{2} = m^{2}n^{2}s^{2} + Y,}
+\end{equation*}
+
+since the diagonal of $A$ is $ns$. Each column has $m^{2}s$ discordant pairs, and the sum over the remaining rows of squared entries in that column is $ms - s_{0}$. This gives the second term of $Y_{0}$.
+
+For $m = 2$ the left side of \hyperlink{triple-id}{(12)} vanishes. Otherwise choose $r = \left\lfloor {m/3} \right\rfloor$ disjoint row pairs uniformly and take the remaining rows as a set $K$. Let $S$ sum $T_{ijk} - D_{ijk}$ over these pairs and $k \in K$. Each triple is retained with probability
+
+\begin{equation*}
+\FMdisplay{225}{0pt}{\frac{r}{\binom{m}{2}}\frac{m - 2r}{m - 2}.}
+\end{equation*}
+
+By \hyperlink{triple-id}{(12)}, $\left| {Y - Y_{0}} \right| \leq C{\mathbb{E}}_{\text{pairs}}|S|$ for an absolute $C$.
+
+\subsection[3.3 The two random choices in a row difference]{3.3\enspace{}The two random choices in a row difference}
+
+Fix the row pairs. Condition as at the start of \hyperlink{fluct}{\S{}3} under the \emph{original} law, before imposing $F$. Write $A_{0} = W_{K}^{\top}W_{K}$ for the Gram matrix of the columns restricted to $K$. The contribution of pair $i,j$ is
+
+\begin{equation*}
+\FMdisplay{232}{0pt}{d^{\top}A_{0}d - \sum\limits_{l \in I_{ij}}\left( A_{0} \right)_{ll},\quad d = \left( {W_{i} - W_{j}} \right)^{\top}.}
+\end{equation*}
+
+Generate $d$ by pairing the positions in $I_{ij}$ and then choosing independent signs. We account for these two choices separately.
+
+\textbf{Orientations.} Fix the pairings of positions. For each row pair form $U$ with one column $e_{l} - e_{l'}$ per paired position set $l,l'$. With $B$ block diagonal with blocks $U^{\top}A_{0}U$, the sum of the quadratic terms is $\varepsilon^{\top}B\varepsilon$ for a vector of independent fair signs. Since $\left\| U \right\|_{\text{op}} \leq \sqrt{2}$,
+
+\begin{equation*}
+\FMdisplay{242}{0pt}{\left\| B \right\|_{F}^{2} \leq 4r\left\| A_{0} \right\|_{F}^{2} \leq 4mY,\quad\left\| B \right\|_{\text{op}} \leq 2\left\| W_{K} \right\|_{\text{op}}^{2}.}
+\end{equation*}
+
+The first inequality involving $Y$ uses the principal submatrix of $WW^{\top}$ on $K$. By the Hanson\textendash{}Wright inequality \hyperlink{ref-RV}{[RV, Theorem 1.1]}, except with probability $2e^{- u}$ for $u \geq 1$,
+
+\begin{equation*}
+\FMdisplay{248}{0pt}{\left| {\varepsilon^{\top}B\varepsilon - \operatorname{tr}B} \right| \leq C\left( {\sqrt{mYu} + u\left\| W \right\|_{\text{op}}^{2}} \right).}
+\end{equation*}
+
+We apply the inequality first with the fixed proxies $4r\left\| A_{0} \right\|_{F}^{2}$ and $2\left\| W_{K} \right\|_{\text{op}}^{2}$, then enlarge the bounds pointwise.
+
+\textbf{Pairings of positions.} The trace minus the sum of the diagonal parts is $- 2\sum\left( A_{0} \right)_{ll'}$ over the chosen position pairs. For a nonempty position set $I = I_{ij}$ the expected contribution equals
+
+\begin{equation*}
+\FMdisplay{253}{0pt}{\frac{\sum_{l \in I}\left( A_{0} \right)_{ll} - \mathbf{1}_{I}^{\top}A_{0}\mathbf{1}_{I}}{|I| - 1}.}
+\end{equation*}
+
+Its absolute value is at most $4\left\| A_{0} \right\|_{\text{op}}$. The contribution is zero for empty $I$. Reveal one partner at a time. Two possible choices can be coupled by switching two pairs, changing the sum with its factor $- 2$ by at most $8m$, since each entry has magnitude at most $m$. There are at most $mn$ steps. The bounded-differences martingale inequality gives a deviation at most $Cm\sqrt{mnu} \leq Cmn\sqrt{u}$ except with probability $2e^{- u}$.
+
+\textbf{Conditioning on $F$.} Combining the last two estimates and \hyperlink{sing-values}{(9)} at $i = 1$, we have, except with probability $Ce^{- u}$ under the original law,
+
+\begin{equation*}
+\FMdisplay{265}{0pt}{|S| \leq C\left( {\sqrt{mYu} + mn\sqrt{u} + \left( {u + m} \right)\left( {n + u} \right)} \right).}
+\end{equation*}
+
+For any fixed $\varepsilon > 0$ we may bound the right side by
+
+\begin{equation*}
+\FMdisplay{267}{0pt}{\varepsilon\left| {Y - Y_{0}} \right| + C_{\varepsilon}\left( {mn\sqrt{u} + u\left( {n + u} \right)} \right),}
+\end{equation*}
+
+using $Y_{0} \leq Cmn^{2}$ and $u \geq 1$. After imposing $F$ the failure probability is at most $Ce^{L - u}$. Take $u = 1 + L + j$ for $j = 0,1,\ldots$ and sum the tail bounds. The geometric weights on the successive thresholds give
+
+\begin{equation*}
+\FMdisplay{274}{0pt}{{\mathbb{E}}\left\lbrack |S| \middle| F \right\rbrack \leq \varepsilon{\mathbb{E}}\left\lbrack \left| {Y - Y_{0}} \right| \middle| F \right\rbrack + C_{\varepsilon}'\left( {mn\sqrt{1 + L} + L\left( {n + L} \right)} \right).}
+\end{equation*}
+
+Average over the choices of row pairs. Use \hyperlink{triple-id}{(12)} as above, take $\varepsilon$ small enough to absorb the first term and obtain \hyperlink{fourth}{(10)}. This completes the proof of \hyperlink{concentration}{Lemma 2.3}.\unskip\nobreak\hfill\(\square\)
+
+\section[4 The two extremes]{\FMtarget{extremes}4\enspace{}The two extremes}
+
+A very rare class can favor diagonals. To see by how much, fix one table and range over its column permutations. Any bound for that orbit passes to invariant events by averaging. Disjoint blocks attain the upper bound when they exist. Equal intersections attain the lower bound to first order along a family of examples.
+
+\subsection[4.1 Coincident or disjoint rows]{4.1\enspace{}Coincident or disjoint rows}
+
+\begin{fmstatement}
+\FMtarget{ik}\textbf{\color{ink}Proposition 4.1.}\enspace For every regular table,
+
+\begin{equation*}
+\FMtarget{upper}\FMdisplay{277}{3.9em}{\operatorname{inj}(H) \leq \left( {{(d)}}_{e_{0}} \right)^{1/\delta},\quad d = \delta n,\quad e_{0} = \delta m.} \tag*{(13)}
+\end{equation*}
+Equality holds precisely for disjoint complete bipartite blocks of $e_{0}$ rows and $d$ columns each, after permutation. In particular equality requires $1/\delta$ integral.
+\end{fmstatement}
+
+\emph{Proof.}~ We give the biregular case recorded by Ilinca and Kahn \hyperlink{ref-IK}{[IK, p. 9]}, following Radhakrishnan\textquoteright{}s entropy argument \hyperlink{ref-Rad}{[Rad]}. A successful injection exists by Hall\textquoteright{}s theorem, since $d \geq e_{0}$. Choose one uniformly. Expose its values in a uniform random order of the rows. By the entropy chain rule, $\log\operatorname{inj}(H)$ is at most the sum of the expected logarithms of the numbers of available neighbors at exposure.
+
+For a fixed injection let $k_{i}$ count the neighbors of row $i$ among all matched columns. The number available when we reach $i$ is uniform on $d - k_{i} + 1,\ldots,d$. Its expected logarithm is $g\left( k_{i} \right)$, where
+
+\begin{equation*}
+\FMdisplay{288}{0pt}{g(k) = \frac{1}{k}\sum\limits_{j = 0}^{k - 1}\log\left( {d - j} \right).}
+\end{equation*}
+
+This function is discretely concave. Indeed $g\left( {k + 1} \right) - g(k)$ is half the weighted average of the successive differences $\log\left( {d - j} \right) - \log\left( {d - j + 1} \right)$ for $1 \leq j \leq k$, with weights $j$. The differences decrease. The mean of the $k_{i}$ is $e_{0}$ since every matched column has this degree. By concavity the sum is at most $mg\left( e_{0} \right)$, giving \hyperlink{upper}{(13)}.
+
+Equality requires uniform choice from all available neighbors at every step of every order. If two rows share $c > 0$ neighbors, fix one such neighbor. Its probability of being assigned to the second row, revealing that row first, is $1/d$. Revealing the other row first gives instead
+
+\begin{equation*}
+\FMdisplay{298}{0pt}{\frac{1}{d}\left( {\frac{c - 1}{d - 1} + \frac{d - c}{d}} \right)}
+\end{equation*}
+
+when $d > 1$. Equality forces $c = d$, also immediate for $d = 1$. Thus neighborhoods coincide or are disjoint. Conversely the blocks described in the statement attain the product. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+When $q = 1/\delta$ is integral, these are precisely the rank-$q$ tables. Indeed the operator norm of $H$ is $\sqrt{de_{0}}$ by Cauchy\textendash{}Schwarz and the line sums. Its squared Frobenius norm is $qde_{0}$. Rank $q$ forces every nonzero singular value to equal the operator norm, so $HH^{\top}H = de_{0}H$. A pair of rows sharing a one must then have identical neighborhoods, since a path of length three can only join adjacent vertices.
+
+For squares one can also recover the bound for rank $q$ from Lavi \hyperlink{ref-Lav}{[Lav, Theorem 1.1]}. Among stochastic matrices of rank at most $q$ with $q$ dividing $n$, the largest permanent is $\left( {d!/d^{d}} \right)^{q}$ for $d = n/q$, attained exactly by $q$ uniform blocks up to row and column permutations. Apply this to $H/d$.
+
+Consequently, at half density in a square the most favorable event is rank two. For every such table a uniform column permutation succeeds with probability $1/\binom{n}{n/2}$. By \hyperlink{unrestricted}{(7)} and Stirling\textquoteright{}s formula,
+
+\begin{equation*}
+\FMtarget{two}\FMdisplay{319}{3.9em}{M\left( \left\{ {\operatorname{rank}H = 2} \right\} \right) \sim \sqrt{\pi n/\left( {2e} \right)}.} \tag*{(14)}
+\end{equation*}
+
+More generally \hyperlink{upper}{(13)} and \hyperlink{unrestricted}{(7)} give an upper bound polynomial in $n$ at every density. For example, dividing $\left( {{(d)}}_{e_{0}} \right)^{1/\delta}$ by ${{(n)}}_{m}\delta^{m}$ and using Stirling\textquoteright{}s formula gives $O_{\eta}\left( \left( {n/\left( {n - m + 1} \right)} \right)^{a/2} \right)$.
+
+\subsection[4.2 Nearly equal intersections]{\FMtarget{minimum}4.2\enspace{}Nearly equal intersections}
+
+\begin{fmstatement}
+\FMtarget{minimum-result}\textbf{\color{ink}Proposition 4.2.}\enspace For all regular tables, uniformly as $n$ grows,
+
+\begin{equation*}
+\FMtarget{lbdet}\FMdisplay{325}{3.9em}{\log\frac{R(H)}{{\mathbb{E}}R(H)} \geq - \frac{v^{2}}{4n} + \left( {1/4 - C_{\eta}/n} \right)\mathrm{\Delta} - C_{\eta}\frac{m}{n^{3}}.} \tag*{(15)}
+\end{equation*}
+Thus \hyperlink{floor}{(2)} holds for every invariant event.
+\end{fmstatement}
+
+\emph{Proof.}~ Suppose first that $\left\| T \right\|_{\text{op}} \leq \rho < 1$ for fixed $\rho$. In \hyperlink{cycle-log}{(8)} keep the lower bound $\log G \geq v/2 + \tau_{4}/4$. Use $\tau_{4} = \mathrm{\Delta} + v^{2}/\left( {m - 1} \right)$ and $v^{2}/\left( {n\left( {m - 1} \right)} \right) = O_{\eta}\left( {m/n^{3}} \right)$. Subtract \hyperlink{unrestricted}{(7)} to obtain \hyperlink{lbdet}{(15)} with a constant depending on $\eta,\rho$.
+
+For the remaining tables we use \hyperlink{near-one}{Lemma B.1}. Append $n - m$ zero rows to $T$ to make $P + T$ doubly stochastic with $P = J/n$. Its entries are at most $1/\left( {\eta n} \right)$. By \hyperlink{padding}{(20)} the normalized permanent equals $R(H)$. By \hyperlink{near-one}{Lemma B.1} we can make this greater than any fixed bound by taking $\rho$ close enough to one and then $n$ large, whenever $\left\| T \right\|_{\text{op}} > \rho$. The right side of \hyperlink{lbdet}{(15)} is bounded above in terms of $\eta$ alone since $\mathrm{\Delta} \leq \tau_{4} \leq v^{2}$. So is ${\mathbb{E}}R(H)$ by \hyperlink{unrestricted}{(7)}. This proves \hyperlink{lbdet}{(15)} with a single choice of $\rho$ depending on $\eta$. Now use $\mathrm{\Delta} \geq 0$, exponentiate and average on $F$. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\begin{fmstatement}
+\FMtarget{small-rank}\textbf{\color{ink}Corollary 4.3.}\enspace Fix $0 < \varepsilon < 1$ and suppose $m/n$ is bounded below. For any nonempty invariant event imposing
+
+\begin{equation*}
+\FMdisplay{351}{0pt}{\operatorname{rank}H - 1 \leq \left( {1 - \varepsilon} \right)\frac{\left( {m - 1} \right)n}{m - 1 + n},}
+\end{equation*}
+the multiplier is at least $1 + c/n$ for large $n$, with $c > 0$ depending only on $\eta,\varepsilon$ and the aspect bound.
+\end{fmstatement}
+
+\emph{Proof.}~ We have $\operatorname{rank}T = \operatorname{rank}H - 1$ and $\tau_{4} \geq v^{2}/\left( {\operatorname{rank}H - 1} \right)$ by Cauchy\textendash{}Schwarz. Consequently $\mathrm{\Delta} \geq v^{2}/\left( {\left( {1 - \varepsilon} \right)n} \right)$. Apply \hyperlink{lbdet}{(15)}. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+In a square the sufficient threshold in \hyperlink{small-rank}{Corollary 4.3} approaches half the order as $\varepsilon$ decreases.
+
+\textbf{Sharpness of the decrease.} Let $m = 2^{l} - 1$, and index both sides of a square by the nonzero binary vectors of length $l$. Put a one exactly when their dot product is one modulo two. Repeat every column the same number of times to reach width $n$, any multiple of $m$. For $l \geq 2$ the density is $\left( {m + 1} \right)/\left( {2m} \right)$. Two different rows have exactly $n\left( {m + 1} \right)/\left( {4m} \right)$ ones in common by independence of the two linear equations. Thus $\mathrm{\Delta} = 0$, all $m - 1$ nonzero squared singular values of $T$ equal $v/\left( {m - 1} \right)$, and $\tau_{6} = O\left( {m/n^{3}} \right)$. On this column orbit \hyperlink{cycle-log}{(8)} and \hyperlink{unrestricted}{(7)} give
+
+\begin{equation*}
+\FMdisplay{373}{0pt}{M(F) = 1 - \frac{v^{2}}{4n} + O\left( {m/n^{3}} \right).}
+\end{equation*}
+
+As $m$ grows the error is smaller than the decrease, including when $m/n$ tends to zero.
+
+\section[5 How the error depends on rarity]{\FMtarget{examples}5\enspace{}How the error depends on rarity}
+
+Each of the three terms in \hyperlink{transfer}{(1)} is needed for a uniform bound over aspect ratios. We start with the square example. The examples for very wide rectangles use only a fixed-dimensional limit taken separately at each height.
+
+\subsection[5.1 Repeated rows in a square]{\FMtarget{rare}5.1\enspace{}Repeated rows in a square}
+
+Let $m = n$ and $\delta = \frac{1}{2}$. Take even $t\rightarrow\infty$, $t = o(n)$. Require the first $t/2$ rows to coincide and the next $t/2$ to be their complements. This event has $L \sim tn\log 2$. Indeed, it forces $D \geq t - 1$ by centering and using the all-ones relation, so Theorem 1.1 of Paper 8 gives one direction. For the other, each choice of the first row leaves a regular $\left( {n - t} \right) \times n$ table. Lemma 9.1 of Paper 8 bounds the count of all squares by the count of those rectangles times $\binom{n}{n/2}^{t}$.
+
+Under this condition the common row is uniform and independent of the remaining rectangle. Meeting the first $t$ diagonal requirements has probability $\binom{n - t}{\left( {n - t} \right)/2}/\binom{n}{n/2}$. Dividing that probability by $2^{- t}$ and taking logarithms gives
+
+\begin{equation*}
+\FMdisplay{389}{0pt}{\sum\limits_{j = 0}^{t/2 - 1}\log\frac{n - 2j}{n - 2j - 1} = \frac{t}{2n} + \frac{t^{2}}{4n^{2}} + O\left( {t/n^{2} + t^{3}/n^{3}} \right).}
+\end{equation*}
+
+For the remaining rows use \hyperlink{unrestricted}{(7)} at heights $n - t$ and $n$. Their normalized log probabilities differ by $- t/\left( {2n} \right) + O\left( n^{- 2} \right)$. Thus
+
+\begin{equation*}
+\FMdisplay{393}{0pt}{M(F) = 1 + \left( {1 + o(1)} \right)\frac{t^{2}}{4n^{2}}.}
+\end{equation*}
+
+Taking, for instance, $t$ of order $\sqrt{n}$ makes $L^{2}/n^{4}$ dominant, with this same order of increase.
+
+\subsection[5.2 Varying row intersections in a wide rectangle]{\FMtarget{wide}5.2\enspace{}Varying row intersections in a wide rectangle}
+
+Use even $m \geq 4$ at half density. First fix $m$ and let $n$ grow through multiples of $N = \binom{m}{m/2}$. For a balanced sign column $x$ of length $m$, let
+
+\begin{equation*}
+\FMdisplay{403}{0pt}{{X(x)}_{ij} = x_{i}x_{j} + 1/\left( {m - 1} \right)\quad\left( {i < j} \right),\quad U = \frac{1}{\sqrt{n}}\sum\limits_{\text{columns}}X(x),}
+\end{equation*}
+
+where the columns are those of $2H - J$. Write $D_{0} = m\left( {m - 3} \right)/2$ and $\gamma = m\left( {m - 2} \right)/\left( {\left( {m - 1} \right)\left( {m - 3} \right)} \right)$. We claim
+
+\begin{equation*}
+\FMtarget{chisq}\FMdisplay{407}{3.9em}{\frac{8\left( {Y - Y_{0}} \right)}{\gamma n} = \frac{\left\| U \right\|^{2}}{\gamma} - D_{0}\quad\overset{\text{law}}{\rightarrow}\quad\chi_{D_{0}}^{2} - D_{0}.} \tag*{(16)}
+\end{equation*}
+
+\textbf{The covariance.} Regard $X(x)$ as edge weights on the complete graph with $m$ vertices. They sum to zero at every vertex. This space has dimension $D_{0}$, since $z_{i} + z_{j} = 0$ on every edge forces every $z_{i} = 0$. For a uniform balanced column the mean is zero by symmetry. The covariance entries depend only on whether two edges coincide, meet once or are disjoint. For a vector in this space the sums of weights on the last two classes at edge $e$ are $- 2z_{e}$ and $z_{e}$. Thus the covariance acts by a scalar. Its trace is $\binom{m}{2}\left( {1 - \left( {m - 1} \right)^{- 2}} \right) = \gamma D_{0}$.
+
+\textbf{The column counts.} Write the multiplicity of each balanced column $x$ as $n/N + h_{x}$. The probability of a count vector is proportional to $\prod_{x}1/\left( {n/N + h_{x}} \right)!$ on the feasible lattice $\sum_{x}h_{x} = 0$, $\sum_{x}xh_{x} = 0$. By Stirling\textquoteright{}s formula the weight relative to zero is $\exp\left( {- N\left\| h \right\|^{2}/\left( {2n} \right) + o(1)} \right)$ uniformly on bounded sets of $h/\sqrt{n}$. For all feasible $h$ it is at most $\exp\left( {- \left\| h \right\|^{2}/\left( {2n} \right)} \right)$ by discrete convexity of $\log\left( {j!} \right) - j^{2}/\left( {2n} \right)$ on $0,\ldots,n$. Indeed the interior second difference is $\log\left( {1 + 1/j} \right) - 1/n \geq 0$.
+
+The lattice spans the real constraint space because the equations have integer coefficients. Gaussian domination therefore permits Riemann sums on that space. The limit of $h/\sqrt{n}$ is the centered Gaussian of covariance $I/N$ there. Each coefficient vector $\left( {X(x)}_{ij} \right)_{x}$ already lies in this space by symmetry under negation and zero mean. Thus $U$ tends to the centered Gaussian with covariance $\gamma I$ on the edge space. Off the diagonal $\left( {WW^{\top}} \right)_{ij} = - n/\left( {4\left( {m - 1} \right)} \right) + \sqrt{n}U_{ij}/4$. Squaring and summing gives the identity and the limit in \hyperlink{chisq}{(16)}.
+
+\textbf{Choosing the event.} Now let $m$ grow. Take $l = m$ or $l = m^{3}$, put $u = m\sqrt{l} + l$ and require the statistic on the left of \hyperlink{chisq}{(16)} to lie in $\left\lbrack {u,2u} \right\rbrack$. Choose $n$ sufficiently large for each $m$ that this event has probability within a factor two of its limiting value, and $n \geq m^{6}$. No limit uniform in $m$ is used.
+
+The limiting probability is $\exp\left( {- \mathrm{\Theta}(l)} \right)$. Indeed the chi-square Chernoff exponent at $x = D_{0} + u$ is
+
+\begin{equation*}
+\FMdisplay{446}{0pt}{I(x) = \left( {x - D_{0} - D_{0}\log\left( {x/D_{0}} \right)} \right)/2 = \mathrm{\Theta}\left( {u^{2}/\left( {D_{0} + u} \right)} \right) = \mathrm{\Theta}(l).}
+\end{equation*}
+
+For the reverse bound the density at $y \geq x$ is comparable to $\sqrt{D_{0}}e^{- I{(y)}}/y$ by Stirling. Integrate from $x$ to $x + x/\sqrt{D_{0}}$, which is below $D_{0} + 2u$ for large $m$ and has $I(y) = O(l)$ throughout.
+
+Hence $L = \mathrm{\Theta}(l)$. By \hyperlink{signed}{(6)} and the identity for $Y_{0}$ in \hyperlink{division}{\S{}2.3},
+
+\begin{equation*}
+\FMdisplay{456}{0pt}{M(F) - 1 = \frac{4}{n^{4}}{\mathbb{E}}\left\lbrack Y - Y_{0} \middle| F \right\rbrack + O\left( {m/n^{3} + L^{3}/n^{6}} \right) = \mathrm{\Theta}\left( {u/n^{3}} \right).}
+\end{equation*}
+
+At $l = m$ the first term in \hyperlink{transfer}{(1)} dominates. At $l = m^{3}$ the second dominates. Both examples have a positive change of the indicated order.
+
+\section[6 The correction for a fixed loss of rank]{\FMtarget{fixed}6\enspace{}The correction for a fixed loss of rank}
+
+Throughout this section $\lambda n \leq m \leq n$ for fixed $\lambda > 0$ and $k$ is fixed. An equal pair contributes $2n^{2}s^{2}$ to $Y$ through its two ordered cross terms. Its signal in \hyperlink{signed}{(6)} has order $n^{- 2}$, the size of the error there for comparable dimensions and $L = O(n)$. The point of comparing \emph{two} tables will be to cancel the common part of that error.
+
+We use the following fact about prescribing $h$ rows, where $h$ is fixed. Write $U_{1},\ldots,U_{h}$ for the centered versions of the given rows, each originally of weight $\delta n$, and ${\mathbb{E}}_{U}$ for expectation under uniform completion. We continue to use a uniform column permutation when evaluating $R$. A particular prescription by itself need not be permutation invariant.
+
+\begin{fmstatement}
+\FMtarget{given-rows}\textbf{\color{ink}Lemma 6.1.}\enspace Uniformly in $U$,
+
+\begin{equation*}
+\FMtarget{prescribed}\FMdisplay{473}{3.9em}{\frac{{\mathbb{E}}_{U}R}{{\mathbb{E}}R} = 1 + \frac{1}{4\delta^{4}n^{4}}\sum\limits_{i \neq j}\left\langle {U_{i},U_{j}} \right\rangle^{2} + o\left( n^{- 2} \right).} \tag*{(17)}
+\end{equation*}
+\end{fmstatement}
+
+\subsection[6.1 Why the pairs determine the correction]{6.1\enspace{}Why the pairs determine the correction}
+
+\emph{Proof of \hyperlink{exact-ranks}{Theorem 1.3}, assuming \hyperlink{given-rows}{Lemma 6.1}.}~ Put $W_{\ast} = R/\left( {{\mathbb{E}}R} \right) - 1$. Invariance of $F$ gives
+
+\begin{equation*}
+\FMdisplay{476}{0pt}{\Pr\left( F\  \middle| \ Z \right) - \Pr(F) = {\mathbb{E}}\left\lbrack {W_{\ast}\mathbf{1}_{F}} \right\rbrack}
+\end{equation*}
+
+by \hyperlink{permute}{(4)}. The pointwise bound after \hyperlink{upper}{(13)} and \hyperlink{unrestricted}{(7)} make $\left| W_{\ast} \right|$ at most polynomial in $n$. We can now split the expectation over arbitrary prescriptions, even ones that depend on column labels.
+
+A link is equality of two rows, or complementation when $\delta = 1/2$. By Lemma 14.2 of Paper 8 we may restrict to forests of $k$ row links for $m < n$. In a square use row or column forests, restricting to the stated event only when $k = 1$. Conversely each forest forces $D \geq k$ by removing leaves. At $D = 1$ a link implies both restrictions for large $n$ by the argument after Theorem 14.1 of Paper 8. The omitted probability and the tail at $k + 1$ are exponentially smaller than $A_{k}$, the matching expression of Theorem 14.1 there. For the tail use Theorem 1.1 there with $\varepsilon < 1/\left( {k + 1} \right)$.
+
+For a fixed matching of $k$ disjoint row links, take $h = 2k$ in \hyperlink{prescribed}{(17)}. The two centered rows in each pair have inner product of magnitude $ns$, with $s = \delta\left( {1 - \delta} \right)$. Between pairs the expected square is $O(n)$. Indeed under independent rows of fixed weight the representatives are independent uniform rows. Formula (16) of Paper 8 changes the conditional density by a bounded factor for fixed $h$. Thus the sum over ordered pairs contributes $2kn^{2}s^{2} + O(n)$ in expectation. This gives the term $ka^{2}/\left( {2n^{2}} \right)$.
+
+\textbf{Why retain the other forests?} In \S{}14.2 of Paper 8 each forest is counted once by its signed partition into components. Those outside matchings have total probability $O\left( {A_{k}/m} \right)$. Their relative mass can exceed $n^{- 2}$, but by \hyperlink{prescribed}{(17)} each conditional mean of $W_{\ast}$ is $O\left( n^{- 2} \right)$. They therefore contribute only $O\left( {A_{k}/\left( {mn^{2}} \right)} \right)$ to the \emph{difference} in probabilities.
+
+In a square $R$ is unchanged by transposition, so the column calculation is identical. The intersection bounds in the same section cover distinct signed partitions on one side and simultaneous row and column prescriptions. Their sums are exponentially smaller than $A_{k}$, even after the polynomial cost of the diagonal condition.
+
+Write $S$ for the sum of the probabilities of the signed matchings on the applicable sides. We have shown
+
+\begin{equation*}
+\FMdisplay{505}{0pt}{{\mathbb{E}}\left\lbrack {W_{\ast}\mathbf{1}_{F}} \right\rbrack = \left( {\frac{ka^{2}}{2n^{2}} + o\left( n^{- 2} \right)} \right)S + O\left( {A_{k}/\left( {mn^{2}} \right)} \right) + o\left( {A_{k}/n^{2}} \right).}
+\end{equation*}
+
+Since $S = \left( {1 + o(1)} \right)\Pr(F)$ and $A_{k} = O\left( {\Pr(F)} \right)$, division proves \hyperlink{relative}{(3)}. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\subsection[6.2 Comparing two permanents]{6.2\enspace{}Comparing two permanents}
+
+For the next computation we use the expansion in \hyperlink{expansion}{Appendix~A} through order two. If $T,\tilde{T}$ come from two regular binary tables with the same parameters and both have operator norm at most $K/\sqrt{n}$ for fixed $K$, put $\varepsilon = \left\| {T - \tilde{T}} \right\|_{F}$. Write $\mathrm{\Delta}_{0}$ for the difference between corresponding quantities. We claim
+
+\begin{equation*}
+\FMtarget{comparison}\FMdisplay{514}{3.9em}{\mathrm{\Delta}_{0}R = \frac{e^{v/2}}{4}\mathrm{\Delta}_{0}\tau_{4} + O_{K}\left( {\varepsilon/n^{2} + n^{- 3}} \right).} \tag*{(18)}
+\end{equation*}
+
+The factor $\varepsilon$ in the error is essential. With a coupling for which ${\mathbb{E}}\varepsilon = o(1)$, this estimate will isolate the coefficient of $n^{- 2}$. The following bounds hold on $|z| \leq 2$ for all sufficiently large $n$, so Cauchy\textquoteright{}s inequality also gives the required derivatives at one. Use the notation $G(z),Q,B(z),R_{j}(z)$ of \hyperlink{expansion}{Appendix~A}.
+
+\textbf{Cycles.} Telescoping the $2j$ factors in a trace gives
+
+\begin{equation*}
+\FMdisplay{522}{0pt}{\left| {\mathrm{\Delta}_{0}\tau_{2j}} \right| \leq 2j\varepsilon\sqrt{v}\left( {K/\sqrt{n}} \right)^{2j - 2}.}
+\end{equation*}
+
+Use Frobenius norms on the changed factor and one other, operator norms on the rest. Thus
+
+\begin{equation*}
+\FMdisplay{523}{0pt}{G(z) = e^{z^{2}v/2}\left( {1 + z^{4}\tau_{4}/4} \right) + O\left( n^{- 2} \right),}
+\end{equation*}
+
+and the difference of the remainders is $O\left( {\varepsilon/n^{2}} \right)$ by the logarithmic trace series. In particular $\mathrm{\Delta}_{0}G = O\left( {\varepsilon/n} \right)$.
+
+\textbf{First correction.} Each entry of $B(z)$ is $O\left( {1/n} \right)$ and $\left\| {\mathrm{\Delta}_{0}B(z)} \right\|_{F} = O(\varepsilon)$. In the diagonal vector $\beta(z)$ the leading term $\beta_{0} = - z^{2}\operatorname{diag}\left( Q^{2} \right)$ is fixed and $Q\beta_{0} = 0$. The remaining even powers give
+
+\begin{equation*}
+\FMdisplay{532}{0pt}{\left\| {\beta(z) - \beta_{0}} \right\|_{\infty} = O\left( n^{- 2} \right),\quad\left\| {\mathrm{\Delta}_{0}\beta(z)} \right\|_{1} = O\left( {\varepsilon/n} \right).}
+\end{equation*}
+
+For the first bound use two endpoint row norms and operator norms in between. For the second, telescope as for the trace. The sum of absolute diagonal entries is bounded by the trace norm. The sum of diagonal squares thus changes by $O\left( {\varepsilon/n^{2}} \right)$. Replacing $\beta(z)$ by $\beta(z) - \beta_{0}$ in ${\beta(z)}^{\top}B(z)\beta(z)$ does not change it, so this term is $O\left( n^{- 7/2} \right)$.
+
+A diagonal block of $B(z)$ has Frobenius norm $O\left( n^{- 1/2} \right)$ and its difference has norm $O\left( {\varepsilon/\sqrt{n}} \right)$. Thus the sum of its entrywise cubes changes by $O\left( {\varepsilon/n^{2}} \right)$ using the entry bound. The upper off-diagonal block is $zT + E$ with $\left\| E \right\|_{F} = O\left( {1/n} \right)$. The sum of the cubes of the entries of $T$ is fixed. As in \hyperlink{binary}{Appendix~A.4},
+
+\begin{equation*}
+\FMdisplay{545}{0pt}{\sum\limits_{i,j}T_{ij}^{2}E_{ij} = \frac{a - 1}{n}\operatorname{tr}\left( {T^{\top}E} \right).}
+\end{equation*}
+
+The trace changes by $O\left( {\varepsilon/n} \right)$ by its series in $\tau_{2j}$ starting at $j = 2$. Terms with two or more factors of $E$ are $O\left( n^{- 3} \right)$. This proves $R_{1} = O\left( {1/n} \right)$ and $\mathrm{\Delta}_{0}R_{1} = O\left( {\varepsilon/n^{2} + n^{- 3}} \right)$.
+
+\textbf{Second correction.} Each term in $R_{2}$ sums over $r$ vertex labels a product of $r + 2$ entries of $B(z)$ for fixed $r$. Its size is $O\left( n^{- 2} \right)$. Telescope over the factors. A changed nonloop edge costs $\sum_{i,j}\left| {\mathrm{\Delta}_{0}{B(z)}_{ij}} \right| = O\left( {n\varepsilon} \right)$, with $O\left( n^{r - 2} \right)$ choices of the other labels and $r + 1$ factors of order $1/n$. A changed loop costs $O\left( n^{- 2} \right)$ per label since the leading diagonal is fixed. Thus $\mathrm{\Delta}_{0}R_{2} = O\left( {\varepsilon/n^{2} + n^{- 3}} \right)$. Substitution in \hyperlink{all-orders}{(24)} with $l = 2$ proves \hyperlink{comparison}{(18)}.
+
+\subsection[6.3 Coupling the tables]{\FMtarget{coupling}6.3\enspace{}Coupling the tables}
+
+Write $M_{0} = m - h$, let $X$ consist of the remaining centered rows and put $r = X^{\top}\mathbf{1} = - \sum_{i}U_{i}^{\top}$. Each component is bounded by $h$. The row-pairing proof of \hyperlink{mgf}{(11)} applies to $X - \mathbf{1}r^{\top}/M_{0}$. The sum over all pair differences subtracts exactly this column mean. The mean and the prescribed rows have operator norm $O_{h}\left( \sqrt{n} \right)$. Thus by the same net argument, for any fixed $A > 0$ we can take $K$ so that the norm condition of \hyperlink{comparison}{(18)} fails with probability at most $e^{- An}$ under either law.
+
+Couple each table to the same independent Bernoulli table of density $\delta$. Both laws arise by conditioning this product measure on events of probability at least $\exp\left( {- O\left( {n\log n} \right)} \right)$ by Lemma 3.1 of Paper 8, since the residual column deviations are bounded. Use a common independent uniform number at each position and threshold at the conditional probability of a one given the preceding entries. The expected Hamming distance to the independent table is the sum of the expected absolute differences of these probabilities from $\delta$. Their expected squared differences sum to $O\left( {n\log n} \right)$ by the chain rule for relative entropy. Indeed the total relative entropy is minus the log probability of the conditioning event, and binary relative entropy bounds twice the squared difference by its second derivative. Cauchy\textendash{}Schwarz gives $o\left( n^{2} \right)$ expected mismatches. Thus ${\mathbb{E}}\varepsilon = o(1)$ for the two coupled regular tables.
+
+Apply \hyperlink{comparison}{(18)}, taking $A > 2 + \log\left( {1/\eta} \right)$ to absorb the crude bound $R \leq \eta^{- m}$ on the exception. This gives
+
+\begin{equation*}
+\FMtarget{coupled}\FMdisplay{583}{3.9em}{{\mathbb{E}}_{U}R - {\mathbb{E}}R = \frac{e^{v/2}}{4\delta^{4}n^{4}}\left( {{\mathbb{E}}_{U}Y - {\mathbb{E}}Y} \right) + o\left( n^{- 2} \right).} \tag*{(19)}
+\end{equation*}
+
+\subsection[6.4 Which intersections change?]{\FMtarget{conditional-fourth}6.4\enspace{}Which intersections change?}
+
+\emph{Proof of \hyperlink{given-rows}{Lemma 6.1}.}~ \textbf{A bounded number of rows.} For $t \leq 3$ specified residual rows, let $V$ be their centered sum. Divide formula (16) of Paper 8 at $h + t$ by the formula at $h$. The density of these rows relative to independent uniform rows of weight $\delta n$ is
+
+\begin{equation*}
+\FMdisplay{589}{0pt}{\left( {1 + o(1)} \right)\exp\left( \frac{tn - s^{- 1}\left( {\left\| V \right\|^{2} + 2\left\langle {V,\sum_{i}U_{i}} \right\rangle} \right)}{2m} \right).}
+\end{equation*}
+
+It is uniformly bounded and tends to one in mean square under the product row law. Indeed the cross inner products have mean zero and variance $n^{2}s^{2}/\left( {n - 1} \right)$ there, even with one row prescribed. Thus tests with bounded second moment under that law change in expectation by $o(1)$.
+
+In particular ${\mathbb{E}}_{U}\left\langle {U_{i},X_{j}} \right\rangle^{2} = ns^{2} + o(n)$. Use the squared inner product divided by $n$ as test. A sum over $b$ coordinates of one centered uniform row has fourth moment $O\left( b^{2} \right)$. Its exponential moment is bounded by that of $b$ independent centered bits by Maclaurin\textquoteright{}s inequality applied to the exponential weights. Integrate the resulting subgaussian tail. This also handles the next test.
+
+\textbf{Three residual rows.} Use the terms $T_{ijk},D_{ijk}$ of \hyperlink{triples}{\S{}3.2} now formed from $X$. Before applying the row comparison, average over the split of rows $i,j$ given their sum and the other rows. Write $I = I_{ij}$, $b = |I|$. The conditional expectation of $T_{ijk} - D_{ijk}$ is zero for $b = 0$ and otherwise equals
+
+\begin{equation*}
+\FMdisplay{604}{0pt}{\frac{\sum_{l \in I}X_{kl}^{2} - \left( {\sum_{l \in I}X_{kl}} \right)^{2}}{b - 1},}
+\end{equation*}
+
+by the balanced signs on $I$. This test has bounded second moment under the product row law by the fourth-moment bound, since $b \geq 2$ when nonzero. Its product-law mean given $I$ is $bs/\left( {n - 1} \right)$ by the variance of sampling without replacement. Since ${\mathbb{E}}b = 2ns$ under that law, the comparison gives
+
+\begin{equation*}
+\FMdisplay{610}{0pt}{{\mathbb{E}}_{U}\left( {T_{ijk} - D_{ijk}} \right) = 2ns^{2}/\left( {n - 1} \right) + o(1).}
+\end{equation*}
+
+\textbf{Summing.} Write $Y_{X} = \operatorname{tr}\left( \left( {XX^{\top}} \right)^{2} \right)$. The two sums over residual triples are
+
+\begin{equation*}
+\FMdisplay{612}{0pt}{\sum T_{ijk} = \left( {M_{0} - 1} \right)Y_{X} - M_{0}^{2}n^{2}s^{2} - \left\| {Xr} \right\|^{2} + 2ns\left\| r \right\|^{2},}
+\end{equation*}
+
+\begin{equation*}
+\FMdisplay{613}{0pt}{\sum D_{ijk} = \sum\limits_{l}\left( {\delta M_{0} + r_{l}} \right)\left( {\left( {1 - \delta} \right)M_{0} - r_{l}} \right)\left( {M_{0}s + \left( {1 - 2\delta} \right)r_{l} - s_{0}} \right).}
+\end{equation*}
+
+The first identity follows as in \hyperlink{triple-id}{(12)} with column totals $r$. In the second, sum the squared entries over the remaining rows of each column. Since $\sum_{l}r_{l} = 0$, the second expression is $M_{0}^{2}ns\left( {M_{0}s - s_{0}} \right) + O_{h}\left( {M_{0}n} \right)$. The operator bound in \hyperlink{coupling}{\S{}6.3} gives ${\mathbb{E}}_{U}\left\| {Xr} \right\|^{2} = O_{h}\left( n^{2} \right)$. Taking the difference, summing the three-row estimate over $\binom{M_{0}}{2}\left( {M_{0} - 2} \right)$ triples and dividing by $M_{0} - 1$ gives
+
+\begin{equation*}
+\FMdisplay{620}{0pt}{{\mathbb{E}}_{U}Y_{X} = Y_{0}\left( M_{0} \right) + M_{0}^{2}s^{2} + o\left( n^{2} \right),}
+\end{equation*}
+
+where $Y_{0}(u)$ denotes $Y_{0}$ at height $u$. Apply the same calculation at $h = 0$ for ${\mathbb{E}}Y$.
+
+Now $Y_{0}(m) - Y_{0}\left( M_{0} \right) = h\left( {n^{2} + 2mn} \right)s^{2} + O(n)$. Restoring the prescribed rows adds $hn^{2}s^{2}$ on the diagonal of the squared-entry sum and $2hM_{0}ns^{2} + o\left( n^{2} \right)$ across the two groups by the first test. These cancel the change through order $n^{2}$. Only the ordered pairs of distinct prescribed rows remain,
+
+\begin{equation*}
+\FMdisplay{630}{0pt}{{\mathbb{E}}_{U}Y - {\mathbb{E}}Y = \sum\limits_{i \neq j}\left\langle {U_{i},U_{j}} \right\rangle^{2} + o\left( n^{2} \right).}
+\end{equation*}
+
+Apply \hyperlink{coupled}{(19)} and ${\mathbb{E}}R = e^{v/2}\left( {1 + O\left( {1/n} \right)} \right)$ from \hyperlink{unrestricted}{(7)}. This proves \hyperlink{prescribed}{(17)} and completes the proof of \hyperlink{exact-ranks}{Theorem 1.3}. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\section[A A permanent expansion with an error after each order]{\FMtarget{expansion}A\enspace{}A permanent expansion with an error after each order}
+
+Here we justify \hyperlink{det-form}{Lemma 2.2}. The expansion applies to real matrices with either sign of entry. The factor $m/n$ in the error will matter when most of the rows are constant.
+
+Put $P = J/n$. For a real $n \times n$ matrix $T$ with zero line sums write
+
+\begin{equation*}
+\FMdisplay{637}{0pt}{\mathcal{P}(z) = \frac{n^{n}}{n!}\operatorname{per}\left( {P + zT} \right),\quad G(z) = {\det\left( {I - z^{2}TT^{\top}} \right)}^{- 1/2},}
+\end{equation*}
+
+taking the branch with $G(0) = 1$. In the application append $n - m$ zero rows to $T = \left( {H - \delta J} \right)/\left( {\delta n} \right)$. Each successful injection extends to $\left( {n - m} \right)!$ permutations, so
+
+\begin{equation*}
+\FMtarget{padding}\FMdisplay{642}{3.9em}{\mathcal{P}(1) = \frac{n^{n}\left( {n - m} \right)!}{n!}\left( {\delta n} \right)^{- m}n^{- {({n - m})}}\operatorname{inj}(H) = R(H).} \tag*{(20)}
+\end{equation*}
+
+Assume at most $m$ rows of $T$ are nonzero, $\left| T_{ij} \right| \leq K/n$ and $\left\| T \right\|_{\text{op}} \leq \rho$ for fixed $K > 0$ and $0 < \rho < 1$. Constants in this appendix can depend on $K,\rho$. Set
+
+\begin{equation*}
+\FMdisplay{650}{0pt}{Q = \begin{pmatrix}
+0 & T \\
+T^{\top} & 0
+\end{pmatrix},\quad B(z) = z{Q\left( {I + zQ} \right)}^{- 1},\quad B = B(1),\quad\beta_{i} = B_{ii}.}
+\end{equation*}
+
+\begin{fmstatement}
+\textbf{\color{ink}Theorem A.1.}\enspace Uniformly over these matrices,
+
+\begin{equation*}
+\FMtarget{first-corr}\FMdisplay{651}{3.9em}{\frac{\mathcal{P}(1)}{G(1)} = 1 + \frac{G^{''}(1)}{2nG(1)} - \frac{3}{4}\sum\limits_{i}\beta_{i}^{2} + \frac{1}{3}\sum\limits_{i,j}B_{ij}^{3} + \frac{1}{2}\beta^{\top}B\beta + O\left( {m/n^{3}} \right).} \tag*{(21)}
+\end{equation*}
+The cubes in the double sum are entrywise. More generally \hyperlink{all-orders}{(24)} gives an error $O_{l}\left( {m/n^{l + 2}} \right)$ after order $l$ for every fixed integer $l \geq 0$.
+\end{fmstatement}
+
+\textbf{Comparison with Pouly.} For fixed $q \geq 1$, Pouly \hyperlink{ref-Pou}{[Pou, Theorem 8.1, pp. 15\textendash{}16]} allows a complex matrix $T$ with zero line sums, a fixed gap below one in operator norm and a bounded moment
+
+\begin{equation*}
+\FMdisplay{657}{0pt}{n^{- 2}\sum\limits_{i,j}\left| {nT_{ij}} \right|^{6{({q + 1})}}.}
+\end{equation*}
+
+Our entry bound makes this moment at most $K^{6{({q + 1})}}$. The error there is $O_{q{(n^{- q - 1})}}$ through order $q$, giving the precision of \hyperlink{all-orders}{(24)} when $m$ is comparable to $n$. The factor $m/n$ for smaller $m$ can also be obtained by taking $q = l + 1$ there. We give the details after \hyperlink{all-orders}{(24)}.
+
+For the first correction compare \hyperlink{ref-Pou}{[Pou, \S{}10.1, (10.3)\textendash{}(10.4)]}. In the notation of that section our matrix $B$ has blocks $\begin{pmatrix}
+{- H} & R \\
+R^{\top} & {- K}
+\end{pmatrix}$. Its diagonal is the concatenation of $- u$ and $- v$. Thus the sum of cubes counts the entries of $R$ twice, and the quadratic term is $u^{\top}Rv - \left( {u^{\top}Hu + v^{\top}Kv} \right)/2$. The other correction there is $G^{''}(1)/\left( {2nG(1)} \right)$. In the dense stochastic case these terms are $O\left( {1/n} \right)$, so passing from the logarithm to the ratio costs $O\left( n^{- 2} \right)$.
+
+There are two issues in passing from a coefficient formula to a uniform estimate. The degree can grow with $n$, and a graph with a fixed excess of edges over vertices can contain arbitrarily long chains. A Gaussian estimate handles large degrees. At smaller degrees we sum whole chains before taking absolute values.
+
+\subsection[A.1 Large degrees]{\FMtarget{high}A.1\enspace{}Large degrees}
+
+Fix $\lambda > 1$ with $\lambda\rho < 1$. We claim that
+
+\begin{equation*}
+\FMdisplay{678}{0pt}{\max\limits_{{|z|} \leq \lambda}\left| {\mathcal{P}(z)} \right| \leq \exp\left( {C\sqrt{m}} \right).}
+\end{equation*}
+
+Write a singular value decomposition $T = U\operatorname{diag}\left( s_{i} \right)V^{\top}$ omitting zero singular values. The column spaces on both sides are orthogonal to $u = \mathbf{1}/\sqrt{n}$. For independent standard circular complex Gaussians $g_{0},g_{1},\ldots$, normalized to have second absolute moment one, put
+
+\begin{equation*}
+\FMdisplay{682}{0pt}{x = ug_{0} + \sqrt{\lambda}U\operatorname{diag}\left( \sqrt{s_{i}} \right)g,\quad y = ug_{0} + \frac{\overline{z}}{\sqrt{\lambda}}V\operatorname{diag}\left( \sqrt{s_{i}} \right)g,}
+\end{equation*}
+
+where $g$ omits $g_{0}$. Then ${\mathbb{E}}xy^{\ast} = P + zT$ and ${\mathbb{E}}\prod_{i}x_{i}\overline{y_{i}} = \operatorname{per}\left( {P + zT} \right)$. The latter identity follows by expansion. Equal powers $j$ of a Gaussian and its conjugate give $j!$, counting the bijections between their occurrences. Unequal powers give zero.
+
+Both squared norms are at most $\left| g_{0} \right|^{2} + \lambda\sum_{i}s_{i}\left| g_{i} \right|^{2}$. Apply the arithmetic-geometric mean inequality to the two products of absolute values, then expand by the multinomial theorem. This gives
+
+\begin{equation*}
+\FMdisplay{690}{0pt}{\left| {\mathcal{P}(z)} \right| \leq \frac{1}{n!}{\mathbb{E}}\left( {\left| g_{0} \right|^{2} + \lambda\sum\limits_{i}s_{i}\left| g_{i} \right|^{2}} \right)^{n} \leq \prod\limits_{i}\left( {1 - \lambda s_{i}} \right)^{- 1}.}
+\end{equation*}
+
+The logarithm is $O\left( {\sum_{i}s_{i}} \right) = O\left( \sqrt{m} \right)$ by Cauchy\textendash{}Schwarz since $\sum_{i}s_{i}^{2} \leq K^{2}m/n$. By Cauchy\textquoteright{}s coefficient bound the absolute sum of the coefficients at degrees $k > \varepsilon n$ is exponentially small for any fixed $\varepsilon > 0$.
+
+\subsection[A.2 What the coefficients count]{A.2\enspace{}What the coefficients count}
+
+For $0 \leq k \leq n$, choosing the $k$ entries contributed by $T$ gives
+
+\begin{equation*}
+\FMdisplay{698}{0pt}{\left\lbrack z^{k} \right\rbrack\mathcal{P}(z) = \frac{n^{k}}{{{(n)}}_{k}}\frac{1}{k!}\sum\limits_{i,j}^{\text{distinct}}\prod\limits_{l = 1}^{k}T_{i_{l}j_{l}},}
+\end{equation*}
+
+where each of the lists $i,j$ has distinct entries. For one list its distinctness indicator is the sum of the signs of permutations fixing the list. A transposition of equal entries pairs opposite signs whenever there is a repetition.
+
+Expand the two indicators. Each pair of permutations of the $k$ labels gives a bipartite multigraph. A cycle of the first permutation is a row vertex, a cycle of the second a column vertex. Edge $l$ joins the cycles containing $l$. Each vertex has a cyclic order of its incident edges. Its index is summed over freely, so distinct vertices may have equal indices. This gives independent sums over components. The sign of the term is $\left( {- 1} \right)^{\text{number of vertices}}$. The zero line sums kill every graph with a vertex of degree one.
+
+\textbf{Components of degree two.} Such a component is an alternating cycle, possibly a doubled edge. On $2l$ specified labels there are $\left( {2l} \right)!/\left( {2l} \right)$ permutation pairs forming one cycle. List the labels by following first the row pairing, then the column pairing, alternately. There are $2l$ choices of start for each pair. Its sign is positive and its summed weight is $\operatorname{tr}\left( \left( {TT^{\top}} \right)^{l} \right)$. Taking an unordered set of these components and dividing by the factorial of the label count gives the series
+
+\begin{equation*}
+\FMdisplay{708}{0pt}{\exp\left( {\sum\limits_{l \geq 1}\frac{z^{2l}}{2l}\operatorname{tr}\left( \left( {TT^{\top}} \right)^{l} \right)} \right) = G(z).}
+\end{equation*}
+
+Indeed the multinomial choices of labels cancel the factorials, leaving the factorials of the component multiplicities in the denominator.
+
+\textbf{All other components.} Remove those cycles. For the residual graph let $j$ be edges minus vertices. Suppress each chain of degree-two vertices, keeping the two ends as separate incidences even when they meet the same vertex. This preserves $j$. If $h$ vertices and $p$ paths remain then $p = h + j$, $2p \geq 3h$. A direct edge counts as a path of length one. Thus $1 \leq h \leq 2j$ and $p \leq 3j$ whenever the residual graph is nonempty.
+
+For given endpoints $i,i'$ the factor for a path of length $l$, after summing its internal indices, is $\left( {- 1} \right)^{l - 1}z^{l}\left( Q^{l} \right)_{ii'}$. Indices $1,\ldots,n$ stand for rows, the others for columns. The zero blocks of $Q$ enforce the correct parity. Summing over all positive lengths gives ${B(z)}_{ii'}$. There is no need to fix the lengths separately.
+
+Here is the resulting finite rule. Set $R_{0}(z) = 1$. For $j \geq 1$ and each $h = 1,\ldots,2j$ take $p = h + j$.
+
+\begin{enumerate}
+\item Number the $2p$ path ends. Choose a permutation $\pi$ of them with exactly $h$ cycles in total, each of length at least three, and a perfect matching $\mu$ of the ends.
+\item Give each cycle an index in $1,\ldots,2n$. Write $i(u)$ for the index of the cycle containing end $u$. For each pair $u,w$ of $\mu$ insert the factor ${B(z)}_{i{(u)}i{(w)}}$.
+\item Sum the products over all indices, permutations and matchings. Multiply by $\left( {- 1} \right)^{h}/\left( {2p} \right)!$ and sum over $h$ to obtain $R_{j}(z)$.
+\end{enumerate}
+
+To check the normalization, orient each path from its lower-numbered end. For total length $r$, the $r!$ assignments of edge labels to successive path positions cancel the factor $1/r!$. A labelled residual graph has exactly $\left( {2p} \right)!$ numberings of its ends because an end is specified by an incident edge label and its side. This also counts paths returning to their starting vertex. Conversely, expanding a matched path restores its internal degree-two vertices as transpositions. The end cycles give the remaining cyclic orders and the indices of $Q$ determine the two sides. Choosing which labels lie in the removed cycles separates the two factorials. Thus
+
+\begin{equation*}
+\FMtarget{formal}\FMdisplay{745}{3.9em}{\left\lbrack z^{k} \right\rbrack\mathcal{P}(z) = \frac{n^{k}}{{{(n)}}_{k}}\left\lbrack z^{k} \right\rbrack\left( {G(z)\sum\limits_{j = 0}^{k}R_{j}(z)} \right).} \tag*{(22)}
+\end{equation*}
+
+Only a finite sum is used at each degree.
+
+For $j = 1$ a single vertex of degree four gives $- 3! \cdot 3/4! = - 3/4$ times $\sum_{i}{B(z)}_{ii}^{2}$. For two vertices of degree three the permutation count divided by $6!$ is $1/18$. Six matchings join the two vertices three times. The other nine join them once and have a loop at each vertex. This gives the two positive coefficients $1/3,1/2$ in \hyperlink{first-corr}{(21)}.
+
+\subsection[A.3 Summing with a uniform error]{A.3\enspace{}Summing with a uniform error}
+
+Use $\left\| f \right\|_{\lambda} = \sum_{k}\left| {\left\lbrack z^{k} \right\rbrack f} \right|\lambda^{k}$, with $\lambda$ as in \hyperlink{high}{Appendix~A.1}. It is submultiplicative. The cycle series has nonnegative coefficients and $\left\| {G - 1} \right\|_{\lambda} = O\left( {m/n} \right)$, by $\operatorname{tr}\left( \left( {TT^{\top}} \right)^{l} \right) \leq \rho^{2l - 2}K^{2}m/n$.
+
+For a path of length at least two, bound the vectors at both ends by $K/\sqrt{n}$ in Euclidean norm and each intervening matrix by $\rho$ in operator norm. This gives
+
+\begin{equation*}
+\FMdisplay{758}{0pt}{\left| \left( Q^{l} \right)_{ii'} \right| \leq K^{2}\rho^{l - 2}/n.}
+\end{equation*}
+
+Together with the length-one bound, each path series has norm at most $C/n$. With both ends column indices the path has length at least two and the endpoint norms are at most $K\sqrt{m}/n$, giving an extra factor $m/n$. If a vertex is on the row side it already has at most $m$ possible indices with nonzero contribution. Thus in either case, summing the indices costs at most
+
+\begin{equation*}
+\FMdisplay{763}{0pt}{\left( {m/n} \right)2^{h}n^{h}\left( {C/n} \right)^{p}.}
+\end{equation*}
+
+The number of permutations in the rule is at most $2^{2p}\left( {2p} \right)!/h!$, by cutting a list into cycles and forgetting their order. There are $\left( {2p} \right)!/\left( {2^{p}p!} \right)$ matchings. After division by $\left( {2p} \right)!$ use
+
+\begin{equation*}
+\FMdisplay{767}{0pt}{\frac{\left( {2p} \right)!}{p!h!} \leq 4^{p}\frac{p!}{h!} \leq 4^{p}p^{j}.}
+\end{equation*}
+
+Summing over $h$ and using $p \leq 3j$ gives
+
+\begin{equation*}
+\FMtarget{excess}\FMdisplay{770}{3.9em}{\left\| R_{j} \right\|_{\lambda} \leq \left( {m/n} \right)\left( {Cj/n} \right)^{j}\quad\left( {j \geq 1} \right).} \tag*{(23)}
+\end{equation*}
+
+For $k \geq 0$ let $H_{i}(k) = \left\lbrack x^{i} \right\rbrack\prod_{t = 0}^{k - 1}\left( {1 - tx} \right)^{- 1}$. These are polynomials in $k$ of degree at most $2i$ by the recurrence $H_{i}\left( {k + 1} \right) - H_{i}(k) = kH_{i - 1}\left( {k + 1} \right)$ for $i \geq 1$ and $H_{0} = 1$. In particular $H_{1}(k) = k\left( {k - 1} \right)/2$. Put $D = z\frac{d}{dz}$, so $Dz^{k} = kz^{k}$. For fixed $l \geq 0$ our expansion is
+
+\begin{equation*}
+\FMtarget{all-orders}\FMdisplay{782}{3.9em}{\mathcal{P}(1) = \sum\limits_{i + j \leq l}n^{- i}\left( {H_{i}(D)\left( {GR_{j}} \right)} \right)(1) + O_{l}\left( \frac{m}{n^{l + 2}} \right).} \tag*{(24)}
+\end{equation*}
+
+In Pouly\textquoteright{}s formula the polynomials $p_{i}$ are $H_{i}$ and the terms $Z_{D{(z)}}B_{j{(z)}}$ correspond to $G(z)R_{j{(z)}}$, with the matrix called $D$ there equal to $T$. The cycles give the determinant factor and the remaining graphs have excess $j$ as in \hyperlink{formal}{(22)}. For $i + j = l + 1$ and $j \geq 1$, \hyperlink{excess}{(23)} bounds each term after applying the fixed differential operator by $O_{l{({n^{- i}{({m/n})}n^{- j}})}}$, since $\lambda > 1$. When $j = 0$, $H_{i{(0)}} = 0$ and the bound on $G - 1$ gives the same saving. The remainder in Pouly\textquoteright{}s theorem at order $l + 1$ is already $O_{l{(n^{- l - 2})}}$, sufficient for $m \geq 1$. For $m = 0$ the normalized permanent is identically one.
+
+We now finish the direct proof. The bound in \hyperlink{excess}{(23)} grows for large $j$. We never sum the full series of values $R_{j}(1)$. In \hyperlink{formal}{(22)} the coefficient at degree $k$ uses only $j \leq k$. Choose $\varepsilon$ small with $\varepsilon C < 1/2$ in \hyperlink{excess}{(23)} and $\mu = 1/\left( {1 - \varepsilon} \right) < \lambda$. For $k \leq \varepsilon n$, the prefactor $n^{k}/{{(n)}}_{k}$ in \hyperlink{formal}{(22)} is at most $\mu^{k}$. By \hyperlink{excess}{(23)} terms with $j > l$ cost at most
+
+\begin{equation*}
+\FMdisplay{812}{0pt}{O\left( {m/n} \right)\sum\limits_{l < j \leq \varepsilon n}\left( {Cj/n} \right)^{j} = O_{l}\left( {m/n^{l + 2}} \right).}
+\end{equation*}
+
+Indeed keeping the first $l + 1$ factors leaves a summable weight $j^{l + 1}2^{- {({j - l - 1})}}$ after the common factor $O_{l}\left( n^{- l - 1} \right)$.
+
+For $j \leq l$ expand the prefactor through order $l - j$ in $1/n$. With $d = l - j + 1$ the remainder is at most
+
+\begin{equation*}
+\FMdisplay{820}{0pt}{n^{- d}H_{d}(k)\frac{n^{k}}{{{(n)}}_{k}} \leq \mu^{k}\left( {k^{2}/n} \right)^{d}.}
+\end{equation*}
+
+To see this, split the first $l - j + 1$ factors off each nondecreasing monomial in the complete homogeneous sum defining a coefficient. This gives $H_{a + b}(k) \leq H_{a}(k)H_{b}(k)$, and $H_{a}(k) \leq k^{2a}$ for $a > 0$. Now sum against the coefficients of $GR_{j}$. All fixed powers of $k$ are absorbed by $\left( {\mu/\lambda} \right)^{k}$. For $j = 0$ the constant term has no remainder, so use $\left\| {G - 1} \right\|_{\lambda}$. For $j \geq 1$ use \hyperlink{excess}{(23)}. Each total error is $O_{l}\left( {m/n^{l + 2}} \right)$. Extending these finitely many series beyond $\varepsilon n$ costs exponentially little, as does the true tail by \hyperlink{high}{Appendix~A.1}. This proves \hyperlink{all-orders}{(24)}.
+
+Taking $l = 1$, we have $H_{1}(D)G(1) = G^{''}(1)/2$, where the operator acts before evaluation. The computation of $R_{1}$ after \hyperlink{formal}{(22)} now proves \hyperlink{first-corr}{(21)}.\unskip\nobreak\hfill\(\square\)
+
+\subsection[A.4 What cancels for binary tables]{\FMtarget{binary}A.4\enspace{}What cancels for binary tables}
+
+\emph{Proof of \hyperlink{det-form}{Lemma 2.2}.}~ We return to the padded matrix in \hyperlink{padding}{(20)}. Let $A = TT^{\top}$, $C = T^{\top}T$. Their nonzero diagonal entries are $a/n$ in the $m$ active rows and $v/n$ in the $n$ columns, respectively. Both have trace $v$. We use the block decomposition
+
+\begin{equation*}
+\FMdisplay{844}{0pt}{B = \begin{pmatrix}
+{- {A\left( {I - A} \right)}^{- 1}} & X \\
+X^{\top} & {- {C\left( {I - C} \right)}^{- 1}}
+\end{pmatrix},\quad X = {T\left( {I - C} \right)}^{- 1}.}
+\end{equation*}
+
+Every entry of $B$ is $O\left( {1/n} \right)$ by the path estimate. Write $\beta$ for its diagonal vector.
+
+\textbf{Diagonal terms.} Replace $\beta$ by the negative diagonals of $A,C$ concatenated. The error in the sum of absolute differences is $O\left( \tau_{4} \right)$ since $\operatorname{tr}\left( {A^{2}\left( {I - A} \right)^{- 1}} \right) \leq \tau_{4}/\left( {1 - \rho^{2}} \right)$ and likewise for $C$. The replacement vector belongs to the kernel of $Q$ by the zero sums and the padding. Thus
+
+\begin{equation*}
+\FMdisplay{854}{0pt}{\sum\limits_{i}\beta_{i}^{2} = \frac{av + v^{2}}{n} + O\left( {\tau_{4}/n} \right),\quad\beta^{\top}B\beta = O\left( {\tau_{4}/n} \right).}
+\end{equation*}
+
+The squared norm of the error is $O\left( {\tau_{4}/n} \right)$ by the entry and sum bounds. This gives the second estimate since $B$ has bounded operator norm.
+
+\textbf{Cubic terms.} The two diagonal blocks have squared Frobenius norms $O\left( \tau_{4} \right)$, so their entrywise cubes total $O\left( {\tau_{4}/n} \right)$ in absolute value. Write $X = T + E$. Then $\left\| E \right\|_{F}^{2} = O\left( \tau_{6} \right)$ and $\left\langle {T,E} \right\rangle = O\left( \tau_{4} \right)$. On active rows the two possible entries satisfy
+
+\begin{equation*}
+\FMdisplay{862}{0pt}{T_{ij}^{2} = \frac{a - 1}{n}T_{ij} + \frac{a}{n^{2}}.}
+\end{equation*}
+
+As $E$ has zero line sums and zero padded rows, $\sum T_{ij}^{2}E_{ij} = O\left( {\tau_{4}/n} \right)$. Terms with two or more factors of $E$ obey the same bound. Also $\sum T_{ij}^{3} = \left( {a - 1} \right)v/n$. Hence
+
+\begin{equation*}
+\FMdisplay{867}{0pt}{\sum\limits_{i,j}B_{ij}^{3} = \frac{2\left( {a - 1} \right)v}{n} + O\left( {\tau_{4}/n} \right).}
+\end{equation*}
+
+\textbf{Cycle terms.} Taking logarithms of the determinant gives
+
+\begin{equation*}
+\FMdisplay{868}{0pt}{\log G(z) = \sum\limits_{l \geq 1}\frac{z^{2l}}{2l}\tau_{2l}.}
+\end{equation*}
+
+This gives the last assertion of \hyperlink{det-form}{Lemma 2.2}. Differentiating twice yields $G^{''}(1)/G(1) = v + v^{2} + O\left( \tau_{4} \right)$. Substituting in \hyperlink{first-corr}{(21)}, the terms retained beyond $\log G(1)$ sum to
+
+\begin{equation*}
+\FMdisplay{871}{0pt}{\frac{v + v^{2}}{2n} - \frac{3\left( {av + v^{2}} \right)}{4n} + \frac{2\left( {a - 1} \right)v}{3n} = - \frac{v\left( {2 + a + 3v} \right)}{12n}.}
+\end{equation*}
+
+Taking the logarithm costs only $O\left( {m^{2}/n^{4}} \right)$ beyond the linear term, since the full correction is $O\left( {m/n^{2}} \right)$. This proves \hyperlink{cycle-log}{(8)}. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\section[B When the spectral norm approaches one]{\FMtarget{endpoint}B\enspace{}When the spectral norm approaches one}
+
+The expansion just proved assumes a fixed gap below one. We need a lower bound in the complementary range. A large second singular value gives a split of the columns into two nearly isolated groups. We will count permutations that use the right number of columns in each group before imposing that they use each column exactly once.
+
+\begin{fmstatement}
+\FMtarget{near-one}\textbf{\color{ink}Lemma B.1.}\enspace Let $C$ be a nonnegative doubly stochastic matrix of order $n \geq 2$ with entries at most $K/n$. Write $\rho = \left\| {C - P} \right\|_{\text{op}}$ for $P = J/n$. There is $c_{K} > 0$ such that
+
+\begin{equation*}
+\FMtarget{boundary}\FMdisplay{881}{3.9em}{\frac{n^{n}\operatorname{per}(C)}{n!} \geq \frac{c_{K}}{\sqrt{1 - \rho^{2} + 1/n}}.} \tag*{(25)}
+\end{equation*}
+\end{fmstatement}
+
+We use Gurvits\textquoteright{}s coefficient bound \hyperlink{ref-Gur}{[Gur, Corollary 2.5]}. For a homogeneous stable polynomial $f$ of degree $k$ in $k$ variables with nonnegative coefficients, the coefficient of $x_{1}\ldots x_{k}$ is at least
+
+\begin{equation*}
+\FMdisplay{886}{0pt}{\frac{k!}{k^{k}}\inf\limits_{x > 0}\frac{f(x)}{\prod_{j}x_{j}}.}
+\end{equation*}
+
+Stability here means nonvanishing when all variables have positive imaginary part. Products of nonzero linear forms with nonnegative coefficients have this property. It is preserved up to the zero polynomial by differentiation and specialization to real constants, by Gauss\textendash{}Lucas and passage to limits. In particular the bound applied to $\prod_{i}\left( {Cx} \right)_{i}$ gives the ordinary van der Waerden bound since weighted arithmetic-geometric means give $\prod_{i}\left( {Cx} \right)_{i} \geq \prod_{j}x_{j}$.
+
+\emph{Proof of \hyperlink{near-one}{Lemma B.1}.}~ \textbf{Finding a split.} The ordinary bound suffices for $\rho^{2} < \frac{1}{2}$. Otherwise take a real vector $f$ of sum zero with $C^{\top}Cf = \rho^{2}f$ and $\sum_{j}f_{j}^{2} = n$. Since the entries of $C^{\top}C$ are at most $K/n$ and its rows sum to one, $\left| f_{j} \right| \leq M = 2\sqrt{K}$. Thus $\sum_{j}\left| f_{j} \right| \geq n/M$. Each of the sets $f_{j} \geq 1/\left( {4M} \right)$ and $f_{j} \leq - 1/\left( {4M} \right)$ has at least $n/\left( {4M^{2}} \right)$ entries, by summing positive and negative parts.
+
+Fit more than $2K$ disjoint intervals of width $4r$, with $r > 0$ depending only on $K$, between these two thresholds. One interval, centered at $t$, contains fewer than $n/\left( {2K} \right)$ entries. Let $S = \left\{ {j:f_{j} > t} \right\}$, $s = |S|$ and $p_{i} = \sum_{j \in S}C_{ij}$. We have $\min\left( {s,n - s} \right) \geq n/\left( {4M^{2}} \right)$. Each row of $C$ gives mass at least $1/4$ beyond one end of the interval. Comparing those values of $f$ to the values on the other side of $t$ shows that its variance under this row is at least $r^{2}p_{i}\left( {1 - p_{i}} \right)$, using half the mean squared difference of two independent samples. Hence
+
+\begin{equation*}
+\FMdisplay{915}{0pt}{V \coloneqq  \sum\limits_{i}p_{i}\left( {1 - p_{i}} \right) \leq r^{- 2}\left( {n - \left\| {Cf} \right\|^{2}} \right) = r^{- 2}n\left( {1 - \rho^{2}} \right).}
+\end{equation*}
+
+\textbf{Prescribing a group total.} For positive $x$ put
+
+\begin{equation*}
+\FMdisplay{917}{0pt}{f_{x}(z) = \prod\limits_{i}\left( {z\sum\limits_{j \in S}C_{ij}x_{j} + \sum\limits_{j \notin S}C_{ij}x_{j}} \right).}
+\end{equation*}
+
+Choose $z > 0$ so the tilted row probabilities $q_{i}$, given by the first summand including $z$ divided by the whole factor, sum to $s$. Such a choice exists by continuity and $\sum_{i}p_{i} = s$. Rows of mass zero or one on $S$ are fixed. If all rows are fixed take $z = 1$. Define $E = \log\left( {f_{x}(z)/\left( {z^{s}\prod_{j}x_{j}} \right)} \right) \geq 0$ by the weighted arithmetic-geometric mean inequality.
+
+Let $N$ be the sum of independent Bernoulli variables with means $q_{i}$. Its variance $U$ is at most $2E + 4V$. Indeed, in each row halve the terms belonging to the side of smaller original mass, breaking ties arbitrarily, and write $b_{i}$ for its tilted mass before halving. Applying the same arithmetic-geometric mean inequality to the modified factors gives
+
+\begin{equation*}
+\FMdisplay{931}{0pt}{e^{E}\prod\limits_{i}\left( {1 - b_{i}/2} \right) \geq 2^{- \sum_{i}\min{({p_{i},1 - p_{i}})}}.}
+\end{equation*}
+
+Taking logarithms and using $\min\left( {p_{i},1 - p_{i}} \right) \leq 2p_{i}\left( {1 - p_{i}} \right)$ gives $U \leq \sum_{i}b_{i} \leq 2E + 4V$.
+
+We have $\Pr\left( {N = s} \right) \geq c/\sqrt{1 + U}$ for an absolute $c > 0$. To see this, the probability mass function is log-concave with interval support by Newton\textquoteright{}s inequalities for the real-rooted generating polynomial. Jensen applied to its linearly interpolated logarithm at the mean gives $\log\Pr\left( {N = s} \right) \geq - \text{entropy}(N)$. Compare the law with the probability weights proportional to $\exp\left( {- \left| {j - s} \right|/\sqrt{1 + U}} \right)$ on the integers. Nonnegativity of relative entropy and Cauchy\textendash{}Schwarz bound the entropy by $1 + \log\left( {1 + 2\sqrt{1 + U}} \right)$. This proves the claim, including the deterministic case.
+
+Consequently for every positive $x$,
+
+\begin{equation*}
+\FMdisplay{940}{0pt}{\frac{\left\lbrack z^{s} \right\rbrack f_{x}(z)}{\prod_{j}x_{j}} = e^{E}\Pr\left( {N = s} \right) \geq \frac{ce^{E}}{\sqrt{1 + 2E + 4V}} \geq \frac{c'}{\sqrt{1 + V}}.}
+\end{equation*}
+
+\textbf{Recovering individual columns.} Fix the variables outside $S$. As a polynomial in the $s$ remaining variables the selected part is stable. Indeed insert a common multiplier $w$ on the outside variables in the original product, keeping their fixed values positive. The product is stable in $w$ and the inside variables. Extracting the coefficient of $w^{n - s}$ by differentiation at zero gives exactly the selected part.
+
+Apply Gurvits\textquoteright{}s bound in the $s$ inside variables. The coefficient containing them all once is the same as in the original product. As a polynomial of the outside variables this coefficient is again stable by extraction from the original product. Applying the bound a second time gives
+
+\begin{equation*}
+\FMdisplay{947}{0pt}{\operatorname{per}(C) \geq \frac{c'}{\sqrt{1 + V}}\frac{s!}{s^{s}}\frac{\left( {n - s} \right)!}{\left( {n - s} \right)^{n - s}}.}
+\end{equation*}
+
+Divide by $n!/n^{n}$ and use Stirling\textquoteright{}s formula. The result is at least a constant times $\sqrt{s\left( {n - s} \right)/\left( {n\left( {1 + V} \right)} \right)}$. The estimates on $s$ and $V$ prove \hyperlink{boundary}{(25)}. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\section[Verification]{Verification}
+
+Each Lean comparison named here is a folder in \FMcode{Review}. Its file \FMcode{Challenge.lean} states the results and imports only Mathlib, \FMcode{Solution.lean} proves them, and \FMcode{comparator.json} lists the statements to compare.
+
+\textbf{Checked in Lean.} \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/DiagonalUpper/Challenge.lean}{\FMcode{DiagonalUpper}} proves the bound \hyperlink{upper}{(13)} with its case of equality, and that equality needs an integer $1/\delta$. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/DiagonalIdentities/Challenge.lean}{\FMcode{DiagonalIdentities}} proves \hyperlink{permute}{(4)}, the identities for the singular values in \hyperlink{spread}{\S{}2.1}, \hyperlink{intersections}{(5)} and \hyperlink{triple-id}{(12)}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/DiagonalRank/Challenge.lean}{\FMcode{DiagonalRank}} proves the two statements on rank after \hyperlink{ik}{Proposition 4.1}: block tables are the tables of rank $1/\delta$, and the probability for rank two in a square at half density.
+
+\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/DiagonalMoment/Challenge.lean}{\FMcode{DiagonalMoment}} proves \hyperlink{mgf}{(11)}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/DiagonalFourth/Challenge.lean}{\FMcode{DiagonalFourth}} proves \hyperlink{concentration}{Lemma 2.3}. Its second part assumes the Hanson\textendash{}Wright inequality \hyperlink{ref-RV}{[RV, Theorem 1.1]} for fair signs, as a hypothesis named \FMcode{HansonWrightStatement}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/DiagonalBoundary/Challenge.lean}{\FMcode{DiagonalBoundary}} proves \hyperlink{near-one}{Lemma B.1}. The bound of Gurvits that it needs is proved inside. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/DiagonalPadding/Challenge.lean}{\FMcode{DiagonalPadding}} proves \hyperlink{padding}{(20)}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/DiagonalExpansion/Challenge.lean}{\FMcode{DiagonalExpansion}} proves the first correction \hyperlink{first-corr}{(21)} with its error $O\left( {m/n^{3}} \right)$, and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/DiagonalOrders/Challenge.lean}{\FMcode{DiagonalOrders}} proves \hyperlink{all-orders}{(24)} for every fixed $l$. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/DiagonalFormal/Challenge.lean}{\FMcode{DiagonalFormal}} proves \hyperlink{formal}{(22)} with $R_{j}$ given by the rule before it, and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/DiagonalRule/Challenge.lean}{\FMcode{DiagonalRule}} proves \hyperlink{excess}{(23)} and the computation of $R_{1}$. These four are proved without a hypothesis.
+
+\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/DiagonalLog/Challenge.lean}{\FMcode{DiagonalLog}} proves \hyperlink{det-form}{Lemma 2.2}, without a hypothesis. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/DiagonalResponse/Challenge.lean}{\FMcode{DiagonalResponse}} proves \hyperlink{response}{Theorem 2.1}, \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/DiagonalMain/Challenge.lean}{\FMcode{DiagonalMain}} proves \hyperlink{main}{Theorem 1.1}, \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/DiagonalMinimum/Challenge.lean}{\FMcode{DiagonalMinimum}} proves \hyperlink{minimum-result}{Proposition 4.2} and \hyperlink{small-rank}{Corollary 4.3}, \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/DiagonalDeficiency/Challenge.lean}{\FMcode{DiagonalDeficiency}} proves \hyperlink{cor-rank}{Corollary 1.2} with the statement on loops, and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/DiagonalTwo/Challenge.lean}{\FMcode{DiagonalTwo}} proves \hyperlink{two}{(14)}. These five assume \FMcode{HansonWrightStatement} and nothing else. In them $L = o\left( n^{2} \right)$ becomes $L \leq \kappa n^{2}$ for a constant $\kappa$ that depends on $\eta$, and $k = o(n)$ becomes $k \leq \kappa n$.
+
+\textbf{A fixed loss of rank.} \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/DiagonalFixed/Challenge.lean}{\FMcode{DiagonalFixed}} proves \hyperlink{exact-ranks}{Theorem 1.3} in all its cases. It assumes \FMcode{HansonWrightStatement} and the enumeration of Canfield, Greenhill and McKay for nearly equal line sums, as the hypothesis \FMcode{DenseEnumeration} of Paper 8. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/DiagonalGivenRows/Challenge.lean}{\FMcode{DiagonalGivenRows}} proves \hyperlink{given-rows}{Lemma 6.1}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/DiagonalDensity/Challenge.lean}{\FMcode{DiagonalDensity}} and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/DiagonalConditional/Challenge.lean}{\FMcode{DiagonalConditional}} prove the steps in \hyperlink{conditional-fourth}{\S{}6.4}. All three assume \FMcode{DenseEnumeration} alone.
+
+\textbf{Examples.} \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/DiagonalSharp/Challenge.lean}{\FMcode{DiagonalSharp}} proves the statements on the sharpness of the decrease in \hyperlink{minimum}{\S{}4.2}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/DiagonalRepeated/Challenge.lean}{\FMcode{DiagonalRepeated}} and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/DiagonalCommonRow/Challenge.lean}{\FMcode{DiagonalCommonRow}} prove those of \hyperlink{rare}{\S{}5.1} on $L$, on the first requirements, on the common row and on $M(F)$. The displayed sum of logarithms has no statement in Lean. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/DiagonalChiSquare/Challenge.lean}{\FMcode{DiagonalChiSquare}} proves \hyperlink{chisq}{(16)}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/DiagonalWideRare/Challenge.lean}{\FMcode{DiagonalWideRare}} proves the rest of \hyperlink{wide}{\S{}5.2}, with the choice of the event, and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/DiagonalWideDensity/Challenge.lean}{\FMcode{DiagonalWideDensity}} the facts on the density used there. The changes of probability in these examples assume \FMcode{HansonWrightStatement}.
+
+\textbf{Checks.} The 27 comparisons have 72 statements in all. With Lean and Mathlib 4.37.0, Comparator matched every statement with its proof, and three kernels accepted the proofs: Lean\textquoteright{}s own, NanoDa and con-ron. The proofs use no axioms other than \FMcode{propext}, \FMcode{Quot.sound} and \FMcode{Classical.choice}. The runs were made on an existing build and without Comparator\textquoteright{}s inner sandbox, which the container does not allow. They do not show that a statement says what the paper claims.
+
+\textbf{Written proofs.} The extension after \hyperlink{exact-ranks}{Theorem 1.3} to the wider band of Paper 8 uses its written Theorem A.1. Every numbered result here is in Lean. Displays inside the proofs, such as \hyperlink{comparison}{(18)} and \hyperlink{coupled}{(19)}, have no statement of their own.
+
+\textbf{Differences.} The Lean proof of \hyperlink{first-corr}{(21)} replaces the pairs of permutations by a recursion for the moments of a formal Gaussian. The one of \hyperlink{formal}{(22)} obtains the matching from the formula of Wick and the permutation from the signs of the indicators. The lower bound on the limiting probability in \hyperlink{wide}{\S{}5.2} comes from tilting and Chernoff bounds on both sides, not from integrating the density. The rank applications use the estimates in Paper 8. The bounds on quadratic forms and stable polynomials use \hyperlink{ref-RV}{[RV]} and \hyperlink{ref-Gur}{[Gur]}.
+
+\textbf{Finite checks.} The program \FMcode{diagonal.py} enumerates column orbits and counts supported injections. For six vertices of degree three it finds 275,600 singular tables out of 297,200, and 7,060 out of 7,570 with loops forbidden. The rank-two counts are 200 and 10 respectively. The tests in \FMcode{test\_diagonal.py} compare direct enumeration with the orbit counts and check \hyperlink{intersections}{(5)}, \hyperlink{triple-id}{(12)} and equality in \hyperlink{upper}{(13)}. The tests in \FMcode{test\_permanent.py} compare coefficients with direct placement counts, including every possible excess through degree nine in a rank-one example. No asymptotic assertion depends on a computation.
+
+\section[AI disclosure]{AI disclosure}
+
+Large language models contributed ideas, drafted and checked proofs, and wrote code and text. Errors may remain in the arguments or in the translation of mathematical claims into formal statements. This paper has not been peer reviewed.
+
+\section[References]{References}
+
+\FMreference{\FMtarget{ref-DW}[DW]} A. Divoux and S. Wang. \href{https://arxiv.org/abs/2610.23755v1}{\emph{The maximum number of Hamiltonian cycles in tournaments}}. arXiv:2610.23755v1 (2026), \S{}3.
+
+\FMreference{\FMtarget{ref-Gur}[Gur]} L. Gurvits. \href{https://arxiv.org/abs/0711.3496}{\emph{Van der Waerden/Schrijver-Valiant like conjectures and stable (aka hyperbolic) homogeneous polynomials: one theorem for all}}. arXiv:0711.3496.
+
+\FMreference{\FMtarget{ref-IK}[IK]} L. Ilinca and J. Kahn. \href{https://arxiv.org/abs/1205.4342}{\emph{Asymptotics of the Upper Matching Conjecture}}. arXiv:1205.4342 (2012).
+
+\FMreference{\FMtarget{ref-Lav}[Lav]} Y. Lavi. \href{https://arxiv.org/pdf/2609.27911v1}{\emph{The Maximum Permanent of a Stochastic Matrix of Bounded Rank}}. arXiv:2609.27911v1 (2026).
+
+\FMreference{\FMtarget{ref-MZ}[MZ]} F. Manners and E. Zhu. \href{https://cse.ucsd.edu/research/freddie-manners-theory-seminar}{\emph{Counting perfect matchings in dense regular bipartite graphs}}. Seminar abstract, talk by F. Manners, UC San Diego, 1 June 2026.
+
+\FMreference{\FMtarget{ref-McC}[McC]} P. McCullagh. \href{https://doi.org/10.1080/00949655.2012.712122}{\emph{An asymptotic approximation for the permanent of a doubly stochastic matrix}}. \emph{J. Stat. Comput. Simul.} \textbf{84} (2014), 404\textendash{}414. \href{https://arxiv.org/abs/1205.5723v1}{Preprint} (2012).
+
+\FMreference{\FMtarget{ref-Pou}[Pou]} B. Pouly. \href{https://hexagonmath.org/2612.02156v1}{\emph{Singular values of a matrix, its permanent and the cost of sampling without replacement}}. hexagon:2612.02156v1 (2026).
+
+\FMreference{\FMtarget{ref-RV}[RV]} M. Rudelson and R. Vershynin. \href{https://arxiv.org/abs/1306.2872}{\emph{Hanson-Wright inequality and sub-gaussian concentration}}. arXiv:1306.2872 (2013).
+
+\FMreference{\FMtarget{ref-Rad}[Rad]} J. Radhakrishnan. \href{https://doi.org/10.1006/jcta.1996.2727}{\emph{An entropy proof of Bregman\textquoteright{}s theorem}}. \emph{J. Combin. Theory Ser. A} \textbf{77} (1997), 161\textendash{}164.
+
+\FMreference{\FMtarget{ref-Sheng}[Sheng]} M. Sheng. \href{https://hexagonmath.org/pdf/2612.04782v1}{\emph{Minimum permanents of regular matrices at vanishing density: progress on three conjectures of Minc and Ryser}}. hexagon:2612.04782v1 (2026).
+\end{document}

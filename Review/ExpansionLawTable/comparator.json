@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.ExpansionLawTable.Challenge",
+  "solution_module": "Review.ExpansionLawTable.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionLawTable.table",
+    "FiniteMath.Verification.ExpansionLawTable.range_end",
+    "FiniteMath.Verification.ExpansionLawTable.correction",
+    "FiniteMath.Verification.ExpansionLawTable.factor"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

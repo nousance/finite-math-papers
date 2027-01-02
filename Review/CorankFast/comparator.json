@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.CorankFast.Challenge",
+  "solution_module": "Review.CorankFast.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.CorankFast.faster",
+    "FiniteMath.Verification.CorankFast.uniform_order",
+    "FiniteMath.Verification.CorankFast.small_order"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

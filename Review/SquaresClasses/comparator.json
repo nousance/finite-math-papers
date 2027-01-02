@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.SquaresClasses.Challenge",
+  "solution_module": "Review.SquaresClasses.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SquaresClasses.residue_classes"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

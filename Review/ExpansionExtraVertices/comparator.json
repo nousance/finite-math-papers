@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.ExpansionExtraVertices.Challenge",
+  "solution_module": "Review.ExpansionExtraVertices.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionExtraVertices.nu_lt",
+    "FiniteMath.Verification.ExpansionExtraVertices.triples",
+    "FiniteMath.Verification.ExpansionExtraVertices.extra_vertices"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

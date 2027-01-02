@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Review.ProductSupport.Challenge",
+  "solution_module": "Review.ProductSupport.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductSupport.maximum",
+    "FiniteMath.Verification.ProductSupport.positions",
+    "FiniteMath.Verification.ProductSupport.largest_capacity",
+    "FiniteMath.Verification.ProductSupport.number",
+    "FiniteMath.Verification.ProductSupport.values"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

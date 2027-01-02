@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.SquaresPatterns.Challenge",
+  "solution_module": "Review.SquaresPatterns.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SquaresPatterns.patterns",
+    "FiniteMath.Verification.SquaresPatterns.permutations"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

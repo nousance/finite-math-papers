@@ -5,13 +5,13 @@
   title: "How many clique counts are possible?",
   short: "How many clique counts are possible?",
   category: "Combinatorics",
-  issued: datetime(year: 2026, month: 12, day: 28),
+  issued: datetime(year: 2027, month: 1, day: 1),
   status: "published",
-  version: 1,
+  version: 2,
   keywords: ("clique counts", "independent sets", "graph enumeration", "asymptotic enumeration", "finite topologies"),
   msc: ("05C30", "05C69", "05A16", "06A07", "54A25"),
   abstract: [
-    Let $Gamma(n)$ be the set of possible numbers of cliques in a graph on $n$ vertices, counting the empty clique. Put $L=log_2 n$, $u=log_2 L$ and $v=log_2 u$. We prove $n-log_2 abs(Gamma(n)) = L^2 slash (2(u-v+O(1)))$. The leading term $L^2 slash (2u)$ answers the question of Neve, Pokrovskiy and Shapiro about the power of the logarithm. For the upper bound on $abs(Gamma(n))$ we give a short description of the leading digits of a count. For the lower bound we construct graphs in which one edge toggles a chosen binary digit. The same two terms govern the end of the initial run of consecutive counts and the largest power of two modulo which all residues occur. All three estimates carry over to the numbers of open sets of finite topologies on $n$ points. For $T_0$ topologies these numbers form a subset of $Gamma(n)$, equal to it exactly when $n<=14$. Lean verifies this equality criterion, the three graph estimates with explicit error constants for sufficiently large $n$ and the two terms for topologies. We also show that $2^(Theta(n))$ clique counts are missed by all topologies. For $n>=16$ the largest missed count is $8983 dot 2^(n-16)$. We give all misses from $35 dot 2^(n-8)$ upwards by a finite calculation, and determine the order of their number above every fixed positive density.
+    Let $Gamma(n)$ be the set of possible numbers of cliques in a graph on $n$ vertices, counting the empty clique. Put $L=log_2 n$, $u=log_2 L$ and $v=log_2 u$. We prove $n-log_2 abs(Gamma(n)) = L^2 slash (2(u-v+O(1)))$. The leading term $L^2 slash (2u)$ answers the question of Neve, Pokrovskiy and Shapiro about the power of the logarithm. For the upper bound on $abs(Gamma(n))$ we give a short description of the leading digits of a count. For the lower bound we construct graphs in which one edge toggles a chosen binary digit. The same two terms govern the end of the initial run of consecutive counts and the largest power of two modulo which all residues occur. All three estimates carry over to the numbers of open sets of finite topologies on $n$ points. For $T_0$ topologies these numbers form a subset of $Gamma(n)$, equal to it exactly when $n<=14$. Lean verifies this equality criterion, the three graph estimates with explicit error constants for sufficiently large $n$ and the two terms for topologies. By a written proof the two terms remain if we count independent sets of bipartite graphs only, or equivalently antichains of orders of height at most two. The initial run of these counts starts at $2^ceil(n slash 2)+2^floor(n slash 2)-1$. We also show that $2^(Theta(n))$ clique counts are missed by all topologies. For $n>=16$ the largest missed count is $8983 dot 2^(n-16)$. We give all misses from $35 dot 2^(n-8)$ upwards by a finite calculation, and determine the order of their number above every fixed positive density.
   ],
 )
 #let low(x) = $floor(#x)$
@@ -41,7 +41,7 @@ and it suffices to bound $abs(Gamma(n))$ from above and $I(n)$ from below. We gi
 == Previous work <previous>
 Erdős and Erné #cited("EE")[p. 235] asked which counts occur for graphs of fixed order. The corresponding question for the number of open sets of a finite topology is older (@topologies). For $n>=5$, Stanley #cited("Sta")[Theorem 1, p. 75] classified up to homeomorphism the $T_0$ topologies on $n$ points with at least $7/16 dot 2^n$ open sets. F. a Campo #cited("Cam")[abstract] reports a classification down to $2^(n-2)$ open sets. The review of Vollert’s thesis #cited("Vol")[second paragraph] reports that he characterized the attainable clique counts from $2^(n-2)$ to $2^n$ by their binary digits. In this range they coincide with the sizes of $T_0$ topologies (@small-n). Erné #cited("Ern")[abstract] estimated the average number of open sets.
 
-Linek #cited("Lin")[abstract] showed that every positive integer occurs as the number of independent sets of a bipartite graph if the order may vary. Law #cited("Law")[Theorem 3] showed that the numbers of independent sets of trees meet every residue class for every modulus, with no bound on the number of vertices. Ragnarsson and Tenner #cited("RT")[Definition 1.1, p. 2] studied the first missing count for topologies (@topologies). Erné and Stege #cited("ES")[abstract] and Flammenkamp #cited("Fla") computed the sets of sizes of $T_0$ topologies for small $n$ (@small-n). We rely on abstracts and later accounts for #cited("Ern"), #cited("Lin"), #cited("Cam") and #cited("ES"), and on the review and later accounts for #cited("Vol").
+Linek #cited("Lin")[abstract] showed that every positive integer occurs as the number of independent sets of a bipartite graph if the order may vary. By the account of Dainiak and Kurnosov #cited("DaKu")[p. 20], $2 low(log_2 k)$ vertices suffice for the number $k$. Law #cited("Law")[Theorem 3] showed that the numbers of independent sets of trees meet every residue class for every modulus, with no bound on the number of vertices. Ragnarsson and Tenner #cited("RT")[Definition 1.1, p. 2] studied the first missing count for topologies (@topologies). Erné and Stege #cited("ES")[abstract] and Flammenkamp #cited("Fla") computed the sets of sizes of $T_0$ topologies for small $n$ (@small-n). We rely on abstracts and later accounts for #cited("Ern"), #cited("Lin"), #cited("Cam") and #cited("ES"), and on the review and later accounts for #cited("Vol").
 
 For graphs of fixed order, Erdős and Erné proved, as quoted by Neve, Pokrovskiy and Shapiro #cited("NPS")[Theorem 1.1],
 $ 2^(n-6 n^(5 slash 6)) <= abs(Gamma(n)) = o(2^(n-0.4 log_2 n)). $
@@ -55,7 +55,7 @@ Neve, Pokrovskiy and Shapiro #cited("NPS")[Theorem 1.2 and §5] give the lower b
 
 For large $n$ the proof of #cited("NPS")[Theorem 4.1] also gives $rho(n)>=n-low(4 log(2) L^3)$. In their notation, inputs differing first in block $k$ give different counts modulo $2^(a_(k+1))$ #cited("NPS")[Claim 4.1.1, (2), pp. 6–7]. Thus all $2^(a_(w+1))$ inputs give distinct residues modulo $2^(a_(w+1))$, and $a_(w+1)>n-low(4 log(2)L^3)$.
 
-Our construction builds on #cited("NPS")[Lemma 3.1 and §4]. They join blocks along a common clique, using offsets, groups of $2^p$ vertices and data vertices indexed by binary vectors. They set $2^ell$ consecutive digits with $2ell$ further vertices. In @interval-section we show how a small change to their blocks gives one edge per bit and, with our correction, $n-log_2 I(n)=O(L^2)$. To reach the bound in @main we reuse the same addresses for many strings of digits.
+Our construction builds on #cited("NPS")[Lemma 3.1 and §4]. They join blocks along a common clique, using offsets, groups of $2^p$ vertices and data vertices indexed by binary vectors. They set $2^ell$ consecutive digits with $2ell$ further vertices. Our blocks have one edge per bit and reuse the same addresses for many strings of digits. An exact correction follows in @interval-section.
 
 Chan, Heilman and Panova #cited("CHP")[§6.7] ask how few vertices suffice for a given number of independent sets. Chan and Pak #cited("CP")[Examples 5.8, 5.9 and 5.11] use doubling and adding one for independent sets and order ideals. They also identify complements of independent sets with solutions of a monotone formula with two literals per clause. For clauses of at most two literals, Gorshkov and Tarasov #cited("GT")[Theorem 1, p. 8] realize every integer from 1 to $2^floor(n slash 2)$ as the number of solutions of a formula in which all $n$ variables are essential.
 
@@ -91,12 +91,22 @@ The logarithmic estimates for $T_0(n)$ and $Gamma(n)$ agree through two terms. W
 
 @difference proves equality through $n=14$ by constructing orders and enumerating graphs. For $n<=10$ equality already follows from earlier computations (@small-n). Flammenkamp #cited("Fla") had computed $T_0(n)$ up to $n=15$. His tables already give $3821 in.not T(15)$. We exhibit a graph with that count and show $3821 dot 2^i in.not T(15+i)$ for all $i>=0$ by finding the complements of all graphs on at most $15+i$ vertices with the scaled count. Apart from isolated vertices there are just four, each a cycle with trees attached. Two vertex deletions reduce the check to short lists of numbers. The exclusion is checked independently by two programs. @by-hand gives a family of other counts for $n>=1066$. Lean checks @differ by its own computations in #comparison("CliqueTopologySmall", public: true) and the proof for $n>=1066$ in #comparison("CliqueTopologyGap", public: true).
 
+*Bipartite graphs.* How much freedom do these constructions need? An order has _height at most two_ if no three of its points form a chain. Directing the edges of a bipartite graph from one part to the other gives such an order, and every such order arises in this way. Its antichains are the independent sets of the graph. Let $B(n)$ be the set of numbers of independent sets of bipartite graphs on $n$ vertices, so $B(n) subset.eq T_0(n)$. The least element is $2^ceil(n slash 2)+2^floor(n slash 2)-1$, attained by a complete bipartite graph, since all subsets of either part are independent. Let $I_B (n)$ be the end of the initial run of $B(n)$ and $rho_B (n)$ the largest $b$ for which $B(n)$ meets every residue class modulo $2^b$.
+
+#theorem[
+  With $L$, $u$ and $v$ as in @main, each of the three deficits
+  $ n-log_2 abs(B(n)), quad n-log_2 I_B (n), quad n-rho_B (n) $
+  equals $L^2 slash (2(u-v+O(1)))$. The same holds if only connected bipartite graphs of diameter at most three are allowed.
+] <bipartite>
+
+We prove this in @two-levels. The theorem gives no size from which these runs are long. The explicit ranges below are for unrestricted graphs and orders.
+
 How many counts do topologies miss? Among counts from $alpha 2^n$ upwards for fixed $0<alpha<=1 slash 8$, put $d=low(log_2(1 slash alpha))$. The fraction missed has order $n^(-2^(d-2))$ if $2^d alpha>3 slash 4$ and $1 slash n$ otherwise. In @upper-tail we allow $d$ to grow. We find exponentially many exceptions already among counts of size at least $2^n slash n$.
 
 == Outline
 @digits identifies the vertices that affect the leading digits. @scale chooses how many digits to keep, and @histogram counts the descriptions to prove @upper. For the opposite bound, @addresses–@blocks prescribe low digits and @interval-section corrects the count exactly. @proof-main combines the bounds. @examples gives finite examples and an application to cube sections.
 
-@openset proves @top using the construction of orders in @orders, then gives explicit ranges, small cases and open questions. @difference proves the equality criterion @differ and estimates how many large counts are missed in @tail-law. @prescribe improves the finite ranges and writes several digits at once.
+@openset proves @top using the construction of orders in @orders, then gives explicit ranges, small cases and open questions. @difference proves the equality criterion @differ and estimates how many large counts are missed in @tail-law. @prescribe improves the finite ranges and writes several digits at once. @two-levels proves @bipartite.
 
 = What affects the leading digits <digits>
 
@@ -272,12 +282,6 @@ Enlarging the core by vertices that see no further vertex leaves the number of c
 
 *Example.* In the example of @toggle one choice of data gives 586 cliques, which is $2026$ modulo $32$. Enlarging the core from seven to nine vertices gives 970. The gap $1056=2^5+2^10$ takes three vertices of degrees 5, 9 and 9, for a graph on 18 vertices with 2,026 cliques. Four replacements give one on 22 vertices.
 
-*The earlier blocks.* A modification of #cited("NPS")[Lemma 3.1, pp. 3–5] gives $n-log_2 I(n)=O(L^2)$. Keep their $ell>=1$ pairs of nonadjacent vertices, with all edges between different pairs. Put $q=2^ell$ and omit their groups $E_p$. Use disjoint groups $A,B_1,dots,B_ell,D$ of $a+3q-2$ core vertices in total. No other core vertex sees this block. All members of the pairs see the $a$ vertices of $A$. Of the $2^p$ vertices of $B_p$, member $s_p (i)$ of pair $p$ sees $i 2^(p-1)$ for $i=0,1$, and the other pairs see all. Join each data vertex $v in D={0,1}^ell$ to the matching member $s_p (v_p)$ of each pair, making just the edge to $s_1(v_1)$ optional.
-
-The clique taking all $ell$ matches has $j=a+sum_(p=1)^ell v_p 2^(p-1)$ common core neighbours outside $D$. Only $v$ can join it from $D$, so adding the optional edge increases this term by $2^j$. Every other affected clique outside the core takes a proper subset of these matches. Omitting pair $p$ frees at least $2^(p-1)$ more vertices in $B_p$. Thus the other affected terms vanish modulo $2^(j+1)$. Each place from $a$ through $a+q-1$ has its own edge as in @switch.
-
-Take $z=low(log_2 y)$ large and $m=z-ceil(2 log_2 z)$. Starting at $a=0$, while $m-a>=6$ choose the largest power of two $q<=(m-a) slash 3$ and advance $a$ by $q$. Each block covers more than a sixth of the remaining places. Joining the blocks along the core as in #cited("NPS")[§4] gives $O(log m)$ blocks and $O(log^2 m)$ further vertices. At the end $m-a<6$ and we can match $y$ modulo $2^a$ by @residues. A clique meets at most one block and uses at most one member of each pair. Thus $O(log m) 3^(log_2 m) 2^m=o(2^z)$ cliques meet the blocks. Enlarge the core to $z-1$ and correct as above with $O(log z)$ vertices. This takes $z+O(log^2 z)$ vertices, so edge replacement suffices for $n<y<=2^(n-C L^2)$ with $C$ sufficiently large. The same correction works with their original $O(log^2 m)$ blocks covering the first $m-8$ places (@previous), at a cost of $z+O(log^3 z)$ vertices.
-
 = Proof of the main theorem <proof-main>
 *Lower bounds on the deficits.* Take $B=ceil(u-v)+9$ in @upper. For large $n$ we have $B>=u slash 2$, so $B 2^(B-8)>=L$. Thus $K=(1+o(1)) L slash u$ and $a=(2+o(1)) L slash u$. By @relate the bound for $n-log_2 abs(Gamma(n))$ holds also for $n-rho(n)$. It loses at most one for $n-log_2 I(n)$ since $I(n)<=n+abs(Gamma(n))$ and $n<=abs(Gamma(n))$ for large $n$ by the bound below. So each deficit $d$ satisfies
 $ frac(L^2,2d)<=B (1-frac(2+o(1),u))^(-2)+o(1)<=u-v+14+o(1). $
@@ -314,11 +318,7 @@ If $2z<=n$ the small construction suffices. That every $y$ with $n<y<=2^(n slash
 
 For $low(n slash 2)<z<E_0$ take $w=ceil(log_2 z)$, constant in each column at 9, 10 and 10 respectively. Put $m=z-5w$ and begin with four single vertices as in @schedule, so $a=X=E=4$. While $r=m-a>=32$, take the largest power of two $q<=r slash 4$, put $ell=log_2 q$, $t=low(r slash q)-2$ and $g=4$, add this block and increase $a$ by $t q$. This meets @budget since $8<=q<=128$ and the new remainder lies in $[2q,3q)$. Finish with $b=a$.
 
-The first $q=2^j$ is followed by its successive halves down to 8. Write $r_0=m-4$, $s=r_0 mod 8$. The final remainder is $16+s$. Summing $t q$ and $q$ separately gives
-$ E=6-j+256(r_0-16-s+2^(j+1)-8). $
-This is nondecreasing in $z$ since $j$ can increase only when $r_0-s$ increases. Its maxima are $110592,266239,299007$, all less than $2^19<=2^(z-1-m)$.
-
-The point cost is $z+5w+17+s+X$. The first $t$ is $low(r_0 slash 2^j)-2$ and all later ones are 2 or 3. Replacing the later ones by 3 gives a nondecreasing bound on $X$. Indeed, when $j$ increases the first $t$ drops by at most three and we gain a whole block. At $z=E_0-1$ the lists of $t$ are $(3,2,2,3)$, $(4,2,3,2,3)$ and $(5,2,3,2,3)$, so this bound exceeds $X$ by just two. Here $s=4,6,6$ respectively. As $s<=7$, a decrease of at least five in $z$ covers any increase in $s+X$. For a smaller decrease $r_0-s$ and hence every $t$ stay fixed while $s$ decreases. Thus the maxima of $2z+X-b+1$ are $511,1024,1153$.
+The test @finite holds for all these $z$, by direct evaluation. Lean checks the table. Larger exponents follow from @window-ranges by a longer construction.
 
 The test @finite may allow larger $E_0$. The asymptotic formula gives little guidance here because $u-v$ grows very slowly.
 
@@ -367,9 +367,7 @@ Thus the initial run starts at 2 for $T(n)$ and at $n+1$ for $T_0(n)$, since the
 
 It follows that $T_0(n)$ contains the full interval from $n+1$ to $2^(n-Q)$. For example, $s=1$, $g=4$ and $N=14$ give $Q=2828$. As in @interval, $e$ controls the extra cost per block and $Q$ the total cost beyond $low(log_2 y)$. The first term of $Q$ is unchanged in form. To see why the other costs differ, consider three obstacles to using @addresses–@interval-section in an order. We say a point _sees_ another if they are incomparable.
 
-*Selectors.* In @addresses the selectors are pairwise nonadjacent. In an order they would form a chain. This would force some choices of data bits to depend on others.
-
-Indeed take two addresses with equally many positions. They use the same checks, so both data vertices $x,x'$ miss some check $p$. The two vertices are incomparable to each other and comparable to $p$. They must lie on the same side of $p$, say above it. Any selector that misses $x$ is comparable to $x$ and incomparable to $p$, so it lies below $x$. Every earlier selector in the chain then misses $x$ too. The selectors missed by $x$ and by $x'$ form two initial segments, one containing the other. For $ell>=2$ there are two such addresses, and for $t>=2$ free data could violate this nesting.
+*Selectors.* In @addresses the selectors are pairwise nonadjacent. In an order they would form a chain. The data points of two addresses that miss a common check would lie on the same side of it, and the selectors missed by the two would then be nested segments at one end of the chain. So the data bits could not be chosen freely.
 
 In @orders we use two selectors for each $i$ and make all selectors incomparable. The data point for $r$ sees just one of the two, chosen by $c_(i r)$. An antichain may now contain several selectors. Larger weights keep the contribution of every proper part of an address divisible by the required power of two.
 
@@ -459,28 +457,20 @@ $ 1+2^H (C 2^H)^s=2^((1/2+o(1))H^3 slash log_2 H) $
 exceptions among the positive integers $k<=X$.
 
 == Explicit ranges <ranges>
-For moderate $n$ the errors in @explicit are too large to give useful intervals. We first give bounds from 515 points on. The proof combines a finite recurrence with @order-interval for the whole remaining range.
+For moderate $n$ the errors in @explicit are too large to give useful intervals. We first give bounds from 515 points on.
 
 #theorem[
   Put $r(n)=3 slash 4$ for $515<=n<736$, $r(n)=4 slash 5$ for $736<=n<1699$, $r(n)=9 slash 10$ for $1699<=n<3900$ and $r(n)=19 slash 20$ for $n>=3900$. For every $n>=515$, every integer $y>n$ with $low(log_2 y)<=r(n)n$ is the number of antichains of an order on $n$ points. Hence $f(n)>2^(r(n)n)$.
 ] <explicit-ranges>
 #proof[
-  Let $z=low(log_2 y)$. If $2z<=n$, use @small-orders. So let $2z>n$.
-
-  *The range $515<=n<67960$.* For each $258<=z<=64561$, @finite-plans generates one plan satisfying @certificate simultaneously for all required $n$ at this $z$. Apply @certified.
-
-  *The range $n>=67960$.* Take $s=1$, $N=ceil(log_2 n)$ and $g=ceil(log_2 N)$ in @order-interval. It is enough that $Q<=n slash 20$. Here $e=2g+11$ and
-  $ Q<=1/2 N^2+2g N+27/2 N+425g+729. $
-  For $N=17$ we have $g=5$ and $Q=3398=67960 slash 20<=n slash 20$. For $N=18$ we have $Q=3439$ and $n>2^17>20Q$. For $N>=19$ we use $g<=N$ and get $Q<=3N^2+452N+800$. This is at most $2^(N-1) slash 20<n slash 20$. For $N=19$ the two sides are 10471 and more than 13107, and from $N$ to $N+1$ the left side less than doubles.
-
-  *The last claim.* The integers from 2 to $n+1$ are in $T(n)$, and the larger ones below $2^(low(r(n)n)+1)$ are in $T_0(n)$.
+  Each rate $r(n)$ applies from a smaller number of points on in @window-ranges below, whose proof does not use this theorem. The integers from 2 to $n+1$ are in $T(n)$, and the larger ones below $2^(low(r(n)n)+1)$ are in $T_0(n)$. This gives the bound for $f(n)$.
 ]
 
 For $515<=n<736$ the exponent exceeds that in #cited("RT")[Corollary 3.12] by $3 slash 2$. Although Ragnarsson and Tenner bound the minimum number of points, their construction also yields $y in T_0(n)$ for $4 low(log_2 y) slash 3+2<=n<y$ with a small modification given after @small-orders.
 
 *Example.* There is an order on 515 points with exactly $10^116+2026$ antichains. This number is larger than $2^(3(n-2) slash 4)$ for $n=515$. A program builds such an order and counts its antichains again from the relation alone.
 
-The recurrence in @finite-plans also gives individual bounds. The table lists exponents $E_0$ for which every integer $n<y<2^(E_0)$ occurs as an antichain count on exactly $n$ points.
+The table lists exponents $E_0$ for which every integer $n<y<2^(E_0)$ occurs as an antichain count on exactly $n$ points. They too follow from @window-ranges, and Lean checks a separate list of plans for them.
 
 #align(center, table(columns: (52pt,)+(50pt,)*8, align: center,
   [$n$], [512], [1,024], [1,153], [2,048], [4,096], [8,192], [16,384], [65,536],
@@ -488,9 +478,9 @@ The recurrence in @finite-plans also gives individual bounds. The table lists ex
   [$n-E_0$], [131], [149], [161], [171], [188], [204], [232], [258],
 ))
 
-Other plans may give larger values. As $T_0(n) subset.eq Gamma(n)$, the same integers are clique counts. For $n=1024$ this improves the value 869 in @budgets to 875. For $n=512$ the bound of Ragnarsson and Tenner gives more than both tables. Indeed $4 dot 382 slash 3+2<=512$, so this modification puts every integer $512<y<2^383$ in $T_0(512)$ and in $Gamma(512)$.
+Other plans may give larger values. As $T_0(n) subset.eq Gamma(n)$, the same integers are clique counts. For $n=1024$ this improves the value 869 in @budgets to 875.
 
-*Stronger ranges with a witness.* We can save more points by handling the last digits in groups (@prescribe). The first table below gives bounds for every $n$ from a threshold on. The second improves the individual $E_0$ above. The proof in @prescribe uses exact integer computations. Lean proves both tables using explicit witnesses.
+*Stronger ranges with a witness.* We save points by handling the last digits in groups (@prescribe). The first table below gives bounds for every $n$ from a threshold on. The second improves the individual $E_0$ above. The proof in @prescribe uses exact integer computations. Lean proves both tables using explicit witnesses.
 
 #theorem[
   Let $n>=10$ and $z=low(log_2 y)$ for an integer $y>n$. Every such $y$ with $z<=r n$ occurs as the number of open sets of a $T_0$ topology on exactly $n$ points. Use any column with $n>=n_0$.
@@ -530,7 +520,7 @@ The least number $m(k)$ of @first-missing is known for small $k$. Ragnarsson and
 
 For $2<=k<=100$, Veliz-Cuba and Wang #cited("VW")[§4, p. 8] used exhaustive search and the Chapel Hill Poset Atlas to find orders with $k$ antichains on $m(k)$ points. An order on $m$ points has at most $2^m$ antichains, so $m(k)>=ceil(log_2 k)$. For a product $k=q_1 dots.c q_l>=2$ of integers $q_i>=2$, disjoint chains on $q_i-1$ points give $m(k)<=sum_i (q_i-1)$. Veliz-Cuba and Wang #cited("VW")[Theorem 3.6 and Proposition 4.0.1] give the same bounds for the least number of variables in a conjunctive network with $k$ stable steady states. Monabbati and Torabi #cited("MT")[§3.2.1, Example 1] propose an integer program for $m(k)$ and report $m(8)=3$ and $m(15)=5$.
 
-*Large sizes.* From $2^(n-2)$ on, $T_0(n)$ and $Gamma(n)$ agree for every $n$. According to #cited("Vol")[review, second paragraph], Vollert showed that every attainable clique count in this range already occurs for a permutation graph. This gives a $T_0$ topology with the same count by the permutation diagram argument. The reverse inclusion is in @inclusions. Ragnarsson and Tenner #cited("RT")[p. 1] also report that he describes the sizes of topologies in this range. For $n>=16$ we can lower the threshold of agreement to just above $8983 dot 2^(n-16)$. By @beyond this count itself is missed, and @last-misses gives every exception in a larger range.
+*Large sizes.* From $2^(n-2)$ on, $T_0(n)$ and $Gamma(n)$ agree for every $n$. Indeed @last-misses puts every exception above $35 slash 256$ of the full count at a fraction at most $8983 slash 65536<1 slash 4$. The reverse inclusion is in @inclusions. According to #cited("Vol")[review, second paragraph], Vollert showed that every attainable clique count from $2^(n-2)$ on already occurs for a permutation graph. This also gives a $T_0$ topology with the same count by the permutation diagram argument. Ragnarsson and Tenner #cited("RT")[p. 1] also report that he describes the sizes of topologies in this range. For $n>=16$ we can lower the threshold of agreement to just above $8983 dot 2^(n-16)$. By @beyond this count itself is missed, and @last-misses gives every exception in a larger range.
 
 == How often do the sets differ near the top? <upper-tail>
 
@@ -634,7 +624,7 @@ Since $alpha>3 slash (4n)$ in @tail-law, the two kinds of topology miss exactly 
 
 = Orders with a prescribed number of antichains <orders>
 
-We prove @order-interval by prescribing the low digits of an antichain count, then using the high digits to adjust both the count and the number of points. The finite bounds in @explicit-ranges use @small-orders and @certified from this appendix. Write $gamma$ for the number of antichains, including the empty one. This is the clique count of the incomparability graph. We retain the notation of @addresses–@interval-section unless specified.
+We prove @order-interval by prescribing the low digits of an antichain count, then using the high digits to adjust both the count and the number of points. The finite bounds in @window-ranges also use this appendix. Write $gamma$ for the number of antichains, including the empty one. This is the clique count of the incomparability graph. We retain the notation of @addresses–@interval-section unless specified.
 
 == Orders with a core <frames>
 In a _frame_ the points of a finite _core_ $C$ are pairwise incomparable. Give each _further point_ $x$ a nonzero real _level_ $lambda(x)$ and a set $C_x subset.eq C$ of core points it _sees_. Among further points put $x<y$ exactly when $lambda(x)<lambda(y)$. The points of $C_x$ are incomparable to $x$. The remaining core points lie below $x$ if $lambda(x)>0$ and above $x$ if $lambda(x)<0$.
@@ -1362,7 +1352,7 @@ Thus the three singletons and one pair give the four middle bands, each once. Th
 #proof(of: [@lower-thresholds])[
   *Upper bounds.* Use the cutoff in @tail-proof with $epsilon>0$ so small that $2^d alpha>1 slash 2+2 epsilon$. With at most $d-1$ expensive vertices @few-expensive still gives $O(n^(N slash 2))$ possibilities. Otherwise deleting the expensive vertices leaves more than $(1 slash 2+epsilon)2^(n-d)$ cliques. So there were exactly $d$ such vertices and the graph had $n$ vertices. Write $E$ for the set deleted.
 
-  The forbidden pairs on the remaining $n-d$ vertices form disjoint stars and isolated vertices. Indeed a triangle or a path on four vertices would already exclude half the subsets, and a connected graph without either is a star or an isolated vertex. The number of vertices in the stars is bounded in terms of $alpha,d$. Each star with $j>=1$ leaves contributes a factor $1 slash 2+2^(-j-1)<=3 slash 4$ to the fraction of subsets that are cliques, and the product exceeds $1 slash 2+epsilon$.
+  The forbidden pairs on the remaining $n-d$ vertices form disjoint stars and isolated vertices. Jou #cited("Jou")[Lemma 2.1 and Theorem 2.2, p. 2013] gives the full classification above one half. Li #cited("Li")[Lemma 2.3 and Table 1, pp. 6–7] goes down to a strict cutoff of $25 slash 64$ for comparability graphs. His proof also applies to general graphs. Here we need only the star structure. Indeed a triangle or a path on four vertices would already exclude half the subsets, and a connected graph without either is a star or an isolated vertex. The number of vertices in the stars is bounded in terms of $alpha,d$. Each star with $j>=1$ leaves contributes a factor $1 slash 2+2^(-j-1)<=3 slash 4$ to the fraction of subsets that are cliques, and the product exceeds $1 slash 2+epsilon$.
 
   Say that adjacent vertices see each other. Call the isolated vertices of this forbidden-pair graph free. For $A subset.eq E$ let $z_A$ count the free vertices seeing exactly $A$ in $E$. These $N$ entries with fixed sum, the stars with their neighbourhoods in $E$ and the graph on $E$ give $O(n^(N-1))$ possible counts. If $E$ is not a clique, there are only $O(n^(3 N slash 4-1))$ counts. For each nonempty clique $S$ of $E$ we need only
   $ e_S=sum_(A supset.eq S) z_A, $
@@ -1609,51 +1599,116 @@ For large levels the program can group choices before counting. For example, if 
 
 == Generating the finite certificates <finite-plans>
 
-For both checks in @ranges we need one admissible plan of sufficiently low cost at each required $z$ unless the construction without a plan applies. We may discard any candidates as long as the surviving records cover the range. We generate plans from left to right, using just the last two active endpoints to test extensions and the last block to bound @plan-size.
-#block(breakable: false)[
-  #align(center, table(columns: (1.5fr, 1fr, 1fr, 0.5fr), align: center,
-    [Claim], [Last $n$], [Range of $z$], [$T$],
-    [@explicit-ranges and $E_0$], [67959], [$257,dots,65277$], [9],
-    [@window-ranges], [$2^17$], [$6,dots,130416$], [5],
-  ))
-]
-Let $Z$ be the last $z$ in the row. We need only $n<2z$. To find the least required $n$ at each $z$, take $max(n_0,ceil(z slash r))$ for each rate $r$ starting at $n_0$. The rates only increase. Include also each of the eight individual $n$ with $z<E_0$ in the first row or $z<E$ in the second. Discard candidates above the last $n$ or at least $2z$. Take the least remaining candidate $N_z$. It exists for exactly the indicated $z$.
+For the finite check of @window-ranges, where $n<=2^17$, we need one admissible plan of sufficiently low cost at each required $z$ unless the construction without a plan applies. We may discard any candidates as long as the surviving records cover the range. We generate plans from left to right, using just the last two active endpoints to test extensions and the last block to bound @plan-size.
+
+We need only $n<2z$. To find the least required $n$ at each $z$, take $max(n_0,ceil(z slash r))$ for each rate $r$ starting at $n_0$. The rates only increase. Include also each of the eight individual $n$ with $z<E$. Discard candidates above $2^17$ or at least $2z$. Take the least remaining candidate $N_z$. It exists for exactly $6<=z<=Z$ with $Z=130416$.
 
 #block(breakable: false)[
-  *Generating plans.* Try all blocks $4<=ell<=15$, $1<=t<=T$, with $q=2^ell$ and $g=ceil(log_2 ell)$. Write
+  *Generating plans.* Try all blocks $4<=ell<=15$, $1<=t<=5$, with $q=2^ell$ and $g=ceil(log_2 ell)$. Write
   $ c=t(2g+3)-1, quad d=t q, quad R=q+t(2g+2), quad x=ell+1+2g+2t. $
 ]
-A block writes $d$ places at a cost of $x$ points. Its active interval extends $c$ places to the left and $R$ to the right of them. For a plan ending in this block store $(b,L,R,X)$ with $L=min(11T,b-m_(K-1))$, $R=m_K-b$ and $X$ the total number of further points.
+A block writes $d$ places at a cost of $x$ points. Its active interval extends $c$ places to the left and $R$ to the right of them. For a plan ending in this block store $(b,L,R,X)$ with $L=min(55,b-m_(K-1))$, $R=m_K-b$ and $X$ the total number of further points.
 
-Discard entries with $b+R+6>Z$. For each other entry add $(L,R,X)$ to the list at $b$. If $2<=t<=7$ for the last block, also record $(b,X)$ at index $b+R+6$.
+Discard entries with $b+R+6>Z$. For each other entry add $(L,R,X)$ to the list at $b$. If $t>=2$ for the last block, also record $(b,X)$ at index $b+R+6$.
 
-+ For each block with $t<=2$ set $a_0=c$ and enter $(c+d,min(11T,d),R,c+x)$.
++ For each block with $t<=2$ set $a_0=c$ and enter $(c+d,min(55,d),R,c+x)$.
 + Process lists in increasing order of $b$. Keep the distinct triples for which no other triple has at least as large $L$ and at most as large $R$ and $X$. From each kept triple try every block, using primes for its parameters. If $c'<=L$ and $d'>=R$, enter
-  $ (b+d', min(11T,d'-R),R',X+x'). $
+  $ (b+d', min(55,d'-R),R',X+x'). $
 
-Indeed $c'<=L$ gives $m_(K-1)<=h_(K+1)$ as $c'<11T$, and $d'>=R$ gives $m_K<=a_(K+2)$. These are exactly the new restrictions in @admissible when $m$ is the last endpoint. Increasing $L$ or decreasing $R$ preserves all continuations, and each step increases both $b$ and the last endpoint.
+Indeed $c'<=L$ gives $m_(K-1)<=h_(K+1)$ as $c'<55$, and $d'>=R$ gives $m_K<=a_(K+2)$. These are exactly the new restrictions in @admissible when $m$ is the last endpoint. Increasing $L$ or decreasing $R$ preserves all continuations, and each step increases both $b$ and the last endpoint.
 
 *Why six places suffice.* Put $alpha=2^(-t)$. Dividing the summand for block $k$ in @plan-size by $2^(m_k)$ gives
 $ (2t+1) product_(p in P)(1+2^(-w(p))) <= (2t+1)(1+alpha^3)(1+alpha^2)^9 slash (1-alpha^2). $
-Indeed $g<=4$ and the position factors multiply to $(1-alpha^q) slash (1-alpha^2)$. Twice the right side, rounded up, gives $68,19,17,19,23,27,31,35,39$ for $t=1,dots,9$. Thus the ratio is at most 34 and at a recorded last block at most $31 slash 2$. Successive endpoints from $m_0$ on differ by at least $R>=22$ for the incoming block. All earlier terms including $2^(a_0+1)$ therefore total at most $34 dot 2^(m_K) slash (2^22-1)$. Hence $U<=2^(m_K+4)<=2^(z-2)$ at every $z$ from the record index on. Also $z-1-b>=27$, so the upper bound on $n$ in @certificate holds throughout.
+Indeed $g<=4$ and the position factors multiply to $(1-alpha^q) slash (1-alpha^2)$. Twice the right side, rounded up, gives $68,19,17,19,23$ for $t=1,dots,5$. Thus the ratio is at most 34 and at a recorded last block at most $23 slash 2$. Successive endpoints from $m_0$ on differ by at least $R>=22$ for the incoming block. All earlier terms including $2^(a_0+1)$ therefore total at most $34 dot 2^(m_K) slash (2^22-1)$. Hence $U<=2^(m_K+4)<=2^(z-2)$ at every $z$ from the record index on. Also $z-1-b>=27$, so the upper bound on $n$ in @certificate holds throughout.
 
-*Reading the records.* Let $A_z$ be the minimum cost over the records of index at most $z$. In the first row use $2z+3+X-b$ from @certificate. In the second use $z+5+X+C(z-2-b)$ from @reduced-cost, also allowing $z+C(z)$ without a plan. Thus one can scan the indices once. Keep the least $X-b$ so far in the first row. In the second keep the least $X-4 low(b slash 9)$ for each remainder $j$ of $b$ modulo 9 and add $z+5+C(z-2-j)$, since $z-2-b>0$.
+*Reading the records.* Let $A_z$ be the minimum cost over the records of index at most $z$. Use $z+5+X+C(z-2-b)$ from @reduced-cost, also allowing $z+C(z)$ without a plan. Thus one can scan the indices once. Keep the least $X-4 low(b slash 9)$ for each remainder $j$ of $b$ modulo 9 and add $z+5+C(z-2-j)$, since $z-2-b>0$.
 
-*A shorter check of both tables.* Every rate in @explicit-ranges starts earlier in @window-ranges, and each $E$ exceeds the corresponding $E_0$. So it suffices to check the second row. Start only with blocks satisfying $t<=2$ and $a_0=c in {8,10,17}$. At each $b$ record all eligible entries before discarding any triples. Replace the comparison of triples in step 2 by keeping only the lexicographically least $(X,R,-L)$ for each value of $low(log_2 R)$. Discarding a triple can prevent later extensions. Each recorded plan still certifies its cost. We keep 228,621 triples for extension. The records give $A_z<=N_z$ throughout, with 28 equalities. This shorter search is outside the Lean comparisons.
+*A shorter check.* Start only with blocks satisfying $t<=2$ and $a_0=c in {8,10,17}$. At each $b$ record all eligible entries before discarding any triples. Replace the comparison of triples in step 2 by keeping only the lexicographically least $(X,R,-L)$ for each value of $low(log_2 R)$. Discarding a triple can prevent later extensions. Each recorded plan still certifies its cost. We keep 228,621 triples for extension. The records give $A_z<=N_z$ throughout, with 28 equalities. This shorter search is outside the Lean comparisons.
 
-*One tight plan.* At $z=411$ the individual bound in @window-ranges requires $N_z=512$. Start with $a_0=17$ and take $(ell,t)=(6,2),(6,2),(4,5)$. The successive states $(b,L,R,X)$ are
-$ (145,55,80,34), quad (273,48,80,51), quad (353,0,46,70). $
-The last step has $c'=34<=48$ and $d'=80=R$. Thus $m_2=b=353$ exactly. We record $(353,70)$ at index $353+46+6=405<=411$. The last block is on the negative side. On the positive side all earlier points outside the core see only points of $[353]$, so the corrections may use this prefix. With $kappa=409$ the window has width $409-353=56$. We have $512-409-70=33$ points left, exactly $C(56)+7$ as required by @reduced-cost.
+*The full search.* Without these restrictions the lists retain 1,337,778 triples, with at most 48 at any one $b$. Here $A_z<N_z$ at 130,383 values of $z$ and $A_z=N_z$ at the other 28. Since $A_z<=N_z$ throughout, the plans suffice. Saving the choices at each step recovers a plan whenever one is needed.
 
-#block(breakable: false)[
-  *Checking the two constructions separately.* The numbers of triples retained over all lists are 1,407,072 and 1,337,778 respectively, with at most 87 and 48 at any one $b$. Comparing $A_z$ with $N_z$ gives
-  #align(center, table(columns: (60pt, 90pt, 90pt, 90pt), align: center,
-    [$T$], [$A_z<N_z$], [$A_z=N_z$], [$A_z>N_z$],
-    [9], [65018], [3], [0],
-    [5], [130383], [28], [0],
-  ))
+= Two levels suffice <two-levels>
+
+To prove @bipartite we put all blocks of @order-block on one level. A set may now meet several blocks. We arrange that every row outside a block sees either all or none of what matters there, so that the other rows multiply the effect of a data bit by a known power of two.
+
+Describe a bipartite graph by a matrix with one part as rows and the other as columns. An entry one stands for a missing edge, and we say that the row _sees_ the column. For a nonempty set $S$ of rows let $N(S)$ be the set of columns seen by all of $S$. A graph with $R$ rows and $c$ columns has $2^R+2^c-1+D$ independent sets, where
+$ D=sum_(S != emptyset) (2^(abs(N(S)))-1) $
+is the _mixed count_, the number of those meeting both parts. Rows and columns of zeros leave $D$ unchanged. For a constant $C$ put $phi_C (x)=x^2 slash (2(log_2 x-log_2 log_2 x-C))$, an increasing function for large $x$.
+
+#proposition[
+  There is a constant $C$ such that for all large integers $z$ every integer $2^z<=D<2^(z+1)$ is the mixed count of a matrix with at most $phi_C (log_2 z)$ rows and at most $z-1$ columns.
+] <mixed>
+
+#proof(of: [@bipartite])[
+  *Lower bounds on the deficits.* Taking complements gives $B(n) subset.eq Gamma(n)$. Moreover $2^(rho_B (n))<=abs(B(n))$ and $I_B (n)<2^(ceil(n slash 2)+1)+abs(B(n))$. Use @main for $abs(Gamma(n))$.
+
+  *Upper bounds.* Let $r=ceil(phi_C (log_2 n))+1$ and take an integer $n slash 2<=c<=n-r$. Every integer $0<=D<2^c$ is the mixed count of a matrix with $n-c$ rows and $c$ columns, including a row and a column of zeros. For $D>=2^(z_0)$ with a suitable constant $z_0$ this follows from @mixed with $z=low(log_2 D)<=c-1$. For smaller $D$ use $D$ rows, each seeing one column of its own. Thus all integers from $2^c+2^(n-c)-1$ through $2^(c+1)+2^(n-c)-2$ occur. Going from $c$ to $c+1$ we leave no gap. Hence the initial run extends from its minimum at $c=ceil(n slash 2)$ through $2^(n-r)$. Since $r=o(n)$, the minimum is below $2^(n-r-1)$ for large $n$. Thus the run contains $2^(n-r-1)$ consecutive integers, giving every residue modulo $2^(n-r-1)$ and bounding all three deficits by $r+1$. The vertices of the zero row and column are adjacent to the whole other part, so the graphs are connected with diameter at most three.
 ]
-The three equalities in the first row occur at $z=382,874,1876$. For $z=382$ take $ell=5$ throughout and $t=1,3,4,2$. This gives $b=328$, $m_K=376$ and $X=76$, hence $2z+3+X-b=515$. Since $A_z<=N_z$ throughout, the plans suffice. Saving the choices at each step recovers a plan whenever one is needed.
+
+By @mixed the upper bound on $m(k)$ in @least-points also holds for the least order of a bipartite graph with $k$ independent sets. For $2^z<=k<2^(z+1)$ take $z-1$ columns and $ceil(phi_C (log_2 z))$ rows. Writing $R$ for this row count, the required mixed count is $D=k-2^(z-1)-2^R+1$. Since $R=o(z)$, we have $z-2<=low(log_2 D)<=z$ for large $z$. Apply @mixed at $low(log_2 D)$ and pad with zero rows and columns.
+
+== The rows <one-level-rows>
+
+*Switches.* Let a row see $i$ columns seen elsewhere and, according to one data bit, a _private_ column that no other row sees. The bit adds exactly $2^i$ to $D$, since the private column lies in $N(S)$ only if $S$ consists of this row.
+
+*Blocks.* The points of a block become rows and its core points columns.
+
+#lemma[
+  Let each data column of a block with shift $h$ be seen by exactly $H$ rows outside the block, and let each of these rows see every column seen from the block. Changing $c_(i r)$ from zero to one, with all other data fixed, changes $D$ by $2^p$ modulo $2^(p+1)$, where $p=H+h+t(2g+3)-1+t r+i$.
+] <joint-switch>
+#proof[
+  Only sets $S=S' union T$ matter whose rows all see data column $r$ before or after the change. Here $S'$ is a nonempty set of rows of the block and $T$ any set of the $H$ rows. Since $N(S)=N(S')$, the change is $2^H$ times that for the block alone, given by @order-switch.
+]
+
+*Nested rows.* Let $nu$ rows see the first $a+x_1,dots,a+x_nu$ columns, where $0<=x_1<=dots<=x_nu$. Grouping the nonempty sets of these rows by their first member gives
+#eq[$ sum_(S != emptyset) 2^(abs(N(S)))=2^a sum_(j=1)^nu 2^(nu-j+x_j). $] <nested-sum>
+
+#lemma[
+  Let $nu>=1$ and let $2^nu<=V<2^(3nu slash 2)$ be a multiple of $2^nu$. Then $V=sum_(j=1)^nu 2^(nu-j+x_j)$ for some integers $0<=x_1<=dots<=x_nu<=nu$.
+] <nested-digits>
+#proof[
+  Let $m=low(log_2 V)$ and let $f_1<dots<f_o$ be the places of the other ones of $V$. Put $w=m+1+o-nu$. As $nu<=m<=(3nu-1) slash 2$ and $o<=m-nu$, we have $1<=w<=2m+1-2nu<=nu$. The powers of two with exponents
+  $ f_1,dots,f_o, quad m-1,m-2,dots,w, quad w $
+  add up to $V$, and there are $nu$ of them. Set the $j$-th exponent equal to $nu-j+x_j$. An exponent exceeds the next by at most one, so the $x_j$ are nondecreasing. The first exponent is at least $nu-1$ and the last is $w<=nu$.
+]
+
+== The arrangement <one-level-proof>
+
+#proof(of: [@mixed])[
+  Let $z$ be large, $L=log_2 z$, $u=log_2 L$ and $v=log_2 u$. Put
+  $ s=low(u-v), quad M=2^s, quad N=ceil(L), quad g=ceil(log_2 N), quad G=2g+3, quad mu=N G-1, quad m=z-6mu. $
+  Then $M<=L slash u$, $M G=O(L)$ and $mu=O(L u)$. Let $2^lambda$ be the least power of two with $2^lambda>=27G$. We write digits at the places $0,dots,m+mu-1$, using data columns and private columns, and reach the higher places with nested rows. Number the columns other than private ones from 1 to $m+mu-1$ and let $[i]$ be the first $i$ of them.
+
+  *Low places.* For $0<=i<mu$ use a switch that sees $[i]$. Then take a block with $(ell,t,g,h)=(g,N,g,0)$. Its $2^g$ data columns are private to the block and its other columns come first in our numbering. By @joint-switch with $H=0$ it writes the places from $mu$ up to but excluding $a_1=mu+N 2^g$. Apart from private columns, all these rows see only columns among the first $O(L^2)$.
+
+  *Main blocks.* Put $d_1=m-a_1$ and let $ell_1$ be the largest integer with $5 dot 2^(ell_1)<=d_1$ and $ell_1 equiv lambda mod s$. Use blocks $k=1,dots,K$ with $ell_k=ell_1-(k-1)s$, ending at $ell_K=lambda$, with the above $g$ (note $ell_k<=L<=N<=2^g$) and
+  $ q_k=2^(ell_k), quad t_k=low(d_k slash q_k)-4, quad d_(k+1)=d_k-t_k q_k, quad a_(k+1)=a_k+t_k q_k. $
+  Then $4q_k<=d_(k+1)<5q_k$ and $1<=t_k<=5M-5$. Block $k$ is to write the places $a_k,dots,a_(k+1)-1$. Put $b=a_(K+1)$.
+
+  *High places.* For $b<=i<m+mu$ use a switch that sees $[i]$. There are $sigma=mu+d_(K+1)$ of these, and $mu<=sigma<=2mu$ since $d_(K+1)=O(u)$. Finally take $nu=12mu$ nested rows seeing $[b-nu+x_j]$, where $0<=x_1<=dots<=x_nu<=nu$.
+
+  *Size.* There are at most $(m+mu-1)+mu+2^g+sigma<z$ columns. Block $k$ has $w_k=ell_k+1+2g+2t_k=ell_k+O(L slash u)$ rows. The $ell_k<=L$ decrease in steps of $s$ and there are $O(L slash u)$ of them, so
+  $ sum_(k=1)^K w_k<=frac(L^2,2s)+O(L^2/u^2). $
+  The other rows number $O(L u)$. This gives the bound $phi_C (L)$.
+
+  *Position of the blocks.* We let $H_k=sigma+nu+sum_(j>k) w_j$, less one if $k<K$. This will be the number $H$ of @joint-switch. The _base_ of a block consists of its columns other than data columns. To write the required places, the shift must have size $h_k$ and the base must end at column $E_k$, where
+  $ h_k=a_k-H_k-t_k G+1, quad E_k=a_(k+1)-H_k+t_k (2g+2), $
+  by @active. Put $e_K=E_K$ and $e_k=max(E_k,h_(k+1))$ for $k<K$. Directly after the shift $[h_k]$ comes the group of its last position $ell_k-1$, of size $t_k q_k slash 2$. The data columns of block $k$ are the $q_k$ columns after $[e_k]$. We claim $0<=h_1<=dots<=h_K$ and
+  #eq[$ e_k+q_k & <=h_(k+1)+t_(k+1) q_(k+1) slash 2 quad && (1<=k<K), \
+    h_k+t_k q_k slash 2 & <=h_(k+1) quad && (1<=k<K), \
+    e_K+q_K & <=b-nu. $] <one-level-fit>
+  Indeed $a_1>=N^2$, while $H_1+t_1 G<=L^2 slash (2s)+O(L^2 slash u^2)$. For $k<K$ we have $q_k>=M 2^lambda>=27M G$, $H_(k+1)<=H_k$ and
+  $ t_(k+1) q_(k+1)=d_(k+1)-d_(k+2)>4q_k-5q_(k+1)>=11/4 q_k. $
+  So $E_k-h_(k+1)<(t_k+t_(k+1))G<10M G<3/8 q_k$, which proves the first inequality. Also $h_(k+1)-h_k>=t_k q_k-t_(k+1)G>t_k q_k-q_k slash 2>=t_k q_k slash 2$, which gives the second inequality and shows that the $h_k$ increase. The last one says $q_K+t_K (2g+2)<=sigma$, true since the left side is $O(L)$.
+
+  *Outside rows.* Fix $k$. By @one-level-fit every column seen from an earlier block lies in $[E_k]$, so its rows miss the data columns of block $k$. So do the rows for low places, since $e_1>=q_1>z slash (6M)$ and $e_k>=E_k>=e_1$ for $k>1$. The row of block $k+1$ for its last position misses them too, as they lie in its group. All other rows of that block see $[h_(k+1)]$ and this group, hence everything seen from block $k$. So do all rows of later blocks, whose shifts contain $[h_(k+2)]$, and the rows for high places, which see $[b-nu]$. This leaves $H_k$ rows that see the data columns, and @joint-switch applies. Hence the data bits toggle the places $0,dots,m+mu-1$, one bit for each place.
+
+  *The exact count.* With $R$ rows we need $sum_(S != emptyset) 2^(abs(N(S)))=Y$ for $Y=D+2^R-1$. Let $A$ be the part of this sum without the sets that contain a nested row and otherwise only high switches. High switches see all columns seen by nested rows, so by @nested-sum these sets give $2^(b-nu+sigma)$ times the sum in @nested-digits. A set with a nested row and a row of a block or a low switch sees only columns of $[b-nu]$, whatever the $x_j$. So $A$ does not depend on them. The omitted part does not depend on the data, so each data bit changes $A$ and the whole sum by the same amount.
+
+  We have $A<2^z$. Indeed the sets consisting only of high switches contribute less than $2^(sigma+m+mu)<=2^(m+3mu)$ and the sets with a row for low places $2^(O(L^2))$. Otherwise let $k$ be the first main block that $S$ meets. There are fewer than $2^(w_k+H_k+1)$ such sets and each sees at most $e_k+q_k$ columns. By definition of $e_k$ and $H_k<=H_(k+1)+w_(k+1)$ the exponents add up to at most $a_(k+1)+q_k+O(L)<=m+O(L)$. Sum over the $K<=L$ blocks.
+
+  As in the proof of @residues choose the data with $A equiv Y$ modulo $2^(m+mu)$. Then $Delta=Y-A$ is a positive multiple of $2^(m+mu)$ less than $2^(z+2)$. Since $b+sigma=m+mu$, the number $V=Delta slash 2^(b-nu+sigma)$ is a multiple of $2^nu$ less than $2^(nu+5mu+2)<=2^(3nu slash 2)$. Now @nested-digits provides the $x_j$.
+]
 
 #verification[
 #lean-intro
@@ -1674,9 +1729,9 @@ The last three concern @window-ranges and @prescribe. #comparison("CliqueWindowR
 
 *In the companion paper.* Three statements of #comparison("CubeSections", public: true) are relevant here and are counted there. For @cube, `graph_sections` says that every clique count on $k$ vertices is the size of a linear section of dimension $k$. `initial_sizes` gives all positive sizes up to a bound with the same two terms in its deficit as $I(k)$. The graph part of `growth` gives $abs(Gamma_n (alpha))=Theta(n^(2^d-1))$ for fixed $d$ and fixed $2^(-d-1)<alpha<=2^(-d)$.
 
-*Proved only on paper.* The general bound in @upper and the extension of @explicit to all nine deficits for every $n>=4$ have no Lean comparison. The extension results @nested-pair and @adding-points have no Lean comparison. The uniform estimates of @tail-law, including the comparison with topologies and the assertion about orders of height at most two, have no Lean comparison. The proof in @tail-proof through @tail-order, including @tail-words, is on paper only. It uses @powers and @by-antichains, which have comparisons. The results on missed counts in @lower-thresholds, @last-misses and @two-thresholds, including @four-exponents, @short-remainder and @three-families, have no Lean comparison. The quartic lower bound in @many-missing does not give the fifth power at $alpha=1 slash 8$.
+*Proved only on paper.* The general bound in @upper and the extension of @explicit to all nine deficits for every $n>=4$ have no Lean comparison. The extension results @nested-pair and @adding-points have no Lean comparison. The uniform estimates of @tail-law, including the comparison with topologies and the assertion about orders of height at most two, have no Lean comparison. The proof in @tail-proof through @tail-order, including @tail-words, is on paper only. It uses @powers and @by-antichains, which have comparisons. @bipartite and all of @two-levels have written proofs only. Lean has the block of @order-switch, on which they rest, but neither several blocks on one level nor @mixed. The results on missed counts in @lower-thresholds, @last-misses and @two-thresholds, including @four-exponents, @short-remainder and @three-families, have no Lean comparison. The quartic lower bound in @many-missing does not give the fifth power at $alpha=1 slash 8$.
 
-The comparisons omit @expensive, @price-bound, @histograms and the displays @erdos, @drop and @window leading to @upper. The same holds for the minimality of $n+1$ in $Gamma(n)$, the inequalities @relate and the construction for $1<=y<=k$ in @cube. For finite topologies the comparisons cover the numbered results other than @explicit, @addition-chains, @tail-law, @lower-thresholds, @last-misses, @two-thresholds, @short-remainder, @nested-pair, @adding-points and @tail-words. They omit most remarks of @openset and the examples of @orders and @difference, such as 1383 in @all-scales. They do state the least elements $n+1$ and 2 of $T_0(n)$ and $T(n)$ and the identity $f(n)=I_T (n)+1$. The two ways to group choices in the recount at the end of @writing-words are outside the comparisons, as is the correctness of `construct_order.py` and `verify_order.py`.
+The comparisons omit @expensive, @price-bound, @histograms and the displays @erdos, @drop and @window leading to @upper. The same holds for the minimality of $n+1$ in $Gamma(n)$, the inequalities @relate and the construction for $1<=y<=k$ in @cube. For finite topologies the comparisons cover the numbered results other than @bipartite, @mixed, @joint-switch, @nested-digits, @explicit, @addition-chains, @tail-law, @lower-thresholds, @last-misses, @two-thresholds, @short-remainder, @nested-pair, @adding-points and @tail-words. They omit most remarks of @openset and the examples of @orders and @difference, such as 1383 in @all-scales. They do state the least elements $n+1$ and 2 of $T_0(n)$ and $T(n)$ and the identity $f(n)=I_T (n)+1$. The two ways to group choices in the recount at the end of @writing-words are outside the comparisons, as is the correctness of `construct_order.py` and `verify_order.py`.
 
 *Differences.* The program of `CliqueConstruction` chooses its own parameters, so its graph may differ from the one in the proof. In Lean an order is a relation $<=$ together with its strict part $<$, and antichains are defined with $<=$. In the paper an order is the strict relation $<$. For the term $o(1)$ in @many-missing Lean states that for every $epsilon>0$ and all large $n$ there are at least $(1 slash 3072-epsilon)n^4$ such numbers. Some proofs differ from those in the text. For @up-to-15 Lean does not build all orders and graphs. It finds all clique counts from $f(n)$ on by a search, with a proof that the search misses none, and it gives an order for each clique count except 3821. For $12<=n<=15$ this search goes only through the graphs without a vertex that is adjacent to all others, because every other graph has twice as many cliques as some graph on $n-1$ vertices. It also uses a bound on the number of independent sets that is not in this paper. For the two numbers in @beyond it searches through the systems of @all-scales in a different way from the two programs, again with a proof that no system is missed. That 3821 is not in $T(15)$, which @up-to-15 needs, also comes from this search, and not from a list of all orders on 15 points. @powers is derived from @cut, and the second claim of @many-missing comes from an explicit family of numbers. For the exclusion of 507 in @window-lemma Lean has a search of its own, with a proof that it misses no case.
 
@@ -1686,11 +1741,14 @@ For @up-to-15 and the table in @small-n, two of the four runs of `exact_sets.cpp
 
 The finite extension through 33 points in @small-n uses `extension.cpp`. The four-cell count for 507 and the shorter plan search are reproduced by `windows.py` and `short_plans.py`. These calculations have no separate Lean comparisons.
 
-For @explicit-ranges and its table, Lean and `order_ranges.py` check the same list of plans. The program `orders.py` builds and recounts the example on 515 points. For @window-ranges, Lean and `order_windows.py` check 394 levels, and Lean and `window_ranges.py` check the 618 intervals used by the constructor. The exhaustive option of `order_windows.py` also checks the exclusion of 507. These witnesses suffice without repeating the search for plans in @finite-plans. The counts of retained triples and ties there are outside the comparisons. The constructor and recount in @prescribe demonstrate the bounds. Other checks in the folder are tests. The programs that found the plans for @explicit-ranges and the lists for the Lean proof of @up-to-15 are outside the folder. The Lean proofs require no assumption that any program in these computations is correct.
+For @explicit-ranges and its table, Lean and `order_ranges.py` check the same list of plans. These plans satisfy @certificate, so @certified applies. The program `orders.py` builds and recounts the example on 515 points. For @window-ranges, Lean and `order_windows.py` check 394 levels, and Lean and `window_ranges.py` check the 618 intervals used by the constructor. The exhaustive option of `order_windows.py` also checks the exclusion of 507. These witnesses suffice without repeating the search for plans in @finite-plans. The counts of retained triples and ties there are outside the comparisons. The constructor and recount in @prescribe demonstrate the bounds. Other checks in the folder are tests. The programs that found the plans for @explicit-ranges and the lists for the Lean proof of @up-to-15 are outside the folder. The Lean proofs require no assumption that any program in these computations is correct.
 
 #lean-checks(statements: 88, "CliqueCounts", "CliqueExamples", "CliqueConstruction", "CliqueSteps", "CliqueSimulation", "CliqueMachine", "CliqueTopologies", "CliqueOrderRanges", "CliqueLeastPoints", "CliqueOrderSteps", "CliqueTopologyGap", "CliqueTopologySmall", "CliqueTopologySearch", "CliqueTopologyEleven", "CliqueSystemSteps", "CliqueWindowRanges", "CliqueWindows", "CliqueWriting")
 ]
 
-#ai-disclosure()
+#ai-disclosure(
+  read: 40, of: 88,
+  written: [@bipartite on bipartite graphs and the results on counts missed by topologies in @tail-law, @lower-thresholds, @last-misses and @two-thresholds have written proofs only. So have the explicit bounds @explicit for every $n>=4$ and the results on adding points in @nested-pair and @adding-points.],
+)
 
 #references()

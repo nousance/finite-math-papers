@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.LawProper.Challenge",
+  "solution_module": "Review.LawProper.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LawProper.extra_rows",
+    "FiniteMath.Verification.LawProper.leading_patterns",
+    "FiniteMath.Verification.LawProper.leading_lower"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

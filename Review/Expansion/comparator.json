@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Review.Expansion.Challenge",
+  "solution_module": "Review.Expansion.Solution",
+  "theorem_names": [
+    "FiniteMath.Review.Expansion.three_terms",
+    "FiniteMath.Review.Expansion.three_terms_exact",
+    "FiniteMath.Review.Expansion.corank_two",
+    "FiniteMath.Review.Expansion.corank_two_exact",
+    "FiniteMath.Review.Expansion.leading_constant",
+    "FiniteMath.Review.Expansion.leading_constant_exact",
+    "FiniteMath.Review.Expansion.bit_three_terms"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

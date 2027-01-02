@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Review.CorankTransition.Challenge",
+  "solution_module": "Review.CorankTransition.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.CorankTransition.shares",
+    "FiniteMath.Verification.CorankTransition.occupancy",
+    "FiniteMath.Verification.CorankTransition.orientation",
+    "FiniteMath.Verification.CorankTransition.rate",
+    "FiniteMath.Verification.CorankTransition.transition",
+    "FiniteMath.Verification.CorankTransition.critical_ratio",
+    "FiniteMath.Verification.CorankTransition.one_column"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

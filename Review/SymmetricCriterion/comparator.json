@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.SymmetricCriterion.Challenge",
+  "solution_module": "Review.SymmetricCriterion.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmetricCriterion.linear_bound",
+    "FiniteMath.Verification.SymmetricCriterion.primitive_of_growth",
+    "FiniteMath.Verification.SymmetricCriterion.all_orders_iff"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

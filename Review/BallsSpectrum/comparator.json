@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.BallsSpectrum.Challenge",
+  "solution_module": "Review.BallsSpectrum.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsSpectrum.spectrum",
+    "FiniteMath.Verification.BallsSpectrum.rational",
+    "FiniteMath.Verification.BallsSpectrum.derived_max",
+    "FiniteMath.Verification.BallsSpectrum.rectangles"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

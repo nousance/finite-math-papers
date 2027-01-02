@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Review.ExpansionLinkZeros.Challenge",
+  "solution_module": "Review.ExpansionLinkZeros.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ExpansionLinkZeros.pattern_chances",
+    "FiniteMath.Verification.ExpansionLinkZeros.expected_counts",
+    "FiniteMath.Verification.ExpansionLinkZeros.normalized_masses",
+    "FiniteMath.Verification.ExpansionLinkZeros.window_counts",
+    "FiniteMath.Verification.ExpansionLinkZeros.window_errors",
+    "FiniteMath.Verification.ExpansionLinkZeros.opening_shares",
+    "FiniteMath.Verification.ExpansionLinkZeros.fair_shares"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.DiagonalFormal.Challenge",
+  "solution_module": "Review.DiagonalFormal.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.DiagonalFormal.exists_unique_G",
+    "FiniteMath.Verification.DiagonalFormal.formal_identity"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

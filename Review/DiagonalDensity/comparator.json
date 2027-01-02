@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Review.DiagonalDensity.Challenge",
+  "solution_module": "Review.DiagonalDensity.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.DiagonalDensity.density_formula",
+    "FiniteMath.Verification.DiagonalDensity.density_bounded",
+    "FiniteMath.Verification.DiagonalDensity.density_square",
+    "FiniteMath.Verification.DiagonalDensity.test_change",
+    "FiniteMath.Verification.DiagonalDensity.test_one",
+    "FiniteMath.Verification.DiagonalDensity.test_two"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

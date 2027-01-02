@@ -1,0 +1,857 @@
+% Editable pdfLaTeX export. The Typst manuscript is the authoritative text.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,textwidth=166mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{booktabs,array,graphicx,enumitem,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{21,52,65}
+\definecolor{lagoon}{RGB}{0,89,96}
+\definecolor{notice}{RGB}{120,41,9}
+\definecolor{paperwash}{RGB}{255,240,217}
+\newcommand{\FMnotice}[2]{%
+  \begingroup
+  \setlength{\fboxsep}{7pt}%
+  \noindent\colorbox{paperwash}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \sffamily\raggedright
+      {\color{notice}\bfseries\large #1\par}%
+      {\color{ink}\small #2\par}%
+    }%
+  }\par
+  \endgroup
+}
+\usepackage[unicode,pdfencoding=auto,colorlinks,linkcolor=lagoon,urlcolor=lagoon,
+  bookmarksopen=true,bookmarksopenlevel=0]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.41em plus .08em minus .04em}
+\setlength{\emergencystretch}{7.5em}
+\tolerance=1250
+\setlist{itemsep=.12em,topsep=.45em,leftmargin=1.95em,parsep=.14em}
+\setlist[enumerate]{label=\arabic*.}
+\setlist[itemize]{label=\textbullet}
+\renewcommand{\arraystretch}{1.16}
+\setcounter{MaxMatrixCols}{40}
+\setcounter{secnumdepth}{-1}
+\raggedbottom
+\frenchspacing
+\clubpenalty=6000
+\widowpenalty=6000
+\displaywidowpenalty=6000
+\newsavebox{\FMbox}
+\newcommand{\FMfit}[3]{%
+  \sbox{\FMbox}{#3}%
+  \ifdim\wd\FMbox>#2\relax
+    \typeout{FM fit #1 from \the\wd\FMbox\space to \the\dimexpr#2\relax}%
+    \resizebox{#2}{!}{\usebox{\FMbox}}%
+  \else\usebox{\FMbox}\fi}
+\newcommand{\FMdisplay}[3]{%
+  \FMfit{display #1}{\dimexpr\linewidth-#2\relax}{$\displaystyle #3$}}
+\DeclareRobustCommand{\FMtarget}[1]{\hypertarget{#1}{}}
+\newcommand{\FMcode}[1]{{\small\ttfamily #1}}
+\newenvironment{fmstatement}
+  {\par\addvspace{.8em}\begingroup\setlength{\parskip}{.35em}\noindent}
+  {\par\endgroup\addvspace{.65em}}
+\newcommand{\FMreference}[1]{%
+  \par
+  % Let a long citation key widen its own hanging indent. Measure the
+  % anchor with the label and insert that box just once.
+  \sbox{\FMbox}{\small\color{lagoon}\bfseries #1\hspace{.65em}}%
+  \hangindent=3.6em\relax
+  \ifdim\wd\FMbox>\hangindent \hangindent=\wd\FMbox\fi
+  \hangafter=1\relax
+  \makebox[\hangindent][l]{\usebox{\FMbox}}\ignorespaces}
+\hypersetup{pdftitle={The second term in the singularity probability of a random sign matrix},pdfauthor={David Remahl}}
+
+\begin{document}
+\FMnotice{EXPERIMENTAL AI PRODUCTION}{Not peer reviewed. Check the arguments before relying on them.}
+\smallskip
+{\sffamily\color{lagoon}\small Probability and combinatorics\hfill Preprint \textperiodcentered{} Version 1 \textperiodcentered{} 2027-01-01\par}
+\vspace{1.15em}
+{\LARGE\bfseries\color{ink}\raggedright The second term in the singularity probability of a random sign matrix\par}
+\smallskip
+{\large David Remahl, Nousance \textperiodcentered{} \href{mailto:david@remahl.se}{david@remahl.se}\par}
+\medskip
+{\small\textbf{Abstract.}\enspace For an $n$ by $n$ matrix of independent fair signs we isolate the contribution of signed relations on four rows or columns to the singularity probability, with error of upper exponential base strictly below $\frac{3}{8}$. We also estimate the probability that the span of $r < n$ independent uniform sign vectors contains another one up to sign. The proof replaces columns of a rectangular matrix by differences of two random words, conditioning each word to limit the probability of any one outcome.\par}
+{\footnotesize\textbf{Keywords}\quad Bernoulli matrices \textperiodcentered{} singularity \textperiodcentered{} sign vectors \textperiodcentered{} concentration\par}
+{\footnotesize \textbf{MSC 2020}\quad 60B20 \textperiodcentered{} 15B52 \textperiodcentered{} 60C05\par}
+{\footnotesize Text and figures: \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0} \textperiodcentered{} Source code: \href{https://opensource.org/license/mit}{MIT}\par}
+{\color{lagoon}\hrule height .55pt}
+
+\section[1 Introduction]{1\enspace{}Introduction}
+
+Fill a square matrix with independent fair coin tosses, recorded as $\pm 1$. Two equal or opposite rows make it singular. Once we exclude all such pairs among rows and columns, how often is it still singular? Consider four particular rows. In one column, six of the sixteen sign choices make their sum zero. Across $n$ columns this gives probability $\left( \frac{3}{8} \right)^{n}$. We may also change the signs of the rows before adding, or do the same with four columns. These possibilities account for the remaining singularity probability up to an exponentially smaller error. The estimate also identifies the extra vertices in a random span.
+
+Let $M$ be such an $n$ by $n$ matrix. Use real rank unless a modulus is specified. Write $D_{j}$ for the event that the rows at $j$ distinct indices, or the columns at $j$ distinct indices, sum to zero after sign changes. We count sign choices up to simultaneous reversal.
+
+\begin{fmstatement}
+\FMtarget{main}\textbf{\color{ink}Theorem 1.1 (two terms).}\enspace There is a $\theta < \frac{3}{8}$ such that
+
+\begin{equation*}
+\FMtarget{two}\FMdisplay{15}{3.9em}{\Pr\left( {\operatorname{rank}M < n} \right) = 4\binom{n}{2}2^{- n} + 16\binom{n}{4}\left( \frac{3}{8} \right)^{n} + O\left( \theta^{n} \right).} \tag*{(1)}
+\end{equation*}
+The same expression holds for rank $n - 1$. Omitting the pair term gives $\Pr\left( {\operatorname{rank}M < n,D_{2}^{c}} \right)$. In particular $\Pr\left( {\operatorname{rank}M < n,\left( {D_{2} \cup D_{4}} \right)^{c}} \right) = O\left( \theta^{n} \right)$.
+\end{fmstatement}
+
+\textbf{What this does not say.} We give no practical onset and do not reach the next predicted base $\frac{5}{16}$. At $n = 24$ a finite lower bound for singularity outside $D_{2}$ is already more than $99.94\%$ of the four-row and four-column term. This lower bound gives no upper estimate at that size.
+
+For independent uniform samples $X_{1},\ldots,X_{r}$ from $\left\{ {- 1,1} \right\}^{n}$, call a sign vector in their real span \textbf{extra} if it differs from every $\pm X_{i}$.
+
+\begin{fmstatement}
+\FMtarget{extra}\textbf{\color{ink}Theorem 1.2 (extra vertices).}\enspace There is a constant $\nu < \frac{3}{4}$ such that, uniformly for $1 \leq r < n$,
+
+\begin{equation*}
+\FMdisplay{28}{3.9em}{\Pr\left( \text{an extra vertex exists} \right) = 4\binom{r}{3}\left( \frac{3}{4} \right)^{n} + O\left( \nu^{n} \right).} \tag*{(2)}
+\end{equation*}
+Outside an event of probability $O\left( \nu^{n} \right)$, if there is any extra vertex then the extra vertices are one opposite pair, given by a unique signed triple of the samples up to overall sign.
+\end{fmstatement}
+
+\subsection[1.1 Previous work]{1.1\enspace{}Previous work}
+
+Kahn, Komlós and Szemerédi \hyperlink{ref-KKS}{[KKS, \S{}1.1 and Corollary 4]} gave the prediction behind \hyperlink{two}{(1)} and treated rectangular problems with at least a sufficiently large constant number of missing rows. Arratia and DeSalvo \hyperlink{ref-AD}{[AD, }\href{https://arxiv.org/pdf/1105.2834v2\#page=4}{Conjecture 1} and Theorem 1] gave a longer lower-bound expansion. \hyperlink{main}{Theorem 1.1} implies the \textbf{first line} of their conjecture. Their next line asks for an upper base of $\frac{5}{16}$ after discarding $D_{2}$ and $D_{4}$. The four-term argument in Paper 4 \hyperlink{ref-RG}{[RG, Theorem 15]} gives this bound.
+
+Tikhomirov \hyperlink{ref-T}{[T]} proved the base $\frac{1}{2}$ for singularity. Hu, Song and Wu \hyperlink{ref-HSW}{[HSW, Corollary 1.2]} obtained the leading coefficient with polynomial relative saving. Paper 4 \hyperlink{ref-RG}{[RG, Theorem 1]} gives a strict exponential saving. Here the saving isolates the second coefficient. The sole analytic input, Paper 4 \hyperlink{ref-RG}{[RG, (10.1)]}, appears below in \hyperlink{input}{\S{}2.1}. It uses Tikhomirov\textquoteright{}s lattice estimate and precedes any bound on the largest invariant factor.
+
+Xie \hyperlink{ref-X}{[X, }\href{https://arxiv.org/pdf/2609.29756v2\#page=3}{p. 3}, Theorem 3 and Remark 4] discusses the Kalai\textendash{}Linial\textendash{}Odlyzko span question and proves inverse-power savings through $r = n - 1$. \hyperlink{extra}{Theorem 1.2} gives the predicted asymptotic there. Earlier claims include the upper asymptotic in Blinovsky \hyperlink{ref-B}{[B, }\href{https://arxiv.org/pdf/1511.05283v7\#page=4}{Theorem 2}] and the span formula in Irmatov \hyperlink{ref-I}{[I, }\href{https://arxiv.org/pdf/2405.05082\#page=3}{Theorem 1.2}]. We make no priority claim. The proofs below use neither of those arguments. Paper 4 \hyperlink{ref-RG}{[RG, Two earlier claims]} discusses specific steps in them.
+
+Kahn, Komlós and Szemerédi compared random vectors with more concentrated ones. Tao and Vu \hyperlink{ref-TV2}{[TV2, }\href{https://arxiv.org/pdf/math/0501313\#page=5}{\S{}3}] explain a difficulty. A vector may hit a hyperplane more often simply by being zero, contributing nothing to the span. We control each word probability and test separately whether an old column can be removed.
+
+\subsection[1.2 Outline of the proof]{1.2\enspace{}Outline of the proof}
+
+In \hyperlink{square}{\S{}2} we reduce the error estimate to two conditions. A deleted row lies in the span of the others, and the remaining rectangle has a large denominator. \hyperlink{split}{\S{}3} separates small from large prime factors of the denominator.
+
+At large primes, \hyperlink{swap}{\S{}4} compares probabilities before and after replacing one column. \hyperlink{fresh}{\S{}5} constructs the replacement law. \hyperlink{removal}{\S{}6} and \hyperlink{uniform}{\S{}7} show how one removal works at many primes. Counting characters at small primes in \hyperlink{small}{\S{}8} completes the estimate. \hyperlink{span}{\S{}9} deduces \hyperlink{extra}{Theorem 1.2} and explains the effect of rare column relations on the mean.
+
+Throughout, logarithms are natural. For nonnegative $a_{n}$ put $\operatorname{base}\left( a_{n} \right) = \operatorname{lim\, sup}_{n\rightarrow\infty}a_{n}^{\frac{1}{n}}$. Fixed shifts of the index and polynomial factors leave this base unchanged. In uniform assertions take the supremum of the specified probabilities at each size before the upper limit.
+
+\section[2 From a square to a rectangle]{\FMtarget{square}2\enspace{}From a square to a rectangle}
+
+We allow zeros and a small bias. Original entries are independent copies of $X$ with
+
+\begin{equation*}
+\FMtarget{law}\FMdisplay{38}{3.9em}{\Pr\left( {X = 0} \right) = \rho,\quad\Pr\left( {X = \pm 1} \right) = \left( {1 - \rho} \right)\left( {\frac{1}{2} \pm \delta} \right),\quad\rho\rightarrow 0,\quad n\delta^{2} = O(1).} \tag*{(3)}
+\end{equation*}
+
+Write $p_{j},w_{j}$ for the probabilities that signed sums of two and four copies, respectively, vanish with $j$ minus signs. Global reversal gives $p_{2} = p_{0}$ and $w_{4 - j} = w_{j}$.
+
+\begin{fmstatement}
+\FMtarget{ternary}\textbf{\color{ink}Theorem 2.1 (varying law).}\enspace Under \hyperlink{law}{(3)} the singularity probability and the probability of rank $n - 1$ both equal
+
+\begin{equation*}
+\FMtarget{varying}\FMdisplay{44}{3.9em}{2\binom{n}{2}\left( {p_{0}^{n} + p_{1}^{n}} \right) + 2\binom{n}{4}\left( {w_{0}^{n} + 4w_{1}^{n} + 3w_{2}^{n}} \right) + O\left( \theta^{n} \right)} \tag*{(4)}
+\end{equation*}
+with some $\theta < \frac{3}{8}$. The assertions about exclusions in \hyperlink{main}{Theorem 1.1} hold with these terms.
+\end{fmstatement}
+
+The difficult case has rank $n - 1$ and no relation of bounded support. We delete a row and study how the remaining columns generate integer targets.
+
+For a full-row-rank integer matrix $A$ with $m$ rows and $N = m + 1$ columns, let $E_{A}$ be the least positive integer $h$ for which every $he_{j}$ is an integer combination of the columns. This common denominator is the largest invariant factor in the Smith normal form. Set
+
+\begin{equation*}
+\FMtarget{cost}\FMdisplay{53}{3.9em}{c = \log\left( \frac{4}{3} \right),\quad C = c + 10^{- 11}.} \tag*{(5)}
+\end{equation*}
+
+\begin{fmstatement}
+\FMtarget{denom}\textbf{\color{ink}Theorem 2.2 (denominator bound).}\enspace Let $A$ have independent original entries with $n = m + O(1)$ in \hyperlink{law}{(3)}. Then
+
+\begin{equation*}
+\FMtarget{denom-est}\FMdisplay{56}{3.9em}{\operatorname{base}\left( {\Pr\left( {\operatorname{rank}A = m,E_{A} \geq \exp\left( {0.66m} \right)} \right)} \right) \leq \exp\left( {- C} \right) < \frac{3}{4}.} \tag*{(6)}
+\end{equation*}
+\end{fmstatement}
+
+The deleted row costs upper base $\frac{1}{2}$. Even a small saving below $\frac{3}{4}$ in \hyperlink{denom-est}{(6)} therefore brings the product below $\frac{3}{8}$.
+
+\subsection[2.1 The long-relation input]{\FMtarget{input}2.1\enspace{}The long-relation input}
+
+Use Paper 4 \hyperlink{ref-RG}{[RG, (10.1)]} with target space $V = 0$. For each $0 < \zeta < 1$ there is an $s$ such that for every fixed $\beta > \frac{1}{2}$ the following event has upper base at most $\zeta$. A matrix $R$ of independent original entries with both dimensions $n + O(1)$ has a real left normal $x$ with more than $s$ nonzero coordinates and
+
+\begin{equation*}
+\FMtarget{atom}\FMdisplay{69}{3.9em}{\sup\limits_{z}\Pr\left( {\left\langle {x,Y} \right\rangle = z} \right) > \beta^{n}} \tag*{(7)}
+\end{equation*}
+
+for a fresh original column $Y$. Although $x^{\top}R = 0$, the fresh test ranges over \textbf{all} centers $z$. The bound also holds after transposition.
+
+\subsection[2.2 A row with a large coefficient]{\FMtarget{delete}2.2\enspace{}A row with a large coefficient}
+
+\emph{Proof of \hyperlink{ternary}{Theorem 2.1} and \hyperlink{main}{Theorem 1.1} assuming \hyperlink{denom}{Theorem 2.2}.}~ Take $\zeta = \frac{1}{8}$ and $s \geq 4$ as above. Call a relation short if it involves at most $s$ rows or columns. First suppose the singular square has no short relation.
+
+\textbf{Two missing columns.} At rank at most $n - 2$, some $n - 2$ columns span all the columns. For each fixed choice, select a long left normal from these columns alone if possible. Spanning forces both omitted columns to pass its test. Dropping the spanning requirement gives cost at most $\beta^{2n}$ for these independent tests outside \hyperlink{atom}{(7)}. A polynomial union and $\beta \downarrow \frac{1}{2}$ give upper base at most $\frac{1}{4}$.
+
+\textbf{One missing row.} At rank $n - 1$ take a left normal $x$ and delete the row $y$ at an index $i$ maximizing $\left| x_{i} \right|$. The remaining $m = n - 1$ rows are linearly independent. Keeping their labels, write
+
+\begin{equation*}
+\FMdisplay{87}{0pt}{y = \sum\limits_{j \neq i}b_{j}A_{j},\quad b_{j} = - \frac{x_{j}}{x_{i}},\quad\left| b_{j} \right| \leq 1.}
+\end{equation*}
+
+For each $j \neq i$ choose an integral $u$ with $Au = E_{A}e_{j}$. Then $E_{A}b_{j} = yu \in {\mathbb{Z}}$. Thus $E_{A}\frac{x}{x_{i}}$ has integer entries of magnitude at most $E_{A}$. Its scalar product with a fresh column takes at most $2nE_{A} + 1$ values.
+
+Apply \hyperlink{atom}{(7)} to the full square with $- \log\beta > 0.66$. Outside an exception of upper base $\frac{1}{8}$, \textbf{each} value has probability at most $\beta^{n}$. Hence $1 \leq \left( {2nE_{A} + 1} \right)\beta^{n}$, forcing $E_{A} \geq \exp\left( {0.66m} \right)$ eventually.
+
+Now sum over fixed deletion indices $i$, dropping the maximizing condition. For each such $i$ we keep only the rank and denominator conditions of \hyperlink{denom-est}{(6)} on $A$ and the existence of a long right normal. Such a normal exists since deletion preserves the right kernel. Choose one from $A$ alone. The independent row at $i$ must annihilate it. Applying \hyperlink{atom}{(7)} to $A^{\top}$ with a new $\beta$ bounds this conditional cost by $\beta^{n}$ outside the exception. By \hyperlink{denom}{Theorem 2.2} and $\beta \downarrow \frac{1}{2}$ the upper base is at most $\frac{\exp\left( {- C} \right)}{2}$.
+
+\textbf{Short relations.} Take a minimal one on $l$ rows, transposing if necessary. There are finitely many coefficient lines per support since the restricted columns span a hyperplane and lie on a fixed finite grid. Under fair signs, make the coefficients positive by sign changes. The antichain bound on any point probability is $2^{- l}\binom{l}{\left\lfloor \frac{l}{2} \right\rfloor}$, at most $\frac{5}{16}$ for $l \geq 5$.
+
+At zero the count is even, so for three terms it is at most two of eight. For four terms equality at six requires every two-element subset to work by the antichain inequality. Thus all four magnitudes agree. Two terms cancel only at equal magnitudes, and a singleton has zero fair mass. The actual masses converge to the fair ones on this grid. After a polynomial union, all cases except $D_{2},D_{4}$ have upper base at most $\frac{\exp\left( {- C} \right)}{2}$.
+
+Two distinct prescriptions on one side have two pivots, so their intersection costs at most $p_{\ast}^{2n}$ where $p_{\ast} = \max_{x}\Pr\left( {X = x} \right)\rightarrow\frac{1}{2}$. Across sides test outside the common corner, losing at most four tests per side. The remaining tests are disjoint. Both bounds have upper base at most $\frac{1}{4}$. Each pair gives two prescriptions and each four-set eight. Summing on both sides gives \hyperlink{varying}{(4)}, and fair signs give \hyperlink{two}{(1)}. We may take $\theta = \left( \frac{3}{8} \right)\exp\left( {- 5 \cdot 10^{- 12}} \right)$.
+
+\textbf{Lower rank.} Suppose the rank is at most $n - 2$. For \textbf{every} minimal relation on at most $s$ rows, fix the support and coefficient line and delete one pivot row. The remaining $\left( {n - 1} \right) \times n$ array must be row deficient, of upper base at most $\frac{1}{2}$. Indeed either it has a short left relation or we can retain $n - 2$ spanning columns and test both omitted columns as above. Given this array the pivot row is prescribed, at cost at most $p_{\ast}^{n}$. The polynomial union, transposition and the earlier case without short relations give upper base at most $\frac{1}{4}$ for all squares of rank at most $n - 2$. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\section[3 Splitting the prime factors]{\FMtarget{split}3\enspace{}Splitting the prime factors}
+
+We detect divisors of $E_{A}$ by testing each column against a congruence. For a row $v$ modulo $q$ and an original column $Y$, put
+
+\begin{equation*}
+\FMdisplay{133}{0pt}{P_{q}(v) = \Pr\left( {vY = 0\ \text{modulo}\ q} \right).}
+\end{equation*}
+
+Call $v$ \textbf{primitive} if its coordinates generate ${\mathbb{Z}}/q{\mathbb{Z}}$. At full row rank,
+
+\begin{equation*}
+\FMtarget{primitive}\FMdisplay{136}{3.9em}{q \mid E_{A}\quad\Longleftrightarrow\quad vA = 0\ \text{modulo}\ q\quad\text{for some primitive}\ v.} \tag*{(8)}
+\end{equation*}
+
+Here $v$ defines a character $x\mapsto\exp\left( {2\pi iv\frac{x}{q}} \right)$ of order $q$ on the quotient by the columns. The converse follows from the cyclic factor of order $E_{A}$. Call $q$ an eligible order and $v$ a witness.
+
+Choose $D$ large enough for \hyperlink{remove}{Lemma 4.1} and \hyperlink{new-law}{Lemma 4.2}. If $E_{A} \geq \exp\left( {0.66m} \right)$ then its part on primes $p \leq D$ or its part on primes $p > D$ reaches $\exp\left( {0.31m} \right)$.
+
+\begin{enumerate}
+\item \textbf{Small primes.} Multiply factors with repetition until first reaching $\exp\left( {0.31m} \right)$. The divisor $h$ obtained is at most $D\exp\left( {0.31m} \right)$. \hyperlink{fixed-primes}{Proposition 8.1} bounds this event at upper base below $\exp\left( {- C} \right)$.
+\item \textbf{Large primes.} Use a single prime above $\exp\left( {0.31m} \right)$ if available. Otherwise the same stopping rule gives an order between $\exp\left( {0.31m} \right)$ and $\exp\left( {0.62m} \right)$. Write $\mathcal{Q}$ for the union of those single primes and all integers in this interval supported on primes above $D$.
+\end{enumerate}
+
+\begin{fmstatement}
+\FMtarget{orders}\textbf{\color{ink}Lemma 3.1 (orders per matrix).}\enspace For any full-row-rank $m$ by $m + 1$ integer matrix with entries bounded by two in magnitude, there are at most $\exp\left( {o(m)} \right)$ eligible $q \in \mathcal{Q}$ in \hyperlink{primitive}{(8)}. The same bound applies to a nonsingular square of size $m$.
+\end{fmstatement}
+
+\emph{Proof.}~ Every eligible $q$ divides any fixed nonzero maximal minor by the adjugate identity. The log of its absolute value is $O\left( {m\log m} \right)$ by Hadamard\textquoteright{}s inequality, bounding the number of prime divisors. For $q \leq \exp\left( {0.62m} \right)$ there are at most $\left( {1 + O\left( {m\log m} \right)} \right)^{\sqrt{m}}$ exponent lists on primes up to $\sqrt{m}$. Only $O(m)$ larger primes divide the minor and $q$ uses $O\left( \frac{m}{\log m} \right)$ of them with repetition. By the binomial bound these multisets number $\exp\left( {O\left( \frac{m\log\log m}{\log m} \right)} \right)$. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\section[4 Changing the columns one at a time]{\FMtarget{swap}4\enspace{}Changing the columns one at a time}
+
+For $q \in \mathcal{Q}$ we replace a column by one more likely to pass a witness\textquoteright{}s test. To reverse the change, we require the old column to lie in the span of the unchanged ones modulo $q$. Then \textbf{every} new witness also annihilates the old column.
+
+\textbf{Why mark the order?} Count each pair $\left( {A,q} \right)$ once. Counting matrices alone would require choosing the old order at every reverse step. Counting witnesses would require tracking their multiplicities. With $q$ marked, the witness can change and we pay for the orders just once in \hyperlink{last-est}{(10)}.
+
+\subsection[4.1 Two inputs to the count]{4.1\enspace{}Two inputs to the count}
+
+An \textbf{admissible} column law is bounded pointwise by $1 + o(1)$ times a product of $m$ copies of one letter law on $\left\{ {0, \pm 2} \right\}$. The letter has mass $p \in \left\lbrack {0.70,0.95} \right\rbrack$ at zero and $\frac{1 - p}{2}$ at each sign. We use a fixed finite list of admissible laws, allowed to vary with $m$.
+
+In a \textbf{mixed matrix} the columns are independent, each original or drawn from the list. Letters within a new column may be dependent. Passing to the dominating product laws costs at most $\left( {1 + o(1)} \right)^{N} = \exp\left( {o(m)} \right)$ in upper bounds. The parameter $p$ may vary between columns.
+
+\begin{fmstatement}
+\FMtarget{remove}\textbf{\color{ink}Lemma 4.1 (removing a column).}\enspace Given $0 < \varepsilon < 1$ there are fixed $L,D$ such that in each mixed matrix, for all large $m$, the following holds outside probability at most $\exp\left( {- 2m} \right)$.
+
+Suppose the matrix has full row rank and no rational column relation on at most $L$ indices. For every eligible $q \in \mathcal{Q}$, all but at most $\varepsilon m$ columns are \textbf{removable}, meaning that they lie in the span of the others both over the rationals and modulo $q$.
+\end{fmstatement}
+
+The removable indices may vary with $q$. The exceptional set is common to all orders. We may increase $D$ as needed. In original matrices the excluded short relations have upper base at most $\frac{1}{2}$ by \hyperlink{delete}{\S{}2.2}.
+
+\begin{fmstatement}
+\FMtarget{new-law}\textbf{\color{ink}Lemma 4.2 (choosing a new law).}\enspace Outside probability at most $\exp\left( {- 2m} \right)$, every original matrix of full row rank has the following property. Take any $q \in \mathcal{Q}$ and witness $v$ as in \hyperlink{primitive}{(8)}. For every $u = \exp\left( {- \alpha m} \right)$ with $0 \leq \alpha \leq C$ and $u \leq P_{q}(v) \leq 1.0001u$, some law from a fixed finite admissible list gives a new column $Y'$ with
+
+\begin{equation*}
+\FMtarget{ratio}\FMdisplay{202}{3.9em}{\Pr\left( {vY' = 0\ \text{modulo}\ q} \right) \geq \exp\left( {0.293 - \alpha} \right)P_{q}(v),\quad\max\limits_{y}\Pr\left( {Y' = y} \right) \leq u\exp\left( {- dm} \right)} \tag*{(9)}
+\end{equation*}
+with one fixed $d > 0$.
+\end{fmstatement}
+
+The first bound gives a gain on replacement. The second limits new short relations. Only the initial matrix needs this lemma since \hyperlink{ratio}{(9)} depends just on $q,v,u$ and the law.
+
+\subsection[4.2 Charging the last original column]{4.2\enspace{}Charging the last original column}
+
+Use \hyperlink{remove}{Lemma 4.1} with $\varepsilon = 10^{- 8}$. Count marks only on matrices of full row rank without a rational column relation on at most $L$ indices. The \textbf{mass} is the expected number of eligible $q \in \mathcal{Q}$ meeting the specified conditions. By \hyperlink{orders}{Lemma 3.1} an exception of probability $\exp\left( {- 2m} \right)$ costs at most $\exp\left( {\left( {- 2 + o(1)} \right)m} \right)$ in mass.
+
+Whenever at least $0.005m$ columns are still original, the mass of orders admitting a witness with $P_{q}(v) \leq b$ is at most
+
+\begin{equation*}
+\FMtarget{last-est}\FMdisplay{212}{3.9em}{\exp\left( {o(m)} \right)b + \exp\left( {\left( {- 2 + o(1)} \right)m} \right).} \tag*{(10)}
+\end{equation*}
+
+Outside the exception in \hyperlink{remove}{Lemma 4.1}, each mark admits a removable original column. Sum over its index. The retained square is nonsingular by rational removability, so it supplies at most $\exp\left( {o(m)} \right)$ orders. From this square alone choose any witness for each order with $P_{q}(v) \leq b$, when possible. By modular removability the omitted column passes this test. Keeping only that necessary condition costs at most $b$ by independence.
+
+Applied at the start with $b = \exp\left( {- Cm} \right)$, \hyperlink{last-est}{(10)} settles the small atoms. Cover the rest by $O\left( {m + 1} \right)$ intervals $\left\lbrack {u,1.0001u} \right\rbrack$ starting at $\exp\left( {- Cm} \right)$. Fix one interval and one law from \hyperlink{new-law}{Lemma 4.2}.
+
+\subsection[4.3 Forward and reverse probabilities]{\FMtarget{reverse}4.3\enspace{}Forward and reverse probabilities}
+
+For $0 \leq j \leq J = \left\lfloor {0.995m} \right\rfloor$ use $j$ columns of this new law and $N - j$ original columns. Let $T_{j}$ be the expected number of eligible $q \in \mathcal{Q}$ admitting some witness that meets the interval constraint and \hyperlink{ratio}{(9)}. Count zero unless the matrix has full row rank and no rational relation on at most $L$ columns. The positions of the new columns do not affect $T_{j}$.
+
+\begin{fmstatement}
+\FMtarget{switch}\textbf{\color{ink}Proposition 4.3.}\enspace For $0 \leq j < J$ and sufficiently large $m$,
+
+\begin{equation*}
+\FMtarget{rec}\FMdisplay{229}{3.9em}{T_{j} \leq \exp\left( {\alpha - 0.292} \right)T_{j + 1} + \exp\left( {- m} \right).} \tag*{(11)}
+\end{equation*}
+\end{fmstatement}
+
+\emph{Proof.}~ Pick an original index uniformly and draw an independent replacement. Count the joint mass for which the same $q$ qualifies before and after the change and the old column was removable.
+
+\textbf{Forward.} Fix an old matrix and mark outside the exception of \hyperlink{remove}{Lemma 4.1}. The probability of a removable choice is at least $1 - \frac{10^{- 8}}{0.005}$. Its deletion preserves rational rank. Choose a permitted witness before drawing the new column. If the column passes its test, this witness still works.
+
+A new relation on at most $L$ columns would put the replacement in the span of fewer than $L$ unchanged columns. Each such span contains at most $3^{L}$ new words by projection onto independent coordinates. The second bound in \hyperlink{ratio}{(9)} makes their total cost at most $m^{O{(L)}}u\exp\left( {- dm} \right) = o(u)$. The first bound now gives joint mass at least
+
+\begin{equation*}
+\FMdisplay{236}{0pt}{0.9999\exp\left( {0.293 - \alpha} \right)u\left( {T_{j} - \exp\left( {\left( {- 2 + o(1)} \right)m} \right)} \right).}
+\end{equation*}
+
+\textbf{Reverse.} Fix the index and expose the new matrix. For each mark choose any permitted witness. It annihilates the unchanged columns, so removability forces the old column to pass its test. The old column is still independent with the original law. Its cost is at most $1.0001u$. Averaging gives at most $1.0001uT_{j + 1}$. Cancel $u$ and use $\frac{1.0001}{0.9999} < \exp(0.001)$ to get \hyperlink{rec}{(11)}. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+At $j = J$ at least $0.005m$ original columns remain. With $b = 1.0001u$, \hyperlink{last-est}{(10)} gives $T_{J} \leq \exp\left( {\left( {- \alpha + o(1)} \right)m} \right)$. Iterating \hyperlink{rec}{(11)} back to $T_{0}$ gives a decay exponent per coordinate of at least
+
+\begin{equation*}
+\FMdisplay{247}{0pt}{\alpha + 0.995\left( {0.292 - \alpha} \right) + o(1) \geq 0.29054 + o(1) > C.}
+\end{equation*}
+
+Since $\alpha \leq C < 0.292$, the accumulated errors have upper base at most $\exp\left( {- 1} \right)$. Sum over the intervals and laws, adding the short relations and the exceptions in \hyperlink{remove}{Lemma 4.1} and \hyperlink{new-law}{Lemma 4.2}. This proves the large-prime bound in \hyperlink{denom}{Theorem 2.2} subject to those two lemmas.
+
+\section[5 A replacement with small individual atoms]{\FMtarget{fresh}5\enspace{}A replacement with small individual atoms}
+
+To prove \hyperlink{new-law}{Lemma 4.2} we need a large probability for one congruence and a small probability for \textbf{each} word satisfying it. First we show that every relevant congruence involves many coordinates, even after reduction modulo a prime.
+
+For all large $m$, an original letter $Z$ or one from a dominating product law satisfies, with a common $a > 0$,
+
+\begin{equation*}
+\FMtarget{one-char}\FMdisplay{253}{3.9em}{\left| {{\mathbb{E}}\exp\left( {2\pi itZ} \right)} \right| \leq \exp\left( {- a{\operatorname{dist}\left( {2t,{\mathbb{Z}}} \right)}^{2}} \right).} \tag*{(12)}
+\end{equation*}
+
+In the squared modulus use the pair of letters $1, - 1$ for the original law and $0,2$ for the new ones. Both products of probabilities are bounded away from zero.
+
+\begin{fmstatement}
+\FMtarget{rect-test}\textbf{\color{ink}Lemma 5.1 (rectangular test).}\enspace Consider a matrix of height and width $m + O(1)$ with independent integer entries satisfying \hyperlink{one-char}{(12)} and bounded by two in magnitude. Fix $0 < \xi < 1$ and $A_{0} > 0$. For sufficiently large fixed $L,D$, the following event has probability at most $\exp\left( {- A_{0}m} \right)$ eventually. There is no rational column relation on at most $L$ indices, yet a set of at most $\left( {1 - \xi} \right)m$ columns is dependent over the rationals or modulo some prime $p > D$.
+\end{fmstatement}
+
+\emph{Proof.}~ For a linear test with $s$ nonzero coefficients modulo an odd prime $p$, Fourier inversion, Hölder with exponent $s$ and \hyperlink{one-char}{(12)} bound every atom by
+
+\begin{equation*}
+\FMdisplay{267}{0pt}{\frac{1}{p}\sum\limits_{j = 0}^{p - 1}\exp\left( {- as{\operatorname{dist}\left( {\frac{j}{p},{\mathbb{Z}}} \right)}^{2}} \right) \leq \frac{1}{p} + \frac{K}{\sqrt{s}}.}
+\end{equation*}
+
+Multiplication by a doubled nonzero coefficient permutes the residues. Two Gaussian integrals give the last bound. For rational relations clear denominators and reduce at arbitrarily large primes to drop the $\frac{1}{p}$.
+
+For a minimal rational dependence on $s > L$ columns expose $s - 1$ rows determining its coefficient line. Test that line on all remaining rows.
+
+It remains to count minimal modular dependences on rationally independent sets of $s$ columns. They have rank $s - 1$ modulo $p$. Choose $s - 1$ rows of that rank. They are rationally independent, so they extend to $s$ rows with nonzero rational determinant.
+
+To count without knowing $p$, fix the $s$ columns and $s$ rows first. Expose their square. Its nonzero determinant has $O\left( {m\log m} \right)$ prime divisors by Hadamard\textquoteright{}s inequality, none above $D$ for $s \leq L$ if $D > \left( {2\sqrt{L}} \right)^{L}$. At each prime giving rank $s - 1$ and a full-support null line, test that line on the other rows.
+
+In either count we sum over at most $4^{m + O{(1)}}$ choices of rows and columns, apart from polynomial factors. Exposure leaves at least $\xi m - O(1)$ independent rows at cost at most $\frac{1}{D} + \frac{K}{\sqrt{L}}$ each. Choose $L$, then $D$, large enough. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+Apply \hyperlink{rect-test}{Lemma 5.1} to the transpose of the original matrix with $\xi = \frac{1}{2}$, $A_{0} = 2$. Full row rank rules out rational dependence there. For each $p \mid q$ a primitive witness in \hyperlink{new-law}{Lemma 4.2} reduces to a nonzero relation modulo $p$. Thus outside the stated exception its support modulo \textbf{each} such prime exceeds $\frac{m}{2}$.
+
+\subsection[5.1 Two frequency ranges]{\FMtarget{frequencies}5.1\enspace{}Two frequency ranges}
+
+For $q,v,u,\alpha$ as in \hyperlink{new-law}{Lemma 4.2} we compare Fourier transforms at each frequency $h$ modulo $q$. Put
+
+\begin{equation*}
+\FMdisplay{298}{0pt}{r_{i} = \sin^{2}\left( {2\pi h\frac{v_{i}}{q}} \right),\quad B(h) = \sum\limits_{i}r_{i},\quad U_{i} = \left| {{\mathbb{E}}\exp\left( {2\pi ihv_{i}\frac{X}{q}} \right)} \right|,\quad U(h) = \prod\limits_{i}U_{i}.}
+\end{equation*}
+
+The two signs give $U_{i}^{2} \leq 1 - \left( {1 - \rho} \right)^{2}\left( {1 - 4\delta^{2}} \right)r_{i}$. Hence $U(h) \leq \exp\left( {- bB(h)} \right)$ eventually for $b = 0.499$. Fourier inversion gives $qP_{q}(v) \leq \sum_{h}U(h)$. Set $R = 10^{- 8}m$.
+
+Suppose $\sum_{B{(h)} > R}U(h) \geq 0.001qP_{q}(v)$. Here we can improve the product frequency by frequency. Use independent letters equal to zero with probability $p_{0}' = \frac{3}{4} - 5 \cdot 10^{- 11}$ and otherwise equiprobable $\pm 2$. Their Fourier factors are positive,
+
+\begin{equation*}
+\FMdisplay{307}{0pt}{\varphi_{i} = 1 - \left( {\frac{1}{2} + 10^{- 10}} \right)r_{i}.}
+\end{equation*}
+
+Since $\rho,\delta\rightarrow 0$, eventually $\varphi_{i}^{2} - U_{i}^{2} \geq \frac{r_{i}^{2}}{4} - 3 \cdot 10^{- 10}r_{i}$. For $U_{i} > 0$,
+
+\begin{equation*}
+\FMdisplay{311}{0pt}{\log\left( \frac{\varphi_{i}}{U_{i}} \right) \geq \frac{\varphi_{i}^{2} - U_{i}^{2}}{2\varphi_{i}^{2}} \geq \frac{r_{i}^{2}}{8} - 8 \cdot 10^{- 10}r_{i}.}
+\end{equation*}
+
+When $B(h) > R$ and $U(h) > 0$, summing gives at least $\frac{{B(h)}^{2}}{8m} - 8 \cdot 10^{- 10}B(h) \geq 4 \cdot 10^{- 18}m$. By Fourier inversion and positivity the probability of the congruence increases by a factor at least $0.001\exp\left( {4 \cdot 10^{- 18}m} \right)$, sufficient eventually. The largest word probability is $\left( p_{0}' \right)^{m} \leq u\exp\left( {- 10^{- 11}m} \right)$ by \hyperlink{cost}{(5)}.
+
+Otherwise the frequencies with $B(h) \leq R$ must supply almost the entire required sum. Define
+
+\begin{equation*}
+\FMtarget{M}\FMdisplay{318}{3.9em}{M(s) = \sum\limits_{B{(h)} \leq R}\exp\left( {- sbB(h)} \right),\quad M(1) \geq 0.999qP_{q}(v) \geq 0.999\exp\left( {\left( {0.31 - C} \right)m} \right).} \tag*{(13)}
+\end{equation*}
+
+The exponential growth in \hyperlink{M}{(13)} will let us ignore additive errors. We need a multiplicative gain from taking $s < 1$.
+
+\subsection[5.2 Growth of a ball of frequencies]{\FMtarget{doubling}5.2\enspace{}Growth of a ball of frequencies}
+
+\begin{fmstatement}
+\FMtarget{ball}\textbf{\color{ink}Lemma 5.2.}\enspace For fixed $0 < z < 1$,
+
+\begin{equation*}
+\FMtarget{gain}\FMdisplay{321}{3.9em}{\frac{M(z)}{M(1)} \geq \left( {1 - o(1)} \right) \times \left\{ \begin{matrix}
+2 & {z \leq \frac{1}{4}} \\
+2^{\frac{1 - z}{3}} & {z > \frac{1}{4}.}
+\end{matrix} \right.} \tag*{(14)}
+\end{equation*}
+\end{fmstatement}
+
+\emph{Proof.}~ By the sine addition formula and the Euclidean triangle inequality, $\sqrt{B}$ is subadditive. The ball $B \leq R$ contains no coset of a nontrivial subgroup. Otherwise it contains a translate of a subgroup of prime order $p$. On that translate, each of the more than $\frac{m}{2}$ coordinates nonzero modulo $p$ contributes an average of $\frac{1}{2}$ to $B$ by orthogonality, since $p$ is odd.
+
+If a sumset $S + T$ of nonempty finite sets in an abelian group contains no such coset, its size is at least $|S| + |T| - 1$. Induct on $|T|$, starting at one. Some $x + T$ meets $S$ without lying in it. Otherwise all differences of $T$ preserve $S$, forcing a coset in $S + T$. Replace $S,T$ by $S \cup \left( {x + T} \right),T \cap \left( {S - x} \right)$. Their sizes have the same sum, the second decreases and their sumset lies in $S + T$.
+
+For $A(t) = \left| \left\{ {h:B(h) \leq t} \right\} \right|$, adding the ball $B \leq \frac{t}{4}$ to itself gives $A(t) \geq 2A\left( \frac{t}{4} \right) - 1$ when $0 \leq t \leq R$. Fix $s > 0$ and integrate at $t = \min\left( {y,R} \right)$ against $sb\exp\left( {- sby} \right)\, dy$. On $\left\lbrack {0,\infty} \right)$ this gives
+
+\begin{equation*}
+\FMdisplay{349}{0pt}{M(s) \geq 2\sum\limits_{B{(h)} \leq \frac{R}{4}}\exp\left( {- 4sbB(h)} \right) - 1 \geq 2M\left( {4s} \right) - 2\exp\left( {- 3sb\frac{R}{4}} \right)M(s) - 1.}
+\end{equation*}
+
+At $s = \frac{1}{4}$, the additive error of one is negligible by \hyperlink{M}{(13)}. Monotonicity gives the first line of \hyperlink{gain}{(14)}. At $s = 1$ we get $M(4) \leq \left( {\frac{1}{2} + o(1)} \right)M(1)$. Hölder gives ${M(1)}^{4 - z} \leq {M(z)}^{3}{M(4)}^{1 - z}$ and hence the second line. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\subsection[5.3 A difference of two typical words]{5.3\enspace{}A difference of two typical words}
+
+We now seek a column whose transform dominates the summands of $M(z)$ for some $z < 1$. Let $T,T'$ be independent words of $m$ independent bits of mean $p$. The difference $2\left( {T - T'} \right)$ has Fourier factors
+
+\begin{equation*}
+\FMdisplay{361}{0pt}{1 - 4p\left( {1 - p} \right)r_{i} \geq \exp\left( {- zbr_{i}} \right),\quad z = \frac{- 2\log\left( {1 - 2p} \right)}{b},}
+\end{equation*}
+
+by concavity of the logarithm. The all-zero word has probability $\left( {1 - 2p\left( {1 - p} \right)} \right)^{m}$, which can exceed the word bound in \hyperlink{ratio}{(9)}. We therefore condition \textbf{each word separately} to have its number of ones within $10^{- 4}m$ of $pm$. Let $Y'$ be twice the difference of the independent conditioned words.
+
+Each conditioning discards at most $2\exp\left( {- 2 \cdot 10^{- 8}m} \right)$ in probability by Hoeffding\textquoteright{}s inequality. Thus the law is admissible for the parameters below, by comparison with the unconditioned law. The Fourier transform stays nonnegative since it is a squared modulus. It changes by at most $8\exp\left( {- 2 \cdot 10^{- 8}m} \right)$, uniformly $o\left( {\exp\left( {- zbB(h)} \right)} \right)$ on $B(h) \leq R$. Hence
+
+\begin{equation*}
+\FMtarget{typical}\FMdisplay{370}{3.9em}{\Pr\left( {vY' = 0\ \text{modulo}\ q} \right) \geq \left( {1 - o(1)} \right)\frac{M(z)}{q}.} \tag*{(15)}
+\end{equation*}
+
+Fixing the second word, a prescribed difference determines the first. Thus the largest atom of $Y'$ is bounded by the largest conditional bit-word probability. With $H(p) = - p\log p - \left( {1 - p} \right)\log\left( {1 - p} \right)$ this is at most
+
+\begin{equation*}
+\FMdisplay{373}{0pt}{\exp\left( {\left( {- H(p) + 10^{- 4}\left| {\log\left( \frac{1 - p}{p} \right)} \right| + o(1)} \right)m} \right).}
+\end{equation*}
+
+Indeed a specified word with $k$ ones has unconditioned probability $p^{k}\left( {1 - p} \right)^{m - k}$. We choose $p$ by the interval containing $\alpha$.
+
+\par\addvspace{.6em}\noindent\begin{minipage}{\linewidth}
+\FMtarget{laws}
+\par\medskip\noindent\begingroup\small\centering
+\setlength{\tabcolsep}{5pt}
+\FMfit{table 1}{\linewidth}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Range of $\alpha$} & $p$ & \textbf{$z$ below} & \textbf{$H(p)$ above} & \textbf{$\alpha + \log G$ above} \\
+\midrule
+$\left\lbrack {0,0.132} \right\rbrack$ & 0.030 & 0.249 & 0.134 & 0.693 \\
+$\left\lbrack {0.132,0.148} \right\rbrack$ & 0.035 & 0.291 & 0.151 & 0.295 \\
+$\left\lbrack {0.148,0.164} \right\rbrack$ & 0.040 & 0.335 & 0.167 & 0.301 \\
+$\left\lbrack {0.164,0.194} \right\rbrack$ & 0.050 & 0.423 & 0.198 & 0.297 \\
+$\left\lbrack {0.194,0.223} \right\rbrack$ & 0.060 & 0.513 & 0.226 & 0.306 \\
+$\left\lbrack {0.223,0.248} \right\rbrack$ & 0.070 & 0.605 & 0.253 & 0.314 \\
+$\left\lbrack {0.248,0.274} \right\rbrack$ & 0.080 & 0.699 & 0.278 & 0.317 \\
+$\left\lbrack {0.274,0.290} \right\rbrack$ & 0.090 & 0.796 & 0.302 & 0.321 \\
+\bottomrule
+\end{tabular}%
+}\par\endgroup\medskip
+
+\par\smallskip{\small \textbf{Table 1.} Choice of bit law. $G$ is the constant on the applicable line of \hyperlink{gain}{(14)}. The last three columns are bounds on the actual expressions, rounded outwards.\par}
+\end{minipage}\par\addvspace{.6em}
+
+To verify \hyperlink{laws}{Table~1}, reduce logarithm arguments to $\left\lbrack {1,2} \right\rbrack$ by powers of two and take ten terms of $\log x = 2\sum_{j \geq 0}\frac{t^{2j + 1}}{2j + 1}$ with $t = \frac{x - 1}{x + 1}$. The tail is at most $2\frac{t^{21}}{21\left( {1 - t^{2}} \right)}$.
+
+The entropy exceeds each right endpoint by more than $0.002$ and the conditioning correction is below $0.0004$. This gives the word bound. For the congruence, $\alpha + \log G \geq 0.295$ and $0.999\exp(0.295) > \exp(0.293)$. Thus \hyperlink{M}{(13)}, \hyperlink{gain}{(14)} and \hyperlink{typical}{(15)} give \hyperlink{ratio}{(9)}. Together the two frequency cases prove \hyperlink{new-law}{Lemma 4.2} with $d = 10^{- 11}$.
+
+\section[6 Removing a column at many primes]{\FMtarget{removal}6\enspace{}Removing a column at many primes}
+
+In \hyperlink{remove}{Lemma 4.1} one index must work over the rationals and at \textbf{every} prime power in $q$. Write $N = m + 1$. A \textbf{right relation} is a column $w$ with $Aw = 0$ in the specified ring. We work under the dominating product laws, allowing for the factor $\exp\left( {o(m)} \right)$.
+
+\subsection[6.1 Two right relations per prime]{\FMtarget{right}6.1\enspace{}Two right relations per prime}
+
+We can solve a right relation for the desired column if its coefficient is nonzero over the rationals, or a unit modulo $p^{e}$. The Chinese remainder theorem combines the expressions for the exact prime powers in $q$ into one expression modulo $q$.
+
+Fix an eligible $q$. At each exact prime power $p^{e}$ in $q$, choose two right relations modulo $p^{e}$ whose reductions modulo $p$ are independent. In Smith coordinates the last diagonal position works since $p^{e} \mid E_{A}$, and the surplus position gives a second relation. The change of basis stays invertible modulo $p$.
+
+Failure at $p^{e}$ requires a \textbf{common zero} modulo $p$. We can thus count failures using only distinct primes. Each common zero will give a summable factor $\frac{1}{p^{2}}$.
+
+\subsection[6.2 A small-order estimate]{6.2\enspace{}A small-order estimate}
+
+\begin{fmstatement}
+\FMtarget{small-order}\textbf{\color{ink}Lemma 6.1.}\enspace There exist constants $b_{0} > 0$, $\tau > 0$ and sufficiently large $L,D$ such that the following holds outside an event of probability at most $\exp\left( {- 4m} \right)$. Suppose there is no rational column relation on at most $L$ indices. For every squarefree $Q$ with $1 < Q \leq \exp\left( {b_{0}m} \right)$ supported on primes above $D$, each primitive right relation $w$ modulo $Q$ satisfies
+
+\begin{equation*}
+\FMtarget{dist}\FMdisplay{429}{3.9em}{\sum\limits_{i = 1}^{N}{\operatorname{dist}\left( {2\frac{w_{i}}{Q},{\mathbb{Z}}} \right)}^{2} \geq \tau m.} \tag*{(16)}
+\end{equation*}
+We may take $2b_{0} < a\tau$ with $a$ from \hyperlink{one-char}{(12)}.
+\end{fmstatement}
+
+Its proof is in \hyperlink{uniform}{\S{}7}. We may decrease $b_{0}$ and increase $L,D$ after it is proved.
+
+\subsection[6.3 Counting simultaneous zero coordinates]{\FMtarget{many}6.3\enspace{}Counting simultaneous zero coordinates}
+
+Take $Q$ as in \hyperlink{small-order}{Lemma 6.1}. For each $p \mid Q$ prescribe a pair of independent vectors in ${\mathbb{F}}_{p}^{N}$ and require both to be right relations. This gives two tests per prime on each row of the matrix.
+
+In Fourier inversion a nontrivial character selects a linear combination $u_{p}$ of the pair at each prime. At the active primes the combination is nonzero by independence. For their product $Q'$ we have $\sum_{p}\frac{u_{p}}{p} = \frac{w}{Q'}$ with $w = \sum_{p}\left( \frac{Q'}{p} \right)u_{p}$. Only the term for $p$ survives modulo $p$, so $w$ is primitive. If the pairs are right relations, so is $w$.
+
+Outside the exception of \hyperlink{small-order}{Lemma 6.1} each such $w$ must satisfy \hyperlink{dist}{(16)} at its own order. Discard families failing any of these deterministic tests. By \hyperlink{one-char}{(12)} every nonconstant Fourier term for a surviving family is at most $\exp\left( {- a\tau m} \right)$ in modulus, so one row passes with probability at most
+
+\begin{equation*}
+\FMdisplay{447}{0pt}{Q^{- 2}\left( {1 + Q^{2}\exp\left( {- a\tau m} \right)} \right).}
+\end{equation*}
+
+Since $2b_{0} < a\tau$, all $m$ rows pass with probability at most $\left( {1 + o(1)} \right)Q^{- 2m}$ uniformly. We restricted the list of families, leaving row probabilities unconditional.
+
+Let $s_{p}$ count the common zeros at $p$. Give each family weight $\exp\left( {F\sum_{p \mid Q}s_{p}} \right)$ with $F > 0$ fixed. Each coordinate has one zero pair out of $p^{2}$ possibilities. Summing even over dependent pairs bounds the total weight by
+
+\begin{equation*}
+\FMdisplay{456}{0pt}{\prod\limits_{p \mid Q}\left( {p^{2} - 1 + \exp(F)} \right)^{N} \leq Q^{2N}\exp\left( {N\frac{\exp(F)}{D - 1}} \right).}
+\end{equation*}
+
+Here $\sum_{p > D}\frac{1}{p^{2}} \leq \frac{1}{D - 1}$ and $Q^{2N}Q^{- 2m} = Q^{2}$. For fixed $\eta > 0$, Markov\textquoteright{}s inequality and a union over $Q \leq \exp\left( {b_{0}m} \right)$ bound the probability of a surviving family with $\sum s_{p} \geq \eta m$ by
+
+\begin{equation*}
+\FMtarget{pairs-est}\FMdisplay{462}{3.9em}{\left( {1 + o(1)} \right)\exp\left( {3b_{0}m + N\frac{\exp(F)}{D - 1} - F\eta m} \right).} \tag*{(17)}
+\end{equation*}
+
+Choose $F$ large enough, then $D$ large enough, to make this at most $\exp\left( {- 4m} \right)$.
+
+\subsection[6.4 Dividing the primes into groups]{\FMtarget{groups}6.4\enspace{}Dividing the primes into groups}
+
+\emph{Proof of \hyperlink{remove}{Lemma 4.1} assuming \hyperlink{small-order}{Lemma 6.1}.}~ With $b_{0},\tau$ fixed in \hyperlink{small-order}{Lemma 6.1}, set aside each prime above $\exp\left( {b_{0}\frac{m}{2}} \right)$ as a singleton. For the other distinct primes of $q$, start a new group whenever the product reaches $\exp\left( {b_{0}\frac{m}{2}} \right)$. Each product is at most $\exp\left( {b_{0}m} \right)$. Only the final group may fall short. A prime $q$ needs one group. Otherwise $q \leq \exp\left( {0.62m} \right)$, so altogether there are at most $J_{0} = 2 + \left\lceil \frac{1.24}{b_{0}} \right\rceil$ groups.
+
+Take $\eta = \frac{\varepsilon}{2J_{0} + 2}$, choose $F$ for \hyperlink{pairs-est}{(17)} and increase $L,D$ as needed there and in \hyperlink{rect-test}{Lemma 5.1} with $\xi = \eta$, $A_{0} = 4$. Outside this exception, every nonzero rational right relation and every nonzero relation at a singleton prime has fewer than $\eta m + 1$ zeros. Use a rational relation supplied by the extra column and one reduced relation at each singleton prime.
+
+For each other group, \hyperlink{pairs-est}{(17)} bounds the number of common zeros summed over its primes by $\eta m$. Thus \hyperlink{right}{\S{}6.1} leaves at most $\left( {J_{0} + 1} \right)\left( {\eta m + 1} \right) \leq \varepsilon m$ failures. All estimates hold simultaneously over the choices of groups. Including \hyperlink{small-order}{Lemma 6.1} and the change of law, the exceptional probability is at most $\exp\left( {- 2m} \right)$. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\section[7 Proof of the small-order estimate]{\FMtarget{uniform}7\enspace{}Proof of the small-order estimate}
+
+The extra column guarantees a rational right kernel. We adapt the triangular representation of \hyperlink{ref-RG}{[RG, \S{}4]} to this case, allowing arbitrary rank at one prime.
+
+The dominating laws can differ between columns but give $m$ independent rows of the same law. Let $Z$ have this law and put $P(w) = \Pr\left( {Zw = 0\ \text{modulo}\ Q} \right)$. All rows pass a fixed test with probability ${P(w)}^{m}$. To count vectors violating \hyperlink{dist}{(16)} we first prove
+
+\begin{equation*}
+\FMtarget{bounded}\FMdisplay{488}{3.9em}{P(w) \leq \frac{16}{Q}} \tag*{(18)}
+\end{equation*}
+
+for every right relation in \hyperlink{small-order}{Lemma 6.1}, taking $b_{0}$ sufficiently small and allowing an exception of probability $\exp\left( {- 6m} \right)$ when there is no short rational column relation.
+
+\subsection[7.1 An auxiliary probability]{7.1\enspace{}An auxiliary probability}
+
+Assume no rational relation on at most $L$ columns. For each $p \mid Q$ the reduction of $w$ has support larger than $L$ if $D > \left( {2\sqrt{L}} \right)^{L}$. Otherwise those columns have a nonzero minor of their full size divisible by $p > D$, contradicting Hadamard\textquoteright{}s inequality.
+
+To control a vector with large $P = P(w)$ we will generate many of its coordinates from earlier ones. Set $G = \exp(20)$. We first choose a fixed $0 < \lambda < \frac{1}{2}$ such that whenever $P > \frac{16}{Q}$ and the support condition holds,
+
+\begin{equation*}
+\FMtarget{big}\FMdisplay{501}{3.9em}{\Pr\left( {\sum\limits_{i}\varepsilon_{i}w_{i} = 0\ \text{modulo}\ Q} \right) \geq 2GP.} \tag*{(19)}
+\end{equation*}
+
+Here the $\varepsilon_{i}$ are independent, equal to each of $\pm 1$ with probability $\frac{\lambda}{4}$ and otherwise zero. With $S(h) = \sum_{i}{\operatorname{dist}\left( {h\frac{w_{i}}{Q},{\mathbb{Z}}} \right)}^{2}$, \hyperlink{one-char}{(12)} gives
+
+\begin{equation*}
+\FMdisplay{506}{0pt}{P \leq \frac{1}{Q}\sum\limits_{h\operatorname{mod}Q}\exp\left( {- aS(h)} \right)}
+\end{equation*}
+
+by doubling the frequencies modulo the odd order $Q$. The auxiliary factors $1 - \lambda\sin^{2}\left( {\pi h\frac{w_{i}}{Q}} \right)$ are positive with product at least $\exp\left( {- 2\pi^{2}\lambda S(h)} \right)$. Fix $R_{0}$ with $\exp\left( {a\frac{R_{0}}{2}} \right) \geq 4G$, an integer $k \geq 16G$, then $\lambda$ with $2\pi^{2}\lambda \leq \frac{a}{2}$ and $2\pi^{2}\lambda k^{2}R_{0} \leq \log 2$.
+
+If frequencies with $S(h) > R_{0}$ contribute at least $\frac{P}{2}$ to the upper bound, the auxiliary product improves their weights by a factor at least $4G$. Otherwise $H = \left\{ {h:S(h) \leq R_{0}} \right\}$ has more than $P\frac{Q}{2} > 8$ elements. Its $k$-fold sum lies in $S \leq k^{2}R_{0}$ by subadditivity of $\sqrt{S}$.
+
+This larger set contains no coset of a nontrivial subgroup once $L > 2\pi^{2}k^{2}R_{0}$. On a translate of a subgroup of prime order, each coordinate nonzero modulo that prime contributes on average at least $\frac{1}{2\pi^{2}}$ to $S$ by the sine bound. As $0 \in H$, all intermediate sums lie in the same set. Thus \hyperlink{doubling}{\S{}5.2} gives $\left| {kH} \right| \geq k\left( {|H| - 1} \right) + 1$. Each frequency there contributes at least $\frac{1}{2}$ to the auxiliary sum. Dividing by $Q$ gives \hyperlink{big}{(19)}.
+
+\subsection[7.2 A random triangular representation]{\FMtarget{representation}7.2\enspace{}A random triangular representation}
+
+Let $L_{i}$ be the auxiliary zero probability on the first $i$ coordinates. The Fourier factors lie in $\left\lbrack {0,1} \right\rbrack$, so
+
+\begin{equation*}
+\FMdisplay{534}{0pt}{1 = L_{0} \geq L_{1} \geq \ldots \geq L_{N} \geq 2GP.}
+\end{equation*}
+
+Declare $i$ free when $L_{i} < \left( {1 - \frac{\lambda}{4}} \right)L_{i - 1}$. As $L_{N} \geq \frac{1}{Q}$ by the constant Fourier term, the number $r$ of free indices satisfies
+
+\begin{equation*}
+\FMdisplay{539}{0pt}{r \leq \frac{\log Q}{- \log\left( {1 - \frac{\lambda}{4}} \right)} \leq \frac{m}{20}}
+\end{equation*}
+
+for sufficiently small $b_{0}$. At a nonfree index the small decrease lets us recover $w_{i}$ from earlier entries. By symmetry,
+
+\begin{equation*}
+\FMdisplay{542}{0pt}{\Pr\left( {\sum\limits_{j < i}\varepsilon_{ij}w_{j} = w_{i}\ \text{modulo}\ Q} \right) = \frac{L_{i} - \left( {1 - \frac{\lambda}{2}} \right)L_{i - 1}}{\frac{\lambda}{2}} \geq \frac{L_{i - 1}}{2} \geq GP.}
+\end{equation*}
+
+Draw independent auxiliary coefficient rows at the nonfree indices. For a fixed free set, form an $N$ by $r$ matrix $B$ with successive identity rows at the free indices and $B_{i} = \sum_{j < i}\varepsilon_{ij}B_{j}$ elsewhere. The first nonzero entry of $w$ is free. For fixed $w$ the independent tests above all pass with probability at least $\left( {GP} \right)^{N - r}$. On success $w = Bg$ modulo $Q$ with $g$ the vector of free entries.
+
+\subsection[7.3 Expose a spanning set at one prime]{7.3\enspace{}Expose a spanning set at one prime}
+
+If \hyperlink{bounded}{(18)} fails, reduce a witness to a smallest divisor $Q$ where failure persists. Choose a dyadic level $u \leq P(w) \leq 2u$, so $u \geq \frac{8}{Q}$. Write $Q = Q'p$ for a specified prime factor $p$. A hit modulo $Q$ implies a hit modulo $Q'$, so minimality gives $u \leq P(w) \leq P\left( {w\ \text{modulo}\ Q'} \right) \leq \frac{16}{Q'}$, even for $Q' = 1$.
+
+Fix $Q,u$ and the free set. Consider the event that $A$ admits such a witness. Draw $A$ and the corresponding $B$ independently. For the lower bound, select a witness using $A$ alone. By \hyperlink{representation}{\S{}7.2} the joint probability of this event and successful representation is at least $\left( {Gu} \right)^{N - r}$ times the matrix probability.
+
+For the upper bound keep only the existence of a represented witness with these atom bounds. Drop the selection rule and all other restrictions on $A$. Now fix $B$. The $r$ by $m$ matrix $W = B^{\top}A^{\top}$ has independent columns. For an actual witness $Bg_{\ast}$, the vector $g_{\ast}$ annihilates them modulo $Q$.
+
+Sum over fixed sets of $j \leq r$ column positions spanning modulo $p$, allowing every rank. Fix a possible reduction $g'$ of $g_{\ast}$ modulo $Q'$ with atom for $Bg'$ at most $\frac{16}{Q'}$. The exposed columns must pass its test, at cost at most $\left( \frac{16}{Q'} \right)^{j}$. From them alone choose any lift $g$ of $g'$ modulo $Q$ annihilating them with atom for $Bg$ at most $2u$. If none exists, this case is empty.
+
+The chosen $g$ kills each remaining column modulo $Q'$ since it agrees there with $g_{\ast}$. It kills it modulo $p$ by the spanning condition. Squarefreeness makes $p,Q'$ coprime, so this one test works modulo $Q$. Drop the spanning condition and pay at most $\left( {2u} \right)^{m - j}$ by independence. Summing over the $\left( Q' \right)^{r}$ reductions costs at most
+
+\begin{equation*}
+\FMdisplay{597}{0pt}{\left( Q' \right)^{r}\left( \frac{16}{Q'} \right)^{j}\left( {2u} \right)^{m - j} = 16^{j}\left( {2Q'u} \right)^{r - j}\left( {2u} \right)^{m - r} \leq 32^{r}\left( {2u} \right)^{m - r}}
+\end{equation*}
+
+since $Q'u \leq 16$. Even if $j < r$, each missing pivot costs only a constant factor.
+
+Divide by $\left( {Gu} \right)^{N - r}$ and use $\frac{1}{u} \leq Q$. The free sets and spanning positions give at most $2^{N + m}$ choices, and the orders and levels at most $\exp\left( {b_{0}m} \right)O\left( {m + 1} \right)$. This gives
+
+\begin{equation*}
+\FMdisplay{604}{0pt}{\exp\left( {\left( {2b_{0} + o(1)} \right)m} \right)2^{N + m}32^{\frac{m}{20}}\left( \frac{2}{G} \right)^{19\frac{m}{20}} \leq \exp\left( {- 6m} \right)}
+\end{equation*}
+
+for $b_{0} < 1$ and large $m$. This proves \hyperlink{bounded}{(18)}.
+
+\subsection[7.4 From the atom to distance]{7.4\enspace{}From the atom to distance}
+
+It remains to count vectors too close to the integer lattice. For fixed odd $Q$ the number failing \hyperlink{dist}{(16)} is at most
+
+\begin{equation*}
+\FMdisplay{608}{0pt}{\left( {\exp(1)\left( {1 + \sqrt{\pi\tau}Q} \right)} \right)^{N}.}
+\end{equation*}
+
+Indeed majorize their indicator by $\exp\left( {m - \sum_{i}\frac{{\operatorname{dist}\left( {2\frac{w_{i}}{Q},{\mathbb{Z}}} \right)}^{2}}{\tau}} \right)$, permute residues by doubling and sum the Gaussian tails by integrals. Keep only candidates satisfying \hyperlink{bounded}{(18)}. Each costs at most $\left( \frac{16}{Q} \right)^{m}$ for all rows. Choose $\tau$ small and $D$ large so that
+
+\begin{equation*}
+\FMdisplay{613}{0pt}{16\exp(1)\left( {\frac{1}{D} + \sqrt{\pi\tau}} \right) < \exp\left( {- 9} \right).}
+\end{equation*}
+
+The extra coordinate $N = m + 1$ and the sum over orders cost at most a constant times $\exp\left( {2b_{0}m} \right)$. Decrease $b_{0}$ until $2b_{0} < a\tau$ and add the exception in \hyperlink{bounded}{(18)}. This proves \hyperlink{small-order}{Lemma 6.1}. Later increases of $D,L$ in \hyperlink{many}{\S{}6.3} and \hyperlink{groups}{\S{}6.4} leave $b_{0}$ unchanged.
+
+\section[8 Orders on a fixed set of primes]{\FMtarget{small}8\enspace{}Orders on a fixed set of primes}
+
+\begin{fmstatement}
+\FMtarget{fixed-primes}\textbf{\color{ink}Proposition 8.1.}\enspace For any fixed $D \geq 2$, the probability of full row rank and a divisor $h$ of $E_{A}$ on primes $p \leq D$ with $\exp\left( {0.31m} \right) \leq h \leq D\exp\left( {0.31m} \right)$ has upper base less than $\exp\left( {- C} \right)$.
+\end{fmstatement}
+
+We return to the original matrix. At the fixed primes we can count annihilating characters directly, but even orders pose a problem. When every entry is a sign, the matrix modulo two is constant. A large family of characters can then annihilate it for parity reasons alone. In \hyperlink{parity}{\S{}8.3} we count relative to the size of this family.
+
+Consider all orders $q \leq \exp\left( {0.32m} \right)$ supported on the fixed primes. We first control their Fourier sums before revealing the zero positions. Put
+
+\begin{equation*}
+\FMdisplay{627}{0pt}{f(t) = \sqrt{1 - 0.98\sin^{2}\left( {\pi t} \right)}.}
+\end{equation*}
+
+At frequency $h$ the Fourier modulus for $X$ with coefficient $v_{i}$ is at most $f\left( {2h\frac{v_{i}}{q}} \right)$ for all large $m$, by \hyperlink{frequencies}{\S{}5.1}. The same holds conditional on $X \neq 0$. Thus we use the doubled frequency $g = 2h$ throughout.
+
+\subsection[8.1 A moment estimate under the uniform counting measure]{8.1\enspace{}A moment estimate under the uniform counting measure}
+
+\begin{fmstatement}
+\FMtarget{high}\textbf{\color{ink}Lemma 8.2.}\enspace Fix $A_{1} > 0$. There are constants $K$ and $b_{1} > 0$ such that for any $q \leq \exp\left( {0.32m} \right)$ the following holds for all but a fraction at most $\exp\left( {- A_{1}m} \right)$ of the vectors $v$ modulo $q$. Simultaneously for every $I \subseteq \lbrack m\rbrack$ of size at least $0.99m$,
+
+\begin{equation*}
+\FMtarget{moment-bound}\FMdisplay{644}{3.9em}{\sum\limits_{g\operatorname{mod}q,\ \text{ord}{(g)} > K}\prod\limits_{i \in I}f\left( {g\frac{v_{i}}{q}} \right) \leq \exp\left( {- b_{1}m} \right).} \tag*{(20)}
+\end{equation*}
+Here $\text{ord}(g) = \frac{q}{\gcd\left( {g,q} \right)}$.
+\end{fmstatement}
+
+\emph{Proof.}~ For fixed $I$ take the $k$th moment over uniform $v$. By independence a tuple $g_{1},\ldots,g_{k}$ contributes the $|I|$th power of
+
+\begin{equation*}
+\FMdisplay{651}{0pt}{{\mathbb{E}}_{x}\prod\limits_{j = 1}^{k}f\left( {g_{j}\frac{x}{q}} \right),}
+\end{equation*}
+
+with $x$ uniform modulo $q$. Choose a maximal subtuple with no nontrivial relation modulo $q$ having coefficients in $\left\{ {0, \pm 1} \right\}$. If it has length $r$, there are $O_{k}\left( q^{r} \right)$ possible tuples, since maximality expresses each remaining frequency as a signed sum of selected ones.
+
+Large $r$ gives cancellation. Drop the unselected factors and apply Cauchy\textendash{}Schwarz. Since ${f(t)}^{2} = 0.51 + 0.49\cos\left( {2\pi t} \right)$, only the constant term survives averaging the product of the squares. Thus the squared expectation is at most $0.51^{r}$. As
+
+\begin{equation*}
+\FMdisplay{661}{0pt}{0.32 + 0.99\frac{\log(0.51)}{2} < - 0.01,}
+\end{equation*}
+
+the total from $r \geq r_{0}$ is at most $O_{k}\left( {\exp\left( {- 0.01r_{0}m} \right)} \right)$.
+
+For $r < r_{0}$ we need the large orders of the frequencies. Each $k$th moment is at most $\frac{1}{K} + \frac{K_{0}}{\sqrt{k}}$ for an absolute $K_{0}$, by summing ${f(t)}^{k} \leq \exp\left( {- 1.96k{\operatorname{dist}\left( {t,{\mathbb{Z}}} \right)}^{2}} \right)$ on the subgroup of order $\text{ord}\left( g_{j} \right)$. Hölder on all $k$ factors gives the same bound on the product expectation. These tuples contribute at most
+
+\begin{equation*}
+\FMdisplay{671}{0pt}{O_{k}\left( {\exp\left( {0.32r_{0}m} \right)\left( {\frac{1}{K} + \frac{K_{0}}{\sqrt{k}}} \right)^{0.99m}} \right).}
+\end{equation*}
+
+Choose $r_{0}$ large, then $k,K$ large, making both exponents less than $- A_{1} - 3$. Take $0 < b_{1} < \frac{1}{k}$, apply Markov\textquoteright{}s inequality and sum over at most $2^{m}$ choices of $I$. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\subsection[8.2 Restricting the list before conditioning]{\FMtarget{fixed-atoms}8.2\enspace{}Restricting the list before conditioning}
+
+Take $A_{1} = 10 + \log\left( {4D} \right)$ in \hyperlink{high}{Lemma 8.2}. We must turn its small fraction of bad vectors into a small probability for matrices. Make two exclusions under the unconditional law.
+
+First exclude primitive annihilators at orders $3 \leq d \leq K$ supported on fewer than $\gamma m$ coordinates. Some coefficient has additive order greater than two. Given the other letters, at most one choice works there, so each candidate costs at most $p_{\ast}^{N}$ with $p_{\ast}\rightarrow\frac{1}{2}$. There are at most $K\exp\left( {\left( {H(\gamma) + \gamma\log K + o(1)} \right)m} \right)$ candidates. Choose $\gamma > 0$ small enough to bound the probability by $\exp\left( {- 0.4m} \right)$.
+
+Second exclude primitive annihilators on our list that fail \hyperlink{moment-bound}{(20)} and have $P_{q}(v) \leq 4\frac{D}{q}$. By \hyperlink{high}{Lemma 8.2} this costs at most
+
+\begin{equation*}
+\FMdisplay{688}{0pt}{\sum\limits_{q \leq \exp{({0.32m})}}q^{m}\exp\left( {- A_{1}m} \right)\left( {4\frac{D}{q}} \right)^{N} \leq \exp\left( {- m} \right).}
+\end{equation*}
+
+Why is it enough to exclude failures with this extra probability bound? If some primitive annihilator has $P_{q}(v) > \frac{4}{q}$, reduce it to the smallest divisor $q$ where this persists. For any prime $p \mid q$, reduction modulo $\frac{q}{p}$ preserves primitivity. A hit modulo $q$ implies one modulo $\frac{q}{p}$, so minimality gives $P_{q}(v) \leq 4\frac{p}{q} \leq 4\frac{D}{q}$, even for $\frac{q}{p} = 1$. The second exclusion now gives \hyperlink{moment-bound}{(20)} for this witness.
+
+In Fourier inversion $g = 2h = 0$ occurs once for odd $q$, twice for even $q$, contributing at most one per term. Order two for $g$ requires $4 \mid q$ and $\frac{h}{q} = \frac{1}{4}$ or $\frac{3}{4}$. An odd coordinate of $v$ then gives modulus at most $\rho + 2|\delta| = o(1)$. For $3 \leq d = \text{ord}(g) \leq K$, reduction modulo $d$ gives a primitive annihilator with at least $\gamma m$ nonzero coordinates. On each, $g\frac{v_{i}}{q}$ has distance at least $\frac{1}{K}$ from an integer. The product is exponentially small.
+
+There are at most $2\sum_{d \leq K}d$ frequencies of bounded order. All remaining products sum in modulus to at most $2\exp\left( {- b_{1}m} \right)$ by \hyperlink{moment-bound}{(20)}. Thus $P_{q}(v) \leq \frac{2 + o(1)}{q}$, a contradiction. Every surviving primitive annihilator therefore satisfies $P_{q}(v) \leq \frac{4}{q}$ and hence \hyperlink{moment-bound}{(20)}.
+
+\subsection[8.3 Counting after fixing the zero positions]{\FMtarget{parity}8.3\enspace{}Counting after fixing the zero positions}
+
+Take $0 < \lambda < \min\left( {\frac{\gamma}{2},0.005} \right)$. By a union bound and $\rho\rightarrow 0$, the event that any row or column has more than $\lambda m$ zeros has upper base zero. Expose the zero positions. This mask determines the group $K_{2}$ of annihilating characters killed by two, since it determines the left kernel modulo two.
+
+Fix a candidate satisfying the support and moment bounds above. In one column the visible coordinates form an allowed $I$ in \hyperlink{moment-bound}{(20)}. At orders $3$ through $K$ at least $\gamma\frac{m}{2}$ of the relevant coordinates remain visible. Thus the terms with $\text{ord}(g) > 2$ still have negligible total modulus.
+
+For even $q$, choose one odd coordinate of $v$. It is visible in all but at most $\lambda m$ columns. When $g$ has order two its factor there has modulus at most $2|\delta|$. In each exceptional column the two possible terms cost at most one each, doubling the bound from $g = 0$. For odd $q$ there is only the constant term at these low orders. Conditional on the mask, multiplying the independent column bounds gives annihilation probability at most
+
+\begin{equation*}
+\FMtarget{masked}\FMdisplay{731}{3.9em}{\left\{ \begin{matrix}
+{q^{- N}\exp\left( {o(m)} \right)} & {q\ \text{odd}} \\
+{\left( \frac{2}{q} \right)^{N}\exp\left( {\left( {\lambda\log 2 + o(1)} \right)m} \right)} & {q\ \text{even}.}
+\end{matrix} \right.} \tag*{(21)}
+\end{equation*}
+
+The signs were conditioned only on the mask. The other restrictions selected the candidates for the count.
+
+Let $Y$ count all annihilating characters of the listed orders, including the trivial one. Let $\mathcal{G}$ impose full row rank, the mask condition and the two exclusions in \hyperlink{fixed-atoms}{\S{}8.2}. An odd order $q$ gives at most $q^{m}$ candidates. For even $q$ the parity vector of $v$ lies in $K_{2}$, leaving at most $\left| K_{2} \right|\left( \frac{q}{2} \right)^{m}$ candidates.
+
+Divide the count by $\left| K_{2} \right|$ before taking expectations conditional on the mask. Multiplying by \hyperlink{masked}{(21)} leaves at most $\frac{2}{q}$ per order apart from a common exponential factor. Summing up to $\exp\left( {0.32m} \right)$ gives
+
+\begin{equation*}
+\FMdisplay{743}{0pt}{{\mathbb{E}}\left\lbrack {1_{\mathcal{G}}\frac{Y}{\left| K_{2} \right|}} \right\rbrack \leq \exp\left( {\left( {\lambda\log 2 + o(1)} \right)m} \right).}
+\end{equation*}
+
+On the event of \hyperlink{fixed-primes}{Proposition 8.1} take a cyclic subgroup $H$ of order $h$. Every character in $HK_{2}$ has order dividing $2h \leq \exp\left( {0.32m} \right)$ eventually, on permitted primes. Thus $\frac{Y}{\left| K_{2} \right|} \geq \frac{h}{\left| {H \cap K_{2}} \right|} \geq \frac{h}{2}$, since $H$ has at most two elements killed by two. Markov\textquoteright{}s inequality saves exponent at least $0.31 - \lambda\log 2 > C$. Every discarded probability has upper base below $\exp\left( {- C} \right)$ as well. This proves \hyperlink{fixed-primes}{Proposition 8.1} and completes \hyperlink{denom}{Theorem 2.2} by \hyperlink{split}{\S{}3} and \hyperlink{swap}{\S{}4}, hence \hyperlink{ternary}{Theorem 2.1} and \hyperlink{main}{Theorem 1.1}.
+
+\section[9 Which vertices appear in a span?]{\FMtarget{span}9\enspace{}Which vertices appear in a span?}
+
+Sample $r$ independent rows under \hyperlink{law}{(3)}. A signed triple uses three distinct row indices with coefficients $\pm 1$, up to simultaneous reversal. It succeeds if the sum is a sign vector. Let $t_{j}$ be the probability that a signed sum of three original letters with $j$ minus signs is $\pm 1$. Since $t_{0} = t_{3}$ and $t_{1} = t_{2}$, the expected number of successes is
+
+\begin{equation*}
+\FMdisplay{759}{0pt}{T_{r} = \binom{r}{3}\left( {t_{0}^{n} + 3t_{1}^{n}} \right).}
+\end{equation*}
+
+As before, an extra vertex differs from every sampled row and its negative.
+
+\begin{fmstatement}
+\FMtarget{triples}\textbf{\color{ink}Proposition 9.1.}\enspace For each sequence satisfying \hyperlink{law}{(3)}, uniformly in $1 \leq r < n$, the probability of an extra sign vector is $T_{r} + O\left( \nu^{n} \right)$ for some $\nu < \frac{3}{4}$. Except with probability $O\left( \nu^{n} \right)$ all extra sign vectors come from successful triples, at most one triple succeeds and, if one succeeds, both signs of its sum are extra.
+\end{fmstatement}
+
+\emph{Proof.}~ For fair signs each triple succeeds in one coordinate with probability $\frac{3}{4}$. Two distinct triples have strictly smaller joint probability. On the same support their forbidden opposite pairs of assignments differ. On distinct supports force the second triple to fail. At least one letter of the first is still free, so we can arrange success there. There are finitely many overlap types and their probabilities converge to the fair ones. Even summing over all choices gives upper base below $\frac{3}{4}$. A triple copying a sampled row up to sign forces a nontrivial relation on at most four rows, of upper base at most $\frac{1}{2}$.
+
+Now suppose there is an extra vertex outside the signed triples. Select one, $y$, using only the sample. Pad with independent original rows to $n - 1$ rows, then append $y$ to make a singular square.
+
+Among the first $n - 1$ rows, a pair or signed four costs upper base at most $\frac{1}{2}$, as does a column prescription tested just on these rows. These bounds are unconditional. A row prescription involving $y$ must use a padding row, since otherwise $y$ would be a sampled row up to sign or a signed triple. Given the sample, fix the prescription and test one such padding row after exposing the others. It costs at most $p_{\ast}^{n}$.
+
+In all remaining cases the square lies outside $D_{2} \cup D_{4}$. Given the first $n - 1$ rows, a fresh original row equals $y$ with probability at least
+
+\begin{equation*}
+\FMdisplay{778}{0pt}{\left( {\left( {1 - \rho} \right)\left( {\frac{1}{2} - |\delta|} \right)} \right)^{n} = 2^{- n}\exp\left( {- o(n)} \right).}
+\end{equation*}
+
+Thus \hyperlink{ternary}{Theorem 2.1} bounds the probability of these cases by $2^{n}\exp\left( {o(n)} \right)O\left( \theta^{n} \right)$. All errors admit a common base below $\frac{3}{4}$. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+This proves \hyperlink{extra}{Theorem 1.2} on setting $t_{0} = t_{1} = \frac{3}{4}$. For $r = 1,2$ use $\binom{r}{3} = 0$. For $3 \leq r < n$ the error is exponentially small relative to $T_{r}$.
+
+\subsection[9.1 How a rare column relation changes the mean]{\FMtarget{mean}9.1\enspace{}How a rare column relation changes the mean}
+
+Let $r = n - 1$ and let $S$ count all sign vertices in the span. A single column relation can make $S$ exponential in $n$. The exceptional event in \hyperlink{triples}{Proposition 9.1} therefore needs a separate analysis for the mean.
+
+\begin{fmstatement}
+\FMtarget{expectation}\textbf{\color{ink}Corollary 9.2.}\enspace With the probabilities of \hyperlink{varying}{(4)} and some $\nu < \frac{3}{4}$,
+
+\begin{equation*}
+\FMtarget{mean-full}\FMdisplay{792}{3.9em}{\begin{matrix}
+{{\mathbb{E}}S =} & {2{r\left( {1 - \rho} \right)}^{n} + 2T_{r} + 2^{n - 1}\binom{n}{2}\left( {p_{0}^{r} + p_{1}^{r}} \right)} \\
+ & {+ \frac{3}{8}2^{n}\binom{n}{4}\left( {w_{0}^{r} + 4w_{1}^{r} + 3w_{2}^{r}} \right) + O\left( \nu^{n} \right).}
+\end{matrix}} \tag*{(22)}
+\end{equation*}
+
+In particular for fair signs,
+
+\begin{equation*}
+\FMdisplay{793}{0pt}{{\mathbb{E}}S = \left( {n - 1} \right)\left( {n + 2} \right) + 8\left( {\binom{n - 1}{3} + \binom{n}{4}} \right)\left( \frac{3}{4} \right)^{n} + O\left( \nu^{n} \right).}
+\end{equation*}
+\end{fmstatement}
+
+\emph{Proof.}~ Write $A$ for the sample and append an independent original row to form $M$. If $A$ is row deficient and the new row hits any of its $S$ sign vertices, the rank stays below $n - 1$. These hits are disjoint. Thus
+
+\begin{equation*}
+\FMdisplay{799}{0pt}{\left( {\left( {1 - \rho} \right)\left( {\frac{1}{2} - |\delta|} \right)} \right)^{n}{\mathbb{E}}\left\lbrack {S1_{\operatorname{rank}A < n - 1}} \right\rbrack \leq \Pr\left( {\operatorname{rank}M \leq n - 2} \right).}
+\end{equation*}
+
+By \hyperlink{delete}{\S{}2.2} the right side has upper base at most $\frac{1}{4}$. Hence the deficient part of the mean has upper base at most $\frac{1}{2}$.
+
+At full row rank the span is a hyperplane. A column pair or signed four determines it uniquely, giving $S = 2^{n - 1}$ or $\left( \frac{3}{8} \right)2^{n}$, respectively. No two such prescriptions can coexist. A specified prescription together with row rank failure costs upper base at most $\frac{1}{4}$ by deleting a pivot column and applying \hyperlink{ternary}{Theorem 2.1} to the remaining square. This gives both column terms of \hyperlink{mean-full}{(22)} up to error of upper base at most $\frac{1}{2}$.
+
+At full rank without those prescriptions, linear independence makes the signed copies of zero-free rows and successful triple sums all distinct. We may count both signs of each unconditionally. Indeed there are only polynomially many candidates and the excluded cases of row rank failure or column prescriptions have upper base at most $\frac{1}{2}$ by \hyperlink{delete}{\S{}2.2}.
+
+Appending any further sign vertex gives a singular square outside $D_{2} \cup D_{4}$. Testing a fresh original row as above bounds the mean number of such vertices by $2^{n}\exp\left( {o(n)} \right)O\left( \theta^{n} \right)$. Summing proves the formula. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\subsection[9.2 Checks at a fixed size]{\FMtarget{finite}9.2\enspace{}Checks at a fixed size}
+
+Let $N_{2}$ and $N_{4}$ count pair and signed four prescriptions on either side. At every $n$,
+
+\begin{equation*}
+\FMdisplay{813}{0pt}{\Pr\left( {\operatorname{rank}M < n,N_{2} = 0} \right) \geq {\mathbb{E}}\left\lbrack {N_{4} - \binom{N_{4}}{2} - N_{4}N_{2}} \right\rbrack.}
+\end{equation*}
+
+This follows pointwise from two-term inclusion\textendash{}exclusion. To exclude zero rows and columns as well, subtract $2n\rho^{n}$. For the span use the same inequality with the number of successful triples and subtract every occurrence that copies a sampled row up to sign. The subtracted count can repeat the same triple.
+
+\par\addvspace{.6em}\noindent\begin{minipage}{\linewidth}
+\FMtarget{numbers}
+\par\medskip\noindent\begingroup\small\centering
+\setlength{\tabcolsep}{5pt}
+\FMfit{table 2}{\linewidth}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+$n$ & \textbf{Target for fair signs} & \textbf{Reference} & \textbf{Lower bound / reference} \\
+\midrule
+20 & Singular outside $D_{2}$ & ${\mathbb{E}}N_{4}$ & $> 0.9960$ \\
+24 & Singular outside $D_{2}$ & ${\mathbb{E}}N_{4}$ & $> 0.9994$ \\
+24 & Extra vertex, $r = 23$ & $T_{r}$ & $0$ \\
+60 & Extra vertex, $r = 59$ & $T_{r}$ & $> 0.9949$ \\
+\bottomrule
+\end{tabular}%
+}\par\endgroup\medskip
+
+\par\smallskip{\small \textbf{Table 2.} Finite lower bounds, clipped at zero. At $n = 24$, $T_{23} > 7$, so the expected number of successful triples cannot serve as a probability.\par}
+\end{minipage}\par\addvspace{.6em}
+
+For two prescriptions on the same side one sums over their overlap size and the relative signs, with one representative per overall sign. For opposite sides, condition on the intersection of their prescribed rows and columns. Enumerate the allowed columns in that corner while keeping the partial row sums. The remaining tests are disjoint. This gives \hyperlink{numbers}{Table~2} and works without any asymptotic input. It does not bound the other causes from above.
+
+\section[Verification]{Verification}
+
+Each Lean comparison named here is a folder in \FMcode{Review}. Its file \FMcode{Challenge.lean} states the results and imports only Mathlib, \FMcode{Solution.lean} proves them, and \FMcode{comparator.json} lists the statements to compare.
+
+\textbf{Checked in Lean.} None of these comparisons assumes an outside theorem.
+
+\begin{itemize}
+\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionTwoTerms/Challenge.lean}{\FMcode{ExpansionTwoTerms}} has 3 statements. They give \hyperlink{main}{Theorem 1.1} and \hyperlink{ternary}{Theorem 2.1} with all assertions about exclusions, for $\theta = \left( \frac{3}{8} \right)\exp\left( {- 5 \cdot 10^{- 12}} \right)$.
+\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionDenominator/Challenge.lean}{\FMcode{ExpansionDenominator}} has 3. They give \hyperlink{denom}{Theorem 2.2}, the inequality $\exp\left( {- C} \right) < \frac{3}{4}$ and a version that is uniform over a window of laws.
+\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionExtraVertices/Challenge.lean}{\FMcode{ExpansionExtraVertices}} has 3. They give \hyperlink{extra}{Theorem 1.2} and \hyperlink{triples}{Proposition 9.1}, uniformly in $1 \leq r < n$.
+\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionVertexMean/Challenge.lean}{\FMcode{ExpansionVertexMean}} has 3. They give both formulas of \hyperlink{expectation}{Corollary 9.2}.
+\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionReplacement/Challenge.lean}{\FMcode{ExpansionReplacement}} has 6. They give the criterion \hyperlink{primitive}{(8)}, \hyperlink{orders}{Lemma 3.1}, \hyperlink{remove}{Lemma 4.1}, \hyperlink{new-law}{Lemma 4.2} with $d = 10^{- 11}$, the bound for the large primes of \hyperlink{split}{\S{}3} and \hyperlink{fixed-primes}{Proposition 8.1}.
+\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionReplacementTools/Challenge.lean}{\FMcode{ExpansionReplacementTools}} has 6. They give \hyperlink{one-char}{(12)}, \hyperlink{rect-test}{Lemma 5.1}, \hyperlink{small-order}{Lemma 6.1} with the bound \hyperlink{bounded}{(18)}, \hyperlink{high}{Lemma 8.2}, the bound on sumsets in the proof of \hyperlink{ball}{Lemma 5.2} and \hyperlink{ball}{Lemma 5.2} itself.
+\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionLawTable/Challenge.lean}{\FMcode{ExpansionLawTable}} has 4 on \hyperlink{laws}{Table~1} and the numerical claims after it.
+\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionSecondSteps/Challenge.lean}{\FMcode{ExpansionSecondSteps}} has 3 on assertions inside the proofs. They give the base $\frac{1}{4}$ at rank at most $n - 2$ in \hyperlink{delete}{\S{}2.2}, the base $\frac{1}{2}$ for the deficient part in \hyperlink{mean}{\S{}9.1}, and the relative error after \hyperlink{triples}{Proposition 9.1}.
+\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionFiniteSizes/Challenge.lean}{\FMcode{ExpansionFiniteSizes}} has 6 on \hyperlink{finite}{\S{}9.2}. They give the expected numbers and the three lower bounds at every size.
+\end{itemize}
+
+The stronger denominator estimate does not follow from the exponent bound already checked in Paper 4. The only analytic input from that paper is Paper 4 \hyperlink{ref-RG}{[RG, (10.1)]}, used in \hyperlink{delete}{\S{}2.2}. There \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionSteps/Challenge.lean}{\FMcode{ExpansionSteps}} states it for every prescribed space and all centers. The library lemma \FMcode{Prescribed.uniform\_atoms} in \FMcode{Expansion\allowbreak{}Proof/Prescribed\allowbreak{}Projection.lean} covers all centers. The zero-center comparison alone would not suffice for \hyperlink{delete}{\S{}2.2}.
+
+\textbf{Finite replacement.} In \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionSwitch/Challenge.lean}{\FMcode{ExpansionSwitch}}, \FMcode{exchange} swaps a column and a fresh word, \FMcode{one\_step} proves the two estimates at a fixed index and \FMcode{many\_steps} sums them with an exceptional term. These prove the weighted count in \hyperlink{reverse}{\S{}4.3} given the removal, loss and test bounds. The estimates supplying those hypotheses, including \hyperlink{new-law}{Lemma 4.2} and \hyperlink{remove}{Lemma 4.1}, are in \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionReplacement/Challenge.lean}{\FMcode{ExpansionReplacement}}.
+
+\textbf{Proved only on paper.} \hyperlink{switch}{Proposition 4.3} and the displays \hyperlink{last-est}{(10)} and \hyperlink{rec}{(11)} have no statement of their own, because the Lean proof of \hyperlink{denom}{Theorem 2.2} takes a different form there. Every other theorem, lemma, proposition and corollary is stated, but several displays inside the proofs are not. The values in \hyperlink{numbers}{Table~2} and $T_{23} > 7$ come from programs.
+
+\textbf{Differences.} The comparisons \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionReplacement/Challenge.lean}{\FMcode{ExpansionReplacement}} and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionReplacementTools/Challenge.lean}{\FMcode{ExpansionReplacementTools}} bound probabilities uniformly for $\rho \leq w$ and $|\delta| \leq w$ with a fixed $w > 0$, in place of sequences of laws. In \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionSecondSteps/Challenge.lean}{\FMcode{ExpansionSecondSteps}} an upper base of at most $b$ is a bound $c^{n}$ for every $c > b$ and all large $n$.
+
+\textbf{Checks.} The 10 comparisons have 40 statements in all. With Lean and Mathlib 4.37.0, Comparator matched every statement with its proof, and three kernels accepted the proofs: Lean\textquoteright{}s own, NanoDa and con-ron. The proofs use no axioms other than \FMcode{propext}, \FMcode{Quot.sound} and \FMcode{Classical.choice}. The runs were made on an existing build and without Comparator\textquoteright{}s inner sandbox, which the container does not allow. They do not show that a statement says what the paper claims.
+
+\textbf{Reproduction.} The finite calculations use exact rational arithmetic. In the accompanying scripts, \FMcode{second\_term.py} computes \hyperlink{numbers}{Table~2} and \FMcode{test\_second\_term.py} checks the intersection counts by separate finite enumerations. The file \FMcode{test\_second\_term\_proof.py} reads \hyperlink{laws}{Table~1} from the source, checks its inequalities with rational enclosures for logarithms, and tests the finite removal and sumset arguments in small examples. These calculations do not verify an asymptotic probability.
+
+\section[AI disclosure]{AI disclosure}
+
+Large language models contributed ideas, drafted and checked proofs, and wrote code and text. Errors may remain in the arguments or in the translation of mathematical claims into formal statements. This paper has not been peer reviewed.
+
+\section[References]{References}
+
+\FMreference{\FMtarget{ref-AD}[AD]} R. Arratia and S. DeSalvo. \href{https://doi.org/10.1007/s00026-013-0176-7}{\emph{On the singularity of random Bernoulli matrices \textemdash{} novel integer partitions and lower bound expansions}}. \emph{Ann. Comb.} \textbf{17} (2013), 251\textendash{}274. \href{https://arxiv.org/abs/1105.2834v2}{Preprint}, whose numbering is used here.
+
+\FMreference{\FMtarget{ref-B}[B]} V. Blinovsky. \href{https://arxiv.org/abs/1511.05283v7}{\emph{Tight asymptotic of probability of singularity of $n \times n$ random matrix with uniform distributed $\pm 1$ entries}}. arXiv:1511.05283v7 (2025).
+
+\FMreference{\FMtarget{ref-HSW}[HSW]} X. Hu, Z. Song and X. Wu. \href{https://arxiv.org/abs/2609.39463v2}{\emph{Sharp singularity asymptotics for discrete random matrices}}. arXiv:2609.39463v2 (2026).
+
+\FMreference{\FMtarget{ref-I}[I]} A. A. Irmatov. \href{https://arxiv.org/abs/2405.05082v1}{\emph{On linear-combinatorial problems associated with subspaces spanned by $\left\{ {\pm 1} \right\}$-vectors}}. arXiv:2405.05082v1 (2024).
+
+\FMreference{\FMtarget{ref-KKS}[KKS]} J. Kahn, J. Komlós and E. Szemerédi. \href{https://doi.org/10.1090/S0894-0347-1995-1260107-2}{\emph{On the probability that a random $\pm 1$-matrix is singular}}. \emph{J. Amer. Math. Soc.} \textbf{8} (1995), 223\textendash{}240. \href{https://doi.org/10.7282/t3-d1px-7341}{Rutgers copy}.
+
+\FMreference{\FMtarget{ref-RG}[RG]} D. Remahl. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/expansion/paper.pdf}{\emph{A strict exponential gap for sign matrix singularity and a finite expansion for corank}}. Paper 4, version 2 (2027).
+
+\FMreference{\FMtarget{ref-T}[T]} K. Tikhomirov. \href{https://doi.org/10.4007/annals.2020.191.2.6}{\emph{Singularity of random Bernoulli matrices}}. \emph{Ann. of Math.} \textbf{191} (2020), 593\textendash{}634. \href{https://arxiv.org/pdf/1812.09016v4}{Preprint}.
+
+\FMreference{\FMtarget{ref-TV2}[TV2]} T. Tao and V. Vu. \href{https://doi.org/10.1090/S0894-0347-07-00555-3}{\emph{On the singularity probability of random Bernoulli matrices}}. \emph{J. Amer. Math. Soc.} \textbf{20} (2007), 603\textendash{}628. \href{https://arxiv.org/pdf/math/0501313v2}{Preprint}.
+
+\FMreference{\FMtarget{ref-X}[X]} X. Xie. \href{https://arxiv.org/abs/2609.29756v2}{\emph{Boolean threshold functions, neuron capacity, and memory retrieval}}. arXiv:2609.29756v2 (2026).
+\end{document}

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.DiagonalFixed.Challenge",
+  "solution_module": "Review.DiagonalFixed.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.DiagonalFixed.rectangle",
+    "FiniteMath.Verification.DiagonalFixed.square",
+    "FiniteMath.Verification.DiagonalFixed.square_minor",
+    "FiniteMath.Verification.DiagonalFixed.square_sparse"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

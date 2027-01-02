@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.SymmetricRepair.Challenge",
+  "solution_module": "Review.SymmetricRepair.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SymmetricRepair.repair_sum",
+    "FiniteMath.Verification.SymmetricRepair.repair_det",
+    "FiniteMath.Verification.SymmetricRepair.repair_rank",
+    "FiniteMath.Verification.SymmetricRepair.attach_rank"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

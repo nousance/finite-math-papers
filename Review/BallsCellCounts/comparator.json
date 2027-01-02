@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.BallsCellCounts.Challenge",
+  "solution_module": "Review.BallsCellCounts.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsCellCounts.coordinates_exist",
+    "FiniteMath.Verification.BallsCellCounts.coordinates_free",
+    "FiniteMath.Verification.BallsCellCounts.cell_counts"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,6 @@
+All displayed pairs and the six larger systems have the expected dual spanning counts.
+Active axes 4 families by size of test list [('1/2', 1, 40), ('1/2', 2, 156), ('1/2', 3, 232), ('1/2', 4, 58)]
+Active axes 5 families by size of test list [('1/2', 3, 2160)]
+Active axes 6 families by size of test list [('1/2', 2, 2400), ('15/32', 1, 224), ('15/32', 3, 21120)]
+The 37 nonzero boundary coefficients agree without a seed table.
+Capacity weights and the count for a basis of observed columns agree at ranks 2..7.

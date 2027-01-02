@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.CorankFastLemmas.Challenge",
+  "solution_module": "Review.CorankFastLemmas.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.CorankFastLemmas.cheap",
+    "FiniteMath.Verification.CorankFastLemmas.overlap"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

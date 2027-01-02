@@ -1,0 +1,233 @@
+% Shared proof for the two sign-matrix manuscripts. Logarithms here are binary.
+\section{Bounded supports on one side}\label{s:forms}
+
+We prove a counting statement about fully specified sign matrices. Its point
+is the arbitrary constant $D$ in the exponent. A bound with a single
+absolute saving need not survive even a linear number of hidden entries.
+
+For a basis $X$ of observed rows, identify a row in its span with the
+linear form giving its coefficients in $X$. Call a list of $p$ forms
+\emph{separated} if its $p$ by $r$ coefficient matrix has two disjoint
+sets of $p$ columns, each giving an invertible minor. An \emph{axis}
+is one basis coordinate. The same conventions apply to the transpose.
+Use
+\[
+ N_t(x,y)=2^{ty+x-t}S(x,t),
+\]
+where $S(x,t)$ counts partitions into $t$ nonempty blocks. This is the
+number of prescriptions for the full array obtained by giving a word to
+each block and one relative sign per extra row. Different prescriptions
+can give the same array.
+
+\begin{lemma}[A bounded set of axes]\label{lem:forms}
+Fix $\delta,D>0$. Suppose $m\le n$, $m-r\ge\delta n$ and
+$r\ge\sqrt n(\log n)^2$. Put
+\[
+  \beta=\min(r,n-r),\quad
+  K=\lceil 2^{20}(D+1)n/\beta\rceil,\quad T=64K,\quad B=2^{16K}.
+\]
+Apart from at most $2^{-Dn}N_r(m,n)$ sign matrices of rank $r$,
+the following holds for all large $n$.
+
+In one orientation take the first independent rows as a basis, in
+their order of appearance. Consider \emph{all} sign words in their
+span. Each form has support at most $B$ and no separated list has
+length $T$. Consequently there is a set of at most $TB$ axes outside
+which each form uses at most one coordinate. When $r$ is bounded
+below by a positive fraction of $n$, all three bounds are constant.
+\end{lemma}
+
+\begin{proof}
+All logarithms in this proof are binary. We adapt
+\cite[Appendix F.1, The forms actually used]{P1}. We will start the estimate at
+a length proportional to $n/\beta$, use the full rank count at the two smaller
+squares, and scale the threshold for the number of words by the
+list length. We give the argument because an error of $2^{-2n}$
+in copy units would limit $D$.
+
+\entry{Facts used in the count}
+For any separated coefficient matrix $L$ of length $p$ and fresh
+uniform sign column $Z$,
+\begin{equation}\label{eq:collision}
+   \pr(LZ\in\Sign^p)\le(3/4)^{p/2}\le2^{-p/5}.
+\end{equation}
+Indeed, condition on coordinates outside the two bases. Each of the two
+difference distributions on a basis has squared Euclidean norm
+$(3/8)^p$, by independence and invertibility. Cauchy--Schwarz bounds
+the collision probability for the sum by $(3/8)^p$. Apply it again
+on the $2^p$ target points.
+
+For a longest separated list $L$ of length $p$ in a given family of
+forms, with minors on $I,J$, put
+$W=\Span(L,e_j:j\in I\cup J)$, using the rows of $L$. Every form
+in that family lies in some $W+\Span(e_i)$. Subtract combinations of the list
+matching the form on $I$ and on $J$, separately. If each remainder
+has two or more nonzero entries off $I\cup J$, choose distinct such
+entries for the two enlarged minors. Otherwise the asserted
+representation follows. Thus there are at most $r2^{3p+1}$ possible
+signed words once $X,L,I,J$ are fixed, by projecting each of the
+spaces onto independent coordinates. Also, a form with two new
+indices outside the union of all the supports of $L$ would enlarge
+both minors. This proves the last assertion of the lemma.
+
+We use \cite[Theorem 1.2]{P1} in two elementary ways. On a square of
+order $a$ tending to infinity this theorem bounds the rank-$l$ count
+for $l<a$. At $l=a$ use the trivial bound $2^{a^2}=N_a(a,a)$.
+Thus uniformly in $l$ the count is at most
+\begin{equation}\label{eq:small-square}
+   4N_l(a,a)\le4\,(2l)^a2^{al}\qquad(1\le l\le a).
+\end{equation}
+At $a=r+p$ we can instead use $S(a,r)\le a^{2p}$ by merging pairs.
+On any $a$ fixed columns of a random $r$ by $n$ sign array, keep
+prefixes of full rank and fit ordered lists of $p$ forms giving signs
+there. The mean number of lists, counting zero on rejected prefixes,
+is at most $4(2n^2)^p$. Appending the $p$ output rows gives a square
+of rank $r$ from which the list is recovered. Divide its count by
+$2^{ar}$. Every full-rank sample has such a prefix for $p\le n-r$,
+so we may sum over prefix positions before testing fresh columns.
+
+\entry{Reducing to a single list}
+First take $m=n$. Set $b=n-r$, $\beta=\min(r,b)$,
+$P=\lfloor 2^{-32}\beta\rfloor$. Let $p$ be the longest separated
+list of observed rows in the first independent basis. If this length
+and its column counterpart both exceed $P$, apply
+\cite[Appendix F.3, Large lists in both orientations]{P1}.
+Its observed forms and $P$ are exactly those above. The square has
+gap zero and deficiency $k=b\ge\delta n$, hence $k\ge Ln/\log n$
+eventually for the fixed $L$ in Appendix F. Its rank exceeds the
+required $\sqrt n(\log n)^2/2$. Adding the exceptional pivot bound
+there to the final bound after reverse summation gives at most
+\[
+    2^{nr-\Omega(r\beta)}+2^{nr-b\sqrt r/8}.
+\]
+Both losses are superlinear here. In either remaining orientation
+with $p\le P$, choose the $r$ basis labels and draw $X$ as an $r$ by $n$
+array of independent uniform signs, retaining full rank. In units of
+$N_r(n,n)$ the cost is at most $2^n$ times the expected number of
+completions divided by $(2r)^b$, since $S(n,r)\ge r^b$. We may
+ignore the requirement that the chosen basis be first.
+
+Suppose $K\le p\le P$.
+Mark the $p$ nonbasis rows giving $L$, and fix $I,J$.
+Assign every sign word in the union of the spaces
+$(W+\Span(e_i))X$ to a containing class $i$. Start $C$ with $I,J$
+and the indices of the $p$ largest classes. As in
+\cite[Appendix F.1, Preparing a list]{P1}, enlarge $C$ until the
+restriction of $L$ off $C$ has rank $z$ and three disjoint independent
+column sets of sizes at least $z,9z/10,9z/10$. Try three successive
+maximal independent sets on the unused columns. At a failure put the
+preceding sets in $C$. This adds at most twice the current rank and
+decreases that rank by more than a tenth. Thus $|C|\le23p$.
+Write
+\[
+ V=\Span(L,e_i:i\in C),\qquad l=\dim V=|C|+z\le24p,\qquad
+ H=|VX\cap\Sign^n|.
+\]
+Since the $p$ largest classes are in $VX$, the union has size at most
+$rH/p$. We guess all index sets before the tests, even when their
+choice used the whole array.
+
+\entry{Fitting on a prefix}
+Use $r+p$ columns to fit $L$. On the remaining $N=b-p\ge b/2$
+columns require success $E$ of its sign tests. The $N$ unmarked
+nonbasis rows allow at most $(rH/p)^N$ choices. After division by
+$(2r)^b$ it suffices to estimate
+$\E[\mathbf1_E(H/p)^N]$ for a fixed fit, conditional on the prefix.
+When $H/p\le2^{p/20}$ this part is at most
+$2^{-3pN/20}$ by \eqref{eq:collision}.
+
+We now give two bounds for the part with $H/p>2^{p/20}$.
+One is effective when there are many directions off $C$, the
+other when there are few. We will combine them without choosing
+a cutoff for $z$.
+
+A basis of $V$ consists of the axes
+in $C$ and $z$ rows of $L$ independent off $C$. Its output on a fresh
+column has maximum atom at most $2^{-l-z/20}$. Indeed, fixing the
+coordinates on $C$ costs $|C|$ bits. Condition on the other inputs
+outside the three independent sets. As in \eqref{eq:collision} the
+sum on the first two has collision probability at most
+$(3/8)^{(z+9z/10)/2}$. Its inner product with a translated reflection
+of the third law is bounded by
+$(3/8)^{19z/40}2^{-9z/20}\le 2^{-11z/10}$.
+
+Select $l$ pivot columns for the basis outputs on the prefix. On
+these and the fresh columns append $N$ arbitrary words of $VX$
+giving signs everywhere. The resulting square of order $l+N$
+and rank $l$ records the fresh basis outputs and the coefficients of
+all appended words. In particular there are $H^N$ choices for each
+successful output array. Multiplying \eqref{eq:small-square} by the
+maximum atom for all $N$ columns gives
+\[
+ \E[\mathbf1_E(H/p)^N]
+ \le 4\,2^{l^2-zN/20}(2l)^{N+l}/p^N .
+\]
+Here $(2l)^{N+l}/p^N\le48^n p^l$ since $N+l\le n$.
+
+\entry{Counting by replacement}
+For the second bound start again, with
+no prefix. Replace the $z$ basis outputs from $L$ by arbitrary sign
+words, drawing them independently and paying $zn$ bits. Together
+with the rows of $X$ on $C$ these are $l$ independent draws of length
+$n$. Require full rank. Their span determines $H$. Record the $p$
+marked words in this span in at most $lp$ bits by projection.
+This recovers $WX$ and thus the whole candidate union given $X,I,J$.
+Keep unions of size at most $rH/p$ and now count \emph{all} $b$
+nonbasis rows. By appending $n-l$ arbitrary sign words in the span,
+\eqref{eq:small-square} gives
+$\E[\mathbf1_{\rm full}H^{n-l}]\le4(2l)^n$.
+Since $b=(n-l)-(r-l)$, the contribution before position costs is
+at most
+\[
+    4\,2^{zn+lp-p(r-l)/20}\,48^n p^l .
+\]
+At fixed $p,l,z$, apart from common costs, the two logarithmic
+bounds are $-zN/20$ and $zn-p(r-l)/20$. Weight the second by
+$N/(20n+N)$ and the first by the complement. This cancels the
+unknown $z$ and saves
+\[
+     \frac{p(r-l)N}{20(20n+N)}\ge\frac{\beta p}{4000}
+\]
+bits, using $r-l\ge r/2$, $N\ge b/2$ and $rb\ge n\beta/2$.
+The position choices in each count use at most $10n$ bits (row
+and column subsets, the two minors, selected classes and $C$, and
+the ranks). Together with fitting when used, and the other positive
+terms including $l^2$ and $lp$ in their respective estimates, the
+cost is at most
+\[
+  20n+576p^2+O(p\log n)\le 2^{-15}\beta p
+\]
+eventually by the limits on $p$. The small-$H$ estimate has still
+more slack. We save at least $2^{-14}\beta p$ bits at each
+$K\le p\le P$.
+
+\entry{Short lists and transfer}
+Take $p<K$. On one prefix fit the $p$ witnessing forms and, from
+the entire span, either a separated list of length $T$ or one form
+of support greater than $B$. Take $r$ columns plus one per fitted
+form, allowing coincidences among the forms. A longer separated list
+would contain one of length $T$ by restriction and taking minors.
+In each remaining column the extra test has probability at most
+$2^{-T/5}$ in the first case by \eqref{eq:collision}. In the
+second it has probability at most $2/\sqrt B$ by the central binomial
+bound at both signs after orienting the coefficients positively.
+Both save at least $7K$ bits per column. There are at least $0.9b$
+fresh columns since $K=O(n/\beta)=o(b)$.
+Given the list, allow $r2^{3p+1}$ possibilities for each of the
+$b$ rows, costing at most $3Kb$ bits after normalization. The
+position and fitting costs are at most $8n+O(K\log n)$. This saves
+at least $2Kb$ bits in total. The case $p=0$ uses $W=0$.
+Summing over lengths and orientations leaves at most
+$2^{-(D+4)n}N_r(n,n)$ exceptional squares.
+
+Append $n-m$ signed copies from the first row basis of a rectangle,
+with $(2r)^{n-m}$ choices. The first row basis and its span persist.
+The column space is embedded by copying coordinates, preserving
+the first column basis and giving a bijection on sign words with
+unchanged coefficients. The extensions are disjoint between starting rectangles. The
+loss on transferring the bound is at most
+\[
+    \frac{S(n,r)}{r^{n-m}S(m,r)}\le\frac{r^r}{r!}\le e^r.
+\]
+This proves the lemma.
+\end{proof}

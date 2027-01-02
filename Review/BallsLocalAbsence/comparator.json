@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.BallsLocalAbsence.Challenge",
+  "solution_module": "Review.BallsLocalAbsence.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsLocalAbsence.local_absence"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

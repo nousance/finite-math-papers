@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Review.BallsFilling.Challenge",
+  "solution_module": "Review.BallsFilling.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsFilling.filling_size",
+    "FiniteMath.Verification.BallsFilling.average_score",
+    "FiniteMath.Verification.BallsFilling.fiber_in_ball",
+    "FiniteMath.Verification.BallsFilling.quick",
+    "FiniteMath.Verification.BallsFilling.separated"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

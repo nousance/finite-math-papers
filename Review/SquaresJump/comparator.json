@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Review.SquaresJump.Challenge",
+  "solution_module": "Review.SquaresJump.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SquaresJump.jump_up",
+    "FiniteMath.Verification.SquaresJump.jump_down",
+    "FiniteMath.Verification.SquaresJump.equal_pair",
+    "FiniteMath.Verification.SquaresJump.complementary_pair"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

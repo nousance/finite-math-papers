@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Review.LawSmoothing.Challenge",
+  "solution_module": "Review.LawSmoothing.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LawSmoothing.entropy_gap",
+    "FiniteMath.Verification.LawSmoothing.rank_le",
+    "FiniteMath.Verification.LawSmoothing.residue_symmetries",
+    "FiniteMath.Verification.LawSmoothing.strict_gap",
+    "FiniteMath.Verification.LawSmoothing.mask_estimate",
+    "FiniteMath.Verification.LawSmoothing.smoothing",
+    "FiniteMath.Verification.LawSmoothing.initial_height",
+    "FiniteMath.Verification.LawSmoothing.phase_bounds",
+    "FiniteMath.Verification.LawSmoothing.crossing",
+    "FiniteMath.Verification.LawSmoothing.first_crossing_band",
+    "FiniteMath.Verification.LawSmoothing.exists_first_crossing",
+    "FiniteMath.Verification.LawSmoothing.first_crossing"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Review.BallsAlgorithm.Challenge",
+  "solution_module": "Review.BallsAlgorithm.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsAlgorithm.least_spec",
+    "FiniteMath.Verification.BallsAlgorithm.count_correct",
+    "FiniteMath.Verification.BallsAlgorithm.division_exact",
+    "FiniteMath.Verification.BallsAlgorithm.index_correct",
+    "FiniteMath.Verification.BallsAlgorithm.table_of_index",
+    "FiniteMath.Verification.BallsAlgorithm.index_of_table",
+    "FiniteMath.Verification.BallsAlgorithm.conversion_calls",
+    "FiniteMath.Verification.BallsAlgorithm.work_bound",
+    "FiniteMath.Verification.BallsAlgorithm.numbers_small",
+    "FiniteMath.Verification.BallsAlgorithm.work_moments"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Review.BallsPrice.Challenge",
+  "solution_module": "Review.BallsPrice.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsPrice.price"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -55,14 +55,21 @@
 \newenvironment{fmstatement}
   {\par\addvspace{.8em}\begingroup\setlength{\parskip}{.35em}\noindent}
   {\par\endgroup\addvspace{.65em}}
-\newcommand{\FMreference}[1]{\par\hangindent=3.6em\hangafter=1%
-  \makebox[3.6em][l]{\small\color{lagoon}\bfseries #1}\ignorespaces}
+\newcommand{\FMreference}[1]{%
+  \par
+  % Let a long citation key widen its own hanging indent. Measure the
+  % anchor with the label and insert that box just once.
+  \sbox{\FMbox}{\small\color{lagoon}\bfseries #1\hspace{.65em}}%
+  \hangindent=3.6em\relax
+  \ifdim\wd\FMbox>\hangindent \hangindent=\wd\FMbox\fi
+  \hangafter=1\relax
+  \makebox[\hangindent][l]{\usebox{\FMbox}}\ignorespaces}
 \hypersetup{pdftitle={Identifying mixtures when the lost labels change from group to group},pdfauthor={David Remahl}}
 
 \begin{document}
 \FMnotice{EXPERIMENTAL AI PRODUCTION}{Not peer reviewed. Check the arguments before relying on them.}
 \smallskip
-{\sffamily\color{lagoon}\small Probability\hfill Preprint \textperiodcentered{} Version 1 \textperiodcentered{} 2026-12-28\par}
+{\sffamily\color{lagoon}\small Probability\hfill Preprint \textperiodcentered{} Version 2 \textperiodcentered{} 2027-01-01\par}
 \vspace{1.15em}
 {\LARGE\bfseries\color{ink}\raggedright Identifying mixtures when the lost labels change from group to group\par}
 \smallskip
@@ -166,7 +173,7 @@ Their induction uses Lemma 4.5, which requires at least as many different last e
 
 On permutations of one list of distinct entries, Werby \hyperlink{ref-Wer}{[Wer, Theorem 1.3 and Corollary 5.2]} proves the support bound for every partition. For our $\lambda$ his argument also gives $F\left( {m,b} \right)/2$ points of \emph{each sign}. Here zero outside marginals are equivalent to zero block averages, since the outside entries determine the remaining multiset. By his Corollary 5.2, multiplying each weight by the sign of its permutation lets us apply his Theorem 3.4(a) for the conjugate partition $\lambda'$. The support is unchanged, so some slot takes at least $\lambda_{1}' = \left\lceil {m/\left( {b - 1} \right)} \right\rceil$ values. Slice the \emph{original} weights by that slot. For $m > b$ each nonzero slice has zero outside marginals for blocks avoiding the slot. Induct using $F\left( {m,b} \right) = \lambda_{1}'F\left( {m - 1,b} \right)$. At $m = b$ both signs must occur.
 
-\textbf{Earlier support bounds.} A nonzero finite signed array with zero outside marginals has at least $2^{t}$ points of each sign. See Kahle \hyperlink{ref-Kah}{[Kah, Theorem 5 and Lemmas 9 and 12]}. We have not seen the erratum \hyperlink{ref-KahE}{[KahE]}. Nunley \hyperlink{ref-Nun}{[Nun, proof of Theorem 14, pp. 17\textendash{}18]} gives a short argument. Take a smallest set of slots with nonzero marginal, say $j > t$ slots. In that marginal record agreement with a fixed nonzero cell by one bit per slot. The all-ones weight is nonzero and all proper marginals vanish. Flipping any bit therefore negates the weight, giving $2^{j - 1}$ patterns of each sign.
+\textbf{Earlier support bounds.} A nonzero finite signed array with zero outside marginals has at least $2^{t}$ points of each sign. For the connection with degrees of generators see Kahle \hyperlink{ref-Kah}{[Kah, Theorem 5 and Lemmas 9 and 12]}. His erratum \hyperlink{ref-KahE}{[KahE]} corrects the comparison with Ay and Knauf and the implication between corollaries in the remark on maximizing multiinformation. It leaves these results unchanged. Nunley \hyperlink{ref-Nun}{[Nun, proof of Theorem 14, pp. 17\textendash{}18]} gives a short argument. Take a smallest set of slots with nonzero marginal, say $j > t$ slots. In that marginal record agreement with a fixed nonzero cell by one bit per slot. The all-ones weight is nonzero and all proper marginals vanish. Flipping any bit therefore negates the weight, giving $2^{j - 1}$ patterns of each sign. Each positive pattern comes from at least one positive entry of the original array, and likewise for negative patterns.
 
 This gives the sharp counts for pooling when $2b \geq m + 2$, and on the $m - 1$ free coordinates in Part 2 of \hyperlink{star}{Proposition 2.4}. For permutations of one list of distinct entries with $m = 2t + 1$, Nunley also obtains $3 \cdot 2^{t - 1} = F\left( {m,b} \right)/2$ points of each sign. For $2b \geq m + 2$ the survey of Sotnikova and Valyuzhenich \hyperlink{ref-SV}{[SV, Theorem 1, parts 2 and 4]} gives the total count for any finite alphabet. See also Valyuzhenich and Vorob\textquoteright{}ev \hyperlink{ref-VV}{[VV, Theorem 3]} for at least four letters. For binary points Hirao et al. \hyperlink{ref-HIN}{[HIN, p. 1]} credit Frankl and Pach with the total bound for null designs and Deza, Frankl and Singhi with the bound for each sign.
 
@@ -196,9 +203,11 @@ In general a pooled marginal can mix rearrangement classes. In \hyperlink{values
 
 For $t = 1$ and $m \geq 4$ their Example II-C.1 gives the sharp collision at $F\left( {m,b} \right)/2 = 2$. Mix the identity and $\left( {1\, 2} \right)\left( {3\, 4} \right)$ equally, or mix $\left( {1\, 2} \right)$ and $\left( {3\, 4} \right)$ equally. The mean permutation matrices agree. The visible entry determines the remaining multiset, so even unordered reports agree at every size.
 
-For $m = 3$ taking complements identifies pairs with singletons. By a result of Onn \hyperlink{ref-Onn}{[Onn]} as reported by Maksimenko \hyperlink{ref-Mak}{[Mak, p. 2]}, any two vertices of the polytope of permutations acting on pairs form an edge. An edge misses the convex hull of the remaining vertices, so any nonzero cancellation needs at least three positive weights.
+For $m = 3$ taking complements identifies pairs with singletons. Any two distinct permutation matrices form an edge by the criterion recalled in Onn \hyperlink{ref-Onn}{[Onn, Proposition 3.3]}, since their relative permutation has exactly one nontrivial cycle. An edge misses the convex hull of the remaining vertices, so any nonzero cancellation needs at least three weights of each sign.
 
-\textbf{The invisible pairs.} The alternating sum in Part 2 of \hyperlink{main}{Theorem 1.1} is the signed column sum used to make polytabloids in symmetric group modules. For $b = 2$ and for signed permutations in \hyperlink{reflections}{Theorem 3.1} the two point sets occur in Ghiglione\textquoteright{}s thesis on discrete tomography \hyperlink{ref-Ghi}{[Ghi, Theorems 3.9.2 and 3.9.7]}. For arbitrary $b$, Nunley \hyperlink{ref-Nun}{[Nun, proof of Theorem 10]} uses the same even and odd permutations within $b - 1$ columns for partially observed rankings.
+For $t = 2$ the action on \emph{ordered} pairs of distinct slots gives the quadratic assignment polytope. Indeed, for a permutation matrix $X$ these entries are the products $X_{ij}X_{kl}$ with $i \neq k$ and $j \neq l$. The omitted products are zero or single entries. Summing over $l \neq j$ for fixed $k \neq i$ recovers $X_{ij}$. Thus the action matrices and the tensors $X \otimes X$ determine one another linearly. Every three vertices form a face by Maksimenko \hyperlink{ref-Mak}{[Mak, p. 2, after Lemma 1]}. This gives at least four weights of each sign, sharp on this orbit for $m \geq 6$.
+
+\textbf{The invisible pairs.} The alternating sum in Part 2 of \hyperlink{main}{Theorem 1.1} is the signed column sum used to make polytabloids in symmetric group modules. For the shape $\left( {b,1^{t}} \right)$, Onn \hyperlink{ref-Onn}{[Onn, Lemma 4.6]} already balances the even and odd permutations of $t + 2$ names, fixing the rest. Indeed, the $t$ singleton rows specify an ordered list. At least two of the chosen names are absent from the list. Composing on the right with their transposition pairs terms of opposite sign with the same image of the list. For $b = 2$ this gives our construction. For $b = 2$ and for signed permutations in \hyperlink{reflections}{Theorem 3.1} the two point sets occur in Ghiglione\textquoteright{}s thesis on discrete tomography \hyperlink{ref-Ghi}{[Ghi, Theorems 3.9.2 and 3.9.7]}. For arbitrary $b$, Nunley \hyperlink{ref-Nun}{[Nun, proof of Theorem 10]} uses the same even and odd permutations within $b - 1$ columns for partially observed rankings.
 
 \textbf{Exponents and rates.} Koide \hyperlink{ref-Koi}{[Koi, Theorem 2.1 and Corollary 3.2]} shows that if a fixed finite family of linear maps identifies every law on at most $h$ points among all laws, its Wasserstein distance to any competitor is bounded by a constant times the largest projected distance, at every transport order. For the outside maps on the zero-sum hyperplane it suffices to test finite supports. A common translation and scaling place them in $\mathrm{\Delta}$, where \hyperlink{main}{Theorem 1.1} applies for $2h < F\left( {m,b} \right)$. This compares distances between \emph{type laws}. \hyperlink{approx}{Theorem 1.2} compares total variation of \emph{count laws} at the observed size.
 
@@ -242,7 +251,7 @@ For pooling the probabilities are constants times $p^{a}\left( {1 - s} \right)^{
 Suppose finitely many such projections together distinguish points. Even in the second case $Z = \text{supp}(\sigma)$ is finite, since it embeds into the product of the sets $Q$. Every nonempty fibre in $Z$ has zero signed mass and contains both signs. With $P$ the positive atoms,
 
 \begin{equation*}
-\FMtarget{covered}\FMdisplay{323}{3.9em}{\text{every point of}\ Z\ \text{agrees in each projection with a point of}\ P.} \tag*{(2)}
+\FMtarget{covered}\FMdisplay{337}{3.9em}{\text{every point of}\ Z\ \text{agrees in each projection with a point of}\ P.} \tag*{(2)}
 \end{equation*}
 
 \subsection[2.1 Paired sets]{2.1\enspace{}Paired sets}
@@ -289,7 +298,7 @@ How many different blocks must occur? Restrict the design to all blocks containi
 For a missing block $B$ let $C = B \cup \left\{ 1 \right\}$, and let $B_{i}$ replace $i \in B$ by slot $1$. The cosets $S_{B}$ and $S_{B}\left( {1\, i} \right) = \left( {1\, i} \right)S_{B_{i}}$ partition $S_{C}$. Thus
 
 \begin{equation*}
-\FMdisplay{434}{0pt}{P_{B} = \left( {b + 1} \right)P_{C} - \sum\limits_{i \in B}\left( {1\, i} \right)P_{B_{i}}.}
+\FMdisplay{448}{0pt}{P_{B} = \left( {b + 1} \right)P_{C} - \sum\limits_{i \in B}\left( {1\, i} \right)P_{B_{i}}.}
 \end{equation*}
 
 Since $P_{C} = P_{C}P_{B_{i}}$ and averaging contracts the absolute sum, the worst unordered distance is at most $2b + 1$ times the worst available one. This proves Part 1. Each missing report probability is a linear combination of available ones, so their invariant spaces span $U_{n}$ by \hyperlink{reports}{Lemma 2.1}.
@@ -301,6 +310,14 @@ We have $|Z| \geq 2^{t + 1}$ and $|P| \geq 2^{t}$. Indeed for $t = 0$ the only f
 For sharpness split the $2^{t + 1}$ corners of a small cube in $t + 1 \leq m - 1$ free coordinates by parity of the number of upper coordinates. Each report sees at most $t$ of these coordinates, so the two halves agree. If $2b \geq m + 2$, all $b - 1$ parts have sizes $1$ or $2$, giving $F\left( {m,b} \right) = 2^{m - b + 1}$. Otherwise some part is at least $3$ and none is zero. Then $F\left( {m,b} \right)$ is larger since $k! > 2^{k - 1}$ for $k \geq 3$. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
 
 For $m = 3$ and $b = 2$ the cube is a rectangle in the coordinates $\left( {p_{2},p_{3}} \right)$. So two types are confused with two others, although $F\left( {3,2} \right)/2 = 3$.
+
+\textbf{How many mixtures can agree?} Use all pooled blocks containing slot $1$ as in \hyperlink{star}{Proposition 2.4}. Consider mixtures obtained by giving mass $1/s$ to each of $s$ types, allowing repetitions. For $t \geq 2$ and $n \geq s$, three distinct such mixtures can have the same reports exactly when $s \geq 3 \cdot 2^{t - 1}$. This follows from Kaneko\textquoteright{}s bound for labelled binary tables \hyperlink{ref-Kan}{[Kan, Lemma 2]} and his construction in Section 5. His Sections 2\textendash{}3 trace the minimum volume and the first gap for trades to earlier work.
+
+Indeed, on any $t$ free coordinates the reports determine the multiset of the $s$ projected points. By \hyperlink{reports}{Lemma 2.1} we know the power sums through degree $s$ of every linear form on these coordinates. Newton\textquoteright{}s identities give its multiset of values. For any two proposed multisets a form separating all distinct points in their union exists by avoiding finitely many hyperplanes. Equality of the values with multiplicity then gives equality of the multisets.
+
+Given three candidates, record each type as a binary column with a row for each free coordinate and each of its possible values across the candidates. The bit indicates equality to that value. Counts of columns with ones on any specified set of at most $t$ rows are now known, since these rows test at most $t$ coordinates. The columns determine the types as slot $1$ is fixed by the sum. Kaneko\textquoteright{}s lemma therefore excludes three distinct mixtures below the stated size, with the row labels kept throughout.
+
+At the threshold use two values in each of $t$ free coordinates and three distinct values in one further free coordinate. There is room since $m - 1 \geq t + 1$. Choose all free entries small and positive, fixing the unused ones. For each of the three values take one parity half of the binary cube, using the odd half once and the even half twice. Vary which value gets the odd half. Projections omitting the three-valued coordinate see the same two even halves and one odd half. Those including it omit a binary coordinate, so within each layer they cannot distinguish parity. Thus the three mixtures agree at every size $n$. Adding the same extra types to each list gives all larger $s$.
 
 \subsection[2.3 Types chosen at random]{2.3\enspace{}Types chosen at random}
 
@@ -376,7 +393,7 @@ For functions on $Z$ take the ideal vanishing on $P \subseteq Z$. Its codimensio
 Let $L$ act linearly on polynomials in $y_{1},\ldots,y_{m}$ through degree $2r$, with $L(1) = 0$. Write $M_{a} = L\left( y^{a} \right)$, $|a| = \sum_{i}a_{i}$. Take $R = 3r + 1$, $0 < \tau \leq 1$ and $u = r$ or $1$. Put
 
 \begin{equation*}
-\FMdisplay{675}{0pt}{w(j) = j + 2\sum\limits_{i = 1}^{u}\min\left( {i,j} \right),\quad\mathrm{\Phi}(a) = \sum\limits_{i}w\left( a_{i} \right),\quad c_{a} = \tau^{|a|}R^{- \mathrm{\Phi}{(a)}}.}
+\FMdisplay{705}{0pt}{w(j) = j + 2\sum\limits_{i = 1}^{u}\min\left( {i,j} \right),\quad\mathrm{\Phi}(a) = \sum\limits_{i}w\left( a_{i} \right),\quad c_{a} = \tau^{|a|}R^{- \mathrm{\Phi}{(a)}}.}
 \end{equation*}
 
 Choose $g$ attaining $W = \max_{{|a|} \leq 2r}c_{a}\left| M_{a} \right| > 0$. We will arrange that $l = |g| \leq r$.
@@ -386,7 +403,7 @@ Choose $g$ attaining $W = \max_{{|a|} \leq 2r}c_{a}\left| M_{a} \right| > 0$. We
 In the first case, at each active coordinate $j = g_{i} > 0$ the successive increments of $w$ on either side of $j$ differ by two. Let $v_{i}$ be their average. For all integers $e \geq 0$,
 
 \begin{equation*}
-\FMdisplay{692}{0pt}{w(e) - w(j) - v_{i}\left( {e - j} \right) \leq - \left| {e - j} \right|.}
+\FMdisplay{722}{0pt}{w(e) - w(j) - v_{i}\left( {e - j} \right) \leq - \left| {e - j} \right|.}
 \end{equation*}
 
 In the corner case $w(j) = j + 2$ for $j > 0$. Take $v_{i} = 1 + 1/j$. The same left side is $- 1$ for $e = 0,2j$ and zero at $e = j$. Set $v_{i} = 0$ for inactive coordinates.
@@ -394,7 +411,7 @@ In the corner case $w(j) = j + 2$ for $j > 0$. Take $v_{i} = 1 + 1/j$. The same 
 Scale rows and columns by positive factors to get the entries
 
 \begin{equation*}
-\FMdisplay{700}{0pt}{\frac{M_{a + d}}{\left| M_{g} \right|}\tau^{{|{a + d}|} - l}R^{- v \cdot {({a + d - g})}}.}
+\FMdisplay{730}{0pt}{\frac{M_{a + d}}{\left| M_{g} \right|}\tau^{{|{a + d}|} - l}R^{- v \cdot {({a + d - g})}}.}
 \end{equation*}
 
 At $d = g - a$ these equal the sign of $M_{g}$. Elsewhere their magnitudes are at most $R^{\mathrm{\Phi}{({a + d})} - \mathrm{\Phi}{(g)} - v \cdot {({a + d - g})}}$ by maximality.
@@ -402,7 +419,7 @@ At $d = g - a$ these equal the sign of $M_{g}$. Elsewhere their magnitudes are a
 In any row the sum of these other magnitudes is at most
 
 \begin{equation*}
-\FMdisplay{704}{0pt}{\left( {1 + 2\sum\limits_{j \geq 1}R^{- j}} \right)^{r} - 1 = \left( {1 + 2/\left( {R - 1} \right)} \right)^{r} - 1 < e^{2/3} - 1 < 1,}
+\FMdisplay{734}{0pt}{\left( {1 + 2\sum\limits_{j \geq 1}R^{- j}} \right)^{r} - 1 = \left( {1 + 2/\left( {R - 1} \right)} \right)^{r} - 1 < e^{2/3} - 1 < 1,}
 \end{equation*}
 since at most $r$ coordinates vary. The symmetric error has operator norm at most its largest absolute row sum. Thus the scaled matrix differs in operator norm by less than one from the signed permutation $a\mapsto g - a$. The eigenvalues therefore retain their signs. Each two-cycle contributes a positive one and there is at most one fixed point. The original matrix has the same inertia by congruence.
 
@@ -411,7 +428,7 @@ since at most $r$ coordinates vary. The symmetric error has operator norm at mos
 Fix such a tied block $B$. In $y^{g}$ replace the factors in $B$ by $\left( {\sum_{i \in B}y_{i}} \right)^{\sum_{i \in B}g_{i}}$ and divide by the multinomial coefficient of the equal split inside $B$. This gives a polynomial $P$ with coefficient one at $y^{g}$ and all other coefficients at most one. For any other split $a$, $v \cdot \left( {a - g} \right) = 0$ since $v$ is constant in the block. Hence
 
 \begin{equation*}
-\FMdisplay{723}{0pt}{\left| M_{a} \right|/\left| M_{g} \right| \leq R^{\mathrm{\Phi}{(a)} - \mathrm{\Phi}{(g)}} \leq R^{- \sum_{i}{|{a_{i} - g_{i}}|}}.}
+\FMdisplay{753}{0pt}{\left| M_{a} \right|/\left| M_{g} \right| \leq R^{\mathrm{\Phi}{(a)} - \mathrm{\Phi}{(g)}} \leq R^{- \sum_{i}{|{a_{i} - g_{i}}|}}.}
 \end{equation*}
 
 Any other split changes at least two active coordinates. Drop the linear term $2r/\left( {R - 1} \right) = 2/3$ from the same binomial bound. The ratios sum to less than $1/3$, so $\left| {L(P)} \right| \geq 2\left| M_{g} \right|/3$.
@@ -429,19 +446,19 @@ For example, on $k < F\left( {m,b} \right)$ types, a signed measure annihilating
 \textbf{Centring.} Suppose $l > r$. For two mixtures list $r + 1$ types covering both supports, repeating if needed. In $y^{g}$ centre the first $r + 1$ factors by subtracting their values at these successive types. The product now vanishes on both supports. With $j$ factors deleted in the expansion, the remaining monomial $y^{a}$ satisfies $c_{g}/c_{a} \leq R^{- j}$ because each increment of $w$ is at least one. The scalar coefficients per choice are at most one in magnitude. Thus
 
 \begin{equation*}
-\FMdisplay{764}{0pt}{W \leq \left( {\left( {1 + 1/R} \right)^{r + 1} - 1} \right)W \leq \left( {e^{1/2} - 1} \right)W < W.}
+\FMdisplay{794}{0pt}{W \leq \left( {\left( {1 + 1/R} \right)^{r + 1} - 1} \right)W \leq \left( {e^{1/2} - 1} \right)W < W.}
 \end{equation*}
 
 Against an arbitrary law split the first $r = 2h$ factors into two lists of $h$ with exponent vectors $a,d$. Centre each list at the $h$ types of $\mu$ padded by repetitions, obtaining $f,f'$ vanishing on its support. With $q$ the remaining monomial, Cauchy\textendash{}Schwarz for $\nu$ gives
 
 \begin{equation*}
-\FMtarget{cs}\FMdisplay{773}{3.9em}{\left| {L\left( {ff'q} \right)} \right| \leq \sup\limits_{\mathrm{\Delta}}|q|\sqrt{\left| {L\left( f^{2} \right)} \right|\left| {L\left( \left( f' \right)^{2} \right)} \right|}.} \tag*{(3)}
+\FMtarget{cs}\FMdisplay{803}{3.9em}{\left| {L\left( {ff'q} \right)} \right| \leq \sup\limits_{\mathrm{\Delta}}|q|\sqrt{\left| {L\left( f^{2} \right)} \right|\left| {L\left( \left( f' \right)^{2} \right)} \right|}.} \tag*{(3)}
 \end{equation*}
 
 By the same deletion bound, $c_{2a}\left| {L\left( f^{2} \right)} \right| \leq \left( {1 + 1/R} \right)^{r}W$, and likewise for $d,f'$. Concavity gives
 
 \begin{equation*}
-\FMdisplay{776}{0pt}{c_{g} \leq c_{a + d}/R \leq \sqrt{c_{2a}c_{2d}}/R.}
+\FMdisplay{806}{0pt}{c_{g} \leq c_{a + d}/R \leq \sqrt{c_{2a}c_{2d}}/R.}
 \end{equation*}
 
 Thus the centred term costs at most $\left( {1 + 1/R} \right)^{r}W/R$, and the lower terms at most $\left( {\left( {1 + 1/R} \right)^{r} - 1} \right)W$. Adding yields the same contradiction as before.
@@ -449,7 +466,7 @@ Thus the centred term costs at most $\left( {1 + 1/R} \right)^{r}W/R$, and the l
 \textbf{From a moment to a report.} The form $L\left( f^{2} \right)$ is nonpositive on polynomials vanishing on the types of $\mu$, so its positive index is at most $h$. By \hyperlink{box-test}{\S{}4.1} we have
 
 \begin{equation*}
-\FMtarget{winning-moment}\FMdisplay{782}{3.9em}{J \leq 2h + 1,\quad T \leq R^{{({2u + 1})}{({r - 1})}}\left| M_{g} \right|.} \tag*{(4)}
+\FMtarget{winning-moment}\FMdisplay{812}{3.9em}{J \leq 2h + 1,\quad T \leq R^{{({2u + 1})}{({r - 1})}}\left| M_{g} \right|.} \tag*{(4)}
 \end{equation*}
 
 Indeed $w(j) \leq \left( {2u + 1} \right)j$ and $w(1) = 2u + 1$, so $R^{- {({2u + 1})}r}T \leq W \leq R^{- {({2u + 1})}}\left| M_{g} \right|$.
@@ -457,7 +474,7 @@ Indeed $w(j) \leq \left( {2u + 1} \right)j$ and $w(1) = 2u + 1$, so $R^{- {({2u 
 Now use $y = p$, $u = r$. Since $2h + 1 < F\left( {m,b} \right)$ there is a tie. Its polynomial $P$ from \hyperlink{box-test}{\S{}4.1} is the probability of the corresponding pooled event in $l$ trials divided by $\binom{l}{g} \geq 1$. A uniform subsample of trials can be drawn from the pooled counts independently of the type. Thus the largest pooled distance $D_{r}$ at size $r$ is at least $2\left| M_{g} \right|/3$. By the multinomial formula
 
 \begin{equation*}
-\FMdisplay{795}{0pt}{\text{TV}_{r}\left( {\mu,\nu} \right) \leq m^{r}T/2 \leq \frac{3}{4}m^{r}\left( {3r + 1} \right)^{{({2r + 1})}{({r - 1})}}D_{r}.}
+\FMdisplay{825}{0pt}{\text{TV}_{r}\left( {\mu,\nu} \right) \leq m^{r}T/2 \leq \frac{3}{4}m^{r}\left( {3r + 1} \right)^{{({2r + 1})}{({r - 1})}}D_{r}.}
 \end{equation*}
 
 This holds also when $T = 0$.
@@ -469,7 +486,7 @@ For any fixed $n > r$, the same centring bounds each moment at a new degree by $
 Centring also gives a division formula used below. In any subset of the coordinates use the products $f_{s}$ of $h$ factors centred one at each listed type of $\mu$. For any monomial $f$ in that subset,
 
 \begin{equation*}
-\FMtarget{divide}\FMdisplay{815}{3.9em}{f = e + \sum\limits_{s}f_{s}e_{s} + \sum\limits_{s,t}f_{s}f_{t}q_{st},} \tag*{(5)}
+\FMtarget{divide}\FMdisplay{845}{3.9em}{f = e + \sum\limits_{s}f_{s}e_{s} + \sum\limits_{s,t}f_{s}f_{t}q_{st},} \tag*{(5)}
 \end{equation*}
 
 where $e,e_{s}$ have degree below $h$. Indeed subtract a centred product times the remaining monomial to lower the degree. Repeat to get a remainder and multiples of the $f_{s}$, then divide each multiplier once more. All terms use only the given coordinates, with degrees, counts and coefficients bounded in terms of $m,h,\deg f$.
@@ -496,7 +513,7 @@ Use the maximum norm on $\mathrm{\Delta}$. For $1 \leq s < \infty$, $W_{s}$ is t
 For $d = 2h - 1$ in Part 1 and $d = 2h$ in Part 2 the proof in \hyperlink{transfer}{Appendix~C} gives the stronger estimate
 
 \begin{equation*}
-\FMtarget{transport-moment}\FMdisplay{855}{3.9em}{W_{1}\left( {\mu,\nu} \right)^{d} \leq W_{d}\left( {\mu,\nu} \right)^{d} \leq C\varepsilon.} \tag*{(6)}
+\FMtarget{transport-moment}\FMdisplay{885}{3.9em}{W_{1}\left( {\mu,\nu} \right)^{d} \leq W_{d}\left( {\mu,\nu} \right)^{d} \leq C\varepsilon.} \tag*{(6)}
 \end{equation*}
 
 For any $1 \leq s < \infty$, \hyperlink{transport-moment}{(6)} gives $W_{s} \leq C\varepsilon^{1/\max{({s,d})}}$ in Parts 1 and 2. Indeed $W_{s} \leq W_{d}$ for $s \leq d$ and $W_{s}^{s} \leq W_{d}^{d}$ for $s \geq d$ by the unit diameter. The $W_{1}$ examples prove sharpness for $s \leq d$. For $s > d$ compare a point mass with the law moving mass $\varepsilon$ to a second site. Every report distance is at most $\varepsilon$, and $W_{s}$ equals the site separation times $\varepsilon^{1/s}$. Only in Part 1 with $h = 1$ do we retain exponent one for all $s$, since both laws are point masses.
@@ -509,7 +526,7 @@ Part 4 of \hyperlink{rates}{Corollary 4.3} allows a fit with known $h$. To adapt
 \FMtarget{unknown}\textbf{\color{ink}Proposition 4.4.}\enspace Fix $m,b,n$ with $2 \leq b < m$ and $n \geq 1$. Set $H = \min\left( {\left\lfloor {\left( {n + 1} \right)/2} \right\rfloor,F\left( {m,b} \right)/2 - 1} \right)$. Given $N \geq 1$ groups per block there is one estimator $\hat{\mu}$, for either kind of report, such that simultaneously for $1 \leq h \leq H$
 
 \begin{equation*}
-\FMdisplay{879}{0pt}{\sup\limits_{\mu\ \text{with at most}\ h\ \text{types}}{\mathbb{E}}W_{1}\left( {\hat{\mu},\mu} \right) \leq C_{m,b,n}N^{- 1/{({4h - 2})}}.}
+\FMdisplay{909}{0pt}{\sup\limits_{\mu\ \text{with at most}\ h\ \text{types}}{\mathbb{E}}W_{1}\left( {\hat{\mu},\mu} \right) \leq C_{m,b,n}N^{- 1/{({4h - 2})}}.}
 \end{equation*}
 \end{fmstatement}
 
@@ -521,7 +538,7 @@ For higher transport orders a logarithmic loss can be necessary. This extension 
 Require the estimator to satisfy $\sup_{a \in \mathrm{\Delta}}{\mathbb{E}}_{\delta_{a}}W_{s}\left( {\hat{\mu},\delta_{a}} \right) = O\left( N^{- 1/2} \right)$. For $h \geq 2$ the best orders under this requirement are
 
 \begin{equation*}
-\FMdisplay{891}{0pt}{\left\{ \begin{matrix}
+\FMdisplay{921}{0pt}{\left\{ \begin{matrix}
 {N^{- 1/{({2d})}}\quad} & {s < d} \\
 {\left( {\log\left( {2N} \right)/N} \right)^{1/{({2s})}}\quad} & {s \geq d.}
 \end{matrix} \right.}
@@ -540,7 +557,7 @@ Compare $N$ groups \emph{per block} with $N$ groups \emph{in total} under indepe
 \FMtarget{variable-risk}\textbf{\color{ink}Theorem 4.6.}\enspace Suppose $2h < F\left( {m,b} \right)$ and $n \geq 2h - 1$. For $N$ groups of size $n$ per block the least worst-case expected $W_{1}$ error over mixtures of at most $h$ types has order
 
 \begin{equation*}
-\FMdisplay{911}{0pt}{\left\{ \begin{matrix}
+\FMdisplay{941}{0pt}{\left\{ \begin{matrix}
 \left( {nN} \right)^{- 1/2} & {h = 1} \\
 {N^{- 1/2} + n^{- 1/2}N^{- 1/{({4h - 2})}}} & {h \geq 2.}
 \end{matrix} \right.}
@@ -549,7 +566,7 @@ Compare $N$ groups \emph{per block} with $N$ groups \emph{in total} under indepe
 With $N$ groups in total and independent random blocks the orders are the same, except that at $h = 1$ the order is
 
 \begin{equation*}
-\FMdisplay{914}{0pt}{\left( {nN} \right)^{- 1/2} + \rho^{N},\quad\rho = \max\limits_{i \neq j}{\mathbb{P}}\left( {i \in B\ \text{and}\ j \in B} \right).}
+\FMdisplay{944}{0pt}{\left( {nN} \right)^{- 1/2} + \rho^{N},\quad\rho = \max\limits_{i \neq j}{\mathbb{P}}\left( {i \in B\ \text{and}\ j \in B} \right).}
 \end{equation*}
 For each design a deterministic algorithm attains these rates without knowing $h$. Its bit cost is polynomial in $m$, the total number of groups and $\log\left( {2n} \right)$. It takes individually listed reports with binary counts and returns a finite law with rational points and masses.
 \end{fmstatement}
@@ -559,7 +576,7 @@ The algorithm pools each named block and needs no block probabilities. It estima
 The extra term for one type comes from pairs hidden together in every group. Under uniform draws $\rho = b\left( {b - 1} \right)/\left( {m\left( {m - 1} \right)} \right)$. In the dice example a specified pair stays hidden with probability $6^{- N}$ regardless of group length. The probability that \emph{some} pair lies in all $N$ independent uniform blocks is exactly
 
 \begin{equation*}
-\FMdisplay{922}{0pt}{\sum\limits_{j = 2}^{b}\left( {- 1} \right)^{j}\left( {j - 1} \right)\binom{m}{j}\left( {\binom{b}{j}/\binom{m}{j}} \right)^{N}.}
+\FMdisplay{952}{0pt}{\sum\limits_{j = 2}^{b}\left( {- 1} \right)^{j}\left( {j - 1} \right)\binom{m}{j}\left( {\binom{b}{j}/\binom{m}{j}} \right)^{N}.}
 \end{equation*}
 
 Indeed a given $j$-set is covered in one draw with probability $\binom{b}{j}/\binom{m}{j}$. With $l \geq 2$ slots in the intersection the weights sum to $\sum_{j = 2}^{l}\left( {- 1} \right)^{j}\left( {j - 1} \right)\binom{l}{j} = 1$ by the binomial theorem and its derivative. Estimation error can persist even with empty intersection.
@@ -704,7 +721,7 @@ Pooling substitutes one variable for all variables of $B$ in the generating poly
 \FMtarget{linear}\textbf{\color{ink}Proposition 5.2.}\enspace Let $2 \leq b < m$. For arbitrary laws the report probabilities determine all labelled count probabilities at size $n$ exactly when $n < d\left( {m,b} \right)$, for either kind of report. In this range a linear inverse exists. For unordered counts we may take
 
 \begin{equation*}
-\FMdisplay{1182}{0pt}{C = \frac{\binom{m}{b}}{\min_{{|a|} = n}\sum_{j \geq 0}\binom{m_{j}(a)}{b}},\quad m_{j}(a) = \left| \left\{ {i:a_{i} = j} \right\} \right|,}
+\FMdisplay{1212}{0pt}{C = \frac{\binom{m}{b}}{\min_{{|a|} = n}\sum_{j \geq 0}\binom{m_{j}(a)}{b}},\quad m_{j}(a) = \left| \left\{ {i:a_{i} = j} \right\} \right|,}
 \end{equation*}
 in \hyperlink{compare}{(1)}. Here $a$ ranges over vectors of nonnegative integer counts. If $n \leq m - b$, then $\binom{m}{b}/\binom{m - n}{b}$ works even for pooling.
 \end{fmstatement}
@@ -718,7 +735,7 @@ For pooling, process the vectors $a$ in order of \emph{decreasing} $\sum_{i}a_{i
 For example, with four slots and three trials, pool the first pair. Outside counts $\left( {1,0} \right)$ and total two inside give
 
 \begin{equation*}
-\FMdisplay{1202}{0pt}{P\left( {1,1,1,0} \right) = P_{B}\left( {2,1,0} \right) - P\left( {2,0,1,0} \right) - P\left( {0,2,1,0} \right).}
+\FMdisplay{1232}{0pt}{P\left( {1,1,1,0} \right) = P_{B}\left( {2,1,0} \right) - P\left( {2,0,1,0} \right) - P\left( {0,2,1,0} \right).}
 \end{equation*}
 
 Both subtractions use events with a named block of two zeros.
@@ -742,7 +759,7 @@ Adding the three report bounds gives $s + A + B' \leq 3/2 + s/2$, improving to $
 \textbf{Pooling.} Write $r_{i} = s - y_{i}$. The three differences with $i$ outside are $- x_{i},r_{i},x_{i} - r_{i}$, so each has absolute value at most one. Thus $2s = \sum r_{i} \leq 3$. By taking signed sums of the three coordinates,
 
 \begin{equation*}
-\FMdisplay{1245}{0pt}{\left\| x \right\|_{1} \leq \min\left( {3,2 + s} \right),\quad\left\| y \right\|_{1} = \max\left( {s,\max\limits_{i}\left| {s - 2r_{i}} \right|} \right).}
+\FMdisplay{1275}{0pt}{\left\| x \right\|_{1} \leq \min\left( {3,2 + s} \right),\quad\left\| y \right\|_{1} = \max\left( {s,\max\limits_{i}\left| {s - 2r_{i}} \right|} \right).}
 \end{equation*}
 
 For $s \leq 1/2$ both norms are at most $2 + s$. For $s \geq 1/2$ we have $2s - 2 \leq r_{i} \leq 1$, so the second norm is at most $\max\left( {s,2 - s,4 - 3s} \right)$. In both ranges the sum of the norms is at most five. Equality holds for $x = \left( {2,1, - 2} \right)/2$, $y = \left( {- 1, - 1,3} \right)/2$.
@@ -759,13 +776,13 @@ Beyond \hyperlink{linear}{Proposition 5.2} we still have \hyperlink{approx}{Theo
 \FMtarget{explicit}\textbf{\color{ink}Theorem 5.4.}\enspace Under the hypotheses of \hyperlink{approx}{Theorem 1.2} let $r = 2h - 1$ in Part 1 and $r = 2h$ in Part 2. At size $r$ one may take
 
 \begin{equation*}
-\FMdisplay{1264}{0pt}{C_{r} = m^{r}\left( {8r + 1} \right)^{7r^{2}}.}
+\FMdisplay{1294}{0pt}{C_{r} = m^{r}\left( {8r + 1} \right)^{7r^{2}}.}
 \end{equation*}
 
 Given \emph{any} valid constant $C_{r}$ at that size, at every $n > r$ one may take
 
 \begin{equation*}
-\FMdisplay{1267}{0pt}{C_{n} = C_{r}\left( {\sum\limits_{j = 0}^{r - 1}2^{j}\binom{n}{j} + L\binom{n}{r}} \right),\quad L = \left\{ \begin{matrix}
+\FMdisplay{1297}{0pt}{C_{n} = C_{r}\left( {\sum\limits_{j = 0}^{r - 1}2^{j}\binom{n}{j} + L\binom{n}{r}} \right),\quad L = \left\{ \begin{matrix}
 {2^{r}\ } & \text{in Part 1} \\
 {\left( {2m} \right)^{h}\ } & \text{in Part 2}
 \end{matrix} \right..}
@@ -783,7 +800,7 @@ For two types and four slots with a pair pooled, the critical size in Part 1 is 
 \item For \emph{every} $n \geq 1$,
 
 \begin{equation*}
-\FMdisplay{1292}{0pt}{\text{TV}_{n}\left( {\mu,\nu} \right) \leq \frac{m^{n}}{2}\left( {8n + 1} \right)^{4n^{2}}\left( {3D/2} \right)^{1/n}.}
+\FMdisplay{1322}{0pt}{\text{TV}_{n}\left( {\mu,\nu} \right) \leq \frac{m^{n}}{2}\left( {8n + 1} \right)^{4n^{2}}\left( {3D/2} \right)^{1/n}.}
 \end{equation*}
 In particular, agreement of the incomplete reports implies agreement of the labelled reports of the same size.
 \item For $n \geq \max\left( {1,2h - 2} \right)$ we have $\text{TV}_{n}\left( {\mu,\nu} \right) \leq CD$ with $C$ depending only on $m,b,h,n$.
@@ -795,7 +812,7 @@ The written proof lowers $\left( {8n + 1} \right)^{4n^{2}}$ in Part 1 to $\left(
 A wider linear range follows from the middle degree of the moment matrix. Put $a_{i} = \left\lfloor {\left( {i - 1} \right)/\left( {b - 1} \right)} \right\rfloor$. If $\sum_{i}a_{i}$ is odd, decrease $a_{m}$ by one. Count the integer vectors
 
 \begin{equation*}
-\FMtarget{middle-count}\FMdisplay{1308}{3.9em}{M = \left| \left\{ {v:0 \leq v \leq a,2\sum\limits_{i}v_{i} = \sum\limits_{i}a_{i}} \right\} \right|.} \tag*{(7)}
+\FMtarget{middle-count}\FMdisplay{1338}{3.9em}{M = \left| \left\{ {v:0 \leq v \leq a,2\sum\limits_{i}v_{i} = \sum\limits_{i}a_{i}} \right\} \right|.} \tag*{(7)}
 \end{equation*}
 
 Part 2 extends to every $n \geq \max\left( {1,2h + 2 - M} \right)$ by the argument in \hyperlink{shorter}{Appendix~B}. This extension has a written proof only. For $m = 5$, $b = 2$, we have $a = \left( {0,1,2,3,4} \right)$ and $M = 22$ by taking the coefficient of $z^{5}$ in $\prod_{i = 1}^{4}\left( {1 + z + \cdots + z^{i}} \right)$. Thus for $h = 15$ the bound is linear from ten trials, and by \hyperlink{linear}{Proposition 5.2} below ten too.
@@ -815,7 +832,7 @@ To use the moment matrix of \hyperlink{explicit}{Theorem 5.4} uniformly in $n$ w
 Under these conditions one may take
 
 \begin{equation*}
-\FMdisplay{1328}{0pt}{C = \left( {2b + 1} \right)\left( {8r + 1} \right)^{7r^{2}}\left( {2^{13}m^{2}h} \right)^{4h}.}
+\FMdisplay{1358}{0pt}{C = \left( {2b + 1} \right)\left( {8r + 1} \right)^{7r^{2}}\left( {2^{13}m^{2}h} \right)^{4h}.}
 \end{equation*}
 
 The factor $2b + 1$ may be dropped except for lost labels with only blocks through one slot. If $h < 2^{t}$ we may replace the exponent $7r^{2}$ by $3r$.
@@ -825,13 +842,13 @@ Let $q \geq 1$ be an integer with $\left( {q + 1} \right)^{t} \leq h$. For each 
 With all pairs pooled put $t = m - 2$ and $h = 2^{t}$. Restrict $\mu$ to at most $h$ types with every entry at least $\varepsilon$, where $0 \leq \varepsilon < 1/m$. Write $C_{n}^{-}$ for the least factor in \hyperlink{compare}{(1)} with both laws so restricted and $C_{n}^{+}$ for the least against any law. For every $n \geq 1$, with constants depending only on $m$,
 
 \begin{equation*}
-\FMdisplay{1349}{0pt}{C_{n}^{-} \asymp C_{n}^{+} \asymp \left( \frac{n}{1 + n\varepsilon} \right)^{1/{({2t})}}.}
+\FMdisplay{1379}{0pt}{C_{n}^{-} \asymp C_{n}^{+} \asymp \left( \frac{n}{1 + n\varepsilon} \right)^{1/{({2t})}}.}
 \end{equation*}
 
 For $m = 3$ and $n \geq 3$ we have explicit bounds
 
 \begin{equation*}
-\FMdisplay{1352}{0pt}{2^{- 17}\sqrt{\frac{n}{1 + n\varepsilon}} \leq C_{n}^{-} \leq C_{n}^{+} \leq 2^{250}\sqrt{\frac{n}{1 + n\varepsilon}}.}
+\FMdisplay{1382}{0pt}{2^{- 17}\sqrt{\frac{n}{1 + n\varepsilon}} \leq C_{n}^{-} \leq C_{n}^{+} \leq 2^{250}\sqrt{\frac{n}{1 + n\varepsilon}}.}
 \end{equation*}
 \end{fmstatement}
 
@@ -855,7 +872,7 @@ If at least a fraction $c > 0$ of the slots stays visible, the comparison factor
 \FMtarget{visible-factor}\textbf{\color{ink}Proposition 5.8.}\enspace Let $2 \leq b < m$, $t = m - b$, $1 \leq h < 2^{t}$ and $r = 2h - 1$. With all blocks pooled let $C_{n}$ be the least factor in \hyperlink{compare}{(1)} valid for every pair of mixtures of at most $h$ types each. At every $n \geq r$,
 
 \begin{equation*}
-\FMdisplay{1388}{0pt}{{\max\left( {1,\frac{\left\lfloor {\left( {m - 1} \right)/2} \right\rfloor}{t}} \right)}^{r} \leq C_{n} \leq K_{h}\left( {m/t} \right)^{r},}
+\FMdisplay{1418}{0pt}{{\max\left( {1,\frac{\left\lfloor {\left( {m - 1} \right)/2} \right\rfloor}{t}} \right)}^{r} \leq C_{n} \leq K_{h}\left( {m/t} \right)^{r},}
 \end{equation*}
 
 where $K_{h}$ depends only on $h$.
@@ -863,13 +880,13 @@ where $K_{h}$ depends only on $h$.
 For $t \geq r$ a bound avoiding the moment matrix is
 
 \begin{equation*}
-\FMdisplay{1392}{0pt}{C_{n} \leq A\left( {m,t} \right)\frac{{\mathbb{E}}A\left( {X,n} \right)}{{\mathbb{P}}\left( {X \geq n} \right)},\quad X \sim \text{Pois}(\lambda),\quad\lambda > 0.}
+\FMdisplay{1422}{0pt}{C_{n} \leq A\left( {m,t} \right)\frac{{\mathbb{E}}A\left( {X,n} \right)}{{\mathbb{P}}\left( {X \geq n} \right)},\quad X \sim \text{Pois}(\lambda),\quad\lambda > 0.}
 \end{equation*}
 
 For integers $x \geq 0$, $z \geq r$, take $A\left( {x,z} \right) = 1$ when $x \leq z$. Otherwise put
 
 \begin{equation*}
-\FMdisplay{1397}{0pt}{d = \left\lceil \frac{x - z}{\left\lfloor {z/r} \right\rfloor} \right\rceil,\quad A\left( {x,z} \right) = \sum\limits_{j = 0}^{r}\left( {2^{j} - \mathbf{1}_{j = r}} \right)\binom{d + j - 1}{j}.}
+\FMdisplay{1427}{0pt}{d = \left\lceil \frac{x - z}{\left\lfloor {z/r} \right\rfloor} \right\rceil,\quad A\left( {x,z} \right) = \sum\limits_{j = 0}^{r}\left( {2^{j} - \mathbf{1}_{j = r}} \right)\binom{d + j - 1}{j}.}
 \end{equation*}
 \end{fmstatement}
 
@@ -883,7 +900,7 @@ A separation condition gives a different way to estimate the count law, even out
 \FMtarget{visible-estimator}\textbf{\color{ink}Proposition 5.9.}\enspace Let $M,n,h \geq 1$, $b \geq 2$ and $t = m - b \geq 2$. Preassign a block to each of $M$ groups of $n$ trials. Use natural logarithms and set
 
 \begin{equation*}
-\FMdisplay{1408}{0pt}{a = \sqrt{\log\left( {2M} \right)/n},\quad J = M\left( {t - 1} \right)/\left( {m - 1} \right),\quad R = \min\left( {1,\sqrt{hm/J}} \right).}
+\FMdisplay{1438}{0pt}{a = \sqrt{\log\left( {2M} \right)/n},\quad J = M\left( {t - 1} \right)/\left( {m - 1} \right),\quad R = \min\left( {1,\sqrt{hm/J}} \right).}
 \end{equation*}
 Consider mixtures of at most $h$ types whose probabilities of slot $1$ differ pairwise by at least $6a$. Suppose $12\left( {h - 1} \right)a \leq 1$. For either report the worst expected total variation error in estimating the fully labelled count law of size $n$ is at least $R/4096$ for every schedule and estimator. A schedule keeping slot $1$ outside and an estimator independent of $h$ attain error at most $4R$.
 \end{fmstatement}
@@ -927,7 +944,7 @@ For the exact implication in \hyperlink{boundary}{Theorem 5.5} take $\lambda$ to
 \emph{Proof.}~ For $h < 2^{m - b}$ use the second prefactor after \hyperlink{explicit}{Theorem 5.4}. Otherwise $2b < m + 2$ by \hyperlink{star}{Proposition 2.4}, so $m \leq 2\left( {m - b} \right) + 1 \leq 2\log_{2}h + 1$. We can save on the weights in \hyperlink{box-test}{\S{}4.1} by using fewer indices at large exponents. Take the least positive odd $q$ with $\left( {q + 1} \right)! > 2h + 1$. Keep $R = 3r + 1$, take $K = 3m + 1$ and use
 
 \begin{equation*}
-\FMdisplay{1503}{0pt}{\beta_{i} = \min\left( {1,\left( {4q/i} \right)^{2}} \right),\quad w(j) = j + 2\left( {\log_{R}K} \right)\sum\limits_{i = 1}^{2r}\beta_{i}\min\left( {i,j} \right).}
+\FMdisplay{1533}{0pt}{\beta_{i} = \min\left( {1,\left( {4q/i} \right)^{2}} \right),\quad w(j) = j + 2\left( {\log_{R}K} \right)\sum\limits_{i = 1}^{2r}\beta_{i}\min\left( {i,j} \right).}
 \end{equation*}
 
 The increments decrease weakly and are at least one, so centring in \hyperlink{approx}{Theorem 1.2} still gives $|g| \leq r$ for the maximiser with $\tau = 1$ and $T > 0$.
@@ -935,7 +952,7 @@ The increments decrease weakly and are at least one, so centring in \hyperlink{a
 For $j = g_{i} > q$ put $d = \left\lfloor {j/q} \right\rfloor$ and keep $0,d,\ldots,\left( {q - 1} \right)d/2$ and their complements in $j$. For $j \leq q$ keep all indices with $d = 1$. The $1 + \min\left( {q,j} \right)$ indices have gaps at least $d$ and are closed under complementation. For $j > 0$ let $v_{i}$ be the average of the adjacent increments of $w$ at $j$. For $0 \leq e \leq 2j$ we have
 
 \begin{equation*}
-\FMdisplay{1520}{0pt}{w(e) - w(j) - v_{i}\left( {e - j} \right) \leq - \beta_{2j}\left( {e - j} \right)^{2}\log_{R}K.}
+\FMdisplay{1550}{0pt}{w(e) - w(j) - v_{i}\left( {e - j} \right) \leq - \beta_{2j}\left( {e - j} \right)^{2}\log_{R}K.}
 \end{equation*}
 
 Indeed the increments drop by at least $2\beta_{2j}\log_{R}K$ at each step, giving the sum of the first $\left| {e - j} \right|$ odd integers. Since $d \geq j/\left( {2q} \right)$, we have $\beta_{2j}d^{2} \geq 1$. Thus a displacement by $z$ positions from the complementary index costs at most $K^{- z^{2}}$ after scaling. The row estimate in \hyperlink{box-test}{\S{}4.1} now applies with $m,K$ in place of $r,R$.
@@ -951,7 +968,7 @@ For longer groups we express high moments in terms of lower ones. Write $L$ for 
 In Part 1 take $k = r + 1$ types covering both supports. In Part 2 pad the list for $\mu$ to $h$ types if necessary, then repeat each twice to get $k = r$ types. Denote their scalar products with $z$ by $a_{i}$, each of norm one. Put $P_{j}(x) = \prod_{i = 1}^{j}\left( {x - a_{i}} \right)$, including $P_{0} = 1$. Let $H_{d}$ sum all degree $d$ monomials in its listed arguments, allowing repeated arguments. For $n > r$,
 
 \begin{equation*}
-\FMdisplay{1570}{0pt}{\begin{matrix}
+\FMdisplay{1600}{0pt}{\begin{matrix}
 x^{n} & {= \sum\limits_{j = 0}^{k - 1}H_{n - j}\left( {a_{1},\ldots,a_{j + 1}} \right)P_{j}(x)} \\
  & {\quad + H_{n - k}\left( {a_{1},\ldots,a_{k},x} \right)P_{k}(x).}
 \end{matrix}}
@@ -964,13 +981,13 @@ Apply $L$ to this identity. In term $j$ the first factor has norm at most $\bino
 In Part 2 the last term vanishes on the types $u_{1},\ldots,u_{h}$ of $\mu$. At each $p$ its first factor has norm at most $\binom{n}{r}$. Its second has norm at most
 
 \begin{equation*}
-\FMdisplay{1583}{0pt}{\prod\limits_{i = 1}^{h}\left\| {p - u_{i}} \right\|_{1}^{2} \leq m^{h}\prod\limits_{i = 1}^{h}\left\| {p - u_{i}} \right\|_{2}^{2} = m^{h}T(p),}
+\FMdisplay{1613}{0pt}{\prod\limits_{i = 1}^{h}\left\| {p - u_{i}} \right\|_{1}^{2} \leq m^{h}\prod\limits_{i = 1}^{h}\left\| {p - u_{i}} \right\|_{2}^{2} = m^{h}T(p),}
 \end{equation*}
 
 where the norms on vectors are the ordinary ones. To bound $\int T\, d\nu = - L(T)$, write
 
 \begin{equation*}
-\FMdisplay{1585}{0pt}{\left\| {p - u_{i}} \right\|_{2}^{2} = \sum\limits_{a,b}p_{a}p_{b}\left\langle {e_{a} - u_{i},e_{b} - u_{i}} \right\rangle.}
+\FMdisplay{1615}{0pt}{\left\| {p - u_{i}} \right\|_{2}^{2} = \sum\limits_{a,b}p_{a}p_{b}\left\langle {e_{a} - u_{i},e_{b} - u_{i}} \right\rangle.}
 \end{equation*}
 
 Each inner product has absolute value at most two. Hence the coefficient of $p^{v}$ in this homogeneous expansion of $T$ has absolute value at most $2^{h}\binom{r}{v}$. Summing gives $- L(T) \leq 2^{h}\left\| U_{r} \right\|_{1}$. This proves the claimed remainder bound. Subsampling the reports from $n$ to $r$ now gives the second assertion of \hyperlink{explicit}{Theorem 5.4}.
@@ -982,7 +999,7 @@ For \hyperlink{bounds}{Table~2} with $h \geq 2$ put $n = 2h - 1$, $b = \max\left
 \textbf{Using differences.} Sum $2h/\left( {r + 1} \right)$ terms with the same odd $r$ to form $Q$, each of the form
 
 \begin{equation*}
-\FMdisplay{1605}{0pt}{J\left( {a_{0},\ldots,a_{r}} \right) = \left\lbrack t^{r} \right\rbrack{A(t)}^{n},\quad A(t) = a_{0} + ta_{1} + \cdots + t^{r}a_{r}.}
+\FMdisplay{1635}{0pt}{J\left( {a_{0},\ldots,a_{r}} \right) = \left\lbrack t^{r} \right\rbrack{A(t)}^{n},\quad A(t) = a_{0} + ta_{1} + \cdots + t^{r}a_{r}.}
 \end{equation*}
 
 In our examples $a_{0}$ is nonnegative and nonzero, and $Q\left( {1,\ldots,1} \right) = 0$. For each term take the types proportional to $A\left( {js^{2}} \right) + s\sum_{i}x_{i}$ for $j = 0,\ldots,r$, positive for small $s > 0$. Use weights $\binom{r}{j}$ times the $n$-th power of the coefficient sum. Normalise the odd and even lists separately, each with $h$ terms. With $s = 10^{- 6}$ the ratios strictly exceed the corresponding entries of \hyperlink{bounds}{Table~2}.
@@ -1024,7 +1041,7 @@ Take $r$ as in \hyperlink{uniform}{Theorem 5.6} and write $L$ again for integrat
 \textbf{What a batch measures.} Set $D_{x} = \sqrt{1 + Kx}$, $s_{x} = D_{x}/K$. On every slot use
 
 \begin{equation*}
-\FMdisplay{1694}{0pt}{g(l) = \frac{1}{A}\sum\limits_{a \in S}\min\left( {1,\max\left( {0,\frac{1}{2} + \frac{l - Ka/2}{16D_{a}}} \right)} \right),\quad f(x) = {\mathbb{E}}g\left( {\text{Bin}\left( {K,x/2} \right)} \right).}
+\FMdisplay{1724}{0pt}{g(l) = \frac{1}{A}\sum\limits_{a \in S}\min\left( {1,\max\left( {0,\frac{1}{2} + \frac{l - Ka/2}{16D_{a}}} \right)} \right),\quad f(x) = {\mathbb{E}}g\left( {\text{Bin}\left( {K,x/2} \right)} \right).}
 \end{equation*}
 
 In $K$ trials count hits of the desired slot, independently keeping each hit with probability one half. This gives mean score $f(x)$ at slot probability $x$ and keeps the binomial parameter away from one.
@@ -1032,7 +1049,7 @@ In $K$ trials count hits of the desired slot, independently keeping each hit wit
 \textbf{Which products are observable?} Write $y = f(p)$ coordinatewise and $M = \max_{{|a|} \leq r}\left| {L\left( y^{a} \right)} \right|$. For $M > 0$ and either $u = 1$ or $u = r$, \hyperlink{winning-moment}{(4)} gives $v$ of degree at most $r$ with
 
 \begin{equation*}
-\FMdisplay{1705}{0pt}{M \leq \left( {3r + 1} \right)^{{({2u + 1})}{({r - 1})}}\left| {L\left( y^{v} \right)} \right|,\quad J \leq 2h + 1.}
+\FMdisplay{1735}{0pt}{M \leq \left( {3r + 1} \right)^{{({2u + 1})}{({r - 1})}}\left| {L\left( y^{v} \right)} \right|,\quad J \leq 2h + 1.}
 \end{equation*}
 
 In a uniform ordering take $|v|$ disjoint batches of size $K$, assigning $v_{i}$ to slot $i$. The product of the scores has mean $y^{v}$ given $p$ by independence. Average over orders and thinnings given the counts to get a test in $\left\lbrack {0,1} \right\rbrack$, common to both laws.
@@ -1049,7 +1066,7 @@ In each case $\left| {L\left( y^{v} \right)} \right|$ is at most the correspondi
 \textbf{Control near the listed entries.} The function $f$ increases strictly on $\left\lbrack {0,1} \right\rbrack$. Differentiation gives
 
 \begin{equation*}
-\FMdisplay{1735}{0pt}{f'(x) = \frac{K}{2}{\mathbb{E}}\left( {g\left( {Y + 1} \right) - g(Y)} \right),\quad Y \sim \text{Bin}\left( {K - 1,x/2} \right).}
+\FMdisplay{1765}{0pt}{f'(x) = \frac{K}{2}{\mathbb{E}}\left( {g\left( {Y + 1} \right) - g(Y)} \right),\quad Y \sim \text{Bin}\left( {K - 1,x/2} \right).}
 \end{equation*}
 
 All increments are nonnegative, some positive. For $a \in S$ and $\left| {x - a} \right| \leq s_{a}$, the mean of $Y$ is within $D_{a}$ of $Ka/2$ and its variance is at most $D_{a}^{2}$. With probability at least $3/4$ it is within $3D_{a}$ of $Ka/2$, so that ramp rises by $1/\left( {16D_{a}} \right)$ from $Y$ to $Y + 1$. Hence $s_{a}f'(x) \geq 3\rho$ for $\rho = 1/\left( {128A} \right)$. If $\left| {f(x) - f(a)} \right| \leq \rho$ then $\left| {x - a} \right| \leq s_{a}$ by integration. Here $D_{a} \leq 2D_{x}$ since $\left| {D_{x} - D_{a}} \right| \leq 1$, so $s_{x}f'(x) \geq \rho$.
@@ -1057,13 +1074,13 @@ All increments are nonnegative, some positive. For $a \in S$ and $\left| {x - a}
 We give the derivative bounds including the endpoints. For complex $z$ with $\left| {z - x} \right| \leq us_{x}$, $0 < u \leq 1$,
 
 \begin{equation*}
-\FMdisplay{1758}{0pt}{|z| - \text{Re}\ z \leq 3u/K,\quad\left| {z/2} \right| + \left| {1 - z/2} \right| \leq 1 + 2u/K.}
+\FMdisplay{1788}{0pt}{|z| - \text{Re}\ z \leq 3u/K,\quad\left| {z/2} \right| + \left| {1 - z/2} \right| \leq 1 + 2u/K.}
 \end{equation*}
 
 For $Kx \leq 1$ use $|z| - \text{Re}\ z \leq 2\left| {z - x} \right|$. Otherwise use
 
 \begin{equation*}
-\FMdisplay{1761}{0pt}{2x\left( {|z| - \text{Re}\ z} \right) = \left| {z - x} \right|^{2} - \left( {|z| - x} \right)^{2} \leq u^{2}\left( {1 + Kx} \right)/K^{2}.}
+\FMdisplay{1791}{0pt}{2x\left( {|z| - \text{Re}\ z} \right) = \left| {z - x} \right|^{2} - \left( {|z| - x} \right)^{2} \leq u^{2}\left( {1 + Kx} \right)/K^{2}.}
 \end{equation*}
 
 At $1 - x/2 \geq 1/2$ the same identity gives $\left| {1 - z/2} \right| - \text{Re}\left( {1 - z/2} \right) \leq u^{2}\left( {1 + K} \right)/\left( {4K^{2}} \right) \leq u/\left( {2K} \right)$. Thus $\left| {f(z)} \right| \leq \left( {1 + 2u/K} \right)^{K} \leq e^{2} < 8$ by binomial expansion. Cauchy\textquoteright{}s estimate bounds each coefficient of $f\left( {x + s_{x}w} \right)$ by eight.
@@ -1071,7 +1088,7 @@ At $1 - x/2 \geq 1/2$ the same identity gives $\left| {1 - z/2} \right| - \text{
 Take $\eta = \rho/32$ and $V = 2^{20}A^{2}$, so $1/V = \rho\eta/2$. If $s_{x}f'(x) \geq \rho$ and $|\delta| < 1/V$, on $|w| = \eta$ we have
 
 \begin{equation*}
-\FMdisplay{1772}{0pt}{\left| {f\left( {x + s_{x}w} \right) - f(x) - \delta - s_{x}f'(x)w} \right| \leq |\delta| + 8\eta^{2}/\left( {1 - \eta} \right) < \rho\eta \leq \left| {s_{x}f'(x)w} \right|.}
+\FMdisplay{1802}{0pt}{\left| {f\left( {x + s_{x}w} \right) - f(x) - \delta - s_{x}f'(x)w} \right| \leq |\delta| + 8\eta^{2}/\left( {1 - \eta} \right) < \rho\eta \leq \left| {s_{x}f'(x)w} \right|.}
 \end{equation*}
 
 By Rouché\textquoteright{}s theorem $f\left( {x + s_{x}w} \right) = f(x) + \delta$ has just one root inside, counting multiplicity. It is simple, so the local analytic inverses agree by uniqueness on this disc of values. They extend the real inverse near $f(x)$, also at endpoints.
@@ -1079,10 +1096,10 @@ By Rouché\textquoteright{}s theorem $f\left( {x + s_{x}w} \right) = f(x) + \del
 Where each $y_{i}$ is within $\rho$ of $f(S)$, compose $G$ with these inverses. On the product of the discs the inverse values $z_{i}$ satisfy $\left| {z_{i} - p_{i}} \right| \leq \eta s_{p_{i}}$. Summing the absolute Poisson series gives
 
 \begin{equation*}
-\FMdisplay{1781}{0pt}{\left| {G(z)} \right| \leq \exp\left( {2n\sum\limits_{i}\left( {\left| z_{i} \right| - \text{Re}\ z_{i}} \right)} \right) \leq \exp\left( {6nm\eta/K} \right) \leq \exp\left( {12A\eta} \right) < 2}
+\FMdisplay{1811}{0pt}{\left| {G(z)} \right| \leq \exp\left( {2n\sum\limits_{i}\left( {\left| z_{i} \right| - \text{Re}\ z_{i}} \right)} \right) \leq \exp\left( {6nm\eta/K} \right) \leq \exp\left( {12A\eta} \right) < 2}
 \end{equation*}
 
-since $n/K \leq 2r \leq 2k$. Cauchy\textquoteright{}s estimate in each variable bounds the derivative of orders $j_{1},\ldots,j_{m}$ at the centre by $2V^{j}\prod_{i}j_{i!} \leq 2j!V^{j}$, $j = \sum_{i}j_{i}$.
+since $n/K \leq 2r \leq 2k$. Cauchy\textquoteright{}s estimate in each variable bounds the derivative of orders $j_{1},\ldots,j_{m}$ at the centre by $2V^{j}\prod_{i}j_{i}! \leq 2j!V^{j}$, $j = \sum_{i}j_{i}$.
 
 On ${f\left( \left\lbrack {0,1} \right\rbrack \right)}^{m}$ form $H$ by multiplying $G\left( {f^{- 1}(y)} \right)$ by a cutoff in each coordinate equal to one within $\rho/4$ of $f(S)$ and zero beyond $3\rho/4$. Convolve the indicator of the $\rho/2$ neighbourhood with $k + 2$ uniform densities on $\left\lbrack {- w,w} \right\rbrack$, $w = \rho/\left( {4\left( {k + 2} \right)} \right)$. Each differentiation replaces one average by an endpoint difference divided by $2w$, leaving continuous derivatives through order $k$. Thus at order $j \leq k$ the product of cutoffs has mixed derivatives bounded by $w^{- j}$, with $1/w = 512A\left( {k + 2} \right) \leq 512A^{2} \leq V$. Outside the region of inversion $H$ vanishes locally. Inside, the product rule gives $2^{j}$ terms each bounded by $2j!V^{j}$, hence the bound $2j!U^{j}$ with $U = 2V$.
 
@@ -1091,20 +1108,20 @@ On ${f\left( \left\lbrack {0,1} \right\rbrack \right)}^{m}$ form $H$ by multiply
 Set $H_{0} = H$ and $H_{j} = \partial_{y - u_{j}}H_{j - 1}$ with the directions fixed. Then
 
 \begin{equation*}
-\FMdisplay{1813}{0pt}{H(y) = P(y) + \left\lbrack {u_{1},\ldots,u_{k},y} \right\rbrack H_{k},\quad P(y) = \sum\limits_{j = 0}^{k - 1}\left\lbrack {u_{1},\ldots,u_{j + 1}} \right\rbrack H_{j}.}
+\FMdisplay{1843}{0pt}{H(y) = P(y) + \left\lbrack {u_{1},\ldots,u_{k},y} \right\rbrack H_{k},\quad P(y) = \sum\limits_{j = 0}^{k - 1}\left\lbrack {u_{1},\ldots,u_{j + 1}} \right\rbrack H_{j}.}
 \end{equation*}
 Indeed in the integral ending in $y$ at step $j$, replace that last point by $u_{j + 1}$. The difference is the integral with both points and one more directional derivative, by splitting the last weight $t$ into $s,t - s$ and integrating over $0 \leq s \leq t$.
 
 The integration volume $1/j!$ cancels the factorial in the derivative bound. Expanding the $j$ directions gives $m^{j}$ terms with factors $y_{i} - \left( u_{l} \right)_{i}$ of absolute coefficient sum at most two. Thus $P$ has degree at most $k - 1$ and absolute coefficient sum at most $2\sum_{j = 0}^{k - 1}\left( {2mU} \right)^{j} \leq 3\left( {2mU} \right)^{k - 1}$. For the remainder bound each factor by $\left\| {y - u_{l}} \right\|_{\infty}$, giving $2\left( {mU} \right)^{k}\prod_{l}\left\| {y - u_{l}} \right\|_{\infty}$. The cutoff changes the value by at most one, and only where some coordinate differs by at least $\rho/4$ from every entry of $f(S)$. Then every distance in the product is at least $\rho/4 \geq 1/\left( {mU} \right)$. Consequently
 
 \begin{equation*}
-\FMdisplay{1832}{0pt}{\left| {G(p) - P(y)} \right| \leq 3\left( {mU} \right)^{k}\prod\limits_{i}\left\| {y - u_{i}} \right\|_{\infty}.}
+\FMdisplay{1862}{0pt}{\left| {G(p) - P(y)} \right| \leq 3\left( {mU} \right)^{k}\prod\limits_{i}\left\| {y - u_{i}} \right\|_{\infty}.}
 \end{equation*}
 
 As $k - 1 \leq r$, $\left| {L(P)} \right| \leq 3\left( {2mU} \right)^{k - 1}M$. For two mixtures $r = k - 1$ and the remainder vanishes on both supports. Against an arbitrary law, order the list in equal pairs. The product is bounded by $Q(y) = \prod_{j = 1}^{h}\left\| {y - u_{2j}} \right\|_{2}^{2}$. Each factor has absolute coefficient sum at most $4m$. Since $Q$ has degree $k = r$ and vanishes under $\mu$, its integral under $\nu$ is $- L(Q) \leq \left( {4m} \right)^{h}M$. In both cases
 
 \begin{equation*}
-\FMdisplay{1843}{0pt}{2\left| {L(G)} \right| \leq 6\left( {\left( {2mU} \right)^{k - 1} + \left( {mU} \right)^{k}\left( {4m} \right)^{h}} \right)M \leq 12\left( {2^{48}m^{7}h^{4}} \right)^{h}M.}
+\FMdisplay{1873}{0pt}{2\left| {L(G)} \right| \leq 6\left( {\left( {2mU} \right)^{k - 1} + \left( {mU} \right)^{k}\left( {4m} \right)^{h}} \right)M \leq 12\left( {2^{48}m^{7}h^{4}} \right)^{h}M.}
 \end{equation*}
 
 Indeed $2^{k - 1} \leq \left( {4m} \right)^{h}$ and $U = 2^{23}m^{2}h^{2}$. Since $12 \leq \left( {16m} \right)^{h}$, taking the supremum over Poisson events proves the claimed bound $\left( {2^{13}m^{2}h} \right)^{4h}M$.
@@ -1116,7 +1133,7 @@ For lost labels necessity follows from \hyperlink{main}{Theorem 1.1}. For poolin
 Use a rectangular grid with integer indices $0 \leq a_{i} \leq q_{i}$, setting
 
 \begin{equation*}
-\FMdisplay{1855}{0pt}{\left( {q_{i},\alpha_{i}} \right) = \left\{ \begin{matrix}
+\FMdisplay{1885}{0pt}{\left( {q_{i},\alpha_{i}} \right) = \left\{ \begin{matrix}
 {\left( {1,i/d} \right)\quad} & {d \leq t} \\
 {\left( {1,0} \right)\quad} & {d = t + 1\ \text{and}\ i = 1} \\
 {\left( {q,\left( {i - 1} \right)/t} \right)\quad} & {d = t + 1\ \text{and}\ i \geq 2.}
@@ -1132,7 +1149,7 @@ On deleting any index $a_{i}$ the two classes have identical marginal laws, sinc
 Fix all indices except $a_{i}$. Relative to one pooled trial at $a_{i} = 0$ the density at $a_{i}$ is $1 + a_{i}X$, where $X$ has mean zero and variance $v = \delta_{i}^{2}\left( {1/P + 1/Q} \right)$ with $P,Q$ the baseline pooled and compensating probabilities. Thus $nv \leq Cn^{- 1/e}$. In the product over $n$ trials, taking the difference of the two parity averages cancels all terms below degree $q_{i}$ in $a_{i}$, by the binomial difference formula. The products of $X$ on distinct subsets of trials are orthogonal by independence. Hence the second moment of the density difference under the baseline is at most
 
 \begin{equation*}
-\FMdisplay{1890}{0pt}{4\sum\limits_{j = q_{i}}^{n}\binom{n}{j}q_{i}^{2j}v^{j} \leq Cn^{- q_{i}/e}.}
+\FMdisplay{1920}{0pt}{4\sum\limits_{j = q_{i}}^{n}\binom{n}{j}q_{i}^{2j}v^{j} \leq Cn^{- q_{i}/e}.}
 \end{equation*}
 
 Here the last bound uses $\binom{n}{j} \leq n^{j}/j!$. Cauchy\textendash{}Schwarz and averaging over the other indices give pooled distance at most $Cn^{- q_{i}/{({2e})}}$. This proves necessity and the grid lower bound in \hyperlink{uniform}{Theorem 5.6}, taking $q = 1$ for the first failure at $h = 2^{t}$.
@@ -1146,7 +1163,7 @@ Take $b = 2$, $t = m - 2$ and $h = 2^{t}$. Constants in this proof depend only o
 \textbf{Short groups.} For $1 \leq n < 2h$ a linear bound for each size suffices. We have $2h < m!$. For $m = 3,4$ use \hyperlink{linear}{Proposition 5.2} and Part 2 of \hyperlink{boundary}{Theorem 5.5} since $d\left( {m,2} \right) \geq 2h - 2$. The three-trial argument in \hyperlink{three-slots}{Appendix~A.10} also treats $m = n = 3$ directly. For $m \geq 5$ the middle coefficient in \hyperlink{middle-count}{(7)} is at least $2h + 2$, so the extension there applies. Indeed it is $22$ at $m = 5$. The coefficients of $\prod_{i}\left( {1 + z + \cdots + z^{a_{i}}} \right)$ are symmetric and unimodal, since multiplication by a factor takes consecutive sums, whose entering coefficient is at least the leaving one up to the middle. The middle coefficient is thus at least the average, which is at least
 
 \begin{equation*}
-\FMdisplay{1928}{0pt}{\frac{\left( {m - 1} \right)\left( {m - 1} \right)!}{1 + \binom{m}{2}} \geq 2^{m - 1} + 2}
+\FMdisplay{1958}{0pt}{\frac{\left( {m - 1} \right)\left( {m - 1} \right)!}{1 + \binom{m}{2}} \geq 2^{m - 1} + 2}
 \end{equation*}
 
 for $m \geq 6$, by induction starting at six.
@@ -1154,7 +1171,7 @@ for $m \geq 6$, by induction starting at six.
 \textbf{Localisation.} Take $r = k = 2h$, $n \geq r$, $K = \left\lfloor {n/r} \right\rfloor$ and use the scores $y_{i} = f\left( p_{i} \right)$ of the uniform proof. List the sites of $\mu$ as $v_{1},\ldots,v_{h}$, padding by repetitions. With $L$ integration against $\mu - \nu$, put
 
 \begin{equation*}
-\FMdisplay{1938}{0pt}{D = \max\limits_{B}\text{TV}_{n,B}\left( {\mu,\nu} \right),\quad M = \max\limits_{{|a|} \leq r}\left| {L\left( y^{a} \right)} \right|.}
+\FMdisplay{1968}{0pt}{D = \max\limits_{B}\text{TV}_{n,B}\left( {\mu,\nu} \right),\quad M = \max\limits_{{|a|} \leq r}\left| {L\left( y^{a} \right)} \right|.}
 \end{equation*}
 
 The interpolation in the return to counts above gave $\text{TV}_{n} \leq CM$ without any coverage condition. Take $M > 0$ and put $\delta = D/M$. We can suppose $\delta$ smaller than a fixed positive constant since otherwise we are done.
@@ -1162,7 +1179,7 @@ The interpolation in the return to counts above gave $\text{TV}_{n} \leq CM$ wit
 For a single probability $x = p_{i}$ take $u_{x} = y_{i}$. For $x = p_{i} + p_{j}$ take the batch score built with the list of its $h$ values at the sites, each twice. Keep the same $\rho,\eta,V$ as for the full list of length $mk$, since the derivative lower bound only improves. For each such $x$,
 
 \begin{equation*}
-\FMdisplay{1950}{0pt}{Q_{x} = \prod\limits_{s = 1}^{h}\left( {u_{x} - u_{x}\left( v_{s} \right)} \right)^{2}\quad\text{satisfies}\quad\int Q_{x}\, d\nu = - L\left( Q_{x} \right) \leq CD}
+\FMdisplay{1980}{0pt}{Q_{x} = \prod\limits_{s = 1}^{h}\left( {u_{x} - u_{x}\left( v_{s} \right)} \right)^{2}\quad\text{satisfies}\quad\int Q_{x}\, d\nu = - L\left( Q_{x} \right) \leq CD}
 \end{equation*}
 
 by expansion and separate batches in one report. Keep points with every $u_{x}$ within $\rho/4$ of some $u_{x}\left( v_{s} \right)$, allowing different sites. The discarded mass of $\nu$ is $O(D)$ by these inequalities. Move it to $v_{1}$ to obtain $\nu'$, and write $\ell$ for integration against $\left( {\mu - \nu'} \right)/M$.
@@ -1176,7 +1193,7 @@ The same estimates hold if we replace any factors by real polynomials in the cor
 On the span $E$ of the $2h$ products $Y_{J}$ use the symmetric form $\left( {F,G} \right)\rightarrow\ell\left( {FG} \right)$. Its matrix has bounded entries and bounded inverse. Indeed after complementing the row indices,
 
 \begin{equation*}
-\FMdisplay{2005}{0pt}{\left( {\ell\left( {Y_{I \smallsetminus A}Y_{J}} \right)} \right)_{A,J \subseteq I}}
+\FMdisplay{2035}{0pt}{\left( {\ell\left( {Y_{I \smallsetminus A}Y_{J}} \right)} \right)_{A,J \subseteq I}}
 \end{equation*}
 
 has diagonal $\ell\left( Y_{I} \right)$ and entries $O(\delta)$ unless $A \subseteq J$. Ordering by size gives determinant ${\ell\left( Y_{I} \right)}^{2h} + O(\delta)$. The symmetric matrix before the row permutation therefore has eigenvalues uniformly away from zero. For a fixed $i \in I$ its principal block on subsets omitting $i$ has all entries $O(\delta)$ by visibility. Setting this block to zero preserves inertia for small $\delta$. The resulting form vanishes on a subspace of dimension $h$, so neither sign can have more than $h$ eigenvalues. Hence there are exactly $h$ of each sign. The form on \emph{all} bounded Borel functions on the kept set has positive index at most $h$ since it is nonpositive on functions vanishing at the sites. Thus $E$ contains an $h$-dimensional space on which $\ell\left( F^{2} \right) \geq c_{0}\left\| F \right\|^{2}$ for the Euclidean coefficient norm, with $c_{0} > 0$. Its existence also forces $h$ distinct sites.
@@ -1184,7 +1201,7 @@ has diagonal $\ell\left( Y_{I} \right)$ and entries $O(\delta)$ unless $A \subse
 \textbf{Affine fits.} Let $U$ be a test using only slot $i \in I$. There are bounded $\alpha,\beta$ such that for $R = U - \alpha - \beta y_{i}$,
 
 \begin{equation*}
-\FMdisplay{2027}{0pt}{\ell\left( {RH} \right) = O\left( \sqrt{\delta} \right)\ \text{for every test}\ H,\quad R\left( v_{s} \right) = O\left( \delta^{1/4} \right)\ \text{for every site.}}
+\FMdisplay{2057}{0pt}{\ell\left( {RH} \right) = O\left( \sqrt{\delta} \right)\ \text{for every test}\ H,\quad R\left( v_{s} \right) = O\left( \delta^{1/4} \right)\ \text{for every site.}}
 \end{equation*}
 
 First make $\ell\left( {RY_{J}} \right) = 0$ for $J = I,I \smallsetminus \left\{ i \right\}$. In the order $I,I \smallsetminus \left\{ i \right\}$, the matrix for the constant and linear coefficients has diagonal $\ell\left( Y_{I} \right)$, lower left entry $O(\delta)$ and bounded upper right entry. Its inverse is bounded. For every other $J$ the pairing is $O(\delta)$ by visibility. Also $\ell\left( R^{2} \right) = O(\delta)$.
@@ -1194,7 +1211,7 @@ Let $\mathrm{\Pi}$ be orthogonal projection to $E$ for this form, defined by mat
 For the second choose $F$ of unit coefficient norm in the positive space vanishing at all sites except $v_{s}$, imposing only $h - 1$ conditions. Then
 
 \begin{equation*}
-\FMdisplay{2052}{0pt}{0 \geq \ell\left( {\left( {R - R\left( v_{s} \right)} \right)^{2}F^{2}} \right) = {R\left( v_{s} \right)}^{2}\ell\left( F^{2} \right) + O\left( \sqrt{\delta} \right),}
+\FMdisplay{2082}{0pt}{0 \geq \ell\left( {\left( {R - R\left( v_{s} \right)} \right)^{2}F^{2}} \right) = {R\left( v_{s} \right)}^{2}\ell\left( F^{2} \right) + O\left( \sqrt{\delta} \right),}
 \end{equation*}
 
 by the first estimate with $H = F^{2},RF^{2}$, since $R\left( v_{s} \right)$ is bounded. Now use $\ell\left( F^{2} \right) \geq c_{0}$. This step needs no lower bound on site weights or separations.
@@ -1202,13 +1219,13 @@ by the first estimate with $H = F^{2},RF^{2}$, since $R\left( v_{s} \right)$ is 
 \textbf{Scales at the sites.} For $i \in I$ let $a_{i},c_{i}$ be the smallest and largest site values of $p_{i}$. Put
 
 \begin{equation*}
-\FMdisplay{2059}{0pt}{d_{i} = \sqrt{1 + Kc_{i}},\quad x_{i} = K\left( {p_{i} - a_{i}} \right),\quad b_{i} = K\left( {c_{i} - a_{i}} \right),\quad w_{i} = \max\left( {d_{i},b_{i}} \right),\quad z_{i} = x_{i}/w_{i}.}
+\FMdisplay{2089}{0pt}{d_{i} = \sqrt{1 + Kc_{i}},\quad x_{i} = K\left( {p_{i} - a_{i}} \right),\quad b_{i} = K\left( {c_{i} - a_{i}} \right),\quad w_{i} = \max\left( {d_{i},b_{i}} \right),\quad z_{i} = x_{i}/w_{i}.}
 \end{equation*}
 
 Both $z_{i}$ and $y_{i}^{2}$ are tests, since $\left| z_{i} \right| \leq 2$ on the required discs. For $U = z_{i}$ we claim that $|\beta|$ is bounded below. If $w_{i} = b_{i}$, evaluate the fit at the sites giving zero and one. Otherwise $w_{i} = d_{i}$ and
 
 \begin{equation*}
-\FMdisplay{2067}{0pt}{H_{i} = \frac{f\left( p_{i} \right) - f\left( a_{i} \right)}{z_{i}}}
+\FMdisplay{2097}{0pt}{H_{i} = \frac{f\left( p_{i} \right) - f\left( a_{i} \right)}{z_{i}}}
 \end{equation*}
 
 with the removable value filled in is a test. Indeed on $\left\lbrack {a_{i},c_{i}} \right\rbrack$ we have $d_{i} \leq 2D_{x}$ since $K\left( {c_{i} - a_{i}} \right) \leq d_{i}$. For $\left| {z - a} \right| \leq s_{a}/2$ about a listed $a$, the segment from $a_{i}$ to $z$ stays within $s_{x}/2$ of the corresponding real segment points $x = a_{i} + \theta\left( {a - a_{i}} \right)$, as $\theta s_{a} \leq s_{x}$ for $0 \leq \theta \leq 1$. Cauchy\textquoteright{}s estimate on the discs of radius $s_{x}$ where $|f| \leq 8$ bounds $\left| f' \right|$ along the segment by $16/s_{x} \leq 32K/d_{i}$. Integration proves the test bound. At a site with $z_{i} = 0$ the fit gives $|\alpha| \leq |\beta| + O\left( \delta^{1/4} \right)$. Apply the fit in $y_{i} = f\left( a_{i} \right) + z_{i}H_{i}$, multiplying by $Y_{I \smallsetminus {\{ i\}}}$ and applying $\ell$. This gives $c/2 \leq \left| {\ell\left( Y_{I} \right)} \right| \leq C\left( {|\beta| + \delta^{1/4}} \right)$, as claimed.
@@ -1218,7 +1235,7 @@ Also at every site $x_{i}$ is within $d_{i}$ of zero or $b_{i}$. This is immedia
 \textbf{Comparing two scales.} Choose $i \neq j$ in $I$ with $w_{i} \leq w_{j}$ and put $Y = Y_{I \smallsetminus {\{{i,j}\}}}$. The two fits to $z_{i},z_{j}$ give
 
 \begin{equation*}
-\FMdisplay{2103}{0pt}{\left| {\ell\left( {z_{i}z_{j}Y} \right)} \right| \geq c_{1} > 0.}
+\FMdisplay{2133}{0pt}{\left| {\ell\left( {z_{i}z_{j}Y} \right)} \right| \geq c_{1} > 0.}
 \end{equation*}
 
 Indeed the product of slopes times $\ell\left( Y_{I} \right)$ is bounded away from zero, every proper subproduct costs $O(\delta)$ and terms with a residual cost $O\left( \sqrt{\delta} \right)$.
@@ -1228,13 +1245,13 @@ Put $P(X) = X\left( {X - b_{j}} \right)$. Each of $P\left( {x_{i} + x_{j}} \righ
 Subtracting the two single terms from the first leaves $2x_{i}x_{j}$. Thus
 
 \begin{equation*}
-\FMdisplay{2121}{0pt}{w_{i}w_{j} \leq C\delta w_{j}\left( {w_{i} + d_{j}} \right),\quad w_{i} \leq 2C\delta d_{j}}
+\FMdisplay{2151}{0pt}{w_{i}w_{j} \leq C\delta w_{j}\left( {w_{i} + d_{j}} \right),\quad w_{i} \leq 2C\delta d_{j}}
 \end{equation*}
 
 for sufficiently small $\delta$. Order the $t + 1$ active slots by increasing $w_{i}$ and apply this to consecutive slots, using $d_{j} \leq w_{j}$ at intermediate steps. We obtain
 
 \begin{equation*}
-\FMdisplay{2126}{0pt}{\sqrt{1 + K\varepsilon} \leq \min\limits_{i \in I}w_{i} \leq \left( {2C\delta} \right)^{t}\sqrt{1 + K}.}
+\FMdisplay{2156}{0pt}{\sqrt{1 + K\varepsilon} \leq \min\limits_{i \in I}w_{i} \leq \left( {2C\delta} \right)^{t}\sqrt{1 + K}.}
 \end{equation*}
 
 Only $c_{i} \geq \varepsilon$ on the active slots is needed here. Now $\left( {1 + K} \right)/\left( {1 + K\varepsilon} \right) \leq 2n/\left( {1 + n\varepsilon} \right)$ since $K \leq n$ and $\varepsilon < 1$. Substituting $\delta = D/M$ and using $\text{TV}_{n} \leq CM$ proves the upper bound.
@@ -1254,7 +1271,7 @@ For the lower rate take one type on two slots, with first probability $1/2$ or $
 To see the earlier product bound, take a deterministic path of $H > 2h$ distinct states with one action in \hyperlink{ref-KMCE}{[KMCE, Definition 4.1 and Lemma 4.2]}. The latent context selects one of $h$ product laws. The reward at each step encodes the observation there. All policies agree, so the coverage coefficient is one on the support. For two such mixtures let $D_{j}$ be the largest total variation on $j$ positions. Each set of $j$ steps occurs with $2^{j}$ choices of intervention, all giving the same marginal. Thus for $r = 2h - 1$,
 
 \begin{equation*}
-\FMdisplay{2176}{0pt}{D_{H} \leq h\sum\limits_{j = 1}^{r}2^{j}\binom{H}{j}D_{j}.}
+\FMdisplay{2206}{0pt}{D_{H} \leq h\sum\limits_{j = 1}^{r}2^{j}\binom{H}{j}D_{j}.}
 \end{equation*}
 
 Use distinct bounded rewards for a finite alphabet and pass to the limit by truncation for countable alphabets.
@@ -1270,7 +1287,7 @@ List $r + 1$ types covering both supports. Expand the conditional product law on
 Take $\lambda = n$. Pairing $n + j$ with $n - 1 - j$ for $0 \leq j < n$ gives ${\mathbb{P}}\left( {X \geq n} \right) \geq 1/2$ by the Poisson mass formula. For $x > z$ put $L = \left\lfloor {z/r} \right\rfloor$. Then
 
 \begin{equation*}
-\FMdisplay{2235}{0pt}{A\left( {x,z} \right) \leq 2^{r}\binom{r + d}{r} \leq 2^{r}L^{- r}\binom{x + L - 1}{r},}
+\FMdisplay{2265}{0pt}{A\left( {x,z} \right) \leq 2^{r}\binom{r + d}{r} \leq 2^{r}L^{- r}\binom{x + L - 1}{r},}
 \end{equation*}
 
 since $\left( {r + d} \right)L \leq x + L - 1$ and we may choose one item from each of $r$ distinct parts of size $L$. Thus $A\left( {m,t} \right) \leq K_{h}\left( {m/t} \right)^{r}$ and ${\mathbb{E}}A\left( {X,n} \right) \leq K_{h}$, using $L \geq z/\left( {2r} \right)$ and ${\mathbb{E}}\binom{X}{j} = n^{j}/j!$. For $r = 1$, $A\left( {m,t} \right) = \left\lceil {m/t} \right\rceil$ and $A\left( {X,n} \right) \leq 1 + X/n$.
@@ -1286,13 +1303,13 @@ If $t < r$, apply the product bound with $z = r$ to the $m$ slots. For any set o
 For a type $p$ of weight $w > 0$ let $L_{i}$ count its groups showing slot $i$ outside. Write $P_{p}$ for its labelled count law and $q$ for the normalised estimate, also defining it for an unsampled type. Given the assignments, for $L_{i} > 0$ the unnormalised estimate $z_{i}$ has mean $p_{i}$ and variance at most $p_{i}/\left( {nL_{i}} \right)$. Thus ${\mathbb{E}}\left( {\sqrt{z_{i}} - \sqrt{p_{i}}} \right)^{2} \leq 1/\left( {nL_{i}} \right)$, also at $p_{i} = 0$. Taking square roots coordinatewise, $\sqrt{q}$ is a nearest unit vector to $\sqrt{z}$. By the Hellinger bound in \hyperlink{rates}{Corollary 4.3},
 
 \begin{equation*}
-\FMdisplay{2296}{0pt}{{\text{TV}\left( {P_{p},P_{q}} \right)}^{2} \leq \min\left( {1,4n\left\| {\sqrt{z} - \sqrt{p}} \right\|_{2}^{2}} \right).}
+\FMdisplay{2326}{0pt}{{\text{TV}\left( {P_{p},P_{q}} \right)}^{2} \leq \min\left( {1,4n\left\| {\sqrt{z} - \sqrt{p}} \right\|_{2}^{2}} \right).}
 \end{equation*}
 
 Charge one for any missing coordinate. For $L_{i} > 0$ use $1/L_{i} \leq 2/\left( {1 + L_{i}} \right)$. This gives
 
 \begin{equation*}
-\FMdisplay{2299}{0pt}{{\mathbb{E}}{\text{TV}\left( {P_{p},P_{q}} \right)}^{2} \leq 8\sum\limits_{i}{\mathbb{E}}\left\lbrack {1/\left( {1 + L_{i}} \right)} \right\rbrack \leq 8m/\left( {Jw} \right),}
+\FMdisplay{2329}{0pt}{{\mathbb{E}}{\text{TV}\left( {P_{p},P_{q}} \right)}^{2} \leq 8\sum\limits_{i}{\mathbb{E}}\left\lbrack {1/\left( {1 + L_{i}} \right)} \right\rbrack \leq 8m/\left( {Jw} \right),}
 \end{equation*}
 
 since $L_{i}$ is binomial with at least $\left\lfloor J \right\rfloor$ trials and probability $w$. The last inequality follows by integrating its generating function from zero to one. Weight by $w$ and use Cauchy\textendash{}Schwarz. The frequency errors cost at most $\sqrt{h/M}/2$ by binomial variances. Thus the error is at most $\sqrt{8hm/J} + \sqrt{h/M}/2 + 1/\left( {2M} \right)$, sufficient since it is also at most one.
@@ -1300,7 +1317,7 @@ since $L_{i}$ is binomial with at least $\left\lfloor J \right\rfloor$ trials an
 \textbf{Lower bound.} Apply Paninski\textquoteright{}s paired perturbations \hyperlink{ref-Pan}{[Pan, proof of Theorem 4, p. 4753]} within each type. Take $h$ equally weighted types with first probabilities $u_{s} = 6\left( {s - 1} \right)a \leq 1/2$, $1 \leq s \leq h$. In the other slots take $l = \left\lfloor {\left( {m - 1} \right)/2} \right\rfloor$ disjoint pairs. In type $s$ give each pair the probabilities
 
 \begin{equation*}
-\FMdisplay{2311}{0pt}{\frac{1 - u_{s}}{2l}\left( {1 + \delta,1 - \delta} \right),\quad\delta = \frac{1}{7\sqrt{n}}\min\left( {1,\sqrt{hl/J}} \right),}
+\FMdisplay{2341}{0pt}{\frac{1 - u_{s}}{2l}\left( {1 + \delta,1 - \delta} \right),\quad\delta = \frac{1}{7\sqrt{n}}\min\left( {1,\sqrt{hl/J}} \right),}
 \end{equation*}
 
 in either order independently. Set unused entries to zero.
@@ -1312,7 +1329,7 @@ Compare two choices differing in $d_{s}$ pairs of type $s$. In this type count h
 Decode the bits of a nearest candidate count law to the estimate. By the triangle inequality twice the worst risk is at least
 
 \begin{equation*}
-\FMdisplay{2326}{0pt}{\sqrt{n}\delta/128 - 4\left( {2M} \right)^{- 18} \geq R/2048,}
+\FMdisplay{2356}{0pt}{\sqrt{n}\delta/128 - 4\left( {2M} \right)^{- 18} \geq R/2048,}
 \end{equation*}
 
 since $l \geq m/4$ and $R \geq 1/\sqrt{M}$. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
@@ -1324,7 +1341,7 @@ since $l \geq m/4$ and $R \geq 1/\sqrt{M}$. ~ \nobreak{}\unskip\nobreak\hfill\(\
 For $j \geq 1$ write $b_{j}(x)$ for the mass function of $\text{Bin}\left( {j,x} \right)$ and $A_{j}(x) = \left\| {b_{j}'(x)} \right\|_{1}/2$. Dividing the binomial distance estimate of Liu et al. \hyperlink{ref-LSYKR}{[LSYKR, Theorem 5]} by the parameter gap and letting it tend to zero gives
 
 \begin{equation*}
-\FMdisplay{2337}{0pt}{A_{j}(x) \asymp j/\sqrt{1 + jx\left( {1 - x} \right)}.}
+\FMdisplay{2367}{0pt}{A_{j}(x) \asymp j/\sqrt{1 + jx\left( {1 - x} \right)}.}
 \end{equation*}
 
 See also Kontorovich \hyperlink{ref-KonH}{[KonH, Theorems 1.1\textendash{}1.2]} for sums of independent Bernoulli variables with coordinatewise ordered parameters.
@@ -1334,14 +1351,14 @@ For direct bounds, differentiating the $j$-fold convolution gives $b_{j}' = j\le
 For $n \geq 3$ split the randomly ordered trials into batches of sizes $k = \left\lfloor {n/2} \right\rfloor$ and $l = n - k$. Count hits of slot one in the first and slot two in the second. Up to sign, the signed difference is half the tensor product of the binomial differences. Thus the labelled distance is at least the product of the two binomial distances. Divided by $s^{2}$ this product tends to
 
 \begin{equation*}
-\FMdisplay{2357}{0pt}{A_{k}\left( {1/3} \right)A_{l}(\varepsilon) \geq \frac{n^{2}}{576\sqrt{n}\sqrt{1 + n\varepsilon}},}
+\FMdisplay{2387}{0pt}{A_{k}\left( {1/3} \right)A_{l}(\varepsilon) \geq \frac{n^{2}}{576\sqrt{n}\sqrt{1 + n\varepsilon}},}
 \end{equation*}
 since $k,l \geq n/3$.
 
 Only the third report changes. At $p = 2/3 - \varepsilon$ its signed difference is half the second backward difference of $b_{n}$ with step $s$. The convolution identity gives $b_{n}^{''} = n\left( {n - 1} \right)\left( {b_{k}' \ast b_{l}'} \right)/\left( {kl} \right)$. Thus its distance divided by $s^{2}$ tends to
 
 \begin{equation*}
-\FMdisplay{2364}{0pt}{\frac{\left\| {b_{n}^{''}(p)} \right\|_{1}}{4} \leq \frac{n\left( {n - 1} \right)}{4\sqrt{kl}p\left( {1 - p} \right)} \leq 4n.}
+\FMdisplay{2394}{0pt}{\frac{\left\| {b_{n}^{''}(p)} \right\|_{1}}{4} \leq \frac{n\left( {n - 1} \right)}{4\sqrt{kl}p\left( {1 - p} \right)} \leq 4n.}
 \end{equation*}
 
 Taking the ratio proves the lower bound, including at $\varepsilon = 0$.
@@ -1351,13 +1368,13 @@ Taking the ratio proves the lower bound, including at $\varepsilon = 0$.
 Subsampling bounds $L$ by $D$ in magnitude on powers through degree three of $X,Y$ and $X + Y$ (misses of the third slot). Expanding gives
 
 \begin{equation*}
-\FMdisplay{2378}{0pt}{\left| {L\left( {XY} \right)} \right| \leq 3D/2,\quad\left| {A + B} \right| \leq D,\quad A = L\left( {X^{2}Y} \right),\quad B = L\left( {XY^{2}} \right).}
+\FMdisplay{2408}{0pt}{\left| {L\left( {XY} \right)} \right| \leq 3D/2,\quad\left| {A + B} \right| \leq D,\quad A = L\left( {X^{2}Y} \right),\quad B = L\left( {XY^{2}} \right).}
 \end{equation*}
 
 The absolute coefficient sum of $g^{2}$ is at most nine, so
 
 \begin{equation*}
-\FMdisplay{2380}{0pt}{\left| {L\left( {Xg^{2}} \right)} \right| = \int Xg^{2}\, d\nu \leq \int g^{2}\, d\nu = - L\left( g^{2} \right) \leq 27D/2.}
+\FMdisplay{2410}{0pt}{\left| {L\left( {Xg^{2}} \right)} \right| = \int Xg^{2}\, d\nu \leq \int g^{2}\, d\nu = - L\left( g^{2} \right) \leq 27D/2.}
 \end{equation*}
 
 Removing $XY^{2} - 2qX^{2}Y$ from $Xg^{2}$ leaves a pure cube term and terms of degree at most two. Together these cost at most $27D/2$ by the same coefficient bound. Thus $\left| {B - 2qA} \right| \leq 27D$. Subtracting from $A + B$ gives $\left( {1 + 2q} \right)|A| \leq 28D$ and hence $|B| \leq 29D$. The probabilities of the ordered triples are products of three factors chosen from $X,Y,1 - X - Y$. Their absolute coefficient sums total at most $\left( {1 + 1 + 3} \right)^{3}$. Thus $\text{TV}_{3} \leq 125 \cdot 29D/2 \leq 2^{11}D$.
@@ -1365,14 +1382,14 @@ Removing $XY^{2} - 2qX^{2}Y$ from $Xg^{2}$ leaves a pure cube term and terms of 
 \textbf{Localising each slot.} Now take $n \geq 4$, $K = \left\lfloor {n/4} \right\rfloor$ and $D$ again the largest binomial distance. List the sites $a,c$ of $\mu$, repeating if necessary. Use $y_{i} = f\left( p_{i} \right)$ as in the uniform proof with $r = k = 4$, $S$ the entries of $a,c$ each taken twice. Put
 
 \begin{equation*}
-\FMdisplay{2400}{0pt}{x_{i} = \left\{ \begin{matrix}
+\FMdisplay{2430}{0pt}{x_{i} = \left\{ \begin{matrix}
 p_{i} & {a_{i} + c_{i} \leq 1} \\
 {1 - p_{i}} & {a_{i} + c_{i} > 1}
 \end{matrix} \right.,\quad d_{i} = \sqrt{1 + K\left( {x_{i}(a) + x_{i}(c)} \right)},\quad w_{i} = \max\left( {d_{i},K\left| {c_{i} - a_{i}} \right|} \right),}
 \end{equation*}
 
 \begin{equation*}
-\FMdisplay{2401}{0pt}{z_{i} = K\left( {p_{i} - a_{i}} \right)/w_{i},\quad\beta_{i} = z_{i}(c),\quad q_{i} = z_{i}\left( {z_{i} - \beta_{i}} \right).}
+\FMdisplay{2431}{0pt}{z_{i} = K\left( {p_{i} - a_{i}} \right)/w_{i},\quad\beta_{i} = z_{i}(c),\quad q_{i} = z_{i}\left( {z_{i} - \beta_{i}} \right).}
 \end{equation*}
 
 Thus $\left| \beta_{i} \right| \leq 1$. For distinct $i,j,l$ we have $w_{l} \leq w_{i} + w_{j}$. Indeed at most one slot takes the complement. If one does, its $x$ is the sum of the other two. Otherwise each $a_{l} + c_{l} \leq 1$ is at most the sum for the other two slots. This gives the triangle bound for $d$, and the coordinate differences sum to zero.
@@ -1380,7 +1397,7 @@ Thus $\left| \beta_{i} \right| \leq 1$. For distinct $i,j,l$ we have $w_{l} \leq
 Use another score $u_{i}$ on $x_{i}$ with the list of two entries $x_{i}(a),x_{i}(c)$. All moments in $u_{i},y_{i}$ of total degree at most four differ by at most $D$ since the binomial report allows testing hits and misses in separate batches. Keep points with each $u_{i}$ within $\rho/4$ of $u_{i}(a)$ or $u_{i}(c)$, using $\rho = 2^{- 8}$ for this shorter list. Move the remaining mass of $\nu$ to $a$, obtaining $\nu'$ and write $L'$ for integration against $\mu - \nu'$. The discarded mass is at most $3 \cdot 16\left( {4/\rho} \right)^{4}D \leq 2^{46}D$, since each
 
 \begin{equation*}
-\FMdisplay{2424}{0pt}{\left( {u_{i} - u_{i}(a)} \right)^{2}\left( {u_{i} - u_{i}(c)} \right)^{2}}
+\FMdisplay{2454}{0pt}{\left( {u_{i} - u_{i}(a)} \right)^{2}\left( {u_{i} - u_{i}(c)} \right)^{2}}
 \end{equation*}
 
 has integral at most $16D$ under $\nu$, and still does under $\nu'$. On the kept set $\left| z_{i} \right| \leq 2$ by the local inverse estimate.
@@ -1388,7 +1405,7 @@ has integral at most $16D$ under $\nu$, and still does under $\nu'$. On the kept
 With $E = 2^{105}D$ we claim
 
 \begin{equation*}
-\FMdisplay{2430}{0pt}{\left| {L'\left( z_{i}^{j} \right)} \right| \leq E,\quad\left| {L'\left( y_{i}^{j} \right)} \right| \leq E\quad\left( {j \leq 4} \right),\quad\left| {L'\left( {y_{i}z_{i}} \right)} \right| \leq E,\quad\left| {L'\left( q_{i} \right)} \right| \leq d_{i}E/w_{i}.}
+\FMdisplay{2460}{0pt}{\left| {L'\left( z_{i}^{j} \right)} \right| \leq E,\quad\left| {L'\left( y_{i}^{j} \right)} \right| \leq E\quad\left( {j \leq 4} \right),\quad\left| {L'\left( {y_{i}z_{i}} \right)} \right| \leq E,\quad\left| {L'\left( q_{i} \right)} \right| \leq d_{i}E/w_{i}.}
 \end{equation*}
 
 View $z_{i}^{j}$ and $\left( {w_{i}/d_{i}} \right)q_{i}$ as functions of $u_{i}$ with the cutoff used in the uniform proof around $u_{i}(a),u_{i}(c)$. On its support $Kx_{i}$ is within $d_{i}$ of $Kx_{i}(a)$ or $Kx_{i}(c)$. On the complex inverse disc of radius $1/V$, $V = 2^{22}$, this distance stays below $2d_{i}$ by the inverse bound $\eta D_{x_{i}} \leq 2\eta d_{i}$. Thus $\left| z_{i} \right| \leq 3$ and either $\left| z_{i} \right|$ or $\left| {z_{i} - \beta_{i}} \right|$ is at most $2d_{i}/w_{i}$. Both functions before cutoff are bounded by $2^{7}$ on the disc. The six smoothing averages have reciprocal half-width $24/\rho \leq V$. Cauchy\textquoteright{}s estimate and the product rule give derivatives bounded by $2^{7}j!\left( {2V} \right)^{j} \leq 2^{100}j!$ at order $j \leq 4$.
@@ -1398,19 +1415,19 @@ Interpolate at the two score values, each twice. The cubic has absolute coeffici
 \textbf{Recovering products.} Put $R = 1 + \max_{i}d_{i}/\min_{i}w_{i}$. Since $\sum_{i}w_{i}z_{i} = \sum_{i}w_{i}\beta_{i} = 0$,
 
 \begin{equation*}
-\FMdisplay{2463}{0pt}{w_{i}w_{j}\left( {2z_{i}z_{j} - \beta_{i}z_{j} - \beta_{j}z_{i}} \right) = w_{l}^{2}q_{l} - w_{i}^{2}q_{i} - w_{j}^{2}q_{j}.}
+\FMdisplay{2493}{0pt}{w_{i}w_{j}\left( {2z_{i}z_{j} - \beta_{i}z_{j} - \beta_{j}z_{i}} \right) = w_{l}^{2}q_{l} - w_{i}^{2}q_{i} - w_{j}^{2}q_{j}.}
 \end{equation*}
 
 Centring at both sites gives $w_{i}^{2}\left| {L'\left( q_{i} \right)} \right| \leq w_{i}d_{i}E$, and likewise for $j,l$. Thus $w_{l} \leq w_{i} + w_{j}$ gives
 
 \begin{equation*}
-\FMdisplay{2467}{0pt}{\left| {L'\left( {z_{i}z_{j}} \right)} \right| \leq \left( {1 + \left( {1/w_{i} + 1/w_{j}} \right)\max\limits_{l}d_{l}} \right)E \leq 2RE.}
+\FMdisplay{2497}{0pt}{\left| {L'\left( {z_{i}z_{j}} \right)} \right| \leq \left( {1 + \left( {1/w_{i} + 1/w_{j}} \right)\max\limits_{l}d_{l}} \right)E \leq 2RE.}
 \end{equation*}
 
 Use the coordinates
 
 \begin{equation*}
-\FMdisplay{2468}{0pt}{Y_{i} = \left\{ \begin{matrix}
+\FMdisplay{2498}{0pt}{Y_{i} = \left\{ \begin{matrix}
 {\left( {z_{i} + 2} \right)/4} & {\left| \beta_{i} \right| < 1} \\
 y_{i} & {\left| \beta_{i} \right| = 1}
 \end{matrix} \right..}
@@ -1419,19 +1436,19 @@ y_{i} & {\left| \beta_{i} \right| = 1}
 Write $Y_{i} = P_{i}\left( z_{i} \right) + e_{i}$ with $P_{i}$ affine of absolute coefficient sum at most two. In the first case take $e_{i} = 0$. In the second interpolate at $0,\beta_{i}$. Then $e_{i}$ vanishes under $\mu$ and the claim gives
 
 \begin{equation*}
-\FMdisplay{2475}{0pt}{\int e_{i}^{2}\, d\nu' \leq 9E,\quad\left| {L'\left( e_{i} \right)} \right|,\left| {L'\left( {e_{i}z_{i}} \right)} \right| \leq 3E.}
+\FMdisplay{2505}{0pt}{\int e_{i}^{2}\, d\nu' \leq 9E,\quad\left| {L'\left( e_{i} \right)} \right|,\left| {L'\left( {e_{i}z_{i}} \right)} \right| \leq 3E.}
 \end{equation*}
 
 \textbf{Reducing to one coordinate.} Choose $s$ maximising $\left| \beta_{s} \right|$ and put $T = z_{s}$, $\lambda_{i} = \beta_{i}/\beta_{s}$ (zero if all $\beta_{i} = 0$). Then $\left| \lambda_{i} \right| \leq 1$ and $r_{i} = z_{i} - \lambda_{i}T$ vanishes under $\mu$. The bounds for pure powers and pairs give
 
 \begin{equation*}
-\FMdisplay{2484}{0pt}{\left| {L'\left( r_{i} \right)} \right| \leq 2E,\quad\left| {L'\left( {r_{i}T} \right)} \right| \leq 3RE,\quad\int r_{i}^{2}\, d\nu' \leq 6RE.}
+\FMdisplay{2514}{0pt}{\left| {L'\left( r_{i} \right)} \right| \leq 2E,\quad\left| {L'\left( {r_{i}T} \right)} \right| \leq 3RE,\quad\int r_{i}^{2}\, d\nu' \leq 6RE.}
 \end{equation*}
 
 Let $t_{i}$ be the slope of $P_{i}$. Write $Y_{i} = P_{i}\left( {\lambda_{i}T} \right) + v_{i}$ with $v_{i} = e_{i} + t_{i}r_{i}$. When $\left| \beta_{i} \right| = 1$ we have $T = \lambda_{i}\left( {z_{i} - r_{i}} \right)$, so Cauchy\textendash{}Schwarz gives $\left| {L'\left( {e_{i}T} \right)} \right| \leq \left( {3 + \sqrt{54R}} \right)E$. Since $\left| t_{i} \right| \leq 1$ in both cases,
 
 \begin{equation*}
-\FMdisplay{2493}{0pt}{\left| {L'\left( v_{i} \right)} \right| \leq 5E,\quad\left| {L'\left( {v_{i}T} \right)} \right| \leq 14RE,\quad\int v_{i}^{2}\, d\nu' \leq 30RE.}
+\FMdisplay{2523}{0pt}{\left| {L'\left( v_{i} \right)} \right| \leq 5E,\quad\left| {L'\left( {v_{i}T} \right)} \right| \leq 14RE,\quad\int v_{i}^{2}\, d\nu' \leq 30RE.}
 \end{equation*}
 
 The square of $q_{s} = T\left( {T - \beta_{s}} \right)$ integrates to at most $4E$ under $\nu'$ by the pure powers. For $j = 2,3$ use $T^{j} = \beta_{s}T^{j - 1} + q_{s}T^{j - 2}$. By Cauchy\textendash{}Schwarz and $|T| \leq 2$ the second term multiplied by $v_{i}$ costs at most $2^{j - 2}\sqrt{120R}E$. Thus $\left| {L'\left( {v_{i}T^{j}} \right)} \right| \leq 48RE$ for $0 \leq j \leq 3$.
@@ -1439,19 +1456,19 @@ The square of $q_{s} = T\left( {T - \beta_{s}} \right)$ integrates to at most $4
 Expand any product of at most four $Y_{i}$, allowing repetitions. Each $P_{i}\left( {\lambda_{i}T} \right)$ has absolute coefficient sum at most two. For terms with at least two $v_{i}$ factors use Cauchy\textendash{}Schwarz on two of them, both vanishing under $\mu$, and bound the remaining factors by four since $\left| {P_{i}\left( {\lambda_{i}T} \right)} \right| \leq 3$ and $\left| v_{i} \right| \leq 4$. Counting terms with zero, one and at least two such factors gives a bound for every moment through degree four of
 
 \begin{equation*}
-\FMdisplay{2510}{0pt}{\left( {2^{4} + 4 \cdot 2^{3} \cdot 48 + 11 \cdot 4^{2} \cdot 30} \right)RE \leq 2^{13}RE.}
+\FMdisplay{2540}{0pt}{\left( {2^{4} + 4 \cdot 2^{3} \cdot 48 + 11 \cdot 4^{2} \cdot 30} \right)RE \leq 2^{13}RE.}
 \end{equation*}
 
 \textbf{Returning to counts.} The interpolation for Poisson events in the uniform proof works unchanged on the $y_{i}$ coordinates. On each affine coordinate use the interval spanned by its kept values, with no cutoff. Here $w_{i} = d_{i}$ and throughout the interval
 
 \begin{equation*}
-\FMdisplay{2513}{0pt}{w_{i}^{2} \leq 1 + K\left( {a_{i} + c_{i}} \right) \leq 1 + 2Kp_{i} + 3w_{i},\quad w_{i} \leq 4D_{p_{i}},}
+\FMdisplay{2543}{0pt}{w_{i}^{2} \leq 1 + K\left( {a_{i} + c_{i}} \right) \leq 1 + 2Kp_{i} + 3w_{i},\quad w_{i} \leq 4D_{p_{i}},}
 \end{equation*}
 
 since kept probabilities lie within $w_{i}/K$ of $a_{i}$ or $c_{i}$ and these differ by at most that much. On the inverse disc for the original list of length twelve the affine inverse moves $p_{i}$ by at most $16s_{p_{i}}/V \leq \eta s_{p_{i}}$. The cutoff error still requires a score separated from every listed score, so the polynomial and remainder bounds apply on this product of intervals. Use $12\left( {2^{48} \cdot 3^{7} \cdot 2^{4}} \right)^{2} < 2^{130}$ from the Poisson estimate in the uniform proof. Adding back the discarded mass gives
 
 \begin{equation*}
-\FMdisplay{2520}{0pt}{\text{TV}_{n}\left( {\mu,\nu} \right) \leq 2^{130} \cdot 2^{13}RE + 2^{46}D = \left( {2^{248}R + 2^{46}} \right)D.}
+\FMdisplay{2550}{0pt}{\text{TV}_{n}\left( {\mu,\nu} \right) \leq 2^{130} \cdot 2^{13}RE + 2^{46}D = \left( {2^{248}R + 2^{46}} \right)D.}
 \end{equation*}
 
 Now $R \leq 1 + \sqrt{\left( {1 + K} \right)/\left( {1 + 2K\varepsilon} \right)} \leq 2\sqrt{n/\left( {1 + n\varepsilon} \right)}$, giving \hyperlink{uniform}{Theorem 5.6}.
@@ -1465,13 +1482,13 @@ For \hyperlink{boundary}{Theorem 5.5} we need only recover the labelled moments 
 Apply \hyperlink{box-test}{\S{}4.1} to integration against $\mu - \nu$ with $y = p$, $r = n$. Put $T = \max_{{|a|} \leq n}\left| M_{a} \right| \leq 1$ and suppose $T > 0$. Take $u = 1$ for $h < 2^{m - b}$ and $u = n$ otherwise. To keep the maximum within degree $n$ even though higher moments are bounded only by one, take
 
 \begin{equation*}
-\FMdisplay{2531}{0pt}{R = 3n + 1,\quad A = \left( {2u + 1} \right)n - w\left( {n + 1} \right) + 1,\quad\tau = TR^{- A}.}
+\FMdisplay{2561}{0pt}{R = 3n + 1,\quad A = \left( {2u + 1} \right)n - w\left( {n + 1} \right) + 1,\quad\tau = TR^{- A}.}
 \end{equation*}
 
 Thus $A = 2n - 2$ for $u = 1$ and $A = n^{2} - n$ for $u = n$. Write $B = A + 2u + 1$. Through degree $n$ we have $\mathrm{\Phi}(a) \leq \left( {2u + 1} \right)n$, so $W \geq T^{n + 1}R^{- nB}$. Above degree $n$, concavity gives $\mathrm{\Phi}(a) \geq w\left( |a| \right) \geq w\left( {n + 1} \right)$. Thus the weighted values there are at most
 
 \begin{equation*}
-\FMdisplay{2542}{0pt}{T^{n + 1}R^{- {({n + 1})}A - w{({n + 1})}} = T^{n + 1}R^{- nB - 1}.}
+\FMdisplay{2572}{0pt}{T^{n + 1}R^{- {({n + 1})}A - w{({n + 1})}} = T^{n + 1}R^{- nB - 1}.}
 \end{equation*}
 
 For the maximiser $g$ we therefore have $1 \leq |g| \leq n$. As in \hyperlink{approx}{Theorem 1.2} its box size is at most $2h + 1$, so either the active slots are visible or a tie can be read. Hence $\left| M_{g} \right| \leq 3D/2$. Since $W \leq TR^{- B}\left| M_{g} \right|$, this gives $T^{n} \leq R^{{({n - 1})}B}3D/2$. Now $\text{TV}_{n} \leq m^{n}T/2$, also when $T = 0$. This proves Part 1 of \hyperlink{boundary}{Theorem 5.5} and both improvements.
@@ -1485,7 +1502,7 @@ Let $k$ be the first nonzero degree. Then $k \geq 3$ since any two slots are vis
 \textbf{Which squares are observed?} Put $D = \left\lfloor {n/2} \right\rfloor \leq h - 1$. Pad the first support to $h$ distinct points. Let $E_{j}$ consist of polynomials through degree $D$ vanishing there. Take a subsequence on which their orthogonal projections in a fixed coefficient basis converge. The limiting projection has image $E$ of codimension at most $h$. Its elements are limits of polynomials from $E_{j}$. For $f,g \in E$ and $2D + \deg q \leq n$, passage to the limit in \hyperlink{cs}{(3)} gives
 
 \begin{equation*}
-\FMdisplay{2577}{0pt}{\mathrm{\Lambda}\left( f^{2} \right) \leq 0,\quad\left| {\mathrm{\Lambda}\left( {fgq} \right)} \right|^{2} \leq \max\limits_{\mathrm{\Delta}}{{|q|}}^{2} \cdot \mathrm{\Lambda}\left( f^{2} \right)\mathrm{\Lambda}\left( g^{2} \right).}
+\FMdisplay{2607}{0pt}{\mathrm{\Lambda}\left( f^{2} \right) \leq 0,\quad\left| {\mathrm{\Lambda}\left( {fgq} \right)} \right|^{2} \leq \max\limits_{\mathrm{\Delta}}{{|q|}}^{2} \cdot \mathrm{\Lambda}\left( f^{2} \right)\mathrm{\Lambda}\left( g^{2} \right).}
 \end{equation*}
 
 For $0 \leq s \leq D$ let $A_{s}$ consist of the degree $s$ parts of elements of $E$ of degree at most $s$. Their codimensions $c_{s}$ in the spaces of homogeneous forms sum to at most $h$ by the degree filtration.
@@ -1499,7 +1516,7 @@ Now $L_{j}$ stays bounded through degree $2n$. Use \hyperlink{divide}{(5)} with 
 Put $d = \left\lfloor {k/2} \right\rfloor$. Normally take $q = 1$ and $g' = g$. Only for $k = n$ odd take $q = p_{i}$ and $g' = g - e_{i}$, choosing $i$ with $g_{i} > a_{i}$ since $|a|$ is even. In either case $d' = \left| g' \right| - d$ is $d$ or $d + 1$, with $d' \leq D$. On forms of degrees $d,d'$ consider
 
 \begin{equation*}
-\FMdisplay{2634}{0pt}{B\left( {f,g_{0}} \right) = \mathrm{\Lambda}\left( {qfg_{0}} \right).}
+\FMdisplay{2664}{0pt}{B\left( {f,g_{0}} \right) = \mathrm{\Lambda}\left( {qfg_{0}} \right).}
 \end{equation*}
 
 Lift forms in $A_{d},A_{d'}$ to $E$. Lower terms disappear by minimality of $k$.
@@ -1524,7 +1541,7 @@ Finally if $k = n = 3$, then $h = 2$ and $A_{1}$ consists of forms vanishing on 
 Let $S$ be the union of the two supports in Part 1 and the support of $\mu$ in Part 2. For any such set of at most $2h$ points there is a linear map $v(p) = v \cdot p$ with $v \in \left\lbrack {1/4,3/4} \right\rbrack^{m}$ such that
 
 \begin{equation*}
-\FMdisplay{2707}{0pt}{\left| {v(p) - v(q)} \right| \geq c\left\| {p - q} \right\|_{\infty}\quad\left( {p,q \in S} \right).}
+\FMdisplay{2737}{0pt}{\left| {v(p) - v(q)} \right| \geq c\left\| {p - q} \right\|_{\infty}\quad\left( {p,q \in S} \right).}
 \end{equation*}
 
 For uniform $v$ each distinct pair fails with probability at most $4c$ by conditioning on all but a largest coordinate of its difference. Take a union bound. A fixed fine grid suffices by rounding and halving $c$.
@@ -1534,7 +1551,7 @@ Wu and Yang \hyperlink{ref-WY}{[WY, preprint, second proof of Proposition 10, (5
 Match equal quantiles $X,Y$ of the two image laws. Exactly $\left| {G(x)} \right|$ mass crosses each cut $x$ in one direction, giving $W_{1} = \int|G|$ since every coupling must move at least this much. By integration by parts and the moment bounds,
 
 \begin{equation*}
-\FMdisplay{2725}{0pt}{{\mathbb{E}}\int_{\min{({X,Y})}}^{\max{({X,Y})}}\left| {q(x)} \right|\, dx = \int_{0}^{1}qG \leq C\varepsilon.}
+\FMdisplay{2755}{0pt}{{\mathbb{E}}\int_{\min{({X,Y})}}^{\max{({X,Y})}}\left| {q(x)} \right|\, dx = \int_{0}^{1}qG \leq C\varepsilon.}
 \end{equation*}
 
 On an interval of length $a > 0$, removing a radius $a/\left( {4d} \right)$ about each root leaves length at least $a/2$ with $|q| \geq \left( {a/\left( {4d} \right)} \right)^{d - 1}$. Thus ${\mathbb{E}}\left| {X - Y} \right|^{d} \leq C\varepsilon$. This scalar bound needs only the two support conditions in their respective cases and moment errors through $d$.
@@ -1542,7 +1559,7 @@ On an interval of length $a > 0$, removing a radius $a/\left( {4d} \right)$ abou
 In Part 1 lift through $v$ on $S$. In Part 2 first move $\nu$ to nearest points of $S$. In the maximum norm,
 
 \begin{equation*}
-\FMdisplay{2736}{0pt}{\int{\text{dist}\left( {p,S} \right)}^{d}\, d\nu \leq \int\prod\limits_{u \in S}\left\| {p - u} \right\|_{2}^{2}\, d\nu \leq C\varepsilon,}
+\FMdisplay{2766}{0pt}{\int{\text{dist}\left( {p,S} \right)}^{d}\, d\nu \leq \int\prod\limits_{u \in S}\left\| {p - u} \right\|_{2}^{2}\, d\nu \leq C\varepsilon,}
 \end{equation*}
 
 since $2|S| \leq d$ and the polynomial vanishes on $\mu$. The move costs at most $m$ times as much in $W_{d}$ after projection. Apply the triangle inequality there, lift on $S$ and undo the move. This proves \hyperlink{transport-moment}{(6)} in both parts.
@@ -1550,13 +1567,13 @@ since $2|S| \leq d$ and the polynomial vanishes on $\mu$. The move costs at most
 \textbf{Sharpness.} We record a bound uniform in $n$ for later use. On the types
 
 \begin{equation*}
-\FMdisplay{2743}{0pt}{p^{x} = \left( {1/2 + rx/2,1/2 - rx/2,0,\ldots,0} \right),\quad x \in \left\lbrack {- 1,1} \right\rbrack,}
+\FMdisplay{2773}{0pt}{p^{x} = \left( {1/2 + rx/2,1/2 - rx/2,0,\ldots,0} \right),\quad x \in \left\lbrack {- 1,1} \right\rbrack,}
 \end{equation*}
 
 take $0 < r \leq 1$ and let $\sigma$ be the difference of two finitely supported laws of $x$. Suppose its absolute weights sum to $a$ and its moments below degree $d$ vanish. Relative to the labelled observations at $x = 0$, the density $\mathrm{\Lambda}_{x}$ of $n$ trials satisfies ${\mathbb{E}}_{0}\mathrm{\Lambda}_{x}\mathrm{\Lambda}_{y} = \left( {1 + r^{2}xy} \right)^{n}$ by independence. Thus for $nr^{2} \leq 1$,
 
 \begin{equation*}
-\FMdisplay{2754}{0pt}{{\mathbb{E}}_{0}\left( {\int\mathrm{\Lambda}_{x}\, d\sigma(x)} \right)^{2} = \sum\limits_{j = d}^{n}\binom{n}{j}r^{2j}\left( {\int x^{j}\, d\sigma(x)} \right)^{2} \leq ea^{2}\left( {nr^{2}} \right)^{d}.}
+\FMdisplay{2784}{0pt}{{\mathbb{E}}_{0}\left( {\int\mathrm{\Lambda}_{x}\, d\sigma(x)} \right)^{2} = \sum\limits_{j = d}^{n}\binom{n}{j}r^{2j}\left( {\int x^{j}\, d\sigma(x)} \right)^{2} \leq ea^{2}\left( {nr^{2}} \right)^{d}.}
 \end{equation*}
 
 If one law gives $x = 0$ mass bounded below, the sum of the densities is bounded below too. Dividing their squared difference by the squared sum of their square roots shows that the squared Hellinger distance $H^{2}\left( {P,Q} \right) = \sum_{z}\left( {\sqrt{P(z)} - \sqrt{Q(z)}} \right)^{2}$ is at most $Ca^{2}\left( {nr^{2}} \right)^{d}$.
@@ -1574,7 +1591,7 @@ If the truth has at most $h$ types, the fit at $h$ has residual at most $\eta$ a
 \textbf{Unknown order.} On $\eta \leq t_{N}$ we select $k \leq h$. If $k = h$, the residual is at most $\eta$, giving the same contribution as for known $h$. If $k < h$ then $n \geq 2k$ and the report distances are at most $2t_{N}$. Apply \hyperlink{transport-moment}{(6)} with the \emph{fit} as the mixture of $k$ types and the truth as its arbitrary competitor. Thus
 
 \begin{equation*}
-\FMdisplay{2807}{0pt}{W_{s}\left( {\hat{\mu},\mu} \right) \leq Ct_{N}^{1/\max{({s,2k})}}.}
+\FMdisplay{2837}{0pt}{W_{s}\left( {\hat{\mu},\mu} \right) \leq Ct_{N}^{1/\max{({s,2k})}}.}
 \end{equation*}
 
 For $s < d$ we have $\max\left( {s,2k} \right) < d$, leaving room for the logarithm. For $s \geq d$ this gives the second rate. On the exceptional event the diameter bound costs at most $1/N$. In particular $s = 1$ gives \hyperlink{unknown}{Proposition 4.4} since there are only finitely many $h \leq H$.
@@ -1582,7 +1599,7 @@ For $s < d$ we have $\max\left( {s,2k} \right) < d$, leaving room for the logari
 \textbf{Cost of adaptation.} For $h \geq 2$, $s \geq d$ and $N \geq 2$ fix distinct interior types $a,b'$ and compare $\mu = \delta_{a}$ to $\nu = \left( {1 - u} \right)\delta_{a} + u\delta_{b'}$ with $u = c\sqrt{\log(N)/N}$. The distance is $D = u^{1/s}\left\| {a - b'} \right\|_{\infty}$. By hypothesis the event $W_{s}\left( {\hat{\mu},\mu} \right) \geq D/2$ has probability at most $C/\left( {D\sqrt{N}} \right)$ under $\mu$. For each block the likelihood ratio under $\mu$ for one group has the form $1 + uZ$ with $Z$ bounded and centred, since $n$ is fixed and $a$ interior. Thus the joint second moment is at most $\exp\left( {C'Nu^{2}} \right)$. By Cauchy\textendash{}Schwarz the event has probability at most
 
 \begin{equation*}
-\FMdisplay{2831}{0pt}{\left( {CN^{C'c^{2}}/\left( {D\sqrt{N}} \right)} \right)^{1/2}}
+\FMdisplay{2861}{0pt}{\left( {CN^{C'c^{2}}/\left( {D\sqrt{N}} \right)} \right)^{1/2}}
 \end{equation*}
 
 under $\nu$. This tends to zero if $C'c^{2} < 1/2 - 1/\left( {2s} \right)$, possible since $s > 1$. On the complement the error at $\nu$ is at least $D/2$. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
@@ -1598,13 +1615,13 @@ Let $x \in \left\lbrack {0,1} \right\rbrack$ be a linear combination of the outs
 \textbf{Measurements.} For a cut $y \in \left\lbrack {0,1} \right\rbrack$ and candidate order $k = 1,\ldots,\left\lfloor {\left( {n + 1} \right)/2} \right\rfloor$ put
 
 \begin{equation*}
-\FMdisplay{2850}{0pt}{J = \min\left( {n,2k} \right),\quad K = \left\lfloor {n/J} \right\rfloor,\quad D = \left\lceil \sqrt{K} \right\rceil,\quad a = \left\lfloor {Ky} \right\rfloor.}
+\FMdisplay{2880}{0pt}{J = \min\left( {n,2k} \right),\quad K = \left\lfloor {n/J} \right\rfloor,\quad D = \left\lceil \sqrt{K} \right\rceil,\quad a = \left\lfloor {Ky} \right\rfloor.}
 \end{equation*}
 
 Let $g(l)$ be $\left( {l - a + 3D} \right)/\left( {6D} \right)$ clipped to $\left\lbrack {0,1} \right\rbrack$ and $f(x) = {\mathbb{E}}g\left( {\text{Bin}\left( {K,x} \right)} \right)$. This ramp magnifies distances near $y$. The mean $f$ increases and
 
 \begin{equation*}
-\FMtarget{cut-slope}\FMdisplay{2857}{3.9em}{\left| {f(x) - f(y)} \right| \geq \frac{1}{16}\min\left( {1,\sqrt{K}\left| {x - y} \right|} \right).} \tag*{(8)}
+\FMtarget{cut-slope}\FMdisplay{2887}{3.9em}{\left| {f(x) - f(y)} \right| \geq \frac{1}{16}\min\left( {1,\sqrt{K}\left| {x - y} \right|} \right).} \tag*{(8)}
 \end{equation*}
 
 Indeed $f'(x) = K/\left( {6D} \right)$ times the probability that $\text{Bin}\left( {K - 1,x} \right)$ belongs to $\left\lbrack {a - 3D,a + 3D} \right)$. For $\left| {x - y} \right| \leq 1/\sqrt{K}$ its mean is within $2D$ of $a$. Chebyshev gives probability at least $3/4$. Integrate on this part of the interval.
@@ -1612,7 +1629,7 @@ Indeed $f'(x) = K/\left( {6D} \right)$ times the probability that $\text{Bin}\le
 In a uniformly random order, split a group into $J$ batches of $K$ trials, discarding any remainder. For $1 \leq j \leq J$ take the product of the scores $g$ of the success counts in the first $j$ batches. By conditional independence this estimates the $j$-th moment of the law $\gamma$ of $f(x)$. Average over conversions and orders given the counts. Let $\eta_{k}$ be the largest error of the empirical means over $j,y$ at this $k$. Each group contribution decreases weakly with $y$ and lies in $\left\lbrack {0,1} \right\rbrack$. We claim
 
 \begin{equation*}
-\FMdisplay{2878}{0pt}{{\mathbb{E}}\eta_{k} \leq 4J/\sqrt{N},\quad{\mathbb{P}}\left( {\eta_{k} > {\mathbb{E}}\eta_{k} + u} \right) \leq \exp\left( {- 2Nu^{2}} \right).}
+\FMdisplay{2908}{0pt}{{\mathbb{E}}\eta_{k} \leq 4J/\sqrt{N},\quad{\mathbb{P}}\left( {\eta_{k} > {\mathbb{E}}\eta_{k} + u} \right) \leq \exp\left( {- 2Nu^{2}} \right).}
 \end{equation*}
 
 For fixed $j$ compare each contribution with an independent uniform random number per group shared across $y$. The resulting events are nested. Jensen and the sign bound in the proof of \hyperlink{count-risk}{Corollary 5.7} for one coordinate give expected supremum error at most $4/\sqrt{N}$. Sum over $j$. For the tail, reveal the groups successively. Each conditional mean increment of $\eta_{k}$ has conditional range of length at most $1/N$ since changing one group costs at most this much. The log moment generating function argument of \hyperlink{unknown}{Proposition 4.4} applies conditionally since even under reweighting a variable in a unit interval has variance at most $1/4$. This proves both bounds and gives ${\mathbb{E}}\eta_{k}^{2} \leq Ck^{2}/N$.
@@ -1626,7 +1643,7 @@ The second answer is supported on at most $k$ pairs of adjacent grid points, all
 Move each pair to its left member, obtaining $\beta$ with at most $k$ atoms. Rounding the truth to the grid and moving these pairs each cost at most $1/N$ per moment through $2k - 1$. Thus
 
 \begin{equation*}
-\FMtarget{round-mom}\FMdisplay{2899}{3.9em}{\max\limits_{1 \leq j \leq 2k - 1}\left| {\int z^{j}\, d\left( {\gamma - \beta} \right)} \right| \leq 2\eta_{k} + 2/N.} \tag*{(9)}
+\FMtarget{round-mom}\FMdisplay{2929}{3.9em}{\max\limits_{1 \leq j \leq 2k - 1}\left| {\int z^{j}\, d\left( {\gamma - \beta} \right)} \right| \leq 2\eta_{k} + 2/N.} \tag*{(9)}
 \end{equation*}
 
 \textbf{Selection.} Put $L = \left\lceil {\log_{2}\left( {2N} \right)} \right\rceil$, $u = \left\lceil \sqrt{NL} \right\rceil/N$, $R = \left\lceil {3\sqrt{nL}} \right\rceil/n$. Use the first $k$ whose $\beta$ fits the empirical moments through $J$ within $40k4^{k}u$. Estimate the distribution function at $y$ by $\beta\left( \left\lbrack {0,f(y)} \right\rbrack \right)$, or zero if no fit passes.
@@ -1634,7 +1651,7 @@ Move each pair to its left member, obtaining $\beta$ with at most $k$ atoms. Rou
 Except on an event of probability at most $CN^{- 8}$ we have
 
 \begin{equation*}
-\FMdisplay{2910}{0pt}{\eta_{k} \leq 12ku\quad\left( {1 \leq k \leq h} \right),\quad\max\limits_{i}\left| {z_{i} - x_{i}} \right| \leq R}
+\FMdisplay{2940}{0pt}{\eta_{k} \leq 12ku\quad\left( {1 \leq k \leq h} \right),\quad\max\limits_{i}\left| {z_{i} - x_{i}} \right| \leq R}
 \end{equation*}
 
 by the preceding bounds and a union bound. Indeed the excess probabilities sum to at most $\sum_{k = 1}^{h}\exp\left( {- 32k^{2}L} \right) + 2N\exp\left( {- 18L} \right)$. Work first on this good event. Order $h$ passes every cut. Indeed the order $2h$ error between $\gamma$ and $\beta$ is at most $4^{h}$ times the bound in \hyperlink{round-mom}{(9)} at $k = h$. The monic polynomial with roots at both supports, padded to degree $2h$ by zero roots, has coefficient sum in absolute value at most $4^{h}$. Thus the selected $k$ is at most $h$. For $k = h$ we retain \hyperlink{round-mom}{(9)}. For $k < h$ the moments through $2k$ differ by at most $C_{h}u$, since $J = 2k$.
@@ -1642,7 +1659,7 @@ by the preceding bounds and a union bound. Indeed the excess probabilities sum t
 \textbf{Error at the cut.} Let $s > 0$ be the distance of $y$ from the support of $\alpha$, $\delta = n^{- 1/2}$ and $v = \min\left( {1,s/\delta} \right)$. The distance of $f(y)$ from the support of $\gamma$ is at least $c_{h}v$ by \hyperlink{cut-slope}{(8)} since $K \geq n/\left( {4h} \right)$. The absolute error before clipping is bounded by one and by
 
 \begin{equation*}
-\FMtarget{cut-error}\FMdisplay{2936}{3.9em}{C_{h}\left\{ \begin{matrix}
+\FMtarget{cut-error}\FMdisplay{2966}{3.9em}{C_{h}\left\{ \begin{matrix}
 {\left( {\eta_{h} + 1/N} \right)v^{- {({2h - 1})}}\quad} & {k = h} \\
 {uv^{- 2k}\quad} & {k < h.}
 \end{matrix} \right.} \tag*{(10)}
@@ -1657,7 +1674,7 @@ Writing $F_{X}$ for the empirical distribution function of $x_{i}$, on the good 
 For $p > 1$, the grid average on $s \leq 2R$ of $\min\left( {1,Av^{- p}} \right)$, taken as one at $s = 0$, is at most
 
 \begin{equation*}
-\FMdisplay{2966}{0pt}{C_{h,p}\left( {\delta A^{1/p} + RA + 1/\left( {nN} \right)} \right).}
+\FMdisplay{2996}{0pt}{C_{h,p}\left( {\delta A^{1/p} + RA + 1/\left( {nN} \right)} \right).}
 \end{equation*}
 
 Indeed sum around each atom, comparing the decreasing function with its integral and splitting at $\delta A^{1/p}$. For $h \geq 2$ apply this to \hyperlink{cut-error}{(10)} with $p = 2h - 1$ and $2h - 2$. Jensen gives the desired contribution $C_{h}\delta N^{- 1/{({4h - 2})}}$. Here $u^{1/{({2h - 2})}} \leq C_{h}N^{- 1/{({4h - 2})}}$ absorbs the logarithm, and $Ru \leq C\delta\log\left( {2N} \right)/\sqrt{N}$ is within the same order. The exceptional event costs at most its probability.
@@ -1673,7 +1690,7 @@ Use a cap $H \geq h$ on list size. Constants in the next three arguments may dep
 Use the usual fractional facility assignment for the $H$-median problem \hyperlink{ref-Yng}{[Yng, p. 86, Figure 1 and discussion]}. Minimise $\sum_{i}w_{i}d_{i}$ where
 
 \begin{equation*}
-\FMdisplay{2989}{0pt}{d_{i} = \sum\limits_{j}z_{ij}\left\| {a_{i} - a_{j}} \right\|_{\infty},\quad 0 \leq z_{ij} \leq y_{j},\quad\sum\limits_{j}z_{ij} = 1,\quad\sum\limits_{j}y_{j} \leq H.}
+\FMdisplay{3019}{0pt}{d_{i} = \sum\limits_{j}z_{ij}\left\| {a_{i} - a_{j}} \right\|_{\infty},\quad 0 \leq z_{ij} \leq y_{j},\quad\sum\limits_{j}z_{ij} = 1,\quad\sum\limits_{j}y_{j} \leq H.}
 \end{equation*}
 
 For any comparison law at distance $e$ on at most $H$ points, opening the nearest sites to its atoms gives cost at most $2e$. The ball about $a_{i}$ of radius $\left( {H + 1} \right)d_{i}$ contains $y$-mass strictly greater than $H/\left( {H + 1} \right)$ by the mean bound, including for $d_{i} = 0$. Take disjoint balls greedily in increasing radius. There are at most $H$ since their total $y$-mass is at most $H$. Move rejected centres to the centre of an earlier intersecting ball, a distance at most $2\left( {H + 1} \right)d_{i}$. This proves the claim.
@@ -1681,13 +1698,13 @@ For any comparison law at distance $e$ on at most $H$ points, opening the neares
 \textbf{Choosing a line.} For $q \geq 2$ listed distinct vectors in a cube there is a computable linear map $v$ with nonnegative coefficients of sum at most one such that
 
 \begin{equation*}
-\FMdisplay{3004}{0pt}{\left| {v(x) - v(y)} \right| \geq \frac{1}{2q^{3}}\left\| {x - y} \right\|_{\infty}}
+\FMdisplay{3034}{0pt}{\left| {v(x) - v(y)} \right| \geq \frac{1}{2q^{3}}\left\| {x - y} \right\|_{\infty}}
 \end{equation*}
 
 on the list. Use Bang\textquoteright{}s sign argument as in Verreault \hyperlink{ref-Ver}{[Ver, Lemma 2.5]}. Keep one largest coordinate in absolute value of each of the $D = \binom{q}{2}$ pair differences, giving $d \leq D$ coordinates. On these let $u_{i}$ be each difference divided by its maximum norm and put $b_{i} = u_{i}/\left\| u_{i} \right\|_{2}^{2}$. With any initial signs form
 
 \begin{equation*}
-\FMdisplay{3009}{0pt}{w = \sum\limits_{i = 1}^{D}\left( {\left| b_{i} \right| + \varepsilon_{i}b_{i}} \right),}
+\FMdisplay{3039}{0pt}{w = \sum\limits_{i = 1}^{D}\left( {\left| b_{i} \right| + \varepsilon_{i}b_{i}} \right),}
 \end{equation*}
 
 with coordinatewise absolute values. While $\left| {w \cdot u_{i}} \right| < 1/2$ flip that sign. The squared Euclidean norm increases by $4\left( {1 - \varepsilon_{i}w \cdot u_{i}} \right)/\left\| u_{i} \right\|_{2}^{2} > 2/d$ and is at most $4D^{2}$ since $\left\| b_{i} \right\|_{2} \leq 1$. After at most $2dD^{2}$ flips use $w/\left\| w \right\|_{1}$ on these coordinates and zero elsewhere. Indeed $w \geq 0$ and $2\left\| w \right\|_{1} \leq 4D\sqrt{d} \leq 2q^{3}$.
@@ -1709,12 +1726,12 @@ We now compare the type laws directly, retaining the constant sum that the chang
 \item On the simplex, project onto all outside sets. If $\mu$ has fewer than $F\left( {m,b} \right)/2$ atoms, or $s < F\left( {m,b} \right)$, then
 
 \begin{equation*}
-\FMdisplay{3046}{0pt}{W_{1}\left( {\mu,\nu} \right) \leq 6ms^{2}s!2^{s}w.}
+\FMdisplay{3076}{0pt}{W_{1}\left( {\mu,\nu} \right) \leq 6ms^{2}s!2^{s}w.}
 \end{equation*}
 \item On any subset of the free coordinates in \hyperlink{covering}{Corollary 4.8}, project onto its intersections with the given outside sets. If $\mu$ has fewer than $2^{r}$ atoms, then
 
 \begin{equation*}
-\FMdisplay{3049}{0pt}{W_{1}\left( {\mu,\nu} \right) \leq 3s^{2}2^{s}w.}
+\FMdisplay{3079}{0pt}{W_{1}\left( {\mu,\nu} \right) \leq 3s^{2}2^{s}w.}
 \end{equation*}
 No constraint on the sum is needed here.
 \end{enumerate}
@@ -1749,7 +1766,7 @@ One shortcut is needed for binary input counts. If $n \geq N^{2}$, for each bloc
 In the remaining case $n < N^{2}$, all grids, lists and numbers of programs have polynomial size. For coefficients $v_{i}$ and observed counts $c_{i}$, the number of converted successes has generating polynomial $\prod_{i}\left( {1 - v_{i} + v_{i}z} \right)^{c_{i}}$. Given $l$ successes, the conditional mean of a product of $j$ batch scores in a uniform ordering is
 
 \begin{equation*}
-\FMdisplay{3125}{0pt}{\frac{\left\lbrack z^{l} \right\rbrack\left( {1 + z} \right)^{n - jK}\left( {\sum_{a = 0}^{K}\binom{K}{a}g(a)z^{a}} \right)^{j}}{\binom{n}{l}}.}
+\FMdisplay{3155}{0pt}{\frac{\left\lbrack z^{l} \right\rbrack\left( {1 + z} \right)^{n - jK}\left( {\sum_{a = 0}^{K}\binom{K}{a}g(a)z^{a}} \right)^{j}}{\binom{n}{l}}.}
 \end{equation*}
 
 Weight by the success probabilities and sum over $l$. Polynomial multiplication computes these scores exactly. For instance, a common denominator for the success probabilities is the product of the denominators of $v_{i}$ raised to the respective $c_{i}$, of bit length at most $O(n)$ times the largest coefficient bit length. The integer binomials, powers of $6D$ and sums over $l$ also use polynomially many bits. Grid coordinates have polynomial bit length. Each line uses only products of lists of original coordinate values. Recompute its coefficients from the signed sum, so their rational bit lengths stay polynomial as well. The explicit inequalities give a separation oracle, so rational linear programming finds optimal vertices in polynomial time \hyperlink{ref-ODW}{[ODW, Theorem 9.9]}. Use deterministic tie breaking throughout. The two moment programs, sorting and compression have polynomial bit costs. Across levels only sites are needed from child fits, never their masses. Every joining program uses the original outside estimates for its target masses. Hence repeated fitting does not iterate a bit length bound on the weights.
@@ -1761,7 +1778,7 @@ If a name is missing, return a single type regardless of the truth. For each slo
 For $h \geq 2$ the diameter bound suffices on the exceptional event. For $h = 1$ a slot seen outside $J > 0$ times has conditional error at most $1/\sqrt{nJ}$ in expectation. Subtraction and projection cost at most twice the sum of these errors. For each slot that can appear outside, $J$ is binomial with a fixed positive success probability. Splitting at half its mean gives
 
 \begin{equation*}
-\FMdisplay{3143}{0pt}{{\mathbb{E}}\left\lbrack {\mathbf{1}_{J > 0}/\sqrt{\max\left( {1,J} \right)}} \right\rbrack \leq C/\sqrt{N}.}
+\FMdisplay{3173}{0pt}{{\mathbb{E}}\left\lbrack {\mathbf{1}_{J > 0}/\sqrt{\max\left( {1,J} \right)}} \right\rbrack \leq C/\sqrt{N}.}
 \end{equation*}
 
 Under \hyperlink{covering}{Corollary 4.8} we apply this only to the free slots. The chance of two or more missing slots in either system is at most $\binom{m}{2}\rho^{N}$. Conversely two pure types on a pair attaining $\rho$ have distance one and identical reports whenever all blocks contain that pair. This event gives a lower bound $\rho^{N}/2$ on one expected error.
@@ -1777,7 +1794,7 @@ We prove \hyperlink{variable-budget}{Theorem 4.7}, including the extension in \h
 We adapt the multiscale search in \hyperlink{ref-RL}{[RL, Appendix D]}. An error in locating a rare type costs only its weight times the error. This lets us skip most levels. For $J \geq 1$ put
 
 \begin{equation*}
-\FMdisplay{3158}{0pt}{\varepsilon = 2^{- J},\quad s_{l} = 2^{l}\varepsilon,\quad M_{l} = 2^{\lceil{3l/2}\rceil}.}
+\FMdisplay{3188}{0pt}{\varepsilon = 2^{- J},\quad s_{l} = 2^{l}\varepsilon,\quad M_{l} = 2^{\lceil{3l/2}\rceil}.}
 \end{equation*}
 
 Use levels $0,1$, then repeatedly go from $l \geq 1$ to $l' = \min\left( {J,\left\lceil {5l/4} \right\rceil} \right)$ until reaching $J$. At each visited level request $M_{l}$ groups of length $s_{l}^{- 2}$. The cost is at most $8 \cdot 4^{J}$ since $\sum_{l}M_{l}4^{- l} \leq 2\sum_{l \geq 0}2^{- l/2} < 8$. Choose the largest $J$ with $32 \cdot 4^{J} \leq B$, so $4^{J} \asymp B$ and the cost is at most a quarter of $B$. This takes $O\left( {\log\log B} \right)$ distinct lengths.
@@ -1787,7 +1804,7 @@ For an integer $\lambda \geq 1$, process the available proportion vectors $z_{i}
 There are random variables $Z,U$ on the same sample such that
 
 \begin{equation*}
-\FMtarget{pilot-bounds}\FMdisplay{3183}{3.9em}{q_{\lambda} \leq h + Z,\quad{\mathbb{P}}\left( {q_{\lambda} > h} \right) \leq C\exp\left( {- 32\lambda^{2}} \right),\quad\eta_{\lambda} \leq \lambda U,} \tag*{(11)}
+\FMtarget{pilot-bounds}\FMdisplay{3213}{3.9em}{q_{\lambda} \leq h + Z,\quad{\mathbb{P}}\left( {q_{\lambda} > h} \right) \leq C\exp\left( {- 32\lambda^{2}} \right),\quad\eta_{\lambda} \leq \lambda U,} \tag*{(11)}
 \end{equation*}
 
 where $Z$ has bounded moments of every fixed order and ${\mathbb{E}}U^{2} \leq C\varepsilon^{2}$. The first and third bounds hold simultaneously for all $\lambda$ and the probability bound holds for each fixed $\lambda$.
@@ -1799,7 +1816,7 @@ For a site of weight $w$, charge $2A_{l}(1)$ plus the observation error at its f
 For a cap $k \geq 1$, let $\lambda_{k}$ be the first positive integer with $q_{\lambda_{k}} \leq k$, using the same sample throughout. The search ends by $1/\varepsilon$. When $k \geq h$, ${\mathbb{P}}\left( {\lambda_{k} > j} \right) \leq C\exp\left( {- 32j^{2}} \right)$ for integers $j \geq 1$, since the test at $j$ must have failed. No monotonicity of the list size is needed. Thus $\lambda_{k}$ has bounded moments of all fixed orders. For $P = P_{\lambda_{k}}$, $q = |P|$ and $\eta = \eta_{\lambda_{k}}$, we obtain whenever $k \geq h$ and $a \geq 0$ is a fixed integer
 
 \begin{equation*}
-\FMtarget{pilot-adapt}\FMdisplay{3223}{3.9em}{{\mathbb{E}}q^{a} \leq C_{a},\quad{\mathbb{E}}\left( {q^{a}\eta} \right) \leq {\mathbb{E}}\left( {\left( {h + Z} \right)^{a}\lambda_{k}U} \right) \leq C_{a}\varepsilon} \tag*{(12)}
+\FMtarget{pilot-adapt}\FMdisplay{3253}{3.9em}{{\mathbb{E}}q^{a} \leq C_{a},\quad{\mathbb{E}}\left( {q^{a}\eta} \right) \leq {\mathbb{E}}\left( {\left( {h + Z} \right)^{a}\lambda_{k}U} \right) \leq C_{a}\varepsilon} \tag*{(12)}
 \end{equation*}
 
 by Cauchy\textendash{}Schwarz, using the moments of $Z,\lambda_{k}$ to bound the second moment of their product in this expression.
@@ -1809,7 +1826,7 @@ by Cauchy\textendash{}Schwarz, using the moments of $Z,\lambda_{k}$ to bound the
 \textbf{One or two sites.} Use $\left\lfloor {B/4} \right\rfloor$ fresh singleton groups to estimate the mean of $\alpha$ by their average $z$, set to zero for an empty sample. Its mean error is at most $C/\sqrt{B}$ by conditioning on the binomial number available, splitting at half its expectation and using the slot variances above that count. Fit weights on $P_{\lambda_{2}}$ by minimising the maximum norm distance from the fitted mean to $z$. For two laws on the same one or two points, $W_{1}$ equals the distance between their means. Moving the truth to the list gives feasible weights and changes its mean by at most $\eta_{\lambda_{2}}$. Hence the fit $G$ satisfies
 
 \begin{equation*}
-\FMdisplay{3234}{0pt}{W_{1}\left( {G,\alpha} \right) \leq 3\eta_{\lambda_{2}} + 2\left\| {z - \int x\, d\alpha(x)} \right\|_{\infty}.}
+\FMdisplay{3264}{0pt}{W_{1}\left( {G,\alpha} \right) \leq 3\eta_{\lambda_{2}} + 2\left\| {z - \int x\, d\alpha(x)} \right\|_{\infty}.}
 \end{equation*}
 
 If $h \leq 2$, \hyperlink{pilot-adapt}{(12)} gives expected error $O(\varepsilon)$. Thus even the preassigned design for two types needs only $O\left( {\log\log B} \right)$ lengths. For one known type use just singletons.
@@ -1821,7 +1838,7 @@ Choose the line $v$ of \hyperlink{short-lists}{Appendix~C.2} separating $P$. Sor
 Resolving a gap of width $d_{i}$ calls for order $d_{i}^{- 2}$ trials per group. Choose the least power of four $n_{i} \geq 128q/d_{i}^{2}$. We will skip gaps if this costs too much. For every gap let $g_{i}$ be zero to the left of the middle half, one to the right and linear in between. Use the score $g_{i}$ of the success fraction. Its mean is
 
 \begin{equation*}
-\FMdisplay{3259}{0pt}{f_{i}(x) = {\mathbb{E}}g_{i}\left( {\text{Bin}\left( {n_{i},x} \right)/n_{i}} \right).}
+\FMdisplay{3289}{0pt}{f_{i}(x) = {\mathbb{E}}g_{i}\left( {\text{Bin}\left( {n_{i},x} \right)/n_{i}} \right).}
 \end{equation*}
 
 We have $0 \leq f_{i}' \leq 2/d_{i}$, $f_{i}\left( b_{i} \right) - f_{i}\left( a_{i} \right) \geq 3/4$, and $f_{i}' \leq 1/\left( {4qd_{i}} \right)$ outside this gap. The middle assertion follows by Chebyshev at the endpoints, where the probability of a deviation of $d_{i}/4$ or more is at most $4/\left( {n_{i}d_{i}^{2}} \right)$. For the derivative take $Y$ binomial with $n_{i} - 1$ trials and parameter $x$. Differentiate to get $n_{i}$ times the expected increase in $g_{i}$ from $Y/n_{i}$ to $\left( {Y + 1} \right)/n_{i}$. Off the gap a nonzero increase requires $\left| {Y - {\mathbb{E}}Y} \right| \geq n_{i}d_{i}/4 - 1 \geq n_{i}d_{i}/8$. Its probability is at most $16/\left( {n_{i}d_{i}^{2}} \right)$.
@@ -1831,20 +1848,20 @@ On $P$ fit weights by linear programming, minimising the largest absolute discre
 By the derivative bound the feasible $\alpha'$ has residual at most $E + 2\eta$. Thus every measured gap satisfies
 
 \begin{equation*}
-\FMdisplay{3280}{0pt}{d_{i}\left| {\int f_{i}\, d\left( {v\beta - v\alpha'} \right)} \right| \leq 2E + 4\eta.}
+\FMdisplay{3310}{0pt}{d_{i}\left| {\int f_{i}\, d\left( {v\beta - v\alpha'} \right)} \right| \leq 2E + 4\eta.}
 \end{equation*}
 For skipped gaps this left side is at most $E$.
 
 Let $c_{j}$ be the cumulative mass difference of $v\beta$ and $v\alpha'$ across gap $j$, and put $U_{\ast} = \max_{j}d_{j}\left| c_{j} \right|$. By summation by parts the integral above equals
 
 \begin{equation*}
-\FMdisplay{3287}{0pt}{- \sum\limits_{j}c_{j}\left( {f_{i}\left( b_{j} \right) - f_{i}\left( a_{j} \right)} \right).}
+\FMdisplay{3317}{0pt}{- \sum\limits_{j}c_{j}\left( {f_{i}\left( b_{j} \right) - f_{i}\left( a_{j} \right)} \right).}
 \end{equation*}
 
 For an index $i$ attaining $U_{\ast}$ the diagonal term after multiplication by $d_{i}$ has magnitude at least $3U_{\ast}/4$. Each other gap $j$ contributes at most $\left| c_{j} \right|d_{j}/\left( {4q} \right)$ by the derivative bound, so together they cost at most $U_{\ast}/4$. Hence $U_{\ast} \leq 4E + 8\eta$. The line distance is at most $qU_{\ast}$. Lifting to $P$ and paying the initial move gives
 
 \begin{equation*}
-\FMtarget{weights-cost}\FMdisplay{3298}{3.9em}{W_{1}\left( {\beta,\alpha} \right) \leq Cq^{4}\left( {E + \eta} \right).} \tag*{(13)}
+\FMtarget{weights-cost}\FMdisplay{3328}{3.9em}{W_{1}\left( {\beta,\alpha} \right) \leq Cq^{4}\left( {E + \eta} \right).} \tag*{(13)}
 \end{equation*}
 
 \textbf{Paying for the measurements.} For any score, $M$ fresh requests give mean absolute sampling error at most $C/\sqrt{M}$ conditional on the pilot, by the same binomial argument as for the singleton mean.
@@ -1869,7 +1886,7 @@ With sequential choices and one type, the data can be simulated from $T$ labelle
 For equal lengths and $h \geq 2$ put $d = 2h - 1$. The terms of \hyperlink{variable-risk}{Theorem 4.6} balance at
 
 \begin{equation*}
-\FMdisplay{3356}{0pt}{n_{\ast} = T^{{({d - 1})}/{({2d - 1})}},\quad\tau = \sqrt{n_{\ast}/T} = T^{- d/{({4d - 2})}}.}
+\FMdisplay{3386}{0pt}{n_{\ast} = T^{{({d - 1})}/{({2d - 1})}},\quad\tau = \sqrt{n_{\ast}/T} = T^{- d/{({4d - 2})}}.}
 \end{equation*}
 
 Rounding $n_{\ast}$ to whole trials and taking as many groups as possible, evenly over blocks in the balanced design, gives error $O(\tau)$ for large $T$. With full labels use the one outside law construction of \hyperlink{short-lists}{Appendix~C.2} with all coordinates and $H = h$, projecting back to the simplex at the end. The same rate bounds apply.
@@ -1877,7 +1894,7 @@ Rounding $n_{\ast}$ to whole trials and taking as many groups as possible, evenl
 Fix the random tape, including block draws. This fixes $n$ before the first report. Put $n = 1$ if no group starts. Even if the stopping rule uses the reports, $\left\lfloor {T/n} \right\rfloor$ independent labelled groups suffice to simulate the transcript. One of $n \geq n_{\ast}$ and $n < n_{\ast}$ holds on tapes of probability at least half. In the first case the weight perturbation of \hyperlink{rates}{Corollary 4.3} by $c\tau$ gives squared Hellinger distance at most $Cc^{2}$ over at most $T/n_{\ast}$ groups. In the second, the Lagrange pair there with $r = c\tau$ has $nr^{2} \leq 1$ for small $c$ and squared Hellinger distance at most
 
 \begin{equation*}
-\FMdisplay{3372}{0pt}{C\left( {T/n} \right)\left( {nr^{2}} \right)^{d} \leq Cc^{2d}Tn_{\ast}^{d - 1}\tau^{2d} = Cc^{2d}.}
+\FMdisplay{3402}{0pt}{C\left( {T/n} \right)\left( {nr^{2}} \right)^{d} \leq Cc^{2d}Tn_{\ast}^{d - 1}\tau^{2d} = Cc^{2d}.}
 \end{equation*}
 
 Thus for small $c$ the same pair gives data laws with common mass at least $1/2$ on each such tape and $1/4$ overall. By \hyperlink{rates}{Corollary 4.3} the worst risk is at least one eighth of the separation, of order $\tau$.
@@ -1887,13 +1904,13 @@ Thus for small $c$ the same pair gives data laws with common mass at least $1/2$
 Let $J = \left\lfloor {\log_{2}(T)/4} \right\rfloor$, $r_{j} = 2^{- j}$ for $1 \leq j \leq J$. For a list of lengths $\left( n_{i} \right)$ put
 
 \begin{equation*}
-\FMdisplay{3393}{0pt}{I_{j} = r_{j}^{- 2}\sum\limits_{i}\min\left( {1,\left( {n_{i}r_{j}^{2}} \right)^{2}} \right) = \sum\limits_{i}n_{i}4^{- {|{j - \log_{4}n_{i}}|}}.}
+\FMdisplay{3423}{0pt}{I_{j} = r_{j}^{- 2}\sum\limits_{i}\min\left( {1,\left( {n_{i}r_{j}^{2}} \right)^{2}} \right) = \sum\limits_{i}n_{i}4^{- {|{j - \log_{4}n_{i}}|}}.}
 \end{equation*}
 
 Take $r = r_{j}$ and $a = A\sqrt{J/T}/r_{j}$, admissible for all sufficiently large $T$ at any fixed $A$ since $r_{j} \geq T^{- 1/4}$. For a list $L$ the labelled product laws $P_{j,L},Q_{j,L}$ have squared Hellinger distance at most $CA^{2}JI_{j}/T$. Including the list gives squared distance
 
 \begin{equation*}
-\FMdisplay{3402}{0pt}{H_{j}^{2} = \sum\limits_{L}{\mathbb{P}}(L)H^{2}\left( {P_{j,L},Q_{j,L}} \right)}
+\FMdisplay{3432}{0pt}{H_{j}^{2} = \sum\limits_{L}{\mathbb{P}}(L)H^{2}\left( {P_{j,L},Q_{j,L}} \right)}
 \end{equation*}
 
 since preassignment gives the same factor $\sqrt{{\mathbb{P}}(L)}$ in both square roots.
@@ -1903,7 +1920,7 @@ By two geometric sums, $\sum_{j}I_{j} \leq CT$. Thus some index has ${\mathbb{E}
 \textbf{The number of lengths.} Fix an integer $D \geq 1$. Call $j$ hit if a length lies in $\left\lbrack {4^{j - D},4^{j + D}} \right\rbrack$. A list with $N$ distinct lengths hits at most $\left( {2D + 1} \right)N$ indices. Over missed indices each $n_{i}$ contributes at most $2n_{i}4^{- D}/\left( {1 - 1/4} \right)$ to the sum of $I_{j}$ by the two geometric tails. Bound the conditional squared distances by two on hits and by $CA^{2}JI_{j}/T$ on misses. Summing first for each list gives
 
 \begin{equation*}
-\FMdisplay{3418}{0pt}{\frac{1}{J}\sum\limits_{j}H_{j}^{2} \leq \frac{2\left( {2D + 1} \right){\mathbb{E}}N}{J} + CA^{2}4^{- D}.}
+\FMdisplay{3448}{0pt}{\frac{1}{J}\sum\limits_{j}H_{j}^{2} \leq \frac{2\left( {2D + 1} \right){\mathbb{E}}N}{J} + CA^{2}4^{- D}.}
 \end{equation*}
 
 Choose $A$ so $A\sqrt{J/T}/4$ exceeds the promised risk for large $T$, then $D$ so the last term is at most $1/8$. If ${\mathbb{E}}N \leq J/\left( {16\left( {2D + 1} \right)} \right)$ some $H_{j}^{2} \leq 1/4$, forcing risk at least $A\sqrt{J/T}/4$ by \hyperlink{rates}{Corollary 4.3}. This contradiction proves the count bound under every fixed type since the list law is common to all.
@@ -1915,20 +1932,20 @@ Even with all labels, an experiment attaining the sequential rate over two-type 
 Fix $A > 16C_{0}$. Use the types $p^{x}$ of \hyperlink{rates}{Corollary 4.3} with
 
 \begin{equation*}
-\FMdisplay{3431}{0pt}{r = 2^{u}\varepsilon \leq 1,\quad a = A2^{- u} \leq 1/2.}
+\FMdisplay{3461}{0pt}{r = 2^{u}\varepsilon \leq 1,\quad a = A2^{- u} \leq 1/2.}
 \end{equation*}
 
 On $x$ compare
 
 \begin{equation*}
-\FMdisplay{3433}{0pt}{P = \left( {1 - a} \right)\delta_{0} + a\delta_{1/2},\quad Q = \left( {1 - a/2} \right)\delta_{0} + \left( {a/2} \right)\delta_{1}.}
+\FMdisplay{3463}{0pt}{P = \left( {1 - a} \right)\delta_{0} + a\delta_{1/2},\quad Q = \left( {1 - a/2} \right)\delta_{0} + \left( {a/2} \right)\delta_{1}.}
 \end{equation*}
 Their means agree. Since the cumulative differences have magnitude $a/2$ on both half intervals, the corresponding laws of types have $W_{1}$ distance $ar/4 = A\varepsilon/4$. Use the type $p^{0}$ as reference, independent of $u$.
 
 Consider the interval of lengths
 
 \begin{equation*}
-\FMtarget{window}\FMdisplay{3439}{3.9em}{\left\lbrack {T2^{- 5u/2},T2^{- u/2}} \right\rbrack.} \tag*{(14)}
+\FMtarget{window}\FMdisplay{3469}{3.9em}{\left\lbrack {T2^{- 5u/2},T2^{- u/2}} \right\rbrack.} \tag*{(14)}
 \end{equation*}
 
 We show that for every sufficiently large $u$ with $2^{u} \leq \sqrt{T}$, the reference experiment must choose a length in \hyperlink{window}{(14)} with probability at least $c_{A} > 0$.
@@ -1936,7 +1953,7 @@ We show that for every sufficiently large $u$ with $2^{u} \leq \sqrt{T}$, the re
 Write $P_{n},Q_{n},R_{n}$ for the two group laws and the reference group law at length $n$. Below \hyperlink{window}{(14)} we have $nr^{2} \leq 2^{- u/2}$. For $j \geq 1$ the moments of $x$ of order $j$ under $P,Q$ are $a2^{- j},a/2$. Thus the squared density differences relative to $R_{n}$, integrated as in \hyperlink{rates}{Corollary 4.3}, are bounded by $\left( {a/2} \right)^{2}\sum_{j \geq d}\left( {nr^{2}} \right)^{j}/j! \leq a^{2}\left( {nr^{2}} \right)^{d}$, with $d = 2$ between $P_{n},Q_{n}$ and $d = 1$ against $R_{n}$. Both densities are at least $1/2$, so
 
 \begin{equation*}
-\FMdisplay{3458}{0pt}{\begin{matrix}
+\FMdisplay{3488}{0pt}{\begin{matrix}
 {\chi^{2}\left( {P_{n},Q_{n}} \right)} & {\leq 2A^{2}2^{- u/2}n/T,} \\
 {\chi^{2}\left( {P_{n},R_{n}} \right),\chi^{2}\left( {Q_{n},R_{n}} \right)} & {\leq A^{2}n/T.}
 \end{matrix}}
@@ -1947,7 +1964,7 @@ Here $\chi^{2}\left( {P,R} \right) = {\mathbb{E}}_{R}\left\lbrack \left( {\left(
 Modify both experiments to use reference data in or above \hyperlink{window}{(14)}, keeping the policy unchanged. For any of the three ordered comparisons let $c$ be the coefficient of $n/T$ above. The one-group bound now holds at every length. Fix the common random tape. At any history with $b'$ trials left let $V$ be one plus $\chi^{2}$ for the remaining transcripts. We prove $V \leq \exp\left( {cb'/T} \right)$ by induction on $b'$. Stopping gives $V = 1$, in particular at $b' = 0$. Otherwise the history and tape fix a common next length $n$. Write $p_{z},q_{z}$ for the next group probabilities on their common support and $V_{z}$ for the value after $z$. Factoring the density gives
 
 \begin{equation*}
-\FMdisplay{3473}{0pt}{V = \sum\limits_{z}\frac{p_{z}^{2}}{q_{z}}V_{z} \leq \left( {1 + \chi^{2}\left( {p,q} \right)} \right)\exp\left( {c\left( {b' - n} \right)/T} \right) \leq \exp\left( {cb'/T} \right).}
+\FMdisplay{3503}{0pt}{V = \sum\limits_{z}\frac{p_{z}^{2}}{q_{z}}V_{z} \leq \left( {1 + \chi^{2}\left( {p,q} \right)} \right)\exp\left( {c\left( {b' - n} \right)/T} \right) \leq \exp\left( {cb'/T} \right).}
 \end{equation*}
 
 At $b' = T$ average over the common tape, including it in the transcript. Since $\text{TV}\left( {p,q} \right) \leq \sqrt{\chi^{2}\left( {p,q} \right)}/2$ and $\exp(c) - 1 \leq 2c$ for $0 \leq c \leq 1$, the two modifications have total variation at most $A2^{- u/4}$ for sufficiently large $u$. If the reference hits \hyperlink{window}{(14)} with probability $p_{u}$, either modification hits it with probability at most $\exp\left( {A^{2}/2} \right)\sqrt{p_{u}}$ by Cauchy\textendash{}Schwarz.
@@ -1955,7 +1972,7 @@ At $b' = T$ average over the common tape, including it in the transcript. Since 
 Couple each original experiment to its modification until a disagreement or a hit of \hyperlink{window}{(14)}. Below the interval use identical data. Above it, use identical data whenever the original draws the reference type. There are at most $2^{u/2}$ such long groups, each with conditional chance at most $a$ of a nonreference draw. By the triangle inequality the total variation between the original transcript laws is at most
 
 \begin{equation*}
-\FMdisplay{3484}{0pt}{A2^{- u/4} + 2\exp\left( {A^{2}/2} \right)\sqrt{p_{u}} + 2A2^{- u/2}.}
+\FMdisplay{3514}{0pt}{A2^{- u/4} + 2\exp\left( {A^{2}/2} \right)\sqrt{p_{u}} + 2A2^{- u/2}.}
 \end{equation*}
 
 For large $u$ and $p_{u} \leq \exp\left( {- A^{2}} \right)/64$ this is at most $1/2$. The two-point risk would then be at least $A\varepsilon/16 > C_{0}\varepsilon$. This proves the claim.
@@ -1966,19 +1983,19 @@ Start at a fixed sufficiently large $u$ and replace it by $6u$ repeatedly while 
 
 Each Lean comparison named here is a folder in \FMcode{Review}. Its file \FMcode{Challenge.lean} states the results and imports only Mathlib, \FMcode{Solution.lean} proves them, and \FMcode{comparator.json} lists the statements to compare.
 
-\textbf{Checked in Lean.} \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/ChangingBlocks/Challenge.lean}{\FMcode{ChangingBlocks}} contains \hyperlink{main}{Theorem 1.1}, for laws that are arbitrary Borel probability measures and for any positive probabilities of the blocks. \FMcode{lost\_threshold} and \FMcode{pooled\_threshold} say, for lost labels and for pooled blocks, that groups of size $n$ tell two mixtures of at most $h$ types apart if and only if $2h < F\left( {m,b} \right)$ and $n \geq 2h - 1$, and such a mixture apart from every other law if and only if $2h < F\left( {m,b} \right)$ and $n \geq 2h$. \FMcode{invisible\_pair} is Part 2, with one pair of mixtures that serves both kinds of report. \hyperlink{star}{Proposition 2.4} is contained in \FMcode{lost\_threshold\_through}, \FMcode{pooled\_threshold\_through}, \FMcode{invisible\_pair}, \FMcode{invisible\_pair\_through} and \FMcode{bound\_compare}. For lost labels the pair of \FMcode{invisible\_pair} serves, because the blocks through one slot are among all blocks. \FMcode{paired\_card} is \hyperlink{count}{Lemma 2.3}, and \FMcode{paired\_card\_through} is the count in the proof of Part 2 of \hyperlink{star}{Proposition 2.4}. \FMcode{bound\_parts} says that the numbers in the definition of $F\left( {m,b} \right)$ are nearly equal parts of $m$ and that $F\left( {m,b} \right)$ is even.
+\textbf{Checked in Lean.} \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ChangingBlocks/Challenge.lean}{\FMcode{ChangingBlocks}} contains \hyperlink{main}{Theorem 1.1}, for laws that are arbitrary Borel probability measures and for any positive probabilities of the blocks. \FMcode{lost\_threshold} and \FMcode{pooled\_threshold} say, for lost labels and for pooled blocks, that groups of size $n$ tell two mixtures of at most $h$ types apart if and only if $2h < F\left( {m,b} \right)$ and $n \geq 2h - 1$, and such a mixture apart from every other law if and only if $2h < F\left( {m,b} \right)$ and $n \geq 2h$. \FMcode{invisible\_pair} is Part 2, with one pair of mixtures that serves both kinds of report. \hyperlink{star}{Proposition 2.4} is contained in \FMcode{lost\_threshold\_through}, \FMcode{pooled\_threshold\_through}, \FMcode{invisible\_pair}, \FMcode{invisible\_pair\_through} and \FMcode{bound\_compare}. For lost labels the pair of \FMcode{invisible\_pair} serves, because the blocks through one slot are among all blocks. \FMcode{paired\_card} is \hyperlink{count}{Lemma 2.3}, and \FMcode{paired\_card\_through} is the count in the proof of Part 2 of \hyperlink{star}{Proposition 2.4}. \FMcode{bound\_parts} says that the numbers in the definition of $F\left( {m,b} \right)$ are nearly equal parts of $m$ and that $F\left( {m,b} \right)$ is even.
 
-\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/ChangingBlocksSpan/Challenge.lean}{\FMcode{ChangingBlocksSpan}} proves \hyperlink{reports}{Lemma 2.1}, \hyperlink{values-lemma}{Lemma 2.2} and Part 1 of \hyperlink{floor}{Proposition 5.1}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/ChangingBlocksGrowth/Challenge.lean}{\FMcode{ChangingBlocksGrowth}} proves Part 2 of \hyperlink{floor}{Proposition 5.1}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/ChangingBlocksRandom/Challenge.lean}{\FMcode{ChangingBlocksRandom}} proves \hyperlink{generic}{Proposition 2.5}, and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/ChangingBlocksHull/Challenge.lean}{\FMcode{ChangingBlocksHull}} proves \hyperlink{hull}{Lemma 3.2}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/ChangingBlocksError/Challenge.lean}{\FMcode{ChangingBlocksError}} proves \hyperlink{approx}{Theorem 1.2}, \hyperlink{explicit}{Theorem 5.4} and Part 1 of \hyperlink{boundary}{Theorem 5.5}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/ChangingBlocksLinear/Challenge.lean}{\FMcode{ChangingBlocksLinear}} proves \hyperlink{linear}{Proposition 5.2}, and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/ChangingBlocksThree/Challenge.lean}{\FMcode{ChangingBlocksThree}} proves \hyperlink{sharp-three}{Proposition 5.3}.
+\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ChangingBlocksSpan/Challenge.lean}{\FMcode{ChangingBlocksSpan}} proves \hyperlink{reports}{Lemma 2.1}, \hyperlink{values-lemma}{Lemma 2.2} and Part 1 of \hyperlink{floor}{Proposition 5.1}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ChangingBlocksGrowth/Challenge.lean}{\FMcode{ChangingBlocksGrowth}} proves Part 2 of \hyperlink{floor}{Proposition 5.1}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ChangingBlocksRandom/Challenge.lean}{\FMcode{ChangingBlocksRandom}} proves \hyperlink{generic}{Proposition 2.5}, and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ChangingBlocksHull/Challenge.lean}{\FMcode{ChangingBlocksHull}} proves \hyperlink{hull}{Lemma 3.2}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ChangingBlocksError/Challenge.lean}{\FMcode{ChangingBlocksError}} proves \hyperlink{approx}{Theorem 1.2}, \hyperlink{explicit}{Theorem 5.4} and Part 1 of \hyperlink{boundary}{Theorem 5.5}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ChangingBlocksLinear/Challenge.lean}{\FMcode{ChangingBlocksLinear}} proves \hyperlink{linear}{Proposition 5.2}, and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ChangingBlocksThree/Challenge.lean}{\FMcode{ChangingBlocksThree}} proves \hyperlink{sharp-three}{Proposition 5.3}.
 
-\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/ChangingBlocksReflections/Challenge.lean}{\FMcode{ChangingBlocksReflections}} proves both parts of \hyperlink{reflections}{Theorem 3.1}, \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/ChangingBlocksAlgebra/Challenge.lean}{\FMcode{ChangingBlocksAlgebra}} proves \hyperlink{algebra}{Lemma 4.1} and \hyperlink{ideal}{Lemma 4.2}, and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/ChangingBlocksNear/Challenge.lean}{\FMcode{ChangingBlocksNear}} proves Part 2 of \hyperlink{boundary}{Theorem 5.5}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/ChangingBlocksRates/Challenge.lean}{\FMcode{ChangingBlocksRates}} proves the two exponents and their sharpness in Parts 1 to 3 of \hyperlink{rates}{Corollary 4.3}. The exact agreements below the thresholds follow from \hyperlink{main}{Theorem 1.1}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/ChangingBlocksSampling/Challenge.lean}{\FMcode{ChangingBlocksSampling}} proves Part 4 of \hyperlink{rates}{Corollary 4.3} and \hyperlink{unknown}{Proposition 4.4}.
+\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ChangingBlocksReflections/Challenge.lean}{\FMcode{ChangingBlocksReflections}} proves both parts of \hyperlink{reflections}{Theorem 3.1}, \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ChangingBlocksAlgebra/Challenge.lean}{\FMcode{ChangingBlocksAlgebra}} proves \hyperlink{algebra}{Lemma 4.1} and \hyperlink{ideal}{Lemma 4.2}, and \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ChangingBlocksNear/Challenge.lean}{\FMcode{ChangingBlocksNear}} proves Part 2 of \hyperlink{boundary}{Theorem 5.5}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ChangingBlocksRates/Challenge.lean}{\FMcode{ChangingBlocksRates}} proves the two exponents and their sharpness in Parts 1 to 3 of \hyperlink{rates}{Corollary 4.3}. The exact agreements below the thresholds follow from \hyperlink{main}{Theorem 1.1}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ChangingBlocksSampling/Challenge.lean}{\FMcode{ChangingBlocksSampling}} proves Part 4 of \hyperlink{rates}{Corollary 4.3} and \hyperlink{unknown}{Proposition 4.4}.
 
-\textbf{Common group size.} For all blocks of size $b$, \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/ChangingBlocksRisk/Challenge.lean}{\FMcode{ChangingBlocksRisk}} proves the minimax rates in \hyperlink{variable-risk}{Theorem 4.6}, including $\rho^{N}$ for one type with random names. It gives one estimator for all admissible $h$ for each design and report. The proof uses the labelled estimator of \hyperlink{ref-RL}{[RL, Theorem 5.5]} on each projection. For random names it uses the least block probability to set a sample size. The algorithm in \hyperlink{transfer}{Appendix~C} uses the observed block frequencies instead.
+\textbf{Common group size.} For all blocks of size $b$, \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ChangingBlocksRisk/Challenge.lean}{\FMcode{ChangingBlocksRisk}} proves the minimax rates in \hyperlink{variable-risk}{Theorem 4.6}, including $\rho^{N}$ for one type with random names. It gives one estimator for all admissible $h$ for each design and report. The proof uses the labelled estimator of \hyperlink{ref-RL}{[RL, Theorem 5.5]} on each projection. For random names it uses the least block probability to set a sample size. The algorithm in \hyperlink{transfer}{Appendix~C} uses the observed block frequencies instead.
 
-\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/ChangingBlocksTransfer/Challenge.lean}{\FMcode{ChangingBlocksTransfer}} proves a version of Part 1 of \hyperlink{finite-transfer}{Lemma C.1} for $s < F\left( {m,b} \right)$ with factor $3s\left( {s - 1} \right)s!\left( {ms} \right)!$. Its projections include the pooled total alongside the outside coordinates. Including this total increases each projected distance by at most a factor $m - b$, by subtraction from one. The Lean proof cuts at the largest gap. The proof here uses a minimum spanning tree.
+\href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ChangingBlocksTransfer/Challenge.lean}{\FMcode{ChangingBlocksTransfer}} proves a version of Part 1 of \hyperlink{finite-transfer}{Lemma C.1} for $s < F\left( {m,b} \right)$ with factor $3s\left( {s - 1} \right)s!\left( {ms} \right)!$. Its projections include the pooled total alongside the outside coordinates. Including this total increases each projected distance by at most a factor $m - b$, by subtraction from one. The Lean proof cuts at the largest gap. The proof here uses a minimum spanning tree.
 
-\textbf{Trial budgets.} For both assignments of the full block family, \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/ChangingBlocksBudget/Challenge.lean}{\FMcode{ChangingBlocksBudget}} gives the risk orders for deterministic preassigned lists of several lengths in \hyperlink{variable-budget}{Theorem 4.7}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/ChangingBlocksBudgetEqual/Challenge.lean}{\FMcode{ChangingBlocksBudgetEqual}} gives the orders for a deterministic common length and group count. The optimisations allow dependence on $h$ and $T$. With all labels kept, \FMcode{LostBudget} in \hyperlink{ref-RL}{[RL, Theorem 5.6]} proves the corresponding rates. Its statements are counted there.
+\textbf{Trial budgets.} For both assignments of the full block family, \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ChangingBlocksBudget/Challenge.lean}{\FMcode{ChangingBlocksBudget}} gives the risk orders for deterministic preassigned lists of several lengths in \hyperlink{variable-budget}{Theorem 4.7}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ChangingBlocksBudgetEqual/Challenge.lean}{\FMcode{ChangingBlocksBudgetEqual}} gives the orders for a deterministic common length and group count. The optimisations allow dependence on $h$ and $T$. With all labels kept, \FMcode{LostBudget} in \hyperlink{ref-RL}{[RL, Theorem 5.6]} proves the corresponding rates. Its statements are counted there.
 
-\textbf{Remarks in the text.} \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/ChangingBlocksRemarks/Challenge.lean}{\FMcode{ChangingBlocksRemarks}} proves that $F\left( {m,2} \right) = m!$, \hyperlink{values}{Table~1}, the remark after the proof of \hyperlink{approx}{Theorem 1.2} on blocks through one slot, the factor $2b + 1$ used in \hyperlink{quant}{Appendix~A}, the least constant for one type and one trial in \hyperlink{constant}{\S{}5}, and the formulas for uniform blocks in \hyperlink{joint}{\S{}4.5}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/ChangingBlocksFour/Challenge.lean}{\FMcode{ChangingBlocksFour}} proves the factor $10$ given after \hyperlink{explicit}{Theorem 5.4}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/Review/ChangingBlocksThrough/Challenge.lean}{\FMcode{ChangingBlocksThrough}} proves the extension of \hyperlink{generic}{Proposition 2.5} to lost labels in blocks through one slot and the remark after \hyperlink{main}{Theorem 1.1} on pairs from a connected set. Some other remarks have written arguments only.
+\textbf{Remarks in the text.} \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ChangingBlocksRemarks/Challenge.lean}{\FMcode{ChangingBlocksRemarks}} proves that $F\left( {m,2} \right) = m!$, \hyperlink{values}{Table~1}, the remark after the proof of \hyperlink{approx}{Theorem 1.2} on blocks through one slot, the factor $2b + 1$ used in \hyperlink{quant}{Appendix~A}, the least constant for one type and one trial in \hyperlink{constant}{\S{}5}, and the formulas for uniform blocks in \hyperlink{joint}{\S{}4.5}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ChangingBlocksFour/Challenge.lean}{\FMcode{ChangingBlocksFour}} proves the factor $10$ given after \hyperlink{explicit}{Theorem 5.4}. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ChangingBlocksThrough/Challenge.lean}{\FMcode{ChangingBlocksThrough}} proves the extension of \hyperlink{generic}{Proposition 2.5} to lost labels in blocks through one slot and the remark after \hyperlink{main}{Theorem 1.1} on pairs from a connected set. Some other remarks have written arguments only.
 
 \textbf{Proved only on paper.} This includes the higher transport bound \hyperlink{transport-moment}{(6)}, \hyperlink{higher-rates}{Corollary 4.5} with its adaptation cost, the sharper general factors in the paragraphs immediately after \hyperlink{explicit}{Theorem 5.4} and \hyperlink{boundary}{Theorem 5.5}, \hyperlink{small-critical}{Proposition A.1}, the extension using \hyperlink{middle-count}{(7)}, \hyperlink{uniform}{Theorem 5.6} including the sharp growth for pooled pairs, \hyperlink{count-risk}{Corollary 5.7}, the dependence on the visible fraction in \hyperlink{visible-factor}{Proposition 5.8} and estimation by sorting in \hyperlink{visible-estimator}{Proposition 5.9}. It also includes the line-selection bound in \hyperlink{short-lists}{Appendix~C.2}, the algorithms and bit bounds in \hyperlink{transfer}{Appendix~C} and \hyperlink{budget-proof}{Appendix~D}, the constant for outside coordinates alone and the one-sided support condition in Part 1 of \hyperlink{finite-transfer}{Lemma C.1}, all of Part 2 and the extension to covering lists in \hyperlink{covering}{Corollary 4.8}. For \hyperlink{variable-budget}{Theorem 4.7} the written proofs cover lower bounds allowing randomised designs, including a random common length. They also cover the sequential results, adaptation to $h$ and the counts of distinct lengths.
 
@@ -1991,6 +2008,12 @@ Each Lean comparison named here is a folder in \FMcode{Review}. Its file \FMcode
 \section[AI disclosure]{AI disclosure}
 
 Large language models contributed ideas, drafted and checked proofs, and wrote code and text. Errors may remain in the arguments or in the translation of mathematical claims into formal statements. This paper has not been peer reviewed.
+
+\textbf{What was checked.} Verification describes the Lean checks of 59 statements. For 10 of them AI sessions made two readings, one describing the statement without the paper and one looking for differences from the paper. The text has been revised since some of these readings. No such pair of readings is recorded for the other 49.
+
+\textbf{What was not checked.} The comparison uniform in group size in \hyperlink{uniform}{Theorem 5.6}, the transport rates in \hyperlink{higher-rates}{Corollary 4.5}, \hyperlink{count-risk}{Corollary 5.7}, the dependence on the visible fraction in \hyperlink{visible-factor}{Proposition 5.8}, \hyperlink{visible-estimator}{Proposition 5.9} and the algorithms have written proofs only. So have the results on adaptive sizes and the lower bounds for randomised designs in \hyperlink{variable-budget}{Theorem 4.7}. No person has recorded a comparison of the Lean statements with the paper. No review of the proofs by an independent expert is recorded.
+
+\textbf{The author\textquoteright{}s checks.} There is no record yet of what the author has read or checked in this paper.
 
 \section[References]{References}
 
@@ -2046,6 +2069,8 @@ Large language models contributed ideas, drafted and checked proofs, and wrote c
 
 \FMreference{\FMtarget{ref-KahE}[KahE]} Thomas Kahle. \href{https://doi.org/10.1007/s13366-011-0020-3}{\emph{Erratum to: Neighborliness of marginal polytopes}}. \emph{Beiträge Algebra Geom.} \textbf{53} (2012), 295.
 
+\FMreference{\FMtarget{ref-Kan}[Kan]} Shigeo Kaneko. \href{https://doi.org/10.5281/zenodo.25471574}{\emph{When does one extra bit suffice? Reconstruction from low-order binary marginals up to permutation}}. Zenodo, 21 December 2026. \href{https://zenodo.org/records/25471574/files/One_extra_bit.pdf}{PDF}.
+
 \FMreference{\FMtarget{ref-Ker}[Ker]} Paul Kergin. \href{https://doi.org/10.1016/0021-9045(80)90116-1}{\emph{A natural interpolation of $C^{K}$ functions}}. \emph{J. Approx. Theory} \textbf{29} (1980), 278\textendash{}293.
 
 \FMreference{\FMtarget{ref-Koi}[Koi]} Akihiro Koide. \href{https://doi.org/10.6084/m9.figshare.34760391.v2}{\emph{Uniform Wasserstein stability from finite projections and Gaussian mixture identification}}. Preprint, figshare, version 2 (2026).
@@ -2088,7 +2113,7 @@ Large language models contributed ideas, drafted and checked proofs, and wrote c
 
 \FMreference{\FMtarget{ref-Pan}[Pan]} Liam Paninski. \href{https://doi.org/10.1109/TIT.2008.928987}{\emph{A coincidence-based test for uniformity given very sparsely sampled discrete data}}. \emph{IEEE Trans. Inform. Theory} \textbf{54} (2008), 4750\textendash{}4755. \href{https://www.columbia.edu/cu/neurotheory/pdfs/Paninski_2008.pdf}{Author\textquoteright{}s copy}.
 
-\FMreference{\FMtarget{ref-RL}[RL]} D. Remahl. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v3/papers/lost-labels/paper.pdf}{\emph{Sharp group sizes for identifying mixtures with lost labels}}. Companion paper, version 1 (2026).
+\FMreference{\FMtarget{ref-RL}[RL]} D. Remahl. \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/papers/lost-labels/paper.pdf}{\emph{Sharp group sizes for identifying mixtures with lost labels}}. Paper 9, version 2 (2027).
 
 \FMreference{\FMtarget{ref-RSS}[RSS]} Yuval Rabani, Leonard J. Schulman and Chaitanya Swamy. \href{https://doi.org/10.1145/2554797.2554818}{\emph{Learning mixtures of arbitrary distributions over large discrete domains}}. \emph{Proceedings of the 5th Conference on Innovations in Theoretical Computer Science} (2014), 207\textendash{}224. \href{https://arxiv.org/abs/1212.1527v3}{Preprint}.
 

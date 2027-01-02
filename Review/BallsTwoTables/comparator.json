@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.BallsTwoTables.Challenge",
+  "solution_module": "Review.BallsTwoTables.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.BallsTwoTables.equal_classes",
+    "FiniteMath.Verification.BallsTwoTables.unequal_classes"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

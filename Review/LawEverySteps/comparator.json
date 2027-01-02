@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Review.LawEverySteps.Challenge",
+  "solution_module": "Review.LawEverySteps.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LawEverySteps.affine_mass",
+    "FiniteMath.Verification.LawEverySteps.base_bounds",
+    "FiniteMath.Verification.LawEverySteps.large_corank",
+    "FiniteMath.Verification.LawEverySteps.small_corank",
+    "FiniteMath.Verification.LawEverySteps.every_corank_largest"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

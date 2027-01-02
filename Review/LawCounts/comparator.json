@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.LawCounts.Challenge",
+  "solution_module": "Review.LawCounts.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.LawCounts.local_multinomial",
+    "FiniteMath.Verification.LawCounts.sparse_count"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

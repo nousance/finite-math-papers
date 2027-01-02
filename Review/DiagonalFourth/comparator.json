@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.DiagonalFourth.Challenge",
+  "solution_module": "Review.DiagonalFourth.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.DiagonalFourth.singular_values",
+    "FiniteMath.Verification.DiagonalFourth.fourth_moment"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

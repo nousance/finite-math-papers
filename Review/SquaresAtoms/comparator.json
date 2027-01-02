@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.SquaresAtoms.Challenge",
+  "solution_module": "Review.SquaresAtoms.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.SquaresAtoms.translate",
+    "FiniteMath.Verification.SquaresAtoms.inner_product"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

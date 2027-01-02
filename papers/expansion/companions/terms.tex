@@ -1,0 +1,605 @@
+% Editable pdfLaTeX export. The Typst manuscript is the authoritative text.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,textwidth=166mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{booktabs,array,graphicx,enumitem,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{21,52,65}
+\definecolor{lagoon}{RGB}{0,89,96}
+\definecolor{notice}{RGB}{120,41,9}
+\definecolor{paperwash}{RGB}{255,240,217}
+\newcommand{\FMnotice}[2]{%
+  \begingroup
+  \setlength{\fboxsep}{7pt}%
+  \noindent\colorbox{paperwash}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \sffamily\raggedright
+      {\color{notice}\bfseries\large #1\par}%
+      {\color{ink}\small #2\par}%
+    }%
+  }\par
+  \endgroup
+}
+\usepackage[unicode,pdfencoding=auto,colorlinks,linkcolor=lagoon,urlcolor=lagoon,
+  bookmarksopen=true,bookmarksopenlevel=0]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.41em plus .08em minus .04em}
+\setlength{\emergencystretch}{7.5em}
+\tolerance=1250
+\setlist{itemsep=.12em,topsep=.45em,leftmargin=1.95em,parsep=.14em}
+\setlist[enumerate]{label=\arabic*.}
+\setlist[itemize]{label=\textbullet}
+\renewcommand{\arraystretch}{1.16}
+\setcounter{MaxMatrixCols}{40}
+\setcounter{secnumdepth}{-1}
+\raggedbottom
+\frenchspacing
+\clubpenalty=6000
+\widowpenalty=6000
+\displaywidowpenalty=6000
+\newsavebox{\FMbox}
+\newcommand{\FMfit}[3]{%
+  \sbox{\FMbox}{#3}%
+  \ifdim\wd\FMbox>#2\relax
+    \typeout{FM fit #1 from \the\wd\FMbox\space to \the\dimexpr#2\relax}%
+    \resizebox{#2}{!}{\usebox{\FMbox}}%
+  \else\usebox{\FMbox}\fi}
+\newcommand{\FMdisplay}[3]{%
+  \FMfit{display #1}{\dimexpr\linewidth-#2\relax}{$\displaystyle #3$}}
+\DeclareRobustCommand{\FMtarget}[1]{\hypertarget{#1}{}}
+\newcommand{\FMcode}[1]{{\small\ttfamily #1}}
+\newenvironment{fmstatement}
+  {\par\addvspace{.8em}\begingroup\setlength{\parskip}{.35em}\noindent}
+  {\par\endgroup\addvspace{.65em}}
+\newcommand{\FMreference}[1]{%
+  \par
+  % Let a long citation key widen its own hanging indent. Measure the
+  % anchor with the label and insert that box just once.
+  \sbox{\FMbox}{\small\color{lagoon}\bfseries #1\hspace{.65em}}%
+  \hangindent=3.6em\relax
+  \ifdim\wd\FMbox>\hangindent \hangindent=\wd\FMbox\fi
+  \hangafter=1\relax
+  \makebox[\hangindent][l]{\usebox{\FMbox}}\ignorespaces}
+\hypersetup{pdftitle={Three terms for the corank of random sign matrices},pdfauthor={David Remahl}}
+
+\begin{document}
+\FMnotice{EXPERIMENTAL AI PRODUCTION}{Not peer reviewed. Check the arguments before relying on them.}
+\smallskip
+{\sffamily\color{lagoon}\small Probability and combinatorics\hfill Preprint \textperiodcentered{} Version 1 \textperiodcentered{} 2027-01-01\par}
+\vspace{1.15em}
+{\LARGE\bfseries\color{ink}\raggedright Three terms for the corank of random sign matrices\par}
+\smallskip
+{\large David Remahl, Nousance \textperiodcentered{} \href{mailto:david@remahl.se}{david@remahl.se}\par}
+\medskip
+{\small\textbf{Abstract.}\enspace For an $n \times n$ matrix of independent fair signs and fixed $k \geq 2$, the probability of real corank at least $k$ is asymptotic to $\left( {2/k!} \right)n^{2k}2^{- kn}$. We give the full polynomials multiplying the first three exponential terms, with an exponentially smaller error. The same expansion holds for exact corank. After signed copies, the next contributions come from vanishing sums of four or six signed rows and from three equal pair sums, and likewise for columns. Lean proofs accompany the probability statements.\par}
+{\footnotesize\textbf{Keywords}\quad random matrices \textperiodcentered{} corank \textperiodcentered{} rank deficiency \textperiodcentered{} anticoncentration\par}
+{\footnotesize \textbf{MSC 2020}\quad 60B20 \textperiodcentered{} 15B52 \textperiodcentered{} 60C05\par}
+{\footnotesize Text and figures: \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0} \textperiodcentered{} Source code: \href{https://opensource.org/license/mit}{MIT}\par}
+{\color{lagoon}\hrule height .55pt}
+
+\section[1 Introduction]{1\enspace{}Introduction}
+
+How can an $n \times n$ matrix of independent fair signs lose two dimensions? Two disjoint pairs of equal or opposite rows suffice, as do three rows equal up to sign. Fix the labels and relative signs. Either pattern then has probability $4^{- n}$. The pairs have more placements, but we must count the triples too before we can see a smaller exponential term. We find the first three terms for every fixed corank $k \geq 2$, counting both rows and columns.
+
+Write $S\left( {n,b} \right)$ for the Stirling number of the second kind, counting partitions of $n$ labels into $b$ nonempty blocks. Set $N_{j}(n) = S\left( {n,n - j} \right)$ for $0 \leq j \leq n$ and zero otherwise, so $N_{0}(n) = 1$. Put $a = 2^{- k}$ and $C_{s}(v) = \binom{v}{s}$, zero for $v < s$. Define
+
+\begin{equation*}
+\FMdisplay{17}{0pt}{\begin{matrix}
+{F_{k}(n)} & {= 2^{k + 1}N_{k}(n),} \\
+{G_{k}(n)} & {= 2^{k + 3}N_{k - 1}(n)C_{4}\left( {n - k + 1} \right),} \\
+{H_{k}(n)} & {= 2^{k + 5}N_{k - 1}(n)C_{6}\left( {n - k + 1} \right)} \\
+ & {\quad + 15 \cdot 2^{k + 4}N_{k - 2}(n)C_{6}\left( {n - k + 2} \right).}
+\end{matrix}}
+\end{equation*}
+
+\begin{fmstatement}
+\FMtarget{main}\textbf{\color{ink}Theorem 1.}\enspace Let $M_{n}$ have independent entries uniform on $\left\{ {- 1,1} \right\}$. Set $D_{k} = \left\{ {\operatorname{rank}_{\mathbb{R}}M_{n} + k \leq n} \right\}$. For every fixed integer $k \geq 2$ there is a constant $C_{k}^{\ast} > 0$ such that, for all $n \geq 0$,
+
+\begin{equation*}
+\FMdisplay{24}{0pt}{\left| {\Pr\left( D_{k} \right) - F_{k}(n)a^{n} - G_{k}(n)\left( {\frac{3}{4}a} \right)^{n} - H_{k}(n)\left( {\frac{5}{8}a} \right)^{n}} \right| \leq C_{k}^{\ast}\left( {\frac{121}{200}a} \right)^{n}.}
+\end{equation*}
+This also holds with the event $\operatorname{rank}_{\mathbb{R}}M_{n} + k = n$, allowing a different constant.
+\end{fmstatement}
+
+The leading polynomial has degree $2k$. Keeping only its highest power of $n$ would hide both smaller exponential terms. At $k = 2$ the two probabilities both equal
+
+\begin{equation*}
+\FMdisplay{29}{0pt}{\begin{matrix}
+{\left( {24C_{4} + 8C_{3}} \right)\left( \frac{1}{4} \right)^{n} + \left( {480C_{6} + 320C_{5}} \right)\left( \frac{3}{16} \right)^{n}} \\
+{\quad + \left( {3584C_{8} + 2688C_{7} + 960C_{6}} \right)\left( \frac{5}{32} \right)^{n} + O\left( \left( \frac{29}{200} \right)^{n} \right),}
+\end{matrix}}
+\end{equation*}
+
+where $C_{s} = C_{s}(n)$. In the last polynomial $960C_{6}$ counts configurations on six labels with no proportional pair. They arise when three signed pair sums agree. For large $n$ their contribution alone exceeds the error bound. \hyperlink{counting}{\S{}11} explains why they have the same exponential base as a vanishing sum of six signed rows or columns.
+
+\textbf{Fair bits.} For independent fair entries in $\left\{ {0,1} \right\}$ over the reals, replace $n$ by $n + 1$ on the right. In an $\left( {n + 1} \right) \times \left( {n + 1} \right)$ sign matrix, use the first row and column to make that border all ones by sign changes. Given the original border, the interior signs remain independent and fair. Subtracting the first row from the others leaves a fair bit matrix multiplied by $- 2$. The pivot adds one to its rank, preserving corank.
+
+\textbf{What this does not say.} The cutoff and constants may depend on $k$. The estimate covers neither growing $k$ nor square corank one.
+
+Our proof uses the kernel estimate \hyperlink{kernel}{(K)}. The Lean proof of \hyperlink{main}{Theorem~1} takes a different route, described under Verification.
+
+\subsection[1.1 Previous work]{1.1\enspace{}Previous work}
+
+Jain, Sah and Sawhney \hyperlink{ref-JSS}{[JSS, Theorem 1.1]} proved the exponential rate for fixed corank of Bernoulli matrices. Song and Wang \hyperlink{ref-SW}{[SW]} extend the rate to growing corank in a restricted range. Hunter, Kwan, Sauermann and Sawhney \hyperlink{ref-HKSS}{[HKSS]} give a uniform exponential bound. Hu, Song and Wu \hyperlink{ref-HSW}{[HSW]} treat the leading constant for square corank one. Xie \hyperlink{ref-X}{[X, Theorem 7]} (see also the \href{https://github.com/XinyuanXie-hub/BooleanThreshold}{formalization}) estimates dependence of fewer than $n$ sign vectors of length $n$, with an exponentially smaller error after the pair term. Kahn, Komlós and Szemerédi \hyperlink{ref-KKS}{[KKS, \S{}1.1]} already suggest that dependencies of four rows or columns give the next term for square matrices. For at most $n - C$ sign vectors of length $n$ they obtain the four-row correction \hyperlink{ref-KKS}{[KKS, remark after Corollary 4]}.
+
+After Conjecture 1.2, \hyperlink{ref-JSS}{[JSS, }\href{https://arxiv.org/pdf/2103.02467v1\#page=2}{preprint v1, p. 2}] discuss a stronger prediction. Without a zero atom, a literal reading would require a single block of $k + 1$ proportional rows or columns. A union bound gives $O_{k}\left( {n^{k + 1}2^{- kn}} \right)$ for this event. Already the disjoint pairs in \hyperlink{polynomial}{\S{}2}, with intersections bounded in \hyperlink{square}{\S{}10}, exceed this order for $k \geq 2$. Conjecture 1.2 itself concerns the exponential rate and is consistent with \hyperlink{main}{Theorem~1}.
+
+\subsection[1.2 Outline of the proof]{1.2\enspace{}Outline of the proof}
+
+\hyperlink{polynomial}{\S{}2} explains the leading coefficient. To find the next two, we count spaces of relations. Counting ordered equations would count the same space many times, for instance when two equations say that three pair sums coincide.
+
+\hyperlink{reduction}{Sections~3}\textendash{}\hyperlink{square}{10} justify this count up to a prescribed exponential error. We first treat rectangles. On a bounded set of rows, either the full rank loss is already visible or the remaining rows must supply another dependence. We then remove one row to reduce the square case to a rectangle.
+
+The reduction allows small changes in the entry law. In \hyperlink{counting}{\S{}11} we specialize it to fair signs and enumerate all spaces above $\frac{23}{40}$ of the leading base. This proves \hyperlink{main}{Theorem~1}.
+
+\section[2 Why the polynomial matters]{\FMtarget{polynomial}2\enspace{}Why the polynomial matters}
+
+At $k = 2$, fix four row labels. There are three ways to pair them and four choices of relative signs. On three labels a triple has four choices of signs relative to the first row. Thus the counts are $3 \cdot 4\binom{n}{4}$ and $4\binom{n}{3}$. Each pattern costs $4^{- n}$, so even the triple contribution dominates every polynomial times $\left( \frac{3}{16} \right)^{n}$. Columns double the counts. We bound intersections in \hyperlink{square}{\S{}10}.
+
+\par\addvspace{.6em}\noindent\begin{minipage}{\linewidth}
+\includegraphics[width=\linewidth]{terms-diagram-1.pdf}
+\par\smallskip{\small \textbf{Figure 1.} Nodes index rows. Edges in the first two panels impose equality up to sign. In the third, each edge denotes a sum of two signed rows. Its two equations need not force a copy.\par}
+\end{minipage}\par\addvspace{.6em}
+
+For general $k$, a partition into $n - k$ blocks uses at most $2k$ indices in nonsingleton blocks. Equality requires $k$ disjoint pairs. The unsigned count from these is
+
+\begin{equation*}
+\FMdisplay{59}{0pt}{\frac{\left( {2k} \right)!}{2^{k}k!}\binom{n}{2k} = \frac{n^{2k}}{2^{k}k!} + O_{k}\left( n^{2k - 1} \right).}
+\end{equation*}
+
+The other partitions contribute $O_{k}\left( n^{2k - 1} \right)$, since they use fewer labels in nonsingleton blocks. Multiplying by $2^{k}$ relative signs and two choices of side, \hyperlink{main}{Theorem~1} gives the same leading term for the tail and the point probability,
+
+\begin{equation*}
+\FMdisplay{62}{0pt}{\Pr\left( D_{k} \right) \sim \frac{2}{k!}n^{2k}2^{- kn}.}
+\end{equation*}
+
+\section[3 A reduction to finitely many spaces]{\FMtarget{reduction}3\enspace{}A reduction to finitely many spaces}
+
+We now justify replacing the rank probability by a finite sum. All spaces and inner products are real. Fix $d \geq 1$ and put $a_{d} = 2^{- d}$ and $b_{d} = \frac{a_{d}}{2}$. We measure the exponential size of a sequence $z_{n}$ by
+
+\begin{equation*}
+\FMdisplay{67}{0pt}{\operatorname{base}(z) = \operatorname{lim\, sup}\limits_{n\rightarrow\infty}\left| z_{n} \right|^{\frac{1}{n}}.}
+\end{equation*}
+
+Polynomial factors cannot increase the base. For a finite sum the largest base is an upper bound. The same holds for polynomially many terms with uniform estimates. A base bound alone need not give a big-O estimate at the endpoint.
+
+Let $M$ have $m = n - j$ rows for fixed $j \geq 0$ and $n$ columns. Its entries are independent copies of $X$, whose law may depend on $n$. We allow
+
+\begin{equation*}
+\FMdisplay{74}{0pt}{\Pr\left( {X = 0} \right) = \rho_{n},\quad\Pr\left( {X = \pm 1} \right) = \left( {1 - \rho_{n}} \right)\left( {\frac{1}{2} \pm \delta_{n}} \right),\quad\rho_{n}\rightarrow 0,\quad n\delta_{n}^{2} \leq T}
+\end{equation*}
+
+for some fixed $T$. Fair signs have $\rho_{n} = \delta_{n} = 0$. The largest atom $p_{n}$ tends to $\frac{1}{2}$. Every submatrix uses the original parameters.
+
+A $d$-plane $H \subseteq {\mathbb{R}}^{m}$ specifies $d$ independent row relations. They hold exactly when every column belongs to $H^{\perp}$. Call this event a \textbf{left witness}. The active coordinates are those used by some vector in $H$. Write $h(H)$ for the probability that an independent fair sign column belongs to $H^{\perp}$, and $h_{n}(H)$ for its probability under the actual law. For fixed $\frac{1}{2} \leq \theta < 1$ put
+
+\begin{equation*}
+\FMdisplay{88}{0pt}{\mathcal{H}_{m,d}(\theta) = \left\{ {H:\dim H = d,\quad h(H) > \theta a_{d}} \right\}.}
+\end{equation*}
+
+Fair mass selects the list. Actual mass gives the probability $h_{n}{{(H)}}^{n}$ of each witness. Count each space once, regardless of basis.
+
+\begin{fmstatement}
+\FMtarget{reduction-theorem}\textbf{\color{ink}Reduction theorem.}\enspace For $j \geq 1,d \geq 1$ put $c = 1$. For $j = 0,d \geq 2$ put $c = 2$. In either regime,
+
+\begin{equation*}
+\FMdisplay{94}{0pt}{\Pr\left( {\operatorname{rank}M + d \leq m} \right) = c\sum\limits_{H \in \mathcal{H}_{m,d}{(\theta)}}h_{n}{{(H)}}^{n} + R_{n},\quad\operatorname{base}(R) \leq \theta a_{d}.}
+\end{equation*}
+The same conclusion holds with $\operatorname{rank}M + d = m$ and the same sum, with a possibly different remainder.
+\end{fmstatement}
+
+\subsection[3.1 Finiteness and the choice of coordinates]{3.1\enspace{}Finiteness and the choice of coordinates}
+
+First we bound the size of a listed space\textquoteright{}s active set. In any codimension-$d$ space, the free coordinates determine the $d$ pivots, so the product probability is at most $p_{n}^{d}$. In particular $h(H) \leq a_{d}$ for fair signs. Write the equations for $H^{\perp}$ in pivot form $y = Ax$. For a listed $H$, a fraction $2^{d}h(H) > \frac{1}{2}$ of the free sign inputs give sign outputs.
+
+Pair inputs that differ only in one fixed coordinate. Some pair must succeed at both ends. Subtracting the two outputs shows that the corresponding column of $A$ has entries in $\left\{ {0, \pm 1} \right\}$. This works for every free coordinate.
+
+\section[4 The geometry and the one analytic input]{4\enspace{}The geometry and the one analytic input}
+
+We can repeat the argument with \textbf{any} choice of pivots. This controls how the rows of $A$ can overlap.
+
+\begin{fmstatement}
+\FMtarget{normalized}\textbf{\color{ink}Lemma 1 (normalized equations).}\enspace The matrix $\left\lbrack {I_{d} \mid - A} \right\rbrack$ is totally unimodular. Each row of $A$ has odd support of size at most seven. The listed spaces have at most $8d$ active coordinates and finitely many types up to permutations.
+\end{fmstatement}
+
+\emph{Proof.}~ Choose an invertible $d \times d$ column submatrix $B$ of the normalized equations. Pivoting on $B$ puts $B^{- 1}$ in the original identity columns. Thus $B$ and $B^{- 1}$ are both integral, so $\left| {\det B} \right| = 1$. A nonzero smaller minor extends to a maximal one of the same absolute value by adjoining the identity columns for the omitted rows. None can already occur, since it would be zero on the selected rows.
+
+A successful sign input forces odd row length. For an odd number $l$ of free signs with nonzero coefficients, the probability that their signed sum is a sign equals
+
+\begin{equation*}
+\FMdisplay{118}{0pt}{2^{1 - l}\binom{l}{\frac{l - 1}{2}}.}
+\end{equation*}
+
+This decreases with $l$ and is $\frac{63}{128}$ at $l = 9$. Each row must succeed more than half the time, so it uses at most seven inputs and one pivot. This gives the support bound and leaves only finitely many types. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+This coordinate argument is related to the work of Melo and Winter \hyperlink{ref-MW}{[MW]} and Groenland and Johnston \hyperlink{ref-GJ}{[GJ, Theorems 1 and 9 and Lemma 10]} on cube sections. The strict inequality matters. For example, $y = \frac{x_{1} + x_{2}}{2}$ sends exactly half of the two-dimensional sign cube to signs.
+
+\subsection[4.1 A small atom estimate for the next row]{4.1\enspace{}A small atom estimate for the next row}
+
+The finite list controls relations on few coordinates. To bound the others we separate unit vectors according to how well a sparse vector approximates them. Fix $0 < \alpha \leq \frac{1}{2}$ and $0 < \nu \leq 1$. A unit vector in ${\mathbb{R}}^{N}$ is \textbf{compressible} if its Euclidean distance from some vector on at most $\alpha N$ coordinates is at most $\nu$, and \textbf{incompressible} otherwise.
+
+Let $W$ have $N = n - O(1)$ columns and between $N - O(1)$ and $N$ rows, with independent entries from the inherited law.
+
+\begin{fmstatement}
+\FMtarget{kernel}\textbf{\color{ink}Kernel estimate (K).}\enspace Fix $\alpha,\nu$ and $\eta > 0$. Except on an event of base zero, every incompressible unit vector $x$ in $\ker W$ satisfies
+
+\begin{equation*}
+\FMdisplay{137}{0pt}{\sup\limits_{z \in {\mathbb{R}}}\Pr\left( {\left\langle {x,Y} \right\rangle = z} \right) \leq \left( {\frac{1}{2} + \eta} \right)^{N}}
+\end{equation*}
+for an independent row $Y$ with the inherited law. For a given $x$ the probability is over $Y$ alone.
+\end{fmstatement}
+
+The next section derives \hyperlink{kernel}{(K)}, also checked separately in Lean. We use it with $\alpha,\nu$ fixed and then let $\eta$ decrease. The remaining steps of the reduction use elementary finite estimates.
+
+\section[5 Derivation of the kernel estimate]{5\enspace{}Derivation of the kernel estimate}
+
+We start from a symmetric law and change the measure twice, first on the exposed block and then on the fresh row. The symmetric estimate uses Tikhomirov\textquoteright{}s method of inverting random linear forms \hyperlink{ref-T}{[T, Theorem B and the use of thresholds]}.
+
+Keep $\rho$ fixed and set the bias to zero. The symmetric ternary estimate RareZero.kernel\_threshold gives the following consequence. Fix $\alpha,\nu$ as above and $\eta > 0$. There are $w > 0$ and $L \geq 1$ such that for each fixed row deficit bound $J$ and each $\xi > 0$, the following holds for all sufficiently large $N$ and $0 \leq \rho \leq w$. Let $W$ have $N$ columns and between $N - J$ and $N$ rows. Outside an event of symmetric probability at most $\xi^{N}$, every incompressible unit vector $x \in \ker W$ satisfies
+
+\begin{equation*}
+\FMdisplay{158}{0pt}{\sup\limits_{z \in {\mathbb{R}}}\Pr_{0}\left( {\left\langle {x,Y} \right\rangle = z} \right) \leq L\left( {\frac{1}{2} + \frac{\eta}{2}} \right)^{N}}
+\end{equation*}
+
+The exceptional set is defined by a concentration threshold depending on $L,\alpha,\nu,\eta,\rho$ and $W$, independently of $\xi$. The atom bound follows from RareZero.ternary\_atom\_le\_of\_threshold\_le. In particular we choose $w,L$ before $J,\xi$.
+
+\subsection[5.1 Changing the law on the revealed block]{5.1\enspace{}Changing the law on the revealed block}
+
+Let $P_{0}$ and $P_{\delta}$ be the symmetric and biased product laws on the block of $M \leq N$ rows. The biased weight of one entry is its symmetric weight times $1 + 2\delta X$, even at values of zero mass. For any event $E$, Cauchy\textendash{}Schwarz and independence give
+
+\begin{equation*}
+\FMdisplay{169}{0pt}{\begin{matrix}
+{P_{\delta}{{(E)}}^{2}} & {\leq P_{0}(E){\mathbb{E}}_{0}\prod\limits_{i,j}\left( {1 + 2\delta X_{ij}} \right)^{2}} \\
+ & {= P_{0}(E)\left( {1 + 4\left( {1 - \rho} \right)\delta^{2}} \right)^{MN} \leq P_{0}(E)e^{4TN}.}
+\end{matrix}}
+\end{equation*}
+
+Since $N\delta^{2} \leq T$, choosing $\xi = \varepsilon^{2}e^{- 4T}$ bounds the biased exceptional probability by $\varepsilon^{N}$. The exceptional set therefore still has base zero.
+
+\subsection[5.2 Changing the law on one further row]{5.2\enspace{}Changing the law on one further row}
+
+For the independent row we need only the density ratio bound $\left( {1 + 2|\delta|} \right)^{N}$. Off the exceptional set, the biased atom is at most
+
+\begin{equation*}
+\FMdisplay{174}{0pt}{L\left( {\left( {1 + 2|\delta|} \right)\left( {\frac{1}{2} + \frac{\eta}{2}} \right)} \right)^{N} \leq \left( {\frac{1}{2} + \eta} \right)^{N}}
+\end{equation*}
+
+for all sufficiently large $N$, uniformly when $N\delta^{2} \leq T$. This proves \hyperlink{kernel}{(K)}. The block comparison could absorb an exponential cost because the exceptional set had base zero. Applying it directly to the rank event would lose the precision we need.
+
+\textbf{Formal input.} The statement kernel\_atoms uses the actual product weights, all centers $z$, and all the kernel vectors simultaneously. It gives a positive density window before quantifying over $T$, $J$ and the desired exponential base. Its proof includes the two comparisons above. The symmetric estimate is itself proved in the accompanying Lean sources.
+
+\section[6 Concentration on a bounded set of coordinates]{6\enspace{}Concentration on a bounded set of coordinates}
+
+We next handle compressible vectors. A large concentration probability forces most of their squared norm onto a bounded set of coordinates. We first prove a scalar estimate by the block and antichain method of Littlewood\textendash{}Offord theory, then apply it to each direction of a kernel frame.
+
+\begin{fmstatement}
+\FMtarget{scalar}\textbf{\color{ink}Lemma 2 (scalar estimate).}\enspace Let the $X_{i}$ be independent, supported in $\left\lbrack {- 1,1} \right\rbrack$, with variance at least $\frac{1}{2}$. Given $b > 0$ there is a finite $D_{b} \geq 1$ such that, for $r > 0$ and real $z$,
+
+\begin{equation*}
+\FMdisplay{187}{0pt}{\Pr\left( {\left| {\sum\limits_{i}u_{i}X_{i} - z} \right| \leq r} \right) > b\quad\Longrightarrow\quad\left\| u \right\|_{2} \leq D_{b}\max\left( {r,\left\| u \right\|_{\infty}} \right).}
+\end{equation*}
+\end{fmstatement}
+
+\emph{Proof.}~ Set $h = \max\left( {r,\left\| u \right\|_{\infty}} \right)$ and fix a positive integer $L$ divisible by 32. Suppose $\left\| u \right\|_{2}^{2} \geq 17Lh^{2}$. Split off $L$ disjoint blocks greedily, stopping each when its squared coefficient norm reaches $16h^{2}$. The overshoot is at most $h^{2}$.
+
+In each block draw two independent copies of the sum and use a fresh fair coin to choose one. This preserves the joint law. The difference $Z$ of the copies is centered, with variance $v \geq 16h^{2}$. Its centered summands have absolute value at most $2h$. Expanding the fourth moment and bounding individual fourth powers by $4h^{2}$ times their squares gives
+
+\begin{equation*}
+\FMdisplay{198}{0pt}{{\mathbb{E}}Z^{4} \leq 3v^{2} + 4h^{2}v \leq 4v^{2}.}
+\end{equation*}
+
+Cauchy\textendash{}Schwarz gives $v \leq 4h^{2} + \left( {{\mathbb{E}}Z^{4}\Pr\left( {|Z| > 2h} \right)} \right)^{\frac{1}{2}}$. Thus a block has gap greater than $2h$ with probability at least $\frac{9}{64} > \frac{1}{8}$. The number of qualifying blocks has mean at least $\frac{L}{8}$ and variance at most $\frac{L}{4}$. By Chebyshev\textquoteright{}s inequality the probability of fewer than $\frac{L}{16}$ is at most $\frac{64}{L}$.
+
+Otherwise keep the coins of the first $v' = \left\lfloor \frac{L}{16} \right\rfloor$ qualifying blocks. Reveal the copies and every other variable. Selection uses just the copies, so these coins remain independent and fair. Record the subset choosing the larger value. Strictly comparable subsets give sums more than $2r$ apart, so successful subsets form an antichain. The initial segments of a random ordering hit the antichain at most once and hit any given subset of size $i$ with probability $\frac{1}{\binom{v'}{i}}$. The original probability is therefore at most
+
+\begin{equation*}
+\FMdisplay{210}{0pt}{\frac{64}{L} + 2^{- v'}\binom{v'}{\left\lfloor \frac{v'}{2} \right\rfloor}.}
+\end{equation*}
+
+For $v' = 2j$ the second term is $\prod_{i = 1}^{j}\left( {1 - \frac{1}{2i}} \right) \leq \left( {j + 1} \right)^{- \frac{1}{2}}$, by comparing each squared factor to $\frac{i}{i + 1}$. Choose $L$ large enough that the bound is at most $b$ and take $D_{b} = \sqrt{17L}$. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\subsection[6.1 A uniform estimate for frames]{6.1\enspace{}A uniform estimate for frames}
+
+A frame records several relations at once. Let $Q$ be an $N \times d$ real matrix with orthonormal columns. Write $v_{i} = Q^{\top}e_{i}$ and let $Y$ have $N$ independent entries of the inherited ternary law. By convergence of the entry law we may take $n$ large enough that $\operatorname{Var}(X) \geq \frac{1}{2}$ and $p_{n}^{d} > b_{d}$.
+
+\begin{fmstatement}
+\FMtarget{frames}\textbf{\color{ink}Lemma 3 (frames).}\enspace There is $r_{0} > 0$, depending only on $d$, such that for $0 < r \leq r_{0}$,
+
+\begin{equation*}
+\FMdisplay{229}{0pt}{q_{r}\left( {Q,z} \right) \coloneqq  \Pr\left( {\left\| {Q^{\top}Y - z} \right\|_{2} \leq r} \right) \leq p_{n}^{d}}
+\end{equation*}
+for every center $z \in {\mathbb{R}}^{d}$. Furthermore, if $q_{r}\left( {Q,z} \right) > b_{d}$, there is a coordinate set $S$ of size at most $\frac{d}{r^{2}}$ such that $\left\| Q_{S^{c}} \right\|_{\text{F}} \leq \sqrt{d}D_{b_{d}}r$, where the subscript F denotes Frobenius norm.
+\end{fmstatement}
+
+\emph{Proof.}~ Put $D = D_{b_{d}}$ and suppose $q_{r} > b_{d}$. We first find $d$ coordinates whose values are determined by the others on a successful trial. For any unit direction $u$, the scalar coefficients $Qu$ have norm one. If $Dr < 1$, \hyperlink{scalar}{Lemma~2} gives some $i$ with $\left| \left\langle {u,v_{i}} \right\rangle \right| \geq \frac{1}{D}$.
+
+At each step take $u$ perpendicular to the vectors already chosen and select the indicated $v_{i}$. Each of the $d$ resulting pivots lies at distance at least $\frac{1}{D}$ from the preceding span. Their column matrix $B$ has $\left| {\det B} \right| \geq D^{- d}$ and operator norm at most one as a submatrix of $Q^{\top}$. The product of its singular values gives $\left\| B^{- 1} \right\|_{\text{op}} \leq D^{d}$.
+
+Given the nonpivots, every successful pivot vector lies in a ball of radius $D^{d}r$. If $2D^{d}r < 1$, the ball contains at most one ternary grid point. This bounds the conditional probability by $p_{n}^{d}$. A fixed small $r_{0}$ meets both restrictions. For $q_{r} \leq b_{d}$ the bound is immediate.
+
+To localize the frame take $S = \left\{ {i:\left\| v_{i} \right\|_{2} > r} \right\}$. Its size is at most $\frac{d}{r^{2}}$ since $\sum_{i}\left\| v_{i} \right\|_{2}^{2} = d$. Fix values on $S$ keeping conditional success above $b_{d}$. The remaining scalar coefficients have magnitude at most $r$. Apply \hyperlink{scalar}{Lemma~2} in each standard direction and sum squares. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\subsection[6.2 Operator norm and counting costs]{6.2\enspace{}Operator norm and counting costs}
+
+We will approximate frames by nearby points on a finite net. To control the resulting error, choose $K$ large enough that $\left\| M \right\|_{\text{op}} > K\sqrt{n}$ has any prescribed positive upper base. The mean matrix has norm at most $2\sqrt{Tn}$. For deterministic unit vectors $u,v$, Hoeffding\textquoteright{}s inequality bounds the two-sided tail of $u^{\top}\left( {M - {\mathbb{E}}M} \right)v$ at $x$ by $2\exp\left( {- \frac{x^{2}}{2}} \right)$, since the entry ranges have length two and $\sum_{i,j}u_{i}^{2}v_{j}^{2} = 1$. Two Euclidean nets of mesh $\frac{1}{4}$ have combined size at most $81^{n}$. Twice the maximum on them bounds the norm. Thus for $K > 2\sqrt{T}$ the probability is at most
+
+\begin{equation*}
+\FMdisplay{274}{0pt}{2 \cdot 81^{n}\exp\left( {- \left( {K - 2\sqrt{T}} \right)^{2}\frac{n}{8}} \right).}
+\end{equation*}
+
+The same estimate applies to the smaller random blocks used below. No fixed rows are included in the norm estimate.
+
+\section[7 Bounds for compressible frames]{7\enspace{}Bounds for compressible frames}
+
+Logarithms are natural. Write $H(u) = - u\log u - \left( {1 - u} \right)\log\left( {1 - u} \right)$. For a fixed net point, we can tolerate a small fraction of failed tests. In $N' \leq n$ independent tests with success probabilities at most $p \in \left( {0,1} \right)$, the chance of at most $\lambda n$ failures, $0 < \lambda < \frac{1}{2}$, is at most
+
+\begin{equation*}
+\FMdisplay{280}{0pt}{\sum\limits_{l \leq \lambda n}\binom{N'}{l}p^{N' - l} \leq e^{nH{(\lambda)}}p^{N' - \lambda n}.}
+\end{equation*}
+
+For the binomial sum, compare with the probabilities of zero through $\left\lfloor {\lambda n} \right\rfloor$ successes in $n$ trials with success probability $\lambda$.
+
+\begin{fmstatement}
+\FMtarget{kernels}\textbf{\color{ink}Lemma 4 (one and two kernels).}\enspace Let $N,N' = n - O(1)$ be at most $n$. Fix a deterministic class of orthonormal $N \times d$ frames, before imposing compressibility. Suppose every frame in the class has $q_{r}\left( {Q,0} \right) \leq p$ at a fixed $r > 0$, for all sufficiently large $n$. For any $\varepsilon > 0$ we can choose $\nu$ and then $\alpha$ sufficiently small that the probability of an $N \times N'$ random matrix having a left kernel frame in this class with compressible columns has base at most $p + \varepsilon$. In the square case, the probability of compressible $d$-frames in \textbf{both} kernels has base at most $a_{d}^{2} + \varepsilon$.
+\end{fmstatement}
+
+\emph{Proof.}~ On each support of size $l \leq \alpha N$ take a $\nu$-net in the radius-two ball. Disjoint half-radius balls bound its size by $\left( {1 + \frac{4}{\nu}} \right)^{l}$. Every compressible unit vector is within $2\nu$ of a center. Summing over supports gives at most $e^{nv}$ cells per vector, where $v = H(\alpha) + \alpha\log\left( {1 + \frac{4}{\nu}} \right)$. For each tuple of cells occupied by a frame in the class with compressible columns, choose such a frame in advance. Any two frames in the same cells differ by at most $4\sqrt{d}\nu$ in Frobenius norm.
+
+On the good norm event, if a cell contains a kernel frame, the columns projected by its representative have total squared norm at most $16d\nu^{2}K^{2}n$. At most $\lambda n$ tests exceed radius $r$ if $16d\nu^{2}K^{2} < \lambda r^{2}$. Drop the norm restriction to recover independence. Summing over representatives gives $e^{n{({dv + H{(\lambda)}})}}p^{N' - \lambda n}$ plus the norm error. To achieve the desired slack, choose $K$ first, then $\lambda,\nu,\alpha$ in that order.
+
+For two kernels we need representatives with sparse support. Use the centers of occupied cells and take $2\sqrt{d}\nu < \frac{1}{2}$. Each center frame lies within $2\sqrt{d}\nu$ of an orthonormal frame, so its least singular value exceeds $\frac{1}{2}$. Right multiplication by the inverse square root of its Gram matrix orthonormalizes it, at most doubling the residual norm. The support stays inside the same set of at most $d\alpha N$ coordinates.
+
+Let $I,J$ be the left and right supports. Test the left frame on columns outside $J$ and the right frame on rows outside $I$. The two strips $I \times J^{c}$ and $I^{c} \times J$ are disjoint. Once we drop the norm condition, the probabilities for fixed centers multiply. Use \hyperlink{frames}{Lemma~3} at $r_{0}$ with any fixed $p \in \left( {a_{d},1} \right)$ close to $a_{d}$. Take $16d\nu^{2}K^{2} < \lambda r_{0}^{2}$. Each side has at least $\left( {1 - d\alpha} \right)N = \left( {1 - d\alpha} \right)n - O(1)$ trials, giving an upper base apart from the norm error of
+
+\begin{equation*}
+\FMdisplay{325}{0pt}{\exp\left( {2dv + 2H(\lambda)} \right)p^{2{({1 - d\alpha - \lambda})}}.}
+\end{equation*}
+
+This gives the assertion and still works for smaller $\nu$ with suitably smaller $\alpha$. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\section[8 Exposing rows and columns]{8\enspace{}Exposing rows and columns}
+
+\begin{fmstatement}
+\FMtarget{prescribed}\textbf{\color{ink}Lemma 5 (prescribed rows).}\enspace Take $n - O(1)$ independent rows of length $n$ with the inherited product law and adjoin any bounded number of prescribed linearly independent rows, with total count at most $n$. The probability of linear dependence has base at most $\frac{1}{2}$, uniformly over the prescribed rows.
+\end{fmstatement}
+
+\emph{Proof.}~ Some random row occurs with nonzero coefficient in any dependence, since the prescribed rows are independent. Delete a candidate. The retained rows admit a unit normal, which we choose deterministically from those rows. A deleted row in their span must be orthogonal to this normal.
+
+Consider the random part of the retained matrix. By \hyperlink{frames}{Lemma~3} and \hyperlink{kernels}{Lemma~4} with $d = 1$ after transposition, the event that it has a compressible unit kernel vector has base at most $\frac{1}{2}$ plus any prescribed slack. Otherwise our normal is incompressible. Apply \hyperlink{kernel}{(K)} to the random part alone. Outside the exceptional set the independent deleted row passes the test with probability at most $\left( {\frac{1}{2} + \eta} \right)^{n}$. Sum over candidates and let the slacks decrease to zero. All bounds are uniform in the prescribed rows. ~ \nobreak{}\unskip\nobreak\hfill\(\square\)
+
+\subsection[8.1 The rule for adaptive choices]{8.1\enspace{}The rule for adaptive choices}
+
+The normal may depend on the exposed block $W$. Let $A(W)$ be an event on that block, $u(W)$ a selected unit normal and $q(W)$ its fresh-row atom at zero. For $l$ independent unrevealed vectors $Y_{i}$,
+
+\begin{equation*}
+\FMdisplay{343}{0pt}{\Pr\left( {A(W),\left\langle {u(W),Y_{i}} \right\rangle = 0\ \text{for all}\ i} \right) = {\mathbb{E}}\left\lbrack {1_{A{(W)}}{q(W)}^{l}} \right\rbrack.}
+\end{equation*}
+
+If a choice exists only for some $W$, include existence in $A(W)$ and define $u$ arbitrarily elsewhere. For incompressible selections, \hyperlink{kernel}{(K)} bounds the right side by its exceptional probability plus $\Pr\left( {A(W)} \right)\left( {\frac{1}{2} + \eta} \right)^{Nl}$. We may sum over possible exposed locations, provided each selection uses only the exposed entries.
+
+\section[9 Rectangular exclusion]{\FMtarget{rectangular}9\enspace{}Rectangular exclusion}
+
+Take $m = n - j$ with $j \geq 1$ fixed. We first bound the part of the rank event missed by every listed row relation space,
+
+\begin{equation*}
+\FMdisplay{350}{0pt}{\operatorname{rank}M \leq m - d,\quad\text{no listed space lies in the left kernel}\ .}
+\end{equation*}
+
+Here the list $\mathcal{H}_{m,d}(\theta)$ uses fair mass even for the perturbed law. The target upper base is $\theta a_{d}$. We separate kernels containing an incompressible normal from those consisting entirely of compressible unit directions.
+
+\subsection[9.1 An incompressible left normal]{9.1\enspace{}An incompressible left normal}
+
+On the rank event, some $m - d$ columns span the column space, padding a basis if necessary. For each candidate set expose just those columns and select an incompressible unit left normal if one exists. If the columns span, all $j + d$ remaining columns must be orthogonal to the selection. We test this necessary condition without conditioning on spanning.
+
+Apply \hyperlink{kernel}{(K)} to the transpose of the exposed block, of size $\left( {m - d} \right) \times m$. Summing over the $\binom{n}{j + d}$ choices gives base at most $\left( {\frac{1}{2} + \eta} \right)^{j + d}$ for every small $\eta > 0$, hence at most $2^{- j - d} \leq b_{d}$.
+
+\subsection[9.2 A bounded set of rows]{\FMtarget{head-rows}9.2\enspace{}A bounded set of rows}
+
+We will use the same two cases for rectangles and squares. Let $S$ be a bounded set of $s \geq d$ row indices and call the corresponding submatrix $M_{S}$ the \textbf{head}. If the head already loses $d$ dimensions, then
+
+\begin{equation*}
+\FMdisplay{364}{0pt}{\Pr\left( {\operatorname{rank}M_{S} \leq s - d,\text{no listed left witness}} \right)\ \text{has base at most}\ \theta a_{d}.}
+\end{equation*}
+
+Indeed, the columns of $M_{S}$ span one of finitely many spaces $U$ generated by subsets of the ternary grid on $S$. If $\dim U \leq s - d$, take a $d$-plane in $U^{\perp}$ and extend by zero outside $S$. Fair mass above $\theta a_{d}$ for $U$ would make this plane a listed witness. Every remaining $U$ has actual mass at most $\theta a_{d} + o(1)$ by convergence on the finite grid. All $n$ columns must lie in it. Summing over $U$ and all $S$ up to a fixed size preserves the bound.
+
+If $\operatorname{rank}M_{S} \geq s - d + 1$, select $s - d + 1$ independent rows using only the head. Together with the rows outside $S$ they give $m - d + 1 \leq n$ rows, necessarily dependent on the rank event. Conditional on any such head, \hyperlink{prescribed}{Lemma~5} bounds the base of this dependence by $\frac{1}{2}$. Thus a head event of base at most $a_{d} + \varepsilon$, intersected with the rank event and this higher head rank, has base at most $\frac{a_{d} + \varepsilon}{2}$.
+
+\subsection[9.3 From approximate structure to a bounded head]{9.3\enspace{}From approximate structure to a bounded head}
+
+Suppose now that every unit left normal is compressible. On the good norm event choose an orthonormal $d$-frame $Q$ in the left kernel. We show that either a bounded head almost supports $Q$, or \hyperlink{kernels}{Lemma~4} alone gives the required probability bound. Fix a positive slack in the final base.
+
+Take $0 < \tau < \frac{1}{2}$. Suppose $\left\| Q_{S^{c}} \right\|_{\text{F}} \leq \tau$ for some set $S$ of bounded size $s$. Since $Q_{S}^{\top}Q_{S} \succeq \left( {1 - \tau^{2}} \right)I_{d}$, we have $s \geq d$ and the least singular value is at least $\sqrt{1 - \tau^{2}} > \frac{1}{2}$. Orthonormalizing $Q_{S}$ gives a frame $P$ on $S$ with
+
+\begin{equation*}
+\FMdisplay{399}{0pt}{\left\| {P^{\top}M_{S}} \right\|_{\text{F}} \leq 2\left\| {Q_{S^{c}}^{\top}M_{S^{c}}} \right\|_{\text{F}} \leq 2\tau K\sqrt{n}.}
+\end{equation*}
+
+To get a test using only the head, take a deterministic Frobenius $u$-net of the orthonormal $s \times d$ frames on $S$. Some net point $P'$ satisfies
+
+\begin{equation*}
+\FMdisplay{404}{0pt}{\left\| {\left( P' \right)^{\top}M_{S}} \right\|_{\text{F}} \leq \left( {2\tau + u} \right)K\sqrt{n}.}
+\end{equation*}
+
+This condition depends only on $M_{S}$. To make its base at most $a_{d} + \varepsilon$, embed $P'$ by zeros in the full dimension and use \hyperlink{frames}{Lemma~3} at $r_{0}$. If $\left( {2\tau + u} \right)^{2}K^{2} < \lambda r_{0}^{2}$, all but at most $\lambda n$ projections have norm at most $r_{0}$. The binomial bound and a finite union over the net suffice uniformly for heads up to any fixed size. Drop the norm condition and apply the two rank cases of \hyperlink{head-rows}{\S{}9.2}.
+
+It remains to set the size limit. Choose $r \leq r_{0}$ with $\sqrt{d}D_{b_{d}}r < \tau$ and allow up to $\left\lceil \frac{d}{r^{2}} \right\rceil$ rows. By \hyperlink{frames}{Lemma~3}, any frame admitting no such head satisfies $q_{r}\left( {Q,0} \right) \leq b_{d}$. Apply \hyperlink{kernels}{Lemma~4} to this class of frames, imposing compressibility on the columns. The remaining base is at most $b_{d}$ plus arbitrary slack.
+
+\textbf{Order of choices.} Choose $K$ to suppress the norm error. At the fixed radius $r_{0}$, choose the head-test tolerance $\lambda$ and probability slack, then $\tau,u$. Next fix $r$ and the head size limit. Finally choose $\nu,\alpha$ for frames without such a head at radius $r$ and use \hyperlink{kernel}{(K)} with these parameters. Each head net is chosen before observing the matrix. Its size can depend on the fixed constants and stays bounded as $n$ grows.
+
+The residual event is independent of the auxiliary parameters. Letting the slack tend to zero gives the claimed upper base $\theta a_{d}$.
+
+\section[10 Square exclusion and overlaps]{\FMtarget{square}10\enspace{}Square exclusion and overlaps}
+
+Now let $d \geq 2$ and suppose $\operatorname{rank}M \leq n - d$ with no listed witness on either side. Deleting a row leaves a rectangle with defect at least $d - 1$. We use its bound at the \textbf{same} $\theta$ and show how the deleted row supplies the extra factor $\frac{1}{2}$ in the base.
+
+\subsection[10.1 A relation on few indices]{10.1\enspace{}A relation on few indices}
+
+Suppose a nonzero row relation is supported on some $T$ with $|T| \leq 8\left( {d - 1} \right)$. Choose $i \in T$ with nonzero coefficient in that relation. Delete row $i$ to form $W$. Its rank is at most $n - d = \left( {n - 1} \right) - \left( {d - 1} \right)$.
+
+If $W$ has no listed left witness, its rectangular residual event has base at most $\theta a_{d - 1}$. Given $W$, the deleted row must lie in the span of the other rows of $T$, of dimension at most $|T| - 1$. The pivot bound gives conditional probability at most $p_{n}^{n - {|T|} + 1}$. The product has base at most $\theta a_{d}$. For fixed $T,i$ this argument covers every choice of real coefficients at once.
+
+If $W$ has a listed left witness, extend its $d - 1$ relations by zero at $i$. The short relation uses $i$ and is independent of them. On the union $S$ of their supports we have $\operatorname{rank}M_{S} \leq |S| - d$ and $|S| \leq 16\left( {d - 1} \right)$, so \hyperlink{head-rows}{\S{}9.2} applies. Sum over polynomially many supports and transpose to cover short column relations as well.
+
+\subsection[10.2 No short relation]{10.2\enspace{}No short relation}
+
+Fix $\varepsilon > 0$ and choose $\nu,\alpha$ by the two-kernel bound in \hyperlink{kernels}{Lemma~4}. Suppose the right kernel contains an incompressible unit vector. Since $\operatorname{rank}M < n$, we can delete a redundant row $i$, preserving the right kernel. A listed left witness in the retained matrix $W$ would supply a relation on at most $8\left( {d - 1} \right)$ rows. Thus $W$ is in the rectangular residual event, of base at most $\theta a_{d - 1}$.
+
+For each candidate $i$, use $W$ alone to select an incompressible unit right normal when available. Outside an exception of base zero, \hyperlink{kernel}{(K)} gives an additional factor of base at most $\frac{1}{2} + \eta$ for the deleted row. Sum over $i$ and transpose for the left kernel.
+
+If neither kernel contains such a vector, both have compressible $d$-frames. Hence the whole case of no short relation, independent of $\nu,\alpha$, has base at most $\max\left( {\theta a_{d - 1}\left( {\frac{1}{2} + \eta} \right),a_{d}^{2} + \varepsilon} \right)$. Send $\eta,\varepsilon$ to zero and use $a_{d}^{2} \leq b_{d}$.
+
+\subsection[10.3 Counting the union]{10.3\enspace{}Counting the union}
+
+Each listed witness forces the rank event and has probability $h_{n}{{(H)}}^{n}$. On one side two distinct witnesses span at least $d + 1$ dimensions of relations. Their intersection has probability at most $p_{n}^{{({d + 1})}n}$. For opposite sides keep only the disjoint strips outside their active sets, as in \hyperlink{kernels}{Lemma~4}. Each strip gives $n - O(1)$ independent trials, so the intersection has base at most $a_{d}^{2}$.
+
+There are polynomially many witnesses. The first two Bonferroni bounds, together with the residual estimates, give the expansion for the tail. At defect $d + 1$ the same expansion bounds the tail base by $a_{d + 1} = b_{d}$. Subtracting this tail proves the exact-defect statement.\unskip\nobreak\hfill\(\square\)
+
+\section[11 Counting the three largest masses]{\FMtarget{counting}11\enspace{}Counting the three largest masses}
+
+Apply \hyperlink{reduction-theorem}{the reduction theorem} with fair signs, $d = k$, $j = 0$ and $\theta = \frac{23}{40}$. For each listed space $H$ put $V = H^{\perp}$ and $\beta = 2^{k}h(H)$. Thus $\beta$ is the fraction of free sign inputs that give sign outputs. We count each space with $\beta > \frac{23}{40}$ once. It suffices to take $n > k$, since the constants absorb a finite initial range.
+
+\subsection[11.1 Removing copies]{11.1\enspace{}Removing copies}
+
+On $V$, group proportional coordinate functions into classes. A successful sign vector rules out zero functions and forces each proportionality factor to be a sign. Keep the least label of each class. A class of size $s$ gives $s - 1$ copy equations and $2^{s - 1}$ sign choices. Projection to the representatives preserves dimension, and each sign solution lifts uniquely. Hence $\beta$ is unchanged.
+
+Of the $k$ independent equations, suppose $r$ remain after deleting the copies. This leaves $b = n - k + r$ representatives. Call the remaining equations on their active coordinates the \textbf{core}. By \hyperlink{normalized}{Lemma~1} each pivot output is a signed sum of one, three, five or seven distinct free coordinates. One term would give a copy. Seven terms succeed with probability $\frac{35}{64} < \frac{23}{40}$. Only lengths three and five remain.
+
+On the common support of two forms, the coefficient signs agree up to one overall reversal. Otherwise a two-by-two minor would have absolute value two, contrary to \hyperlink{normalized}{Lemma~1}. We may therefore make both forms positive by sign changes. Equal supports would give copies.
+
+\subsection[11.2 The two-form check]{11.2\enspace{}The two-form check}
+
+To test two forms of lengths $u,v$ sharing $h$ variables, condition on the sum $s$ of the shared signs. Write $D_{l}(s) = 2^{- l}\binom{l}{\frac{l + s}{2}}$, with invalid binomials zero. The chance that $l$ further signs complete the sum to a sign is $T_{l}(s) = D_{l}\left( {1 - s} \right) + D_{l}\left( {- 1 - s} \right)$. The two remaining sums are independent, so joint success has probability
+
+\begin{equation*}
+\FMdisplay{501}{0pt}{\sum\limits_{s = - h}^{h}D_{h}(s)T_{u - h}(s)T_{v - h}(s).}
+\end{equation*}
+
+The table leaves impossible overlaps of distinct supports blank.
+
+\par\medskip\noindent\begingroup\small\centering
+\setlength{\tabcolsep}{3pt}
+\FMfit{table 1}{\linewidth}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Lengths} & $h = 0$ & $1$ & $2$ & $3$ & $4$ \\
+\midrule
+$3,3$ & $\frac{9}{16}$ & $\frac{9}{16}$ & $\frac{5}{8}$ &  &  \\
+$3,5$ & $\frac{15}{32}$ & $\frac{15}{32}$ & $\frac{1}{2}$ & $\frac{9}{16}$ &  \\
+$5,5$ & $\frac{25}{64}$ & $\frac{25}{64}$ & $\frac{13}{32}$ & $\frac{7}{16}$ & $\frac{1}{2}$ \\
+\bottomrule
+\end{tabular}%
+}\par\endgroup\medskip
+
+Only one entry exceeds $\frac{23}{40}$. A five-term form must occur alone. Any two surviving forms are triples sharing two variables, say $x_{1} + x_{2} + x_{3}$ and $x_{1} + x_{2} + x_{4}$ after sign changes.
+
+\subsection[11.3 The surviving cores]{11.3\enspace{}The surviving cores}
+
+When $x_{1} \neq x_{2}$, both triples succeed. When $x_{1} = x_{2}$, they need $x_{3} = x_{4} = - x_{1}$, contributing $\frac{1}{8}$ to the unconditional probability.
+
+Could a third triple survive? If it omits either common variable, its three inputs remain independent fair signs given $x_{1} \neq x_{2}$. Its conditional success probability is $\frac{3}{4}$, so joint success is at most $\frac{3}{8} + \frac{1}{8} = \frac{1}{2}$. If it uses both common variables, it prescribes one further independent sign when $x_{1} = x_{2}$. This gives at most $\frac{1}{2} + \frac{1}{16} = \frac{9}{16}$. Both bounds fall below the cutoff.
+
+A single form of length three or five gives one signed sum of four or six coordinates equal to zero. The two-triple case says that three signed pair sums are equal. Its two-dimensional space of equations contains no two-coordinate relation. Its coefficient vectors have the form
+
+\begin{equation*}
+\FMdisplay{534}{0pt}{\left( {u + v,u + v, - u, - u, - v, - v} \right)}
+\end{equation*}
+
+up to permutation and sign changes. This is the two-parameter pattern noted by Arratia and DeSalvo \hyperlink{ref-AD}{[AD, \S{}3]}.
+
+Let $s$ be the number of active representatives and $U$ the number of distinct signed cores on a fixed labelled $s$-set. The list is now complete.
+
+\par\medskip\noindent\begingroup\small\centering
+\setlength{\tabcolsep}{5pt}
+\FMfit{table 2}{\linewidth}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Core} & $r$ & $s$ & $\beta$ & $U$ \\
+\midrule
+Copies only & $0$ & $0$ & $1$ & $1$ \\
+One four-term sum & $1$ & $4$ & $\frac{3}{4}$ & $8$ \\
+One six-term sum & $1$ & $6$ & $\frac{5}{8}$ & $32$ \\
+Three equal pair sums & $2$ & $6$ & $\frac{5}{8}$ & $480$ \\
+\bottomrule
+\end{tabular}%
+}\par\endgroup\medskip
+
+For a single sum there are $2^{s - 1}$ orientations up to global reversal. In the pair-sum case the directions of the columns of an equation matrix recover the three pairs. With the pairs ordered, the directions are $e_{1},e_{2}, - e_{1} - e_{2}$. An invertible change of basis preserving the three lines must be scalar. Thus only global reversal is redundant. There are $15 \cdot 2^{5} = 480$ choices. The fair one-column mass of the equalities is $\left( \frac{1}{2} \right)^{3} + 2\left( \frac{1}{4} \right)^{3} = \frac{5}{32}$, giving $\beta = \frac{5}{8}$.
+
+\subsection[11.4 Proof of Theorem 1]{11.4\enspace{}Proof of Theorem 1}
+
+Choose the side, the partition into copy classes, the relative signs, the active representatives and the signed core. Each table row thus gives the following count of spaces over both sides,
+
+\begin{equation*}
+\FMdisplay{563}{0pt}{2S\left( {n,b} \right)2^{k - r}\binom{b}{s}U,\quad b = n - k + r.}
+\end{equation*}
+
+The space and side recover all these choices. Multiplying each count by $\left( {a\beta} \right)^{n}$ and collecting equal bases gives the three terms of \hyperlink{main}{Theorem~1}. The last two rows have the same base, with the three-pair pattern contributing $480$ per six-set on each side. The error has base at most $\left( \frac{23}{40} \right)a$, strictly below $\left( \frac{121}{200} \right)a$ and, for $k = 2$, below $\frac{29}{200}$. Enlarge the constants for finitely many small dimensions.\unskip\nobreak\hfill\(\square\)
+
+\section[Verification]{Verification}
+
+Each Lean comparison named here is a folder in \FMcode{Review}. Its file \FMcode{Challenge.lean} states the results and imports only Mathlib, \FMcode{Solution.lean} proves them, and \FMcode{comparator.json} lists the statements to compare.
+
+\textbf{Checked in Lean.}
+
+\begin{itemize}
+\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/Expansion/Challenge.lean}{\FMcode{Expansion}} has seven statements: \hyperlink{main}{Theorem~1} for the tail and for exact corank, the form at $k = 2$ for both with the error base $\frac{29}{200}$, the leading term of both as in \hyperlink{polynomial}{\S{}2}, and the three terms for the tail of fair bits.
+\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionTermsBits/Challenge.lean}{\FMcode{ExpansionTermsBits}} has five. They transfer the tail, the exact corank and the form at $k = 2$ to fair bits by the exact border identity.
+\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionTermsReduction/Challenge.lean}{\FMcode{ExpansionTermsReduction}} has fourteen: the reduction theorem in the form given here, also uniformly in the law, and Lemmas 1\textendash{}5.
+\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionReduceSteps/Challenge.lean}{\FMcode{ExpansionReduceSteps}} has eighteen: the displayed costs before \hyperlink{kernels}{Lemma~4}, the rule for adaptive choices and each step of \hyperlink{rectangular}{\S{}9}.
+\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionReduceSquare/Challenge.lean}{\FMcode{ExpansionReduceSquare}} has fifteen: each step of \hyperlink{square}{\S{}10}, and the reduction theorem derived from these steps, Lemmas 1\textendash{}5 and \hyperlink{kernel}{(K)}.
+\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionTermsCounts/Challenge.lean}{\FMcode{ExpansionTermsCounts}} has ten on \hyperlink{counting}{\S{}11}: the two tables, their completeness, the number of spaces in each row, and the sum over both sides, which is exactly the three terms of \hyperlink{main}{Theorem~1}.
+\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionInput/Challenge.lean}{\FMcode{ExpansionInput}} has one, the estimate \hyperlink{kernel}{(K)}. It explicitly specifies each entry weight and the fresh-row atom at any real center. The retained block has between $N - J$ and $N$ rows for arbitrary fixed $J$. An incompressible vector is a Euclidean unit vector farther than $\nu$ from every vector supported on at most $\alpha N$ coordinates. The theorem assumes $N\delta^{2} \leq T$. Its specialization at zero bias and zero density suffices for \hyperlink{main}{Theorem~1}.
+\item \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionGeometry/Challenge.lean}{\FMcode{ExpansionGeometry}} has four. The affine version of \hyperlink{normalized}{Lemma~1} states that if $Ax + t$ is a sign vector for more than half of the input cube, then $A$ is totally unimodular and every row uses at most seven inputs. The comparison also treats the normalized homogeneous equations and gives a counterexample at exactly half of the cube. It contains no claim about the asymptotic error.
+\end{itemize}
+
+The separate supplement sharpens the remainder analysis and proves an optimality result for sampling on a union of witnesses. The finite probability calculation for that result, \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/ExpansionSampling/Challenge.lean}{\FMcode{ExpansionSampling}}, is independent of \hyperlink{main}{Theorem~1} and is not counted below.
+
+\textbf{Proved only on paper.} No numbered result. The comparison with the prediction of \hyperlink{ref-JSS}{[JSS]} in the introduction rests on a union bound that has no Lean statement for signs. For fair bits \href{https://github.com/nousance/finite-math-papers/blob/finite-math-v4/Review/LawPairs/Challenge.lean}{\FMcode{LawPairs}} of Paper 2 states the corresponding fact.
+
+\textbf{Differences.} The argument above uses the kernel estimate \hyperlink{kernel}{(K)} and a finite localization argument. The Lean proof of \hyperlink{main}{Theorem~1} uses an earlier decomposition into copies and small signed relations, with separate estimates for the remaining configurations. It obtains a strict rate below $\left( \frac{121}{200} \right)2^{- k}$ for the tail error and absorbs the finite initial interval. To transfer to the point probability it uses the next tail at any strictly larger base than $2^{- k - 1}$. A dedicated proof at corank two gives $\frac{29}{200}$ for that case.
+
+The statements of \hyperlink{main}{Theorem~1} count all Boolean $n \times n$ arrays, interpreting true and false as real signs, and divide by $2^{n^{2}}$. They use the additive predicate $\operatorname{rank}M + k \leq n$, which remains correct when $n < k$. For exact corank they use equality. The coefficients use Mathlib\textquoteright{}s ordinary Stirling numbers. The solution identifies the count with the formal copy labels via
+
+\begin{equation*}
+\FMdisplay{589}{0pt}{N_{d + 1}\left( {n + 1} \right) = N_{d + 1}(n) + \left( {n - d} \right)N_{d}(n)}
+\end{equation*}
+
+for $0 \leq d \leq n$, with the usual zero boundary and $N_{0}(n) = 1$. The first term makes the last label a singleton. In the second term the last label joins one of the $n - d$ existing blocks.
+
+Lean has two proofs of the reduction theorem, one from separate estimates for each shape and one that follows \hyperlink{rectangular}{\S{}9} and \hyperlink{square}{\S{}10} step by step. It proves \hyperlink{scalar}{Lemma~2} by characteristic functions, not by the argument given here.
+
+\textbf{Computed.} No proof rests on a computation outside Lean.
+
+\textbf{Checks.} The 8 comparisons have 74 statements in all. With Lean and Mathlib 4.37.0, Comparator matched every statement with its proof, and three kernels accepted the proofs: Lean\textquoteright{}s own, NanoDa and con-ron. The proofs use no axioms other than \FMcode{propext}, \FMcode{Quot.sound} and \FMcode{Classical.choice}. The runs were made on an existing build and without Comparator\textquoteright{}s inner sandbox, which the container does not allow. They do not show that a statement says what the paper claims.
+
+\section[AI disclosure]{AI disclosure}
+
+Large language models contributed ideas, drafted and checked proofs, and wrote code and text. Errors may remain in the arguments or in the translation of mathematical claims into formal statements. This paper has not been peer reviewed.
+
+\section[References]{References}
+
+\FMreference{\FMtarget{ref-AD}[AD]} R. Arratia and S. DeSalvo. \href{https://doi.org/10.1007/s00026-013-0176-7}{\emph{On the singularity of random Bernoulli matrices \textemdash{} novel integer partitions and lower bound expansions}}. \emph{Ann. Comb.} \textbf{17} (2013), 251\textendash{}274. \href{https://arxiv.org/abs/1105.2834v2}{Preprint}, whose numbering is used here.
+
+\FMreference{\FMtarget{ref-GJ}[GJ]} C. Groenland and T. Johnston. \href{https://doi.org/10.1016/j.jcta.2019.105142}{\emph{Intersection sizes of linear subspaces with the hypercube}}. \emph{J. Combin. Theory Ser. A} \textbf{170} (2020), 105142. \href{https://arxiv.org/pdf/1810.02729v1}{Preprint}.
+
+\FMreference{\FMtarget{ref-HKSS}[HKSS]} Z. Hunter, M. Kwan, L. Sauermann and M. Sawhney. \href{https://doi.org/10.1093/imrn/rnag126}{\emph{On random matrices with large corank}}. \emph{Int. Math. Res. Not.} \textbf{2026}, no. 12, rnag126. \href{https://arxiv.org/pdf/2510.12933v1}{Preprint} (2025).
+
+\FMreference{\FMtarget{ref-HSW}[HSW]} X. Hu, Z. Song and X. Wu. \href{https://arxiv.org/abs/2609.39463v2}{\emph{Sharp singularity asymptotics for discrete random matrices}}. arXiv:2609.39463v2 (2026).
+
+\FMreference{\FMtarget{ref-JSS}[JSS]} V. Jain, A. Sah and M. Sawhney. \href{https://doi.org/10.1214/22-ECP455}{\emph{Rank deficiency of random matrices}}. \emph{Electron. Commun. Probab.} \textbf{27} (2022), no. 14. \href{https://arxiv.org/pdf/2103.02467v1}{Preprint}.
+
+\FMreference{\FMtarget{ref-KKS}[KKS]} J. Kahn, J. Komlós and E. Szemerédi. \href{https://doi.org/10.1090/S0894-0347-1995-1260107-2}{\emph{On the probability that a random $\pm 1$-matrix is singular}}. \emph{J. Amer. Math. Soc.} \textbf{8} (1995), 223\textendash{}240. \href{https://doi.org/10.7282/t3-d1px-7341}{Rutgers copy}.
+
+\FMreference{\FMtarget{ref-MW}[MW]} N. Melo and A. Winter. \href{https://arxiv.org/abs/1712.01763v2}{\emph{Intersection patterns of linear subspaces with the hypercube}}. \emph{J. Combin. Theory Ser. A} \textbf{164} (2019), 60\textendash{}71.
+
+\FMreference{\FMtarget{ref-SW}[SW]} Z. Song and H. Wang. \href{https://arxiv.org/abs/2607.00495v2}{\emph{Rank deficiency of Bernoulli random matrices for growing corank}}. arXiv:2607.00495v2 (2026).
+
+\FMreference{\FMtarget{ref-T}[T]} K. Tikhomirov. \href{https://doi.org/10.4007/annals.2020.191.2.6}{\emph{Singularity of random Bernoulli matrices}}. \emph{Ann. of Math.} \textbf{191} (2020), 593\textendash{}634. \href{https://arxiv.org/pdf/1812.09016v4}{Preprint}.
+
+\FMreference{\FMtarget{ref-X}[X]} X. Xie. \href{https://arxiv.org/abs/2609.29756v2}{\emph{Boolean threshold functions, neuron capacity, and memory retrieval}}. arXiv:2609.29756v2 (2026).
+\end{document}

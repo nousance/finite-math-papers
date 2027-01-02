@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Review.ProductBoundary.Challenge",
+  "solution_module": "Review.ProductBoundary.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.ProductBoundary.one_word",
+    "FiniteMath.Verification.ProductBoundary.some_columns",
+    "FiniteMath.Verification.ProductBoundary.all_columns",
+    "FiniteMath.Verification.ProductBoundary.first_loss",
+    "FiniteMath.Verification.ProductBoundary.omitted",
+    "FiniteMath.Verification.ProductBoundary.example_six"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.DiagonalLog.Challenge",
+  "solution_module": "Review.DiagonalLog.Solution",
+  "theorem_names": [
+    "FiniteMath.Verification.DiagonalLog.cycle_log",
+    "FiniteMath.Verification.DiagonalLog.log_G"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
