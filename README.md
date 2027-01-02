@@ -6,9 +6,49 @@ David Remahl, Nousance · [david@remahl.se](mailto:david@remahl.se) · [BibTeX](
 
 [Explore the illustrated collection](<https://finite-mathematics.chmod007.chatgpt.site/#papers>) · [Four experiments on rank loss](<https://finite-mathematics.chmod007.chatgpt.site/#rank-loss>) · [Index of formal statements](Proofs.md)
 
-Eleven papers and twenty companion articles are available separately. A complete edition puts each numbered paper and its related articles into one PDF. The source ZIP for each edition has one editable pdfLaTeX root. The individual papers and the named Lean statements and proofs are the sources for the claims. The experiments illustrate examples.
+The collection contains 31 papers in 11 volumes. Papers 1–11 open the volumes. Papers 12–31 are companions with their own permanent numbers. A complete edition combines the papers in a volume into one PDF. The source ZIP for each edition has one editable pdfLaTeX root. The individual papers and the named Lean statements and proofs are the sources for the claims. The experiments illustrate examples.
 
-| Paper | Main article | Complete edition | Editable source |
+## All 31 papers
+
+Choose a number for the interactive guide or a title for the standalone PDF. In the volume column, 1B means part B of Volume 1. The [number list](numbers.json) pairs the article keys with their numbers.
+
+| Paper | Standalone PDF | Volume | Proofs |
+| :-- | :-- | :-- | :-- |
+| [1](<https://finite-mathematics.chmod007.chatgpt.site/#paper/1>) | [Beyond singularity: the uniform exponential rate for corank tails of random sign matrices](papers/corank/paper.pdf) | 1A | [35 statements](Proofs.md#paper-1) |
+| [2](<https://finite-mathematics.chmod007.chatgpt.site/#paper/2>) | [Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured by Jain, Sah and Sawhney](papers/finite-laws/paper.pdf) | 2 | [104 statements](Proofs.md#paper-2) |
+| [3](<https://finite-mathematics.chmod007.chatgpt.site/#paper/3>) | [A sharp comparison for fair signs and lazy walks](papers/lazy-walks/paper.pdf) | 3 | [96 statements](Proofs.md#paper-3) |
+| [4](<https://finite-mathematics.chmod007.chatgpt.site/#paper/4>) | [A strict exponential gap for sign matrix singularity and a finite expansion for corank](papers/expansion/paper.pdf) | 4A | [138 statements](Proofs.md#paper-4) |
+| [5](<https://finite-mathematics.chmod007.chatgpt.site/#paper/5>) | [Equality cases for binary scalar products and two-level polytopes](papers/binary-products/paper.pdf) | 5A | [173 statements](Proofs.md#paper-5) |
+| [6](<https://finite-mathematics.chmod007.chatgpt.site/#paper/6>) | [How many clique counts are possible?](papers/clique-counts/paper.pdf) | 6A | [88 statements](Proofs.md#paper-6) |
+| [7](<https://finite-mathematics.chmod007.chatgpt.site/#paper/7>) | [How many different sizes can a cube section have?](papers/cube-sections/paper.pdf) | 7 | [97 statements](Proofs.md#paper-7) |
+| [8](<https://finite-mathematics.chmod007.chatgpt.site/#paper/8>) | [The singularity probability of dense random regular digraphs: the exact exponential rate](papers/fixed-margins/paper.pdf) | 8A | [63 statements](Proofs.md#paper-8) |
+| [9](<https://finite-mathematics.chmod007.chatgpt.site/#paper/9>) | [Sharp group sizes for identifying mixtures with lost labels](papers/lost-labels/paper.pdf) | 9 | [66 statements](Proofs.md#paper-9) |
+| [10](<https://finite-mathematics.chmod007.chatgpt.site/#paper/10>) | [Identifying mixtures when the lost labels change from group to group](papers/changing-blocks/paper.pdf) | 10 | [59 statements](Proofs.md#paper-10) |
+| [11](<https://finite-mathematics.chmod007.chatgpt.site/#paper/11>) | [Low-rank symmetric 0/1 matrices: the exponential count](papers/symmetric-rank/paper.pdf) | 11A | [148 statements](Proofs.md#paper-11) |
+| [12](<https://finite-mathematics.chmod007.chatgpt.site/#paper/12>) | [Rare ranks to exponential precision](papers/corank/companions/rank-precision.pdf) | 1B | Written proof |
+| [13](<https://finite-mathematics.chmod007.chatgpt.site/#paper/13>) | [Three terms for the corank of random sign matrices](papers/expansion/companions/terms.pdf) | 4B | [74 statements](Proofs.md#paper-13) |
+| [14](<https://finite-mathematics.chmod007.chatgpt.site/#paper/14>) | [A finite expansion for rank deficiency with rare zeros and biased signs](papers/expansion/companions/supplement.pdf) | 4C | [70 statements](Proofs.md#paper-14) |
+| [15](<https://finite-mathematics.chmod007.chatgpt.site/#paper/15>) | [A uniform rank expansion for rectangular sign matrices](papers/expansion/companions/rectangles.pdf) | 4D | [36 statements](Proofs.md#paper-15) |
+| [16](<https://finite-mathematics.chmod007.chatgpt.site/#paper/16>) | [The second term in the singularity probability of a random sign matrix](papers/expansion/companions/second-term.pdf) | 4E | [40 statements](Proofs.md#paper-16) |
+| [17](<https://finite-mathematics.chmod007.chatgpt.site/#paper/17>) | [Which relations explain a rank deficiency?](papers/expansion/companions/connections.pdf) | 4F | [102 statements](Proofs.md#paper-17) |
+| [18](<https://finite-mathematics.chmod007.chatgpt.site/#paper/18>) | [Counting low-rank sign matrices by their row and column types](papers/binary-products/companions/counts.pdf) | 5B | [101 statements](Proofs.md#paper-18) |
+| [19](<https://finite-mathematics.chmod007.chatgpt.site/#paper/19>) | [Finite alphabets and matrix rank](papers/binary-products/companions/grid-products.pdf) | 5C | [Calculations](Proofs.md#paper-19) |
+| [20](<https://finite-mathematics.chmod007.chatgpt.site/#paper/20>) | [Lattice points on both sides of polarity](papers/binary-products/companions/polar-pairs.pdf) | 5D | [Calculations](Proofs.md#paper-20) |
+| [21](<https://finite-mathematics.chmod007.chatgpt.site/#paper/21>) | [The first two gaps below a power of two](papers/clique-counts/companions/star-gaps.pdf) | 6B | Written proof |
+| [22](<https://finite-mathematics.chmod007.chatgpt.site/#paper/22>) | [Forbidding loops in a dense regular digraph](papers/fixed-margins/companions/diagonal.pdf) | 8B | [72 statements](Proofs.md#paper-22) |
+| [23](<https://finite-mathematics.chmod007.chatgpt.site/#paper/23>) | [What makes a dense random regular digraph singular?](papers/fixed-margins/companions/regular-squares.pdf) | 8C | [46 statements](Proofs.md#paper-23) |
+| [24](<https://finite-mathematics.chmod007.chatgpt.site/#paper/24>) | [Rank distance in regular binary matrices](papers/fixed-margins/companions/rank-balls.pdf) | 8D | [69 statements](Proofs.md#paper-24) |
+| [25](<https://finite-mathematics.chmod007.chatgpt.site/#paper/25>) | [The largest rank balls in regular binary matrices](papers/fixed-margins/companions/largest-balls.pdf) | 8E | [88 statements](Proofs.md#paper-25) |
+| [26](<https://finite-mathematics.chmod007.chatgpt.site/#paper/26>) | [Low rank at fixed edge density and prescribed entry counts](papers/symmetric-rank/companions/symmetric-laws.pdf) | 11B | [21 statements](Proofs.md#paper-26) |
+| [27](<https://finite-mathematics.chmod007.chatgpt.site/#paper/27>) | [A square-root rank bound for prescribed off-diagonal entries](papers/symmetric-rank/companions/quadratic.pdf) | 11C | [28 statements](Proofs.md#paper-27) |
+| [28](<https://finite-mathematics.chmod007.chatgpt.site/#paper/28>) | [Fixed corank of random symmetric matrices with a finite entry law](papers/symmetric-rank/corank/fixed-corank.pdf) | 11D | [Calculations](Proofs.md#paper-28) |
+| [29](<https://finite-mathematics.chmod007.chatgpt.site/#paper/29>) | [Growing corank of random symmetric matrices on a finite alphabet](papers/symmetric-rank/corank/growing-corank.pdf) | 11E | [Calculations](Proofs.md#paper-29) |
+| [30](<https://finite-mathematics.chmod007.chatgpt.site/#paper/30>) | [How a dense random graph loses rank](papers/symmetric-rank/corank/rank-loss.pdf) | 11F | [Calculations](Proofs.md#paper-30) |
+| [31](<https://finite-mathematics.chmod007.chatgpt.site/#paper/31>) | [Kernels of random weighted graphs](papers/symmetric-rank/corank/weighted-kernels.pdf) | 11G | [Calculations](Proofs.md#paper-31) |
+
+## Complete editions
+
+| Volume | Main article | Complete edition | Editable source |
 | :-- | :-- | :-- | :-- |
 | 1 | [Beyond singularity: the uniform exponential rate for corank tails of random sign matrices](papers/corank/paper.pdf) | [115 pages](volumes/01-corank.pdf) | [TeX ZIP](volumes/01-corank.zip) |
 | 2 | [Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured by Jain, Sah and Sawhney](papers/finite-laws/paper.pdf) | [95 pages](papers/finite-laws/paper.pdf) | [TeX ZIP](volumes/02-finite-laws.zip) |
@@ -30,8 +70,8 @@ For a rectangle of independent fair signs the paper gives a uniform equivalent f
 
 [Open the complete edition](volumes/01-corank.pdf) · [TeX ZIP](volumes/01-corank.zip) · [Interactive guide](<https://finite-mathematics.chmod007.chatgpt.site/#explore/v1>) · [Programs](papers/corank/README.md) · [Formal statements](Proofs.md#paper-1) · [Focused metadata record](formalization.yaml)
 
-* **Main article** · Version 3 · [pdfLaTeX PDF](papers/corank/paper.pdf) · [TeX](papers/corank/paper.tex) · [Typst PDF](papers/corank/paper-typst.pdf) · [Typst](papers/corank/paper.typ) · 35 Lean statements
-* **Rare ranks to exponential precision** · Version 1 · [pdfLaTeX PDF](papers/corank/companions/rank-precision.pdf) · [TeX](papers/corank/companions/rank-precision.tex)
+* **Paper 1 · Main article** · Version 3 · [pdfLaTeX PDF](papers/corank/paper.pdf) · [TeX](papers/corank/paper.tex) · [Typst PDF](papers/corank/paper-typst.pdf) · [Typst](papers/corank/paper.typ) · 35 Lean statements
+* **Paper 12 · Rare ranks to exponential precision** · Version 1 · [pdfLaTeX PDF](papers/corank/companions/rank-precision.pdf) · [TeX](papers/corank/companions/rank-precision.tex)
 
 ## 2. Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured by Jain, Sah and Sawhney
 
@@ -39,7 +79,7 @@ Which coincidences control rank loss when the entries can have more than two val
 
 [Open the complete edition](papers/finite-laws/paper.pdf) · [TeX ZIP](volumes/02-finite-laws.zip) · [Interactive guide](<https://finite-mathematics.chmod007.chatgpt.site/#explore/v2>) · [Programs](papers/finite-laws/README.md) · [Formal statements](Proofs.md#paper-2) · [Focused metadata record](Review/FiniteLaw/formalization.yaml)
 
-* **Main article** · Version 3 · [pdfLaTeX PDF](papers/finite-laws/paper.pdf) · [TeX](papers/finite-laws/paper.tex) · [Typst PDF](papers/finite-laws/paper-typst.pdf) · [Typst](papers/finite-laws/paper.typ) · 104 Lean statements
+* **Paper 2 · Main article** · Version 3 · [pdfLaTeX PDF](papers/finite-laws/paper.pdf) · [TeX](papers/finite-laws/paper.tex) · [Typst PDF](papers/finite-laws/paper-typst.pdf) · [Typst](papers/finite-laws/paper.typ) · 104 Lean statements
 
 ## 3. A sharp comparison for fair signs and lazy walks
 
@@ -47,7 +87,7 @@ How much more often can a sum of fair signs hit a point than a walk that usually
 
 [Open the complete edition](papers/lazy-walks/paper.pdf) · [TeX ZIP](volumes/03-lazy-walks.zip) · [Interactive guide](<https://finite-mathematics.chmod007.chatgpt.site/#explore/v3>) · [Programs](papers/lazy-walks/README.md) · [Formal statements](Proofs.md#paper-3)
 
-* **Main article** · Version 2 · [pdfLaTeX PDF](papers/lazy-walks/paper.pdf) · [TeX](papers/lazy-walks/paper.tex) · [Typst PDF](papers/lazy-walks/paper-typst.pdf) · [Typst](papers/lazy-walks/paper.typ) · 96 Lean statements
+* **Paper 3 · Main article** · Version 2 · [pdfLaTeX PDF](papers/lazy-walks/paper.pdf) · [TeX](papers/lazy-walks/paper.tex) · [Typst PDF](papers/lazy-walks/paper-typst.pdf) · [Typst](papers/lazy-walks/paper.typ) · 96 Lean statements
 
 ## 4. A strict exponential gap for sign matrix singularity and a finite expansion for corank
 
@@ -55,12 +95,12 @@ A square sign matrix is usually singular because two rows or columns agree up to
 
 [Open the complete edition](volumes/04-expansion.pdf) · [TeX ZIP](volumes/04-expansion.zip) · [Interactive guide](<https://finite-mathematics.chmod007.chatgpt.site/#explore/v4>) · [Programs](papers/expansion/code/scripts/README.md) · [Formal statements](Proofs.md#paper-4)
 
-* **Main article** · Version 2 · [pdfLaTeX PDF](papers/expansion/paper.pdf) · [TeX](papers/expansion/paper.tex) · [Typst PDF](papers/expansion/paper-typst.pdf) · [Typst](papers/expansion/paper.typ) · 138 Lean statements
-* **Three terms for the corank of random sign matrices** · Version 1 · [pdfLaTeX PDF](papers/expansion/companions/terms.pdf) · [TeX](papers/expansion/companions/terms.tex) · [Typst PDF](papers/expansion/companions/terms-typst.pdf) · [Typst](papers/expansion/companions/terms.typ) · 74 Lean statements
-* **A finite expansion for rank deficiency with rare zeros and biased signs** · Version 1 · [pdfLaTeX PDF](papers/expansion/companions/supplement.pdf) · [TeX](papers/expansion/companions/supplement.tex) · [Typst PDF](papers/expansion/companions/supplement-typst.pdf) · [Typst](papers/expansion/companions/supplement.typ) · 70 Lean statements
-* **A uniform rank expansion for rectangular sign matrices** · Version 1 · [pdfLaTeX PDF](papers/expansion/companions/rectangles.pdf) · [TeX](papers/expansion/companions/rectangles.tex) · [Typst PDF](papers/expansion/companions/rectangles-typst.pdf) · [Typst](papers/expansion/companions/rectangles.typ) · 36 Lean statements
-* **The second term in the singularity probability of a random sign matrix** · Version 1 · [pdfLaTeX PDF](papers/expansion/companions/second-term.pdf) · [TeX](papers/expansion/companions/second-term.tex) · [Typst PDF](papers/expansion/companions/second-term-typst.pdf) · [Typst](papers/expansion/companions/second-term.typ) · 40 Lean statements
-* **Which relations explain a rank deficiency?** · Version 1 · [pdfLaTeX PDF](papers/expansion/companions/connections.pdf) · [TeX](papers/expansion/companions/connections.tex) · [Typst PDF](papers/expansion/companions/connections-typst.pdf) · [Typst](papers/expansion/companions/connections.typ) · 102 Lean statements · Also related to Papers 1 to 3
+* **Paper 4 · Main article** · Version 2 · [pdfLaTeX PDF](papers/expansion/paper.pdf) · [TeX](papers/expansion/paper.tex) · [Typst PDF](papers/expansion/paper-typst.pdf) · [Typst](papers/expansion/paper.typ) · 138 Lean statements
+* **Paper 13 · Three terms for the corank of random sign matrices** · Version 1 · [pdfLaTeX PDF](papers/expansion/companions/terms.pdf) · [TeX](papers/expansion/companions/terms.tex) · [Typst PDF](papers/expansion/companions/terms-typst.pdf) · [Typst](papers/expansion/companions/terms.typ) · 74 Lean statements
+* **Paper 14 · A finite expansion for rank deficiency with rare zeros and biased signs** · Version 1 · [pdfLaTeX PDF](papers/expansion/companions/supplement.pdf) · [TeX](papers/expansion/companions/supplement.tex) · [Typst PDF](papers/expansion/companions/supplement-typst.pdf) · [Typst](papers/expansion/companions/supplement.typ) · 70 Lean statements
+* **Paper 15 · A uniform rank expansion for rectangular sign matrices** · Version 1 · [pdfLaTeX PDF](papers/expansion/companions/rectangles.pdf) · [TeX](papers/expansion/companions/rectangles.tex) · [Typst PDF](papers/expansion/companions/rectangles-typst.pdf) · [Typst](papers/expansion/companions/rectangles.typ) · 36 Lean statements
+* **Paper 16 · The second term in the singularity probability of a random sign matrix** · Version 1 · [pdfLaTeX PDF](papers/expansion/companions/second-term.pdf) · [TeX](papers/expansion/companions/second-term.tex) · [Typst PDF](papers/expansion/companions/second-term-typst.pdf) · [Typst](papers/expansion/companions/second-term.typ) · 40 Lean statements
+* **Paper 17 · Which relations explain a rank deficiency?** · Version 1 · [pdfLaTeX PDF](papers/expansion/companions/connections.pdf) · [TeX](papers/expansion/companions/connections.tex) · [Typst PDF](papers/expansion/companions/connections-typst.pdf) · [Typst](papers/expansion/companions/connections.typ) · 102 Lean statements · Also related to Papers 1 to 3
 
 ## 5. Equality cases for binary scalar products and two-level polytopes
 
@@ -68,10 +108,10 @@ Two sets of vectors have all scalar products 0 or 1. The paper classifies equali
 
 [Open the complete edition](volumes/05-binary-products.pdf) · [TeX ZIP](volumes/05-binary-products.zip) · [Interactive guide](<https://finite-mathematics.chmod007.chatgpt.site/#explore/v5>) · [Programs](scripts/binary_products/README.md) · [Formal statements](Proofs.md#paper-5) · [Enumeration and certificates](papers/binary-products/enumeration/README.md)
 
-* **Main article** · Version 2 · [pdfLaTeX PDF](papers/binary-products/paper.pdf) · [TeX](papers/binary-products/paper.tex) · [Typst PDF](papers/binary-products/paper-typst.pdf) · [Typst](papers/binary-products/paper.typ) · 173 Lean statements
-* **Counting low-rank sign matrices by their row and column types** · Version 1 · [pdfLaTeX PDF](papers/binary-products/companions/counts.pdf) · [TeX](papers/binary-products/companions/counts.tex) · [Typst PDF](papers/binary-products/companions/counts-typst.pdf) · [Typst](papers/binary-products/companions/counts.typ) · 101 Lean statements
-* **Finite alphabets and matrix rank** · Version 1 · [pdfLaTeX PDF](papers/binary-products/companions/grid-products.pdf) · [TeX](papers/binary-products/companions/grid-products.tex)
-* **Lattice points on both sides of polarity** · Version 1 · [pdfLaTeX PDF](papers/binary-products/companions/polar-pairs.pdf) · [TeX](papers/binary-products/companions/polar-pairs.tex)
+* **Paper 5 · Main article** · Version 2 · [pdfLaTeX PDF](papers/binary-products/paper.pdf) · [TeX](papers/binary-products/paper.tex) · [Typst PDF](papers/binary-products/paper-typst.pdf) · [Typst](papers/binary-products/paper.typ) · 173 Lean statements
+* **Paper 18 · Counting low-rank sign matrices by their row and column types** · Version 1 · [pdfLaTeX PDF](papers/binary-products/companions/counts.pdf) · [TeX](papers/binary-products/companions/counts.tex) · [Typst PDF](papers/binary-products/companions/counts-typst.pdf) · [Typst](papers/binary-products/companions/counts.typ) · 101 Lean statements
+* **Paper 19 · Finite alphabets and matrix rank** · Version 1 · [pdfLaTeX PDF](papers/binary-products/companions/grid-products.pdf) · [TeX](papers/binary-products/companions/grid-products.tex)
+* **Paper 20 · Lattice points on both sides of polarity** · Version 1 · [pdfLaTeX PDF](papers/binary-products/companions/polar-pairs.pdf) · [TeX](papers/binary-products/companions/polar-pairs.tex)
 
 ## 6. How many clique counts are possible?
 
@@ -79,8 +119,8 @@ How many distinct numbers of cliques can graphs on the same number of vertices h
 
 [Open the complete edition](volumes/06-clique-counts.pdf) · [TeX ZIP](volumes/06-clique-counts.zip) · [Interactive guide](<https://finite-mathematics.chmod007.chatgpt.site/#explore/v6>) · [Programs](scripts/clique_counts/README.md) · [Formal statements](Proofs.md#paper-6)
 
-* **Main article** · Version 2 · [pdfLaTeX PDF](papers/clique-counts/paper.pdf) · [TeX](papers/clique-counts/paper.tex) · [Typst PDF](papers/clique-counts/paper-typst.pdf) · [Typst](papers/clique-counts/paper.typ) · 88 Lean statements
-* **The first two gaps below a power of two** · Version 1 · [pdfLaTeX PDF](papers/clique-counts/companions/star-gaps.pdf) · [TeX](papers/clique-counts/companions/star-gaps.tex) · Also related to Paper 7
+* **Paper 6 · Main article** · Version 2 · [pdfLaTeX PDF](papers/clique-counts/paper.pdf) · [TeX](papers/clique-counts/paper.tex) · [Typst PDF](papers/clique-counts/paper-typst.pdf) · [Typst](papers/clique-counts/paper.typ) · 88 Lean statements
+* **Paper 21 · The first two gaps below a power of two** · Version 1 · [pdfLaTeX PDF](papers/clique-counts/companions/star-gaps.pdf) · [TeX](papers/clique-counts/companions/star-gaps.tex) · Also related to Paper 7
 
 ## 7. How many different sizes can a cube section have?
 
@@ -88,7 +128,7 @@ Which sizes occur when a plane intersects a binary cube? The paper counts distin
 
 [Open the complete edition](papers/cube-sections/paper.pdf) · [TeX ZIP](volumes/07-cube-sections.zip) · [Interactive guide](<https://finite-mathematics.chmod007.chatgpt.site/#explore/v7>) · [Programs](scripts/cube_sections/README.md) · [Formal statements](Proofs.md#paper-7)
 
-* **Main article** · Version 2 · [pdfLaTeX PDF](papers/cube-sections/paper.pdf) · [TeX](papers/cube-sections/paper.tex) · [Typst PDF](papers/cube-sections/paper-typst.pdf) · [Typst](papers/cube-sections/paper.typ) · 97 Lean statements
+* **Paper 7 · Main article** · Version 2 · [pdfLaTeX PDF](papers/cube-sections/paper.pdf) · [TeX](papers/cube-sections/paper.tex) · [Typst PDF](papers/cube-sections/paper-typst.pdf) · [Typst](papers/cube-sections/paper.typ) · 97 Lean statements
 
 ## 8. The singularity probability of dense random regular digraphs: the exact exponential rate
 
@@ -96,11 +136,11 @@ What happens to rank loss when a random binary table has fixed row and column su
 
 [Open the complete edition](volumes/08-fixed-margins.pdf) · [TeX ZIP](volumes/08-fixed-margins.zip) · [Interactive guide](<https://finite-mathematics.chmod007.chatgpt.site/#explore/v8>) · [Programs](papers/fixed-margins/code/scripts/README.md) · [Formal statements](Proofs.md#paper-8)
 
-* **Main article** · Version 2 · [pdfLaTeX PDF](papers/fixed-margins/paper.pdf) · [TeX](papers/fixed-margins/paper.tex) · [Typst PDF](papers/fixed-margins/paper-typst.pdf) · [Typst](papers/fixed-margins/paper.typ) · 63 Lean statements
-* **Forbidding loops in a dense regular digraph** · Version 1 · [pdfLaTeX PDF](papers/fixed-margins/companions/diagonal.pdf) · [TeX](papers/fixed-margins/companions/diagonal.tex) · [Typst PDF](papers/fixed-margins/companions/diagonal-typst.pdf) · [Typst](papers/fixed-margins/companions/diagonal.typ) · 72 Lean statements
-* **What makes a dense random regular digraph singular?** · Version 1 · [pdfLaTeX PDF](papers/fixed-margins/companions/regular-squares.pdf) · [TeX](papers/fixed-margins/companions/regular-squares.tex) · [Typst PDF](papers/fixed-margins/companions/regular-squares-typst.pdf) · [Typst](papers/fixed-margins/companions/regular-squares.typ) · 46 Lean statements
-* **Rank distance in regular binary matrices** · Version 1 · [pdfLaTeX PDF](papers/fixed-margins/companions/rank-balls.pdf) · [TeX](papers/fixed-margins/companions/rank-balls.tex) · [Typst PDF](papers/fixed-margins/companions/rank-balls-typst.pdf) · [Typst](papers/fixed-margins/companions/rank-balls.typ) · 69 Lean statements
-* **The largest rank balls in regular binary matrices** · Version 1 · [pdfLaTeX PDF](papers/fixed-margins/companions/largest-balls.pdf) · [TeX](papers/fixed-margins/companions/largest-balls.tex) · [Typst PDF](papers/fixed-margins/companions/largest-balls-typst.pdf) · [Typst](papers/fixed-margins/companions/largest-balls.typ) · 88 Lean statements
+* **Paper 8 · Main article** · Version 2 · [pdfLaTeX PDF](papers/fixed-margins/paper.pdf) · [TeX](papers/fixed-margins/paper.tex) · [Typst PDF](papers/fixed-margins/paper-typst.pdf) · [Typst](papers/fixed-margins/paper.typ) · 63 Lean statements
+* **Paper 22 · Forbidding loops in a dense regular digraph** · Version 1 · [pdfLaTeX PDF](papers/fixed-margins/companions/diagonal.pdf) · [TeX](papers/fixed-margins/companions/diagonal.tex) · [Typst PDF](papers/fixed-margins/companions/diagonal-typst.pdf) · [Typst](papers/fixed-margins/companions/diagonal.typ) · 72 Lean statements
+* **Paper 23 · What makes a dense random regular digraph singular?** · Version 1 · [pdfLaTeX PDF](papers/fixed-margins/companions/regular-squares.pdf) · [TeX](papers/fixed-margins/companions/regular-squares.tex) · [Typst PDF](papers/fixed-margins/companions/regular-squares-typst.pdf) · [Typst](papers/fixed-margins/companions/regular-squares.typ) · 46 Lean statements
+* **Paper 24 · Rank distance in regular binary matrices** · Version 1 · [pdfLaTeX PDF](papers/fixed-margins/companions/rank-balls.pdf) · [TeX](papers/fixed-margins/companions/rank-balls.tex) · [Typst PDF](papers/fixed-margins/companions/rank-balls-typst.pdf) · [Typst](papers/fixed-margins/companions/rank-balls.typ) · 69 Lean statements
+* **Paper 25 · The largest rank balls in regular binary matrices** · Version 1 · [pdfLaTeX PDF](papers/fixed-margins/companions/largest-balls.pdf) · [TeX](papers/fixed-margins/companions/largest-balls.tex) · [Typst PDF](papers/fixed-margins/companions/largest-balls-typst.pdf) · [Typst](papers/fixed-margins/companions/largest-balls.typ) · 88 Lean statements
 
 ## 9. Sharp group sizes for identifying mixtures with lost labels
 
@@ -108,7 +148,7 @@ How many trials must share a hidden type for the reports to identify a mixture w
 
 [Open the complete edition](papers/lost-labels/paper.pdf) · [TeX ZIP](volumes/09-lost-labels.zip) · [Interactive guide](<https://finite-mathematics.chmod007.chatgpt.site/#explore/v9>) · [Programs](scripts/lost_labels/README.md) · [Formal statements](Proofs.md#paper-9)
 
-* **Main article** · Version 2 · [pdfLaTeX PDF](papers/lost-labels/paper.pdf) · [TeX](papers/lost-labels/paper.tex) · [Typst PDF](papers/lost-labels/paper-typst.pdf) · [Typst](papers/lost-labels/paper.typ) · 66 Lean statements
+* **Paper 9 · Main article** · Version 2 · [pdfLaTeX PDF](papers/lost-labels/paper.pdf) · [TeX](papers/lost-labels/paper.tex) · [Typst PDF](papers/lost-labels/paper-typst.pdf) · [Typst](papers/lost-labels/paper.typ) · 66 Lean statements
 
 ## 10. Identifying mixtures when the lost labels change from group to group
 
@@ -116,7 +156,7 @@ What changes when each group loses a different block of labels? The paper identi
 
 [Open the complete edition](papers/changing-blocks/paper.pdf) · [TeX ZIP](volumes/10-changing-blocks.zip) · [Interactive guide](<https://finite-mathematics.chmod007.chatgpt.site/#explore/v10>) · [Programs](scripts/changing_blocks/README.md) · [Formal statements](Proofs.md#paper-10)
 
-* **Main article** · Version 2 · [pdfLaTeX PDF](papers/changing-blocks/paper.pdf) · [TeX](papers/changing-blocks/paper.tex) · [Typst PDF](papers/changing-blocks/paper-typst.pdf) · [Typst](papers/changing-blocks/paper.typ) · 59 Lean statements
+* **Paper 10 · Main article** · Version 2 · [pdfLaTeX PDF](papers/changing-blocks/paper.pdf) · [TeX](papers/changing-blocks/paper.tex) · [Typst PDF](papers/changing-blocks/paper-typst.pdf) · [Typst](papers/changing-blocks/paper.typ) · 59 Lean statements
 
 ## 11. Low-rank symmetric 0/1 matrices: the exponential count
 
@@ -124,13 +164,13 @@ At small rank two families compete for the largest count. The [separate Lean pro
 
 [Open the complete edition](volumes/11-symmetric-rank.pdf) · [TeX ZIP](volumes/11-symmetric-rank.zip) · [Interactive guide](<https://finite-mathematics.chmod007.chatgpt.site/#explore/v11>) · [Programs](papers/symmetric-rank/code/scripts/README.md) · [Formal statements](Proofs.md#paper-11) · [Symmetric rank loss](papers/symmetric-rank/corank/README.md)
 
-* **Main article** · Version 4 · [pdfLaTeX PDF](papers/symmetric-rank/paper.pdf) · [TeX](papers/symmetric-rank/paper.tex) · [Typst PDF](papers/symmetric-rank/paper-typst.pdf) · [Typst](papers/symmetric-rank/paper.typ) · 148 Lean statements
-* **Low rank at fixed edge density and prescribed entry counts** · Version 4 · [pdfLaTeX PDF](papers/symmetric-rank/companions/symmetric-laws.pdf) · [TeX](papers/symmetric-rank/companions/symmetric-laws.tex) · [Typst PDF](papers/symmetric-rank/companions/symmetric-laws-typst.pdf) · [Typst](papers/symmetric-rank/companions/symmetric-laws.typ) · 21 Lean statements
-* **A square-root rank bound for prescribed off-diagonal entries** · Version 4 · [pdfLaTeX PDF](papers/symmetric-rank/companions/quadratic.pdf) · [TeX](papers/symmetric-rank/companions/quadratic.tex) · [Typst PDF](papers/symmetric-rank/companions/quadratic-typst.pdf) · [Typst](papers/symmetric-rank/companions/quadratic.typ) · 28 Lean statements
-* **Fixed corank of random symmetric matrices with a finite entry law** · Version 1 · [pdfLaTeX PDF](papers/symmetric-rank/corank/fixed-corank.pdf) · [TeX](papers/symmetric-rank/corank/fixed-corank.tex)
-* **Growing corank of random symmetric matrices on a finite alphabet** · Version 1 · [pdfLaTeX PDF](papers/symmetric-rank/corank/growing-corank.pdf) · [TeX](papers/symmetric-rank/corank/growing-corank.tex)
-* **How a dense random graph loses rank** · Version 1 · [pdfLaTeX PDF](papers/symmetric-rank/corank/rank-loss.pdf) · [TeX](papers/symmetric-rank/corank/rank-loss.tex)
-* **Kernels of random weighted graphs** · Version 1 · [pdfLaTeX PDF](papers/symmetric-rank/corank/weighted-kernels.pdf) · [TeX](papers/symmetric-rank/corank/weighted-kernels.tex)
+* **Paper 11 · Main article** · Version 4 · [pdfLaTeX PDF](papers/symmetric-rank/paper.pdf) · [TeX](papers/symmetric-rank/paper.tex) · [Typst PDF](papers/symmetric-rank/paper-typst.pdf) · [Typst](papers/symmetric-rank/paper.typ) · 148 Lean statements
+* **Paper 26 · Low rank at fixed edge density and prescribed entry counts** · Version 4 · [pdfLaTeX PDF](papers/symmetric-rank/companions/symmetric-laws.pdf) · [TeX](papers/symmetric-rank/companions/symmetric-laws.tex) · [Typst PDF](papers/symmetric-rank/companions/symmetric-laws-typst.pdf) · [Typst](papers/symmetric-rank/companions/symmetric-laws.typ) · 21 Lean statements
+* **Paper 27 · A square-root rank bound for prescribed off-diagonal entries** · Version 4 · [pdfLaTeX PDF](papers/symmetric-rank/companions/quadratic.pdf) · [TeX](papers/symmetric-rank/companions/quadratic.tex) · [Typst PDF](papers/symmetric-rank/companions/quadratic-typst.pdf) · [Typst](papers/symmetric-rank/companions/quadratic.typ) · 28 Lean statements
+* **Paper 28 · Fixed corank of random symmetric matrices with a finite entry law** · Version 1 · [pdfLaTeX PDF](papers/symmetric-rank/corank/fixed-corank.pdf) · [TeX](papers/symmetric-rank/corank/fixed-corank.tex)
+* **Paper 29 · Growing corank of random symmetric matrices on a finite alphabet** · Version 1 · [pdfLaTeX PDF](papers/symmetric-rank/corank/growing-corank.pdf) · [TeX](papers/symmetric-rank/corank/growing-corank.tex)
+* **Paper 30 · How a dense random graph loses rank** · Version 1 · [pdfLaTeX PDF](papers/symmetric-rank/corank/rank-loss.pdf) · [TeX](papers/symmetric-rank/corank/rank-loss.tex)
+* **Paper 31 · Kernels of random weighted graphs** · Version 1 · [pdfLaTeX PDF](papers/symmetric-rank/corank/weighted-kernels.pdf) · [TeX](papers/symmetric-rank/corank/weighted-kernels.tex)
 
 ## Reproducing the documents
 

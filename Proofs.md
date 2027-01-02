@@ -2,11 +2,13 @@
 
 **EXPERIMENTAL AI PRODUCTION** · [Papers and complete editions](README.md)
 
-The main Lean project contains 1,814 statements in 446 comparisons. The eleven numbered articles account for 1,067 statements. Twelve companions account for another 747. Each group appears once, under the article that reports the count. Other articles sometimes cite the same group. Each challenge states the tasks using proof placeholders. Inspect its solution separately.
+The main Lean project contains 1,814 statements in 446 comparisons. Papers 1–11 account for 1,067 statements. Twelve of the companion papers account for another 747. Each group appears once, under the article that reports the count. Other articles sometimes cite the same group. Each challenge states the tasks using proof placeholders. Inspect its solution separately.
 
 The [two additional estimates for Paper 11](papers/symmetric-rank/code/pfr/README.md) use a separate project. The [extension modules](FiniteMath/Extensions/README.md) check individual steps outside the 446 comparison groups. Neither is included in the totals above.
 
 ## Paper 1
+
+[Beyond singularity: the uniform exponential rate for corank tails of random sign matrices](papers/corank/paper.pdf) · Volume 1, part A · [Experiment](<https://finite-mathematics.chmod007.chatgpt.site/#paper/1>)
 
 | Article | Statement group | Proof | Target list |
 |---|---|---|---|
@@ -20,7 +22,11 @@ The [two additional estimates for Paper 11](papers/symmetric-rank/code/pfr/READM
 | [corank](papers/corank/paper.pdf) | [`CorankTransition`](Review/CorankTransition/Challenge.lean) | [Solution](Review/CorankTransition/Solution.lean) | [7](Review/CorankTransition/comparator.json) |
 | [corank](papers/corank/paper.pdf) | [`CorankFinite`](Review/CorankFinite/Challenge.lean) | [Solution](Review/CorankFinite/Solution.lean) | [6](Review/CorankFinite/comparator.json) |
 
+[Selected calculations](FiniteMath/Extensions/README.md) · 4 Lean files. These verify individual steps.
+
 ## Paper 2
+
+[Fixed corank of random matrices with finitely supported entries: the exponential rate conjectured by Jain, Sah and Sawhney](papers/finite-laws/paper.pdf) · Volume 2 · [Experiment](<https://finite-mathematics.chmod007.chatgpt.site/#paper/2>)
 
 | Article | Statement group | Proof | Target list |
 |---|---|---|---|
@@ -48,7 +54,11 @@ The [two additional estimates for Paper 11](papers/symmetric-rank/code/pfr/READM
 | [finite-laws](papers/finite-laws/paper.pdf) | [`LawConstants`](Review/LawConstants/Challenge.lean) | [Solution](Review/LawConstants/Solution.lean) | [5](Review/LawConstants/comparator.json) |
 | [finite-laws](papers/finite-laws/paper.pdf) | [`LawScalar`](Review/LawScalar/Challenge.lean) | [Solution](Review/LawScalar/Solution.lean) | [4](Review/LawScalar/comparator.json) |
 
+[Selected calculations](FiniteMath/Extensions/README.md) · 2 Lean files. These verify individual steps.
+
 ## Paper 3
+
+[A sharp comparison for fair signs and lazy walks](papers/lazy-walks/paper.pdf) · Volume 3 · [Experiment](<https://finite-mathematics.chmod007.chatgpt.site/#paper/3>)
 
 | Article | Statement group | Proof | Target list |
 |---|---|---|---|
@@ -67,6 +77,8 @@ The [two additional estimates for Paper 11](papers/symmetric-rank/code/pfr/READM
 | [lazy-walks](papers/lazy-walks/paper.pdf) | [`ExpansionConditionalMean`](Review/ExpansionConditionalMean/Challenge.lean) | [Solution](Review/ExpansionConditionalMean/Solution.lean) | [3](Review/ExpansionConditionalMean/comparator.json) |
 
 ## Paper 4
+
+[A strict exponential gap for sign matrix singularity and a finite expansion for corank](papers/expansion/paper.pdf) · Volume 4, part A · [Experiment](<https://finite-mathematics.chmod007.chatgpt.site/#paper/4>)
 
 | Article | Statement group | Proof | Target list |
 |---|---|---|---|
@@ -101,53 +113,10 @@ The [two additional estimates for Paper 11](papers/symmetric-rank/code/pfr/READM
 | [expansion](papers/expansion/paper.pdf) | [`ExpansionKnown`](Review/ExpansionKnown/Challenge.lean) | [Solution](Review/ExpansionKnown/Solution.lean) | [3](Review/ExpansionKnown/comparator.json) |
 | [expansion](papers/expansion/paper.pdf) | [`ExpansionSteps`](Review/ExpansionSteps/Challenge.lean) | [Solution](Review/ExpansionSteps/Solution.lean) | [3](Review/ExpansionSteps/comparator.json) |
 | [expansion](papers/expansion/paper.pdf) | [`ExpansionTransferKnown`](Review/ExpansionTransferKnown/Challenge.lean) | [Solution](Review/ExpansionTransferKnown/Solution.lean) | [5](Review/ExpansionTransferKnown/comparator.json) |
-| [terms](papers/expansion/companions/terms.pdf) | [`Expansion`](Review/Expansion/Challenge.lean) | [Solution](Review/Expansion/Solution.lean) | [7](Review/Expansion/comparator.json) |
-| [terms](papers/expansion/companions/terms.pdf) | [`ExpansionTermsBits`](Review/ExpansionTermsBits/Challenge.lean) | [Solution](Review/ExpansionTermsBits/Solution.lean) | [5](Review/ExpansionTermsBits/comparator.json) |
-| [terms](papers/expansion/companions/terms.pdf) | [`ExpansionTermsReduction`](Review/ExpansionTermsReduction/Challenge.lean) | [Solution](Review/ExpansionTermsReduction/Solution.lean) | [14](Review/ExpansionTermsReduction/comparator.json) |
-| [terms](papers/expansion/companions/terms.pdf) | [`ExpansionReduceSteps`](Review/ExpansionReduceSteps/Challenge.lean) | [Solution](Review/ExpansionReduceSteps/Solution.lean) | [18](Review/ExpansionReduceSteps/comparator.json) |
-| [terms](papers/expansion/companions/terms.pdf) | [`ExpansionReduceSquare`](Review/ExpansionReduceSquare/Challenge.lean) | [Solution](Review/ExpansionReduceSquare/Solution.lean) | [15](Review/ExpansionReduceSquare/comparator.json) |
-| [terms](papers/expansion/companions/terms.pdf) | [`ExpansionTermsCounts`](Review/ExpansionTermsCounts/Challenge.lean) | [Solution](Review/ExpansionTermsCounts/Solution.lean) | [10](Review/ExpansionTermsCounts/comparator.json) |
-| [terms](papers/expansion/companions/terms.pdf) | [`ExpansionInput`](Review/ExpansionInput/Challenge.lean) | [Solution](Review/ExpansionInput/Solution.lean) | [1](Review/ExpansionInput/comparator.json) |
-| [terms](papers/expansion/companions/terms.pdf) | [`ExpansionGeometry`](Review/ExpansionGeometry/Challenge.lean) | [Solution](Review/ExpansionGeometry/Solution.lean) | [4](Review/ExpansionGeometry/comparator.json) |
-| [supplement](papers/expansion/companions/supplement.pdf) | [`ExpansionSuppSampling`](Review/ExpansionSuppSampling/Challenge.lean) | [Solution](Review/ExpansionSuppSampling/Solution.lean) | [9](Review/ExpansionSuppSampling/comparator.json) |
-| [supplement](papers/expansion/companions/supplement.pdf) | [`ExpansionSuppCores`](Review/ExpansionSuppCores/Challenge.lean) | [Solution](Review/ExpansionSuppCores/Solution.lean) | [11](Review/ExpansionSuppCores/comparator.json) |
-| [supplement](papers/expansion/companions/supplement.pdf) | [`ExpansionSuppCopies`](Review/ExpansionSuppCopies/Challenge.lean) | [Solution](Review/ExpansionSuppCopies/Solution.lean) | [7](Review/ExpansionSuppCopies/comparator.json) |
-| [supplement](papers/expansion/companions/supplement.pdf) | [`ExpansionSuppSupport`](Review/ExpansionSuppSupport/Challenge.lean) | [Solution](Review/ExpansionSuppSupport/Solution.lean) | [4](Review/ExpansionSuppSupport/comparator.json) |
-| [supplement](papers/expansion/companions/supplement.pdf) | [`ExpansionSuppSpaces`](Review/ExpansionSuppSpaces/Challenge.lean) | [Solution](Review/ExpansionSuppSpaces/Solution.lean) | [14](Review/ExpansionSuppSpaces/comparator.json) |
-| [supplement](papers/expansion/companions/supplement.pdf) | [`ExpansionSuppShares`](Review/ExpansionSuppShares/Challenge.lean) | [Solution](Review/ExpansionSuppShares/Solution.lean) | [8](Review/ExpansionSuppShares/comparator.json) |
-| [supplement](papers/expansion/companions/supplement.pdf) | [`ExpansionSuppBounds`](Review/ExpansionSuppBounds/Challenge.lean) | [Solution](Review/ExpansionSuppBounds/Solution.lean) | [14](Review/ExpansionSuppBounds/comparator.json) |
-| [supplement](papers/expansion/companions/supplement.pdf) | [`ExpansionSampling`](Review/ExpansionSampling/Challenge.lean) | [Solution](Review/ExpansionSampling/Solution.lean) | [3](Review/ExpansionSampling/comparator.json) |
-| [rectangles](papers/expansion/companions/rectangles.pdf) | [`ExpansionOneSided`](Review/ExpansionOneSided/Challenge.lean) | [Solution](Review/ExpansionOneSided/Solution.lean) | [4](Review/ExpansionOneSided/comparator.json) |
-| [rectangles](papers/expansion/companions/rectangles.pdf) | [`ExpansionInterior`](Review/ExpansionInterior/Challenge.lean) | [Solution](Review/ExpansionInterior/Solution.lean) | [1](Review/ExpansionInterior/comparator.json) |
-| [rectangles](papers/expansion/companions/rectangles.pdf) | [`ExpansionAllShapes`](Review/ExpansionAllShapes/Challenge.lean) | [Solution](Review/ExpansionAllShapes/Solution.lean) | [1](Review/ExpansionAllShapes/comparator.json) |
-| [rectangles](papers/expansion/companions/rectangles.pdf) | [`ExpansionRectLocal`](Review/ExpansionRectLocal/Challenge.lean) | [Solution](Review/ExpansionRectLocal/Solution.lean) | [9](Review/ExpansionRectLocal/comparator.json) |
-| [rectangles](papers/expansion/companions/rectangles.pdf) | [`ExpansionRectExample`](Review/ExpansionRectExample/Challenge.lean) | [Solution](Review/ExpansionRectExample/Solution.lean) | [9](Review/ExpansionRectExample/comparator.json) |
-| [rectangles](papers/expansion/companions/rectangles.pdf) | [`ExpansionRectSteps`](Review/ExpansionRectSteps/Challenge.lean) | [Solution](Review/ExpansionRectSteps/Solution.lean) | [12](Review/ExpansionRectSteps/comparator.json) |
-| [second-term](papers/expansion/companions/second-term.pdf) | [`ExpansionSwitch`](Review/ExpansionSwitch/Challenge.lean) | [Solution](Review/ExpansionSwitch/Solution.lean) | [3](Review/ExpansionSwitch/comparator.json) |
-| [second-term](papers/expansion/companions/second-term.pdf) | [`ExpansionTwoTerms`](Review/ExpansionTwoTerms/Challenge.lean) | [Solution](Review/ExpansionTwoTerms/Solution.lean) | [3](Review/ExpansionTwoTerms/comparator.json) |
-| [second-term](papers/expansion/companions/second-term.pdf) | [`ExpansionDenominator`](Review/ExpansionDenominator/Challenge.lean) | [Solution](Review/ExpansionDenominator/Solution.lean) | [3](Review/ExpansionDenominator/comparator.json) |
-| [second-term](papers/expansion/companions/second-term.pdf) | [`ExpansionExtraVertices`](Review/ExpansionExtraVertices/Challenge.lean) | [Solution](Review/ExpansionExtraVertices/Solution.lean) | [3](Review/ExpansionExtraVertices/comparator.json) |
-| [second-term](papers/expansion/companions/second-term.pdf) | [`ExpansionVertexMean`](Review/ExpansionVertexMean/Challenge.lean) | [Solution](Review/ExpansionVertexMean/Solution.lean) | [3](Review/ExpansionVertexMean/comparator.json) |
-| [second-term](papers/expansion/companions/second-term.pdf) | [`ExpansionReplacement`](Review/ExpansionReplacement/Challenge.lean) | [Solution](Review/ExpansionReplacement/Solution.lean) | [6](Review/ExpansionReplacement/comparator.json) |
-| [second-term](papers/expansion/companions/second-term.pdf) | [`ExpansionReplacementTools`](Review/ExpansionReplacementTools/Challenge.lean) | [Solution](Review/ExpansionReplacementTools/Solution.lean) | [6](Review/ExpansionReplacementTools/comparator.json) |
-| [second-term](papers/expansion/companions/second-term.pdf) | [`ExpansionLawTable`](Review/ExpansionLawTable/Challenge.lean) | [Solution](Review/ExpansionLawTable/Solution.lean) | [4](Review/ExpansionLawTable/comparator.json) |
-| [second-term](papers/expansion/companions/second-term.pdf) | [`ExpansionSecondSteps`](Review/ExpansionSecondSteps/Challenge.lean) | [Solution](Review/ExpansionSecondSteps/Solution.lean) | [3](Review/ExpansionSecondSteps/comparator.json) |
-| [second-term](papers/expansion/companions/second-term.pdf) | [`ExpansionFiniteSizes`](Review/ExpansionFiniteSizes/Challenge.lean) | [Solution](Review/ExpansionFiniteSizes/Solution.lean) | [6](Review/ExpansionFiniteSizes/comparator.json) |
-| [connections](papers/expansion/companions/connections.pdf) | [`ExpansionFixed`](Review/ExpansionFixed/Challenge.lean) | [Solution](Review/ExpansionFixed/Solution.lean) | [3](Review/ExpansionFixed/comparator.json) |
-| [connections](papers/expansion/companions/connections.pdf) | [`ExpansionEquality`](Review/ExpansionEquality/Challenge.lean) | [Solution](Review/ExpansionEquality/Solution.lean) | [8](Review/ExpansionEquality/comparator.json) |
-| [connections](papers/expansion/companions/connections.pdf) | [`ExpansionConditioning`](Review/ExpansionConditioning/Challenge.lean) | [Solution](Review/ExpansionConditioning/Solution.lean) | [6](Review/ExpansionConditioning/comparator.json) |
-| [connections](papers/expansion/companions/connections.pdf) | [`ExpansionFibers`](Review/ExpansionFibers/Challenge.lean) | [Solution](Review/ExpansionFibers/Solution.lean) | [9](Review/ExpansionFibers/comparator.json) |
-| [connections](papers/expansion/companions/connections.pdf) | [`ExpansionRankFour`](Review/ExpansionRankFour/Challenge.lean) | [Solution](Review/ExpansionRankFour/Solution.lean) | [7](Review/ExpansionRankFour/comparator.json) |
-| [connections](papers/expansion/companions/connections.pdf) | [`ExpansionCrossover`](Review/ExpansionCrossover/Challenge.lean) | [Solution](Review/ExpansionCrossover/Solution.lean) | [5](Review/ExpansionCrossover/comparator.json) |
-| [connections](papers/expansion/companions/connections.pdf) | [`ExpansionLinkSupport`](Review/ExpansionLinkSupport/Challenge.lean) | [Solution](Review/ExpansionLinkSupport/Solution.lean) | [6](Review/ExpansionLinkSupport/comparator.json) |
-| [connections](papers/expansion/companions/connections.pdf) | [`ExpansionLinkRank`](Review/ExpansionLinkRank/Challenge.lean) | [Solution](Review/ExpansionLinkRank/Solution.lean) | [11](Review/ExpansionLinkRank/comparator.json) |
-| [connections](papers/expansion/companions/connections.pdf) | [`ExpansionLinkMatching`](Review/ExpansionLinkMatching/Challenge.lean) | [Solution](Review/ExpansionLinkMatching/Solution.lean) | [7](Review/ExpansionLinkMatching/comparator.json) |
-| [connections](papers/expansion/companions/connections.pdf) | [`ExpansionLinkZeros`](Review/ExpansionLinkZeros/Challenge.lean) | [Solution](Review/ExpansionLinkZeros/Solution.lean) | [7](Review/ExpansionLinkZeros/comparator.json) |
-| [connections](papers/expansion/companions/connections.pdf) | [`ExpansionLinkSteps`](Review/ExpansionLinkSteps/Challenge.lean) | [Solution](Review/ExpansionLinkSteps/Solution.lean) | [20](Review/ExpansionLinkSteps/comparator.json) |
-| [connections](papers/expansion/companions/connections.pdf) | [`ExpansionLinkSquares`](Review/ExpansionLinkSquares/Challenge.lean) | [Solution](Review/ExpansionLinkSquares/Solution.lean) | [7](Review/ExpansionLinkSquares/comparator.json) |
-| [connections](papers/expansion/companions/connections.pdf) | [`ExpansionSingleBlock`](Review/ExpansionSingleBlock/Challenge.lean) | [Solution](Review/ExpansionSingleBlock/Solution.lean) | [6](Review/ExpansionSingleBlock/comparator.json) |
 
 ## Paper 5
+
+[Equality cases for binary scalar products and two-level polytopes](papers/binary-products/paper.pdf) · Volume 5, part A · [Experiment](<https://finite-mathematics.chmod007.chatgpt.site/#paper/5>)
 
 | Article | Statement group | Proof | Target list |
 |---|---|---|---|
@@ -186,18 +155,10 @@ The [two additional estimates for Paper 11](papers/symmetric-rank/code/pfr/READM
 | [binary-products](papers/binary-products/paper.pdf) | [`ProductOscillation`](Review/ProductOscillation/Challenge.lean) | [Solution](Review/ProductOscillation/Solution.lean) | [6](Review/ProductOscillation/comparator.json) |
 | [binary-products](papers/binary-products/paper.pdf) | [`ProductShortList`](Review/ProductShortList/Challenge.lean) | [Solution](Review/ProductShortList/Solution.lean) | [4](Review/ProductShortList/comparator.json) |
 | [binary-products](papers/binary-products/paper.pdf) | [`ProductComplete`](Review/ProductComplete/Challenge.lean) | [Solution](Review/ProductComplete/Solution.lean) | [4](Review/ProductComplete/comparator.json) |
-| [counts](papers/binary-products/companions/counts.pdf) | [`ProductSpanning`](Review/ProductSpanning/Challenge.lean) | [Solution](Review/ProductSpanning/Solution.lean) | [12](Review/ProductSpanning/comparator.json) |
-| [counts](papers/binary-products/companions/counts.pdf) | [`ProductTables`](Review/ProductTables/Challenge.lean) | [Solution](Review/ProductTables/Solution.lean) | [18](Review/ProductTables/comparator.json) |
-| [counts](papers/binary-products/companions/counts.pdf) | [`ProductCapacity`](Review/ProductCapacity/Challenge.lean) | [Solution](Review/ProductCapacity/Solution.lean) | [17](Review/ProductCapacity/comparator.json) |
-| [counts](papers/binary-products/companions/counts.pdf) | [`ProductSequences`](Review/ProductSequences/Challenge.lean) | [Solution](Review/ProductSequences/Solution.lean) | [17](Review/ProductSequences/comparator.json) |
-| [counts](papers/binary-products/companions/counts.pdf) | [`ProductGrowing`](Review/ProductGrowing/Challenge.lean) | [Solution](Review/ProductGrowing/Solution.lean) | [7](Review/ProductGrowing/comparator.json) |
-| [counts](papers/binary-products/companions/counts.pdf) | [`ProductTableFive`](Review/ProductTableFive/Challenge.lean) | [Solution](Review/ProductTableFive/Solution.lean) | [6](Review/ProductTableFive/comparator.json) |
-| [counts](papers/binary-products/companions/counts.pdf) | [`ProductRounding`](Review/ProductRounding/Challenge.lean) | [Solution](Review/ProductRounding/Solution.lean) | [8](Review/ProductRounding/comparator.json) |
-| [counts](papers/binary-products/companions/counts.pdf) | [`ProductSupport`](Review/ProductSupport/Challenge.lean) | [Solution](Review/ProductSupport/Solution.lean) | [5](Review/ProductSupport/comparator.json) |
-| [counts](papers/binary-products/companions/counts.pdf) | [`ProductProfile`](Review/ProductProfile/Challenge.lean) | [Solution](Review/ProductProfile/Solution.lean) | [5](Review/ProductProfile/comparator.json) |
-| [counts](papers/binary-products/companions/counts.pdf) | [`ProductBoundary`](Review/ProductBoundary/Challenge.lean) | [Solution](Review/ProductBoundary/Solution.lean) | [6](Review/ProductBoundary/comparator.json) |
 
 ## Paper 6
+
+[How many clique counts are possible?](papers/clique-counts/paper.pdf) · Volume 6, part A · [Experiment](<https://finite-mathematics.chmod007.chatgpt.site/#paper/6>)
 
 | Article | Statement group | Proof | Target list |
 |---|---|---|---|
@@ -222,6 +183,8 @@ The [two additional estimates for Paper 11](papers/symmetric-rank/code/pfr/READM
 
 ## Paper 7
 
+[How many different sizes can a cube section have?](papers/cube-sections/paper.pdf) · Volume 7 · [Experiment](<https://finite-mathematics.chmod007.chatgpt.site/#paper/7>)
+
 | Article | Statement group | Proof | Target list |
 |---|---|---|---|
 | [cube-sections](papers/cube-sections/paper.pdf) | [`CubeSections`](Review/CubeSections/Challenge.lean) | [Solution](Review/CubeSections/Solution.lean) | [9](Review/CubeSections/comparator.json) |
@@ -240,7 +203,11 @@ The [two additional estimates for Paper 11](papers/symmetric-rank/code/pfr/READM
 | [cube-sections](papers/cube-sections/paper.pdf) | [`CubeSectionStrict`](Review/CubeSectionStrict/Challenge.lean) | [Solution](Review/CubeSectionStrict/Solution.lean) | [11](Review/CubeSectionStrict/comparator.json) |
 | [cube-sections](papers/cube-sections/paper.pdf) | [`CubeSectionSearch`](Review/CubeSectionSearch/Challenge.lean) | [Solution](Review/CubeSectionSearch/Solution.lean) | [4](Review/CubeSectionSearch/comparator.json) |
 
+[Selected calculations](FiniteMath/Extensions/README.md) · 2 Lean files. These verify individual steps.
+
 ## Paper 8
+
+[The singularity probability of dense random regular digraphs: the exact exponential rate](papers/fixed-margins/paper.pdf) · Volume 8, part A · [Experiment](<https://finite-mathematics.chmod007.chatgpt.site/#paper/8>)
 
 | Article | Statement group | Proof | Target list |
 |---|---|---|---|
@@ -268,111 +235,10 @@ The [two additional estimates for Paper 11](papers/symmetric-rank/code/pfr/READM
 | [fixed-margins](papers/fixed-margins/paper.pdf) | [`MarginLocalGain`](Review/MarginLocalGain/Challenge.lean) | [Solution](Review/MarginLocalGain/Solution.lean) | [2](Review/MarginLocalGain/comparator.json) |
 | [fixed-margins](papers/fixed-margins/paper.pdf) | [`MarginMatchRate`](Review/MarginMatchRate/Challenge.lean) | [Solution](Review/MarginMatchRate/Solution.lean) | [4](Review/MarginMatchRate/comparator.json) |
 | [fixed-margins](papers/fixed-margins/paper.pdf) | [`MarginPolyFull`](Review/MarginPolyFull/Challenge.lean) | [Solution](Review/MarginPolyFull/Solution.lean) | [8](Review/MarginPolyFull/comparator.json) |
-| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalUpper`](Review/DiagonalUpper/Challenge.lean) | [Solution](Review/DiagonalUpper/Solution.lean) | [3](Review/DiagonalUpper/comparator.json) |
-| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalIdentities`](Review/DiagonalIdentities/Challenge.lean) | [Solution](Review/DiagonalIdentities/Solution.lean) | [6](Review/DiagonalIdentities/comparator.json) |
-| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalRank`](Review/DiagonalRank/Challenge.lean) | [Solution](Review/DiagonalRank/Solution.lean) | [2](Review/DiagonalRank/comparator.json) |
-| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalMoment`](Review/DiagonalMoment/Challenge.lean) | [Solution](Review/DiagonalMoment/Solution.lean) | [1](Review/DiagonalMoment/comparator.json) |
-| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalFourth`](Review/DiagonalFourth/Challenge.lean) | [Solution](Review/DiagonalFourth/Solution.lean) | [2](Review/DiagonalFourth/comparator.json) |
-| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalBoundary`](Review/DiagonalBoundary/Challenge.lean) | [Solution](Review/DiagonalBoundary/Solution.lean) | [1](Review/DiagonalBoundary/comparator.json) |
-| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalPadding`](Review/DiagonalPadding/Challenge.lean) | [Solution](Review/DiagonalPadding/Solution.lean) | [1](Review/DiagonalPadding/comparator.json) |
-| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalExpansion`](Review/DiagonalExpansion/Challenge.lean) | [Solution](Review/DiagonalExpansion/Solution.lean) | [1](Review/DiagonalExpansion/comparator.json) |
-| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalLog`](Review/DiagonalLog/Challenge.lean) | [Solution](Review/DiagonalLog/Solution.lean) | [2](Review/DiagonalLog/comparator.json) |
-| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalResponse`](Review/DiagonalResponse/Challenge.lean) | [Solution](Review/DiagonalResponse/Solution.lean) | [2](Review/DiagonalResponse/comparator.json) |
-| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalMain`](Review/DiagonalMain/Challenge.lean) | [Solution](Review/DiagonalMain/Solution.lean) | [2](Review/DiagonalMain/comparator.json) |
-| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalMinimum`](Review/DiagonalMinimum/Challenge.lean) | [Solution](Review/DiagonalMinimum/Solution.lean) | [2](Review/DiagonalMinimum/comparator.json) |
-| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalDeficiency`](Review/DiagonalDeficiency/Challenge.lean) | [Solution](Review/DiagonalDeficiency/Solution.lean) | [2](Review/DiagonalDeficiency/comparator.json) |
-| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalTwo`](Review/DiagonalTwo/Challenge.lean) | [Solution](Review/DiagonalTwo/Solution.lean) | [1](Review/DiagonalTwo/comparator.json) |
-| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalFixed`](Review/DiagonalFixed/Challenge.lean) | [Solution](Review/DiagonalFixed/Solution.lean) | [4](Review/DiagonalFixed/comparator.json) |
-| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalGivenRows`](Review/DiagonalGivenRows/Challenge.lean) | [Solution](Review/DiagonalGivenRows/Solution.lean) | [1](Review/DiagonalGivenRows/comparator.json) |
-| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalDensity`](Review/DiagonalDensity/Challenge.lean) | [Solution](Review/DiagonalDensity/Solution.lean) | [6](Review/DiagonalDensity/comparator.json) |
-| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalConditional`](Review/DiagonalConditional/Challenge.lean) | [Solution](Review/DiagonalConditional/Solution.lean) | [7](Review/DiagonalConditional/comparator.json) |
-| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalSharp`](Review/DiagonalSharp/Challenge.lean) | [Solution](Review/DiagonalSharp/Solution.lean) | [3](Review/DiagonalSharp/comparator.json) |
-| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalRepeated`](Review/DiagonalRepeated/Challenge.lean) | [Solution](Review/DiagonalRepeated/Solution.lean) | [3](Review/DiagonalRepeated/comparator.json) |
-| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalCommonRow`](Review/DiagonalCommonRow/Challenge.lean) | [Solution](Review/DiagonalCommonRow/Solution.lean) | [1](Review/DiagonalCommonRow/comparator.json) |
-| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalChiSquare`](Review/DiagonalChiSquare/Challenge.lean) | [Solution](Review/DiagonalChiSquare/Solution.lean) | [2](Review/DiagonalChiSquare/comparator.json) |
-| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalOrders`](Review/DiagonalOrders/Challenge.lean) | [Solution](Review/DiagonalOrders/Solution.lean) | [2](Review/DiagonalOrders/comparator.json) |
-| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalFormal`](Review/DiagonalFormal/Challenge.lean) | [Solution](Review/DiagonalFormal/Solution.lean) | [2](Review/DiagonalFormal/comparator.json) |
-| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalRule`](Review/DiagonalRule/Challenge.lean) | [Solution](Review/DiagonalRule/Solution.lean) | [2](Review/DiagonalRule/comparator.json) |
-| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalWideRare`](Review/DiagonalWideRare/Challenge.lean) | [Solution](Review/DiagonalWideRare/Solution.lean) | [8](Review/DiagonalWideRare/comparator.json) |
-| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalWideDensity`](Review/DiagonalWideDensity/Challenge.lean) | [Solution](Review/DiagonalWideDensity/Solution.lean) | [3](Review/DiagonalWideDensity/comparator.json) |
-| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`RegularTriples`](Review/RegularTriples/Challenge.lean) | [Solution](Review/RegularTriples/Solution.lean) | [4](Review/RegularTriples/comparator.json) |
-| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresLines`](Review/SquaresLines/Challenge.lean) | [Solution](Review/SquaresLines/Solution.lean) | [1](Review/SquaresLines/comparator.json) |
-| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresRange`](Review/SquaresRange/Challenge.lean) | [Solution](Review/SquaresRange/Solution.lean) | [2](Review/SquaresRange/comparator.json) |
-| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresVectors`](Review/SquaresVectors/Challenge.lean) | [Solution](Review/SquaresVectors/Solution.lean) | [3](Review/SquaresVectors/comparator.json) |
-| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresList`](Review/SquaresList/Challenge.lean) | [Solution](Review/SquaresList/Solution.lean) | [1](Review/SquaresList/comparator.json) |
-| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresPatterns`](Review/SquaresPatterns/Challenge.lean) | [Solution](Review/SquaresPatterns/Solution.lean) | [2](Review/SquaresPatterns/comparator.json) |
-| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresPrior`](Review/SquaresPrior/Challenge.lean) | [Solution](Review/SquaresPrior/Solution.lean) | [5](Review/SquaresPrior/comparator.json) |
-| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresAtoms`](Review/SquaresAtoms/Challenge.lean) | [Solution](Review/SquaresAtoms/Solution.lean) | [2](Review/SquaresAtoms/comparator.json) |
-| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresSums`](Review/SquaresSums/Challenge.lean) | [Solution](Review/SquaresSums/Solution.lean) | [1](Review/SquaresSums/comparator.json) |
-| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresKernel`](Review/SquaresKernel/Challenge.lean) | [Solution](Review/SquaresKernel/Solution.lean) | [2](Review/SquaresKernel/comparator.json) |
-| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresClasses`](Review/SquaresClasses/Challenge.lean) | [Solution](Review/SquaresClasses/Solution.lean) | [1](Review/SquaresClasses/comparator.json) |
-| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresMain`](Review/SquaresMain/Challenge.lean) | [Solution](Review/SquaresMain/Solution.lean) | [5](Review/SquaresMain/comparator.json) |
-| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresJump`](Review/SquaresJump/Challenge.lean) | [Solution](Review/SquaresJump/Solution.lean) | [4](Review/SquaresJump/comparator.json) |
-| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresAtomLemma`](Review/SquaresAtomLemma/Challenge.lean) | [Solution](Review/SquaresAtomLemma/Solution.lean) | [1](Review/SquaresAtomLemma/comparator.json) |
-| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresCrowding`](Review/SquaresCrowding/Challenge.lean) | [Solution](Review/SquaresCrowding/Solution.lean) | [1](Review/SquaresCrowding/comparator.json) |
-| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresSelection`](Review/SquaresSelection/Challenge.lean) | [Solution](Review/SquaresSelection/Solution.lean) | [2](Review/SquaresSelection/comparator.json) |
-| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresMiddle`](Review/SquaresMiddle/Challenge.lean) | [Solution](Review/SquaresMiddle/Solution.lean) | [1](Review/SquaresMiddle/comparator.json) |
-| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresEndpoints`](Review/SquaresEndpoints/Challenge.lean) | [Solution](Review/SquaresEndpoints/Solution.lean) | [2](Review/SquaresEndpoints/comparator.json) |
-| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresExtension`](Review/SquaresExtension/Challenge.lean) | [Solution](Review/SquaresExtension/Solution.lean) | [3](Review/SquaresExtension/comparator.json) |
-| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresLoops`](Review/SquaresLoops/Challenge.lean) | [Solution](Review/SquaresLoops/Solution.lean) | [2](Review/SquaresLoops/comparator.json) |
-| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresEndpointLoops`](Review/SquaresEndpointLoops/Challenge.lean) | [Solution](Review/SquaresEndpointLoops/Solution.lean) | [1](Review/SquaresEndpointLoops/comparator.json) |
-| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsFilling`](Review/BallsFilling/Challenge.lean) | [Solution](Review/BallsFilling/Solution.lean) | [5](Review/BallsFilling/comparator.json) |
-| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsEntropy`](Review/BallsEntropy/Challenge.lean) | [Solution](Review/BallsEntropy/Solution.lean) | [3](Review/BallsEntropy/comparator.json) |
-| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsShape`](Review/BallsShape/Challenge.lean) | [Solution](Review/BallsShape/Solution.lean) | [1](Review/BallsShape/comparator.json) |
-| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsBlock`](Review/BallsBlock/Challenge.lean) | [Solution](Review/BallsBlock/Solution.lean) | [2](Review/BallsBlock/comparator.json) |
-| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsFour`](Review/BallsFour/Challenge.lean) | [Solution](Review/BallsFour/Solution.lean) | [2](Review/BallsFour/comparator.json) |
-| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsStrip`](Review/BallsStrip/Challenge.lean) | [Solution](Review/BallsStrip/Solution.lean) | [3](Review/BallsStrip/comparator.json) |
-| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsNormal`](Review/BallsNormal/Challenge.lean) | [Solution](Review/BallsNormal/Solution.lean) | [5](Review/BallsNormal/comparator.json) |
-| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsOverlap`](Review/BallsOverlap/Challenge.lean) | [Solution](Review/BallsOverlap/Solution.lean) | [2](Review/BallsOverlap/comparator.json) |
-| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsGumbel`](Review/BallsGumbel/Challenge.lean) | [Solution](Review/BallsGumbel/Solution.lean) | [1](Review/BallsGumbel/comparator.json) |
-| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsTypical`](Review/BallsTypical/Challenge.lean) | [Solution](Review/BallsTypical/Solution.lean) | [4](Review/BallsTypical/comparator.json) |
-| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsFirst`](Review/BallsFirst/Challenge.lean) | [Solution](Review/BallsFirst/Solution.lean) | [2](Review/BallsFirst/comparator.json) |
-| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsCellCounts`](Review/BallsCellCounts/Challenge.lean) | [Solution](Review/BallsCellCounts/Solution.lean) | [3](Review/BallsCellCounts/comparator.json) |
-| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsLocalAbsence`](Review/BallsLocalAbsence/Challenge.lean) | [Solution](Review/BallsLocalAbsence/Solution.lean) | [1](Review/BallsLocalAbsence/comparator.json) |
-| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsAlgorithm`](Review/BallsAlgorithm/Challenge.lean) | [Solution](Review/BallsAlgorithm/Solution.lean) | [10](Review/BallsAlgorithm/comparator.json) |
-| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsConstantSquare`](Review/BallsConstantSquare/Challenge.lean) | [Solution](Review/BallsConstantSquare/Solution.lean) | [4](Review/BallsConstantSquare/comparator.json) |
-| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsEnvironment`](Review/BallsEnvironment/Challenge.lean) | [Solution](Review/BallsEnvironment/Solution.lean) | [4](Review/BallsEnvironment/comparator.json) |
-| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsConditional`](Review/BallsConditional/Challenge.lean) | [Solution](Review/BallsConditional/Solution.lean) | [1](Review/BallsConditional/comparator.json) |
-| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsTilt`](Review/BallsTilt/Challenge.lean) | [Solution](Review/BallsTilt/Solution.lean) | [1](Review/BallsTilt/comparator.json) |
-| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsDisjointTilt`](Review/BallsDisjointTilt/Challenge.lean) | [Solution](Review/BallsDisjointTilt/Solution.lean) | [1](Review/BallsDisjointTilt/comparator.json) |
-| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsMain`](Review/BallsMain/Challenge.lean) | [Solution](Review/BallsMain/Solution.lean) | [4](Review/BallsMain/comparator.json) |
-| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsPacking`](Review/BallsPacking/Challenge.lean) | [Solution](Review/BallsPacking/Solution.lean) | [5](Review/BallsPacking/comparator.json) |
-| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsAvoid`](Review/BallsAvoid/Challenge.lean) | [Solution](Review/BallsAvoid/Solution.lean) | [5](Review/BallsAvoid/comparator.json) |
-| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`RegularBalls`](Review/RegularBalls/Challenge.lean) | [Solution](Review/RegularBalls/Solution.lean) | [4](Review/RegularBalls/comparator.json) |
-| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsOuter`](Review/BallsOuter/Challenge.lean) | [Solution](Review/BallsOuter/Solution.lean) | [3](Review/BallsOuter/comparator.json) |
-| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsStability`](Review/BallsStability/Challenge.lean) | [Solution](Review/BallsStability/Solution.lean) | [1](Review/BallsStability/comparator.json) |
-| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsSwitch`](Review/BallsSwitch/Challenge.lean) | [Solution](Review/BallsSwitch/Solution.lean) | [3](Review/BallsSwitch/comparator.json) |
-| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsFiniteSearch`](Review/BallsFiniteSearch/Challenge.lean) | [Solution](Review/BallsFiniteSearch/Solution.lean) | [3](Review/BallsFiniteSearch/comparator.json) |
-| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsRectangle`](Review/BallsRectangle/Challenge.lean) | [Solution](Review/BallsRectangle/Solution.lean) | [3](Review/BallsRectangle/comparator.json) |
-| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsCorner`](Review/BallsCorner/Challenge.lean) | [Solution](Review/BallsCorner/Solution.lean) | [2](Review/BallsCorner/comparator.json) |
-| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsTwoEnds`](Review/BallsTwoEnds/Challenge.lean) | [Solution](Review/BallsTwoEnds/Solution.lean) | [1](Review/BallsTwoEnds/comparator.json) |
-| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsCrossing`](Review/BallsCrossing/Challenge.lean) | [Solution](Review/BallsCrossing/Solution.lean) | [1](Review/BallsCrossing/comparator.json) |
-| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsPrice`](Review/BallsPrice/Challenge.lean) | [Solution](Review/BallsPrice/Solution.lean) | [1](Review/BallsPrice/comparator.json) |
-| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsSharedLine`](Review/BallsSharedLine/Challenge.lean) | [Solution](Review/BallsSharedLine/Solution.lean) | [3](Review/BallsSharedLine/comparator.json) |
-| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsDegrees`](Review/BallsDegrees/Challenge.lean) | [Solution](Review/BallsDegrees/Solution.lean) | [1](Review/BallsDegrees/comparator.json) |
-| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsSigns`](Review/BallsSigns/Challenge.lean) | [Solution](Review/BallsSigns/Solution.lean) | [4](Review/BallsSigns/comparator.json) |
-| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsBalance`](Review/BallsBalance/Challenge.lean) | [Solution](Review/BallsBalance/Solution.lean) | [4](Review/BallsBalance/comparator.json) |
-| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsWeights`](Review/BallsWeights/Challenge.lean) | [Solution](Review/BallsWeights/Solution.lean) | [3](Review/BallsWeights/comparator.json) |
-| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsConcentration`](Review/BallsConcentration/Challenge.lean) | [Solution](Review/BallsConcentration/Solution.lean) | [5](Review/BallsConcentration/comparator.json) |
-| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsFourthPattern`](Review/BallsFourthPattern/Challenge.lean) | [Solution](Review/BallsFourthPattern/Solution.lean) | [2](Review/BallsFourthPattern/comparator.json) |
-| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsPlaces`](Review/BallsPlaces/Challenge.lean) | [Solution](Review/BallsPlaces/Solution.lean) | [3](Review/BallsPlaces/comparator.json) |
-| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsUniformGap`](Review/BallsUniformGap/Challenge.lean) | [Solution](Review/BallsUniformGap/Solution.lean) | [1](Review/BallsUniformGap/comparator.json) |
-| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsCenters`](Review/BallsCenters/Challenge.lean) | [Solution](Review/BallsCenters/Solution.lean) | [4](Review/BallsCenters/comparator.json) |
-| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsLeaders`](Review/BallsLeaders/Challenge.lean) | [Solution](Review/BallsLeaders/Solution.lean) | [4](Review/BallsLeaders/comparator.json) |
-| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsFourthPlace`](Review/BallsFourthPlace/Challenge.lean) | [Solution](Review/BallsFourthPlace/Solution.lean) | [3](Review/BallsFourthPlace/comparator.json) |
-| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsSpectrum`](Review/BallsSpectrum/Challenge.lean) | [Solution](Review/BallsSpectrum/Solution.lean) | [4](Review/BallsSpectrum/comparator.json) |
-| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsFinitePattern`](Review/BallsFinitePattern/Challenge.lean) | [Solution](Review/BallsFinitePattern/Solution.lean) | [6](Review/BallsFinitePattern/comparator.json) |
-| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsLabels`](Review/BallsLabels/Challenge.lean) | [Solution](Review/BallsLabels/Solution.lean) | [1](Review/BallsLabels/comparator.json) |
-| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsRelative`](Review/BallsRelative/Challenge.lean) | [Solution](Review/BallsRelative/Solution.lean) | [2](Review/BallsRelative/comparator.json) |
-| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsFamilies`](Review/BallsFamilies/Challenge.lean) | [Solution](Review/BallsFamilies/Solution.lean) | [1](Review/BallsFamilies/comparator.json) |
-| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsPictures`](Review/BallsPictures/Challenge.lean) | [Solution](Review/BallsPictures/Solution.lean) | [7](Review/BallsPictures/comparator.json) |
-| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsLogarithm`](Review/BallsLogarithm/Challenge.lean) | [Solution](Review/BallsLogarithm/Solution.lean) | [1](Review/BallsLogarithm/comparator.json) |
-| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsRandomCenter`](Review/BallsRandomCenter/Challenge.lean) | [Solution](Review/BallsRandomCenter/Solution.lean) | [1](Review/BallsRandomCenter/comparator.json) |
-| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsTwoTables`](Review/BallsTwoTables/Challenge.lean) | [Solution](Review/BallsTwoTables/Solution.lean) | [2](Review/BallsTwoTables/comparator.json) |
-| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsNearHalf`](Review/BallsNearHalf/Challenge.lean) | [Solution](Review/BallsNearHalf/Solution.lean) | [2](Review/BallsNearHalf/comparator.json) |
-| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsBitCount`](Review/BallsBitCount/Challenge.lean) | [Solution](Review/BallsBitCount/Solution.lean) | [2](Review/BallsBitCount/comparator.json) |
 
 ## Paper 9
+
+[Sharp group sizes for identifying mixtures with lost labels](papers/lost-labels/paper.pdf) · Volume 9 · [Experiment](<https://finite-mathematics.chmod007.chatgpt.site/#paper/9>)
 
 | Article | Statement group | Proof | Target list |
 |---|---|---|---|
@@ -410,6 +276,8 @@ The [two additional estimates for Paper 11](papers/symmetric-rank/code/pfr/READM
 
 ## Paper 10
 
+[Identifying mixtures when the lost labels change from group to group](papers/changing-blocks/paper.pdf) · Volume 10 · [Experiment](<https://finite-mathematics.chmod007.chatgpt.site/#paper/10>)
+
 | Article | Statement group | Proof | Target list |
 |---|---|---|---|
 | [changing-blocks](papers/changing-blocks/paper.pdf) | [`ChangingBlocks`](Review/ChangingBlocks/Challenge.lean) | [Solution](Review/ChangingBlocks/Solution.lean) | [10](Review/ChangingBlocks/comparator.json) |
@@ -434,6 +302,8 @@ The [two additional estimates for Paper 11](papers/symmetric-rank/code/pfr/READM
 | [changing-blocks](papers/changing-blocks/paper.pdf) | [`ChangingBlocksThrough`](Review/ChangingBlocksThrough/Challenge.lean) | [Solution](Review/ChangingBlocksThrough/Solution.lean) | [2](Review/ChangingBlocksThrough/comparator.json) |
 
 ## Paper 11
+
+[Low-rank symmetric 0/1 matrices: the exponential count](papers/symmetric-rank/paper.pdf) · Volume 11, part A · [Experiment](<https://finite-mathematics.chmod007.chatgpt.site/#paper/11>)
 
 | Article | Statement group | Proof | Target list |
 |---|---|---|---|
@@ -491,6 +361,267 @@ The [two additional estimates for Paper 11](papers/symmetric-rank/code/pfr/READM
 | [symmetric-rank](papers/symmetric-rank/paper.pdf) | [`SymmTextPivots`](Review/SymmTextPivots/Challenge.lean) | [Solution](Review/SymmTextPivots/Solution.lean) | [2](Review/SymmTextPivots/comparator.json) |
 | [symmetric-rank](papers/symmetric-rank/paper.pdf) | [`SymmTextFail`](Review/SymmTextFail/Challenge.lean) | [Solution](Review/SymmTextFail/Solution.lean) | [2](Review/SymmTextFail/comparator.json) |
 | [symmetric-rank](papers/symmetric-rank/paper.pdf) | [`SymmTextFew`](Review/SymmTextFew/Challenge.lean) | [Solution](Review/SymmTextFew/Solution.lean) | [1](Review/SymmTextFew/comparator.json) |
+
+[Selected calculations](FiniteMath/Extensions/README.md) · 2 Lean files. These verify individual steps.
+
+## Paper 12
+
+[Rare ranks to exponential precision](papers/corank/companions/rank-precision.pdf) · Volume 1, part B · [Experiment](<https://finite-mathematics.chmod007.chatgpt.site/#paper/12>)
+
+The proof is in the paper. This edition has no separate Lean comparison or calculation for it.
+
+## Paper 13
+
+[Three terms for the corank of random sign matrices](papers/expansion/companions/terms.pdf) · Volume 4, part B · [Experiment](<https://finite-mathematics.chmod007.chatgpt.site/#paper/13>)
+
+| Article | Statement group | Proof | Target list |
+|---|---|---|---|
+| [terms](papers/expansion/companions/terms.pdf) | [`Expansion`](Review/Expansion/Challenge.lean) | [Solution](Review/Expansion/Solution.lean) | [7](Review/Expansion/comparator.json) |
+| [terms](papers/expansion/companions/terms.pdf) | [`ExpansionTermsBits`](Review/ExpansionTermsBits/Challenge.lean) | [Solution](Review/ExpansionTermsBits/Solution.lean) | [5](Review/ExpansionTermsBits/comparator.json) |
+| [terms](papers/expansion/companions/terms.pdf) | [`ExpansionTermsReduction`](Review/ExpansionTermsReduction/Challenge.lean) | [Solution](Review/ExpansionTermsReduction/Solution.lean) | [14](Review/ExpansionTermsReduction/comparator.json) |
+| [terms](papers/expansion/companions/terms.pdf) | [`ExpansionReduceSteps`](Review/ExpansionReduceSteps/Challenge.lean) | [Solution](Review/ExpansionReduceSteps/Solution.lean) | [18](Review/ExpansionReduceSteps/comparator.json) |
+| [terms](papers/expansion/companions/terms.pdf) | [`ExpansionReduceSquare`](Review/ExpansionReduceSquare/Challenge.lean) | [Solution](Review/ExpansionReduceSquare/Solution.lean) | [15](Review/ExpansionReduceSquare/comparator.json) |
+| [terms](papers/expansion/companions/terms.pdf) | [`ExpansionTermsCounts`](Review/ExpansionTermsCounts/Challenge.lean) | [Solution](Review/ExpansionTermsCounts/Solution.lean) | [10](Review/ExpansionTermsCounts/comparator.json) |
+| [terms](papers/expansion/companions/terms.pdf) | [`ExpansionInput`](Review/ExpansionInput/Challenge.lean) | [Solution](Review/ExpansionInput/Solution.lean) | [1](Review/ExpansionInput/comparator.json) |
+| [terms](papers/expansion/companions/terms.pdf) | [`ExpansionGeometry`](Review/ExpansionGeometry/Challenge.lean) | [Solution](Review/ExpansionGeometry/Solution.lean) | [4](Review/ExpansionGeometry/comparator.json) |
+
+## Paper 14
+
+[A finite expansion for rank deficiency with rare zeros and biased signs](papers/expansion/companions/supplement.pdf) · Volume 4, part C · [Experiment](<https://finite-mathematics.chmod007.chatgpt.site/#paper/14>)
+
+| Article | Statement group | Proof | Target list |
+|---|---|---|---|
+| [supplement](papers/expansion/companions/supplement.pdf) | [`ExpansionSuppSampling`](Review/ExpansionSuppSampling/Challenge.lean) | [Solution](Review/ExpansionSuppSampling/Solution.lean) | [9](Review/ExpansionSuppSampling/comparator.json) |
+| [supplement](papers/expansion/companions/supplement.pdf) | [`ExpansionSuppCores`](Review/ExpansionSuppCores/Challenge.lean) | [Solution](Review/ExpansionSuppCores/Solution.lean) | [11](Review/ExpansionSuppCores/comparator.json) |
+| [supplement](papers/expansion/companions/supplement.pdf) | [`ExpansionSuppCopies`](Review/ExpansionSuppCopies/Challenge.lean) | [Solution](Review/ExpansionSuppCopies/Solution.lean) | [7](Review/ExpansionSuppCopies/comparator.json) |
+| [supplement](papers/expansion/companions/supplement.pdf) | [`ExpansionSuppSupport`](Review/ExpansionSuppSupport/Challenge.lean) | [Solution](Review/ExpansionSuppSupport/Solution.lean) | [4](Review/ExpansionSuppSupport/comparator.json) |
+| [supplement](papers/expansion/companions/supplement.pdf) | [`ExpansionSuppSpaces`](Review/ExpansionSuppSpaces/Challenge.lean) | [Solution](Review/ExpansionSuppSpaces/Solution.lean) | [14](Review/ExpansionSuppSpaces/comparator.json) |
+| [supplement](papers/expansion/companions/supplement.pdf) | [`ExpansionSuppShares`](Review/ExpansionSuppShares/Challenge.lean) | [Solution](Review/ExpansionSuppShares/Solution.lean) | [8](Review/ExpansionSuppShares/comparator.json) |
+| [supplement](papers/expansion/companions/supplement.pdf) | [`ExpansionSuppBounds`](Review/ExpansionSuppBounds/Challenge.lean) | [Solution](Review/ExpansionSuppBounds/Solution.lean) | [14](Review/ExpansionSuppBounds/comparator.json) |
+| [supplement](papers/expansion/companions/supplement.pdf) | [`ExpansionSampling`](Review/ExpansionSampling/Challenge.lean) | [Solution](Review/ExpansionSampling/Solution.lean) | [3](Review/ExpansionSampling/comparator.json) |
+
+## Paper 15
+
+[A uniform rank expansion for rectangular sign matrices](papers/expansion/companions/rectangles.pdf) · Volume 4, part D · [Experiment](<https://finite-mathematics.chmod007.chatgpt.site/#paper/15>)
+
+| Article | Statement group | Proof | Target list |
+|---|---|---|---|
+| [rectangles](papers/expansion/companions/rectangles.pdf) | [`ExpansionOneSided`](Review/ExpansionOneSided/Challenge.lean) | [Solution](Review/ExpansionOneSided/Solution.lean) | [4](Review/ExpansionOneSided/comparator.json) |
+| [rectangles](papers/expansion/companions/rectangles.pdf) | [`ExpansionInterior`](Review/ExpansionInterior/Challenge.lean) | [Solution](Review/ExpansionInterior/Solution.lean) | [1](Review/ExpansionInterior/comparator.json) |
+| [rectangles](papers/expansion/companions/rectangles.pdf) | [`ExpansionAllShapes`](Review/ExpansionAllShapes/Challenge.lean) | [Solution](Review/ExpansionAllShapes/Solution.lean) | [1](Review/ExpansionAllShapes/comparator.json) |
+| [rectangles](papers/expansion/companions/rectangles.pdf) | [`ExpansionRectLocal`](Review/ExpansionRectLocal/Challenge.lean) | [Solution](Review/ExpansionRectLocal/Solution.lean) | [9](Review/ExpansionRectLocal/comparator.json) |
+| [rectangles](papers/expansion/companions/rectangles.pdf) | [`ExpansionRectExample`](Review/ExpansionRectExample/Challenge.lean) | [Solution](Review/ExpansionRectExample/Solution.lean) | [9](Review/ExpansionRectExample/comparator.json) |
+| [rectangles](papers/expansion/companions/rectangles.pdf) | [`ExpansionRectSteps`](Review/ExpansionRectSteps/Challenge.lean) | [Solution](Review/ExpansionRectSteps/Solution.lean) | [12](Review/ExpansionRectSteps/comparator.json) |
+
+## Paper 16
+
+[The second term in the singularity probability of a random sign matrix](papers/expansion/companions/second-term.pdf) · Volume 4, part E · [Experiment](<https://finite-mathematics.chmod007.chatgpt.site/#paper/16>)
+
+| Article | Statement group | Proof | Target list |
+|---|---|---|---|
+| [second-term](papers/expansion/companions/second-term.pdf) | [`ExpansionSwitch`](Review/ExpansionSwitch/Challenge.lean) | [Solution](Review/ExpansionSwitch/Solution.lean) | [3](Review/ExpansionSwitch/comparator.json) |
+| [second-term](papers/expansion/companions/second-term.pdf) | [`ExpansionTwoTerms`](Review/ExpansionTwoTerms/Challenge.lean) | [Solution](Review/ExpansionTwoTerms/Solution.lean) | [3](Review/ExpansionTwoTerms/comparator.json) |
+| [second-term](papers/expansion/companions/second-term.pdf) | [`ExpansionDenominator`](Review/ExpansionDenominator/Challenge.lean) | [Solution](Review/ExpansionDenominator/Solution.lean) | [3](Review/ExpansionDenominator/comparator.json) |
+| [second-term](papers/expansion/companions/second-term.pdf) | [`ExpansionExtraVertices`](Review/ExpansionExtraVertices/Challenge.lean) | [Solution](Review/ExpansionExtraVertices/Solution.lean) | [3](Review/ExpansionExtraVertices/comparator.json) |
+| [second-term](papers/expansion/companions/second-term.pdf) | [`ExpansionVertexMean`](Review/ExpansionVertexMean/Challenge.lean) | [Solution](Review/ExpansionVertexMean/Solution.lean) | [3](Review/ExpansionVertexMean/comparator.json) |
+| [second-term](papers/expansion/companions/second-term.pdf) | [`ExpansionReplacement`](Review/ExpansionReplacement/Challenge.lean) | [Solution](Review/ExpansionReplacement/Solution.lean) | [6](Review/ExpansionReplacement/comparator.json) |
+| [second-term](papers/expansion/companions/second-term.pdf) | [`ExpansionReplacementTools`](Review/ExpansionReplacementTools/Challenge.lean) | [Solution](Review/ExpansionReplacementTools/Solution.lean) | [6](Review/ExpansionReplacementTools/comparator.json) |
+| [second-term](papers/expansion/companions/second-term.pdf) | [`ExpansionLawTable`](Review/ExpansionLawTable/Challenge.lean) | [Solution](Review/ExpansionLawTable/Solution.lean) | [4](Review/ExpansionLawTable/comparator.json) |
+| [second-term](papers/expansion/companions/second-term.pdf) | [`ExpansionSecondSteps`](Review/ExpansionSecondSteps/Challenge.lean) | [Solution](Review/ExpansionSecondSteps/Solution.lean) | [3](Review/ExpansionSecondSteps/comparator.json) |
+| [second-term](papers/expansion/companions/second-term.pdf) | [`ExpansionFiniteSizes`](Review/ExpansionFiniteSizes/Challenge.lean) | [Solution](Review/ExpansionFiniteSizes/Solution.lean) | [6](Review/ExpansionFiniteSizes/comparator.json) |
+
+## Paper 17
+
+[Which relations explain a rank deficiency?](papers/expansion/companions/connections.pdf) · Volume 4, part F · [Experiment](<https://finite-mathematics.chmod007.chatgpt.site/#paper/17>)
+
+| Article | Statement group | Proof | Target list |
+|---|---|---|---|
+| [connections](papers/expansion/companions/connections.pdf) | [`ExpansionFixed`](Review/ExpansionFixed/Challenge.lean) | [Solution](Review/ExpansionFixed/Solution.lean) | [3](Review/ExpansionFixed/comparator.json) |
+| [connections](papers/expansion/companions/connections.pdf) | [`ExpansionEquality`](Review/ExpansionEquality/Challenge.lean) | [Solution](Review/ExpansionEquality/Solution.lean) | [8](Review/ExpansionEquality/comparator.json) |
+| [connections](papers/expansion/companions/connections.pdf) | [`ExpansionConditioning`](Review/ExpansionConditioning/Challenge.lean) | [Solution](Review/ExpansionConditioning/Solution.lean) | [6](Review/ExpansionConditioning/comparator.json) |
+| [connections](papers/expansion/companions/connections.pdf) | [`ExpansionFibers`](Review/ExpansionFibers/Challenge.lean) | [Solution](Review/ExpansionFibers/Solution.lean) | [9](Review/ExpansionFibers/comparator.json) |
+| [connections](papers/expansion/companions/connections.pdf) | [`ExpansionRankFour`](Review/ExpansionRankFour/Challenge.lean) | [Solution](Review/ExpansionRankFour/Solution.lean) | [7](Review/ExpansionRankFour/comparator.json) |
+| [connections](papers/expansion/companions/connections.pdf) | [`ExpansionCrossover`](Review/ExpansionCrossover/Challenge.lean) | [Solution](Review/ExpansionCrossover/Solution.lean) | [5](Review/ExpansionCrossover/comparator.json) |
+| [connections](papers/expansion/companions/connections.pdf) | [`ExpansionLinkSupport`](Review/ExpansionLinkSupport/Challenge.lean) | [Solution](Review/ExpansionLinkSupport/Solution.lean) | [6](Review/ExpansionLinkSupport/comparator.json) |
+| [connections](papers/expansion/companions/connections.pdf) | [`ExpansionLinkRank`](Review/ExpansionLinkRank/Challenge.lean) | [Solution](Review/ExpansionLinkRank/Solution.lean) | [11](Review/ExpansionLinkRank/comparator.json) |
+| [connections](papers/expansion/companions/connections.pdf) | [`ExpansionLinkMatching`](Review/ExpansionLinkMatching/Challenge.lean) | [Solution](Review/ExpansionLinkMatching/Solution.lean) | [7](Review/ExpansionLinkMatching/comparator.json) |
+| [connections](papers/expansion/companions/connections.pdf) | [`ExpansionLinkZeros`](Review/ExpansionLinkZeros/Challenge.lean) | [Solution](Review/ExpansionLinkZeros/Solution.lean) | [7](Review/ExpansionLinkZeros/comparator.json) |
+| [connections](papers/expansion/companions/connections.pdf) | [`ExpansionLinkSteps`](Review/ExpansionLinkSteps/Challenge.lean) | [Solution](Review/ExpansionLinkSteps/Solution.lean) | [20](Review/ExpansionLinkSteps/comparator.json) |
+| [connections](papers/expansion/companions/connections.pdf) | [`ExpansionLinkSquares`](Review/ExpansionLinkSquares/Challenge.lean) | [Solution](Review/ExpansionLinkSquares/Solution.lean) | [7](Review/ExpansionLinkSquares/comparator.json) |
+| [connections](papers/expansion/companions/connections.pdf) | [`ExpansionSingleBlock`](Review/ExpansionSingleBlock/Challenge.lean) | [Solution](Review/ExpansionSingleBlock/Solution.lean) | [6](Review/ExpansionSingleBlock/comparator.json) |
+
+## Paper 18
+
+[Counting low-rank sign matrices by their row and column types](papers/binary-products/companions/counts.pdf) · Volume 5, part B · [Experiment](<https://finite-mathematics.chmod007.chatgpt.site/#paper/18>)
+
+| Article | Statement group | Proof | Target list |
+|---|---|---|---|
+| [counts](papers/binary-products/companions/counts.pdf) | [`ProductSpanning`](Review/ProductSpanning/Challenge.lean) | [Solution](Review/ProductSpanning/Solution.lean) | [12](Review/ProductSpanning/comparator.json) |
+| [counts](papers/binary-products/companions/counts.pdf) | [`ProductTables`](Review/ProductTables/Challenge.lean) | [Solution](Review/ProductTables/Solution.lean) | [18](Review/ProductTables/comparator.json) |
+| [counts](papers/binary-products/companions/counts.pdf) | [`ProductCapacity`](Review/ProductCapacity/Challenge.lean) | [Solution](Review/ProductCapacity/Solution.lean) | [17](Review/ProductCapacity/comparator.json) |
+| [counts](papers/binary-products/companions/counts.pdf) | [`ProductSequences`](Review/ProductSequences/Challenge.lean) | [Solution](Review/ProductSequences/Solution.lean) | [17](Review/ProductSequences/comparator.json) |
+| [counts](papers/binary-products/companions/counts.pdf) | [`ProductGrowing`](Review/ProductGrowing/Challenge.lean) | [Solution](Review/ProductGrowing/Solution.lean) | [7](Review/ProductGrowing/comparator.json) |
+| [counts](papers/binary-products/companions/counts.pdf) | [`ProductTableFive`](Review/ProductTableFive/Challenge.lean) | [Solution](Review/ProductTableFive/Solution.lean) | [6](Review/ProductTableFive/comparator.json) |
+| [counts](papers/binary-products/companions/counts.pdf) | [`ProductRounding`](Review/ProductRounding/Challenge.lean) | [Solution](Review/ProductRounding/Solution.lean) | [8](Review/ProductRounding/comparator.json) |
+| [counts](papers/binary-products/companions/counts.pdf) | [`ProductSupport`](Review/ProductSupport/Challenge.lean) | [Solution](Review/ProductSupport/Solution.lean) | [5](Review/ProductSupport/comparator.json) |
+| [counts](papers/binary-products/companions/counts.pdf) | [`ProductProfile`](Review/ProductProfile/Challenge.lean) | [Solution](Review/ProductProfile/Solution.lean) | [5](Review/ProductProfile/comparator.json) |
+| [counts](papers/binary-products/companions/counts.pdf) | [`ProductBoundary`](Review/ProductBoundary/Challenge.lean) | [Solution](Review/ProductBoundary/Solution.lean) | [6](Review/ProductBoundary/comparator.json) |
+
+## Paper 19
+
+[Finite alphabets and matrix rank](papers/binary-products/companions/grid-products.pdf) · Volume 5, part C · [Experiment](<https://finite-mathematics.chmod007.chatgpt.site/#paper/19>)
+
+[Selected calculations](FiniteMath/Extensions/README.md) · 5 Lean files. These verify individual steps.
+
+## Paper 20
+
+[Lattice points on both sides of polarity](papers/binary-products/companions/polar-pairs.pdf) · Volume 5, part D · [Experiment](<https://finite-mathematics.chmod007.chatgpt.site/#paper/20>)
+
+[Selected calculations](FiniteMath/Extensions/README.md) · 3 Lean files. These verify individual steps.
+
+## Paper 21
+
+[The first two gaps below a power of two](papers/clique-counts/companions/star-gaps.pdf) · Volume 6, part B · [Experiment](<https://finite-mathematics.chmod007.chatgpt.site/#paper/21>)
+
+The proof is in the paper. This edition has no separate Lean comparison or calculation for it.
+
+## Paper 22
+
+[Forbidding loops in a dense regular digraph](papers/fixed-margins/companions/diagonal.pdf) · Volume 8, part B · [Experiment](<https://finite-mathematics.chmod007.chatgpt.site/#paper/22>)
+
+| Article | Statement group | Proof | Target list |
+|---|---|---|---|
+| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalUpper`](Review/DiagonalUpper/Challenge.lean) | [Solution](Review/DiagonalUpper/Solution.lean) | [3](Review/DiagonalUpper/comparator.json) |
+| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalIdentities`](Review/DiagonalIdentities/Challenge.lean) | [Solution](Review/DiagonalIdentities/Solution.lean) | [6](Review/DiagonalIdentities/comparator.json) |
+| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalRank`](Review/DiagonalRank/Challenge.lean) | [Solution](Review/DiagonalRank/Solution.lean) | [2](Review/DiagonalRank/comparator.json) |
+| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalMoment`](Review/DiagonalMoment/Challenge.lean) | [Solution](Review/DiagonalMoment/Solution.lean) | [1](Review/DiagonalMoment/comparator.json) |
+| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalFourth`](Review/DiagonalFourth/Challenge.lean) | [Solution](Review/DiagonalFourth/Solution.lean) | [2](Review/DiagonalFourth/comparator.json) |
+| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalBoundary`](Review/DiagonalBoundary/Challenge.lean) | [Solution](Review/DiagonalBoundary/Solution.lean) | [1](Review/DiagonalBoundary/comparator.json) |
+| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalPadding`](Review/DiagonalPadding/Challenge.lean) | [Solution](Review/DiagonalPadding/Solution.lean) | [1](Review/DiagonalPadding/comparator.json) |
+| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalExpansion`](Review/DiagonalExpansion/Challenge.lean) | [Solution](Review/DiagonalExpansion/Solution.lean) | [1](Review/DiagonalExpansion/comparator.json) |
+| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalLog`](Review/DiagonalLog/Challenge.lean) | [Solution](Review/DiagonalLog/Solution.lean) | [2](Review/DiagonalLog/comparator.json) |
+| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalResponse`](Review/DiagonalResponse/Challenge.lean) | [Solution](Review/DiagonalResponse/Solution.lean) | [2](Review/DiagonalResponse/comparator.json) |
+| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalMain`](Review/DiagonalMain/Challenge.lean) | [Solution](Review/DiagonalMain/Solution.lean) | [2](Review/DiagonalMain/comparator.json) |
+| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalMinimum`](Review/DiagonalMinimum/Challenge.lean) | [Solution](Review/DiagonalMinimum/Solution.lean) | [2](Review/DiagonalMinimum/comparator.json) |
+| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalDeficiency`](Review/DiagonalDeficiency/Challenge.lean) | [Solution](Review/DiagonalDeficiency/Solution.lean) | [2](Review/DiagonalDeficiency/comparator.json) |
+| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalTwo`](Review/DiagonalTwo/Challenge.lean) | [Solution](Review/DiagonalTwo/Solution.lean) | [1](Review/DiagonalTwo/comparator.json) |
+| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalFixed`](Review/DiagonalFixed/Challenge.lean) | [Solution](Review/DiagonalFixed/Solution.lean) | [4](Review/DiagonalFixed/comparator.json) |
+| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalGivenRows`](Review/DiagonalGivenRows/Challenge.lean) | [Solution](Review/DiagonalGivenRows/Solution.lean) | [1](Review/DiagonalGivenRows/comparator.json) |
+| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalDensity`](Review/DiagonalDensity/Challenge.lean) | [Solution](Review/DiagonalDensity/Solution.lean) | [6](Review/DiagonalDensity/comparator.json) |
+| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalConditional`](Review/DiagonalConditional/Challenge.lean) | [Solution](Review/DiagonalConditional/Solution.lean) | [7](Review/DiagonalConditional/comparator.json) |
+| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalSharp`](Review/DiagonalSharp/Challenge.lean) | [Solution](Review/DiagonalSharp/Solution.lean) | [3](Review/DiagonalSharp/comparator.json) |
+| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalRepeated`](Review/DiagonalRepeated/Challenge.lean) | [Solution](Review/DiagonalRepeated/Solution.lean) | [3](Review/DiagonalRepeated/comparator.json) |
+| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalCommonRow`](Review/DiagonalCommonRow/Challenge.lean) | [Solution](Review/DiagonalCommonRow/Solution.lean) | [1](Review/DiagonalCommonRow/comparator.json) |
+| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalChiSquare`](Review/DiagonalChiSquare/Challenge.lean) | [Solution](Review/DiagonalChiSquare/Solution.lean) | [2](Review/DiagonalChiSquare/comparator.json) |
+| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalOrders`](Review/DiagonalOrders/Challenge.lean) | [Solution](Review/DiagonalOrders/Solution.lean) | [2](Review/DiagonalOrders/comparator.json) |
+| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalFormal`](Review/DiagonalFormal/Challenge.lean) | [Solution](Review/DiagonalFormal/Solution.lean) | [2](Review/DiagonalFormal/comparator.json) |
+| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalRule`](Review/DiagonalRule/Challenge.lean) | [Solution](Review/DiagonalRule/Solution.lean) | [2](Review/DiagonalRule/comparator.json) |
+| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalWideRare`](Review/DiagonalWideRare/Challenge.lean) | [Solution](Review/DiagonalWideRare/Solution.lean) | [8](Review/DiagonalWideRare/comparator.json) |
+| [diagonal](papers/fixed-margins/companions/diagonal.pdf) | [`DiagonalWideDensity`](Review/DiagonalWideDensity/Challenge.lean) | [Solution](Review/DiagonalWideDensity/Solution.lean) | [3](Review/DiagonalWideDensity/comparator.json) |
+
+## Paper 23
+
+[What makes a dense random regular digraph singular?](papers/fixed-margins/companions/regular-squares.pdf) · Volume 8, part C · [Experiment](<https://finite-mathematics.chmod007.chatgpt.site/#paper/23>)
+
+| Article | Statement group | Proof | Target list |
+|---|---|---|---|
+| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`RegularTriples`](Review/RegularTriples/Challenge.lean) | [Solution](Review/RegularTriples/Solution.lean) | [4](Review/RegularTriples/comparator.json) |
+| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresLines`](Review/SquaresLines/Challenge.lean) | [Solution](Review/SquaresLines/Solution.lean) | [1](Review/SquaresLines/comparator.json) |
+| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresRange`](Review/SquaresRange/Challenge.lean) | [Solution](Review/SquaresRange/Solution.lean) | [2](Review/SquaresRange/comparator.json) |
+| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresVectors`](Review/SquaresVectors/Challenge.lean) | [Solution](Review/SquaresVectors/Solution.lean) | [3](Review/SquaresVectors/comparator.json) |
+| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresList`](Review/SquaresList/Challenge.lean) | [Solution](Review/SquaresList/Solution.lean) | [1](Review/SquaresList/comparator.json) |
+| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresPatterns`](Review/SquaresPatterns/Challenge.lean) | [Solution](Review/SquaresPatterns/Solution.lean) | [2](Review/SquaresPatterns/comparator.json) |
+| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresPrior`](Review/SquaresPrior/Challenge.lean) | [Solution](Review/SquaresPrior/Solution.lean) | [5](Review/SquaresPrior/comparator.json) |
+| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresAtoms`](Review/SquaresAtoms/Challenge.lean) | [Solution](Review/SquaresAtoms/Solution.lean) | [2](Review/SquaresAtoms/comparator.json) |
+| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresSums`](Review/SquaresSums/Challenge.lean) | [Solution](Review/SquaresSums/Solution.lean) | [1](Review/SquaresSums/comparator.json) |
+| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresKernel`](Review/SquaresKernel/Challenge.lean) | [Solution](Review/SquaresKernel/Solution.lean) | [2](Review/SquaresKernel/comparator.json) |
+| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresClasses`](Review/SquaresClasses/Challenge.lean) | [Solution](Review/SquaresClasses/Solution.lean) | [1](Review/SquaresClasses/comparator.json) |
+| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresMain`](Review/SquaresMain/Challenge.lean) | [Solution](Review/SquaresMain/Solution.lean) | [5](Review/SquaresMain/comparator.json) |
+| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresJump`](Review/SquaresJump/Challenge.lean) | [Solution](Review/SquaresJump/Solution.lean) | [4](Review/SquaresJump/comparator.json) |
+| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresAtomLemma`](Review/SquaresAtomLemma/Challenge.lean) | [Solution](Review/SquaresAtomLemma/Solution.lean) | [1](Review/SquaresAtomLemma/comparator.json) |
+| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresCrowding`](Review/SquaresCrowding/Challenge.lean) | [Solution](Review/SquaresCrowding/Solution.lean) | [1](Review/SquaresCrowding/comparator.json) |
+| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresSelection`](Review/SquaresSelection/Challenge.lean) | [Solution](Review/SquaresSelection/Solution.lean) | [2](Review/SquaresSelection/comparator.json) |
+| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresMiddle`](Review/SquaresMiddle/Challenge.lean) | [Solution](Review/SquaresMiddle/Solution.lean) | [1](Review/SquaresMiddle/comparator.json) |
+| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresEndpoints`](Review/SquaresEndpoints/Challenge.lean) | [Solution](Review/SquaresEndpoints/Solution.lean) | [2](Review/SquaresEndpoints/comparator.json) |
+| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresExtension`](Review/SquaresExtension/Challenge.lean) | [Solution](Review/SquaresExtension/Solution.lean) | [3](Review/SquaresExtension/comparator.json) |
+| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresLoops`](Review/SquaresLoops/Challenge.lean) | [Solution](Review/SquaresLoops/Solution.lean) | [2](Review/SquaresLoops/comparator.json) |
+| [regular-squares](papers/fixed-margins/companions/regular-squares.pdf) | [`SquaresEndpointLoops`](Review/SquaresEndpointLoops/Challenge.lean) | [Solution](Review/SquaresEndpointLoops/Solution.lean) | [1](Review/SquaresEndpointLoops/comparator.json) |
+
+## Paper 24
+
+[Rank distance in regular binary matrices](papers/fixed-margins/companions/rank-balls.pdf) · Volume 8, part D · [Experiment](<https://finite-mathematics.chmod007.chatgpt.site/#paper/24>)
+
+| Article | Statement group | Proof | Target list |
+|---|---|---|---|
+| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsFilling`](Review/BallsFilling/Challenge.lean) | [Solution](Review/BallsFilling/Solution.lean) | [5](Review/BallsFilling/comparator.json) |
+| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsEntropy`](Review/BallsEntropy/Challenge.lean) | [Solution](Review/BallsEntropy/Solution.lean) | [3](Review/BallsEntropy/comparator.json) |
+| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsShape`](Review/BallsShape/Challenge.lean) | [Solution](Review/BallsShape/Solution.lean) | [1](Review/BallsShape/comparator.json) |
+| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsBlock`](Review/BallsBlock/Challenge.lean) | [Solution](Review/BallsBlock/Solution.lean) | [2](Review/BallsBlock/comparator.json) |
+| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsFour`](Review/BallsFour/Challenge.lean) | [Solution](Review/BallsFour/Solution.lean) | [2](Review/BallsFour/comparator.json) |
+| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsStrip`](Review/BallsStrip/Challenge.lean) | [Solution](Review/BallsStrip/Solution.lean) | [3](Review/BallsStrip/comparator.json) |
+| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsNormal`](Review/BallsNormal/Challenge.lean) | [Solution](Review/BallsNormal/Solution.lean) | [5](Review/BallsNormal/comparator.json) |
+| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsOverlap`](Review/BallsOverlap/Challenge.lean) | [Solution](Review/BallsOverlap/Solution.lean) | [2](Review/BallsOverlap/comparator.json) |
+| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsGumbel`](Review/BallsGumbel/Challenge.lean) | [Solution](Review/BallsGumbel/Solution.lean) | [1](Review/BallsGumbel/comparator.json) |
+| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsTypical`](Review/BallsTypical/Challenge.lean) | [Solution](Review/BallsTypical/Solution.lean) | [4](Review/BallsTypical/comparator.json) |
+| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsFirst`](Review/BallsFirst/Challenge.lean) | [Solution](Review/BallsFirst/Solution.lean) | [2](Review/BallsFirst/comparator.json) |
+| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsCellCounts`](Review/BallsCellCounts/Challenge.lean) | [Solution](Review/BallsCellCounts/Solution.lean) | [3](Review/BallsCellCounts/comparator.json) |
+| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsLocalAbsence`](Review/BallsLocalAbsence/Challenge.lean) | [Solution](Review/BallsLocalAbsence/Solution.lean) | [1](Review/BallsLocalAbsence/comparator.json) |
+| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsAlgorithm`](Review/BallsAlgorithm/Challenge.lean) | [Solution](Review/BallsAlgorithm/Solution.lean) | [10](Review/BallsAlgorithm/comparator.json) |
+| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsConstantSquare`](Review/BallsConstantSquare/Challenge.lean) | [Solution](Review/BallsConstantSquare/Solution.lean) | [4](Review/BallsConstantSquare/comparator.json) |
+| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsEnvironment`](Review/BallsEnvironment/Challenge.lean) | [Solution](Review/BallsEnvironment/Solution.lean) | [4](Review/BallsEnvironment/comparator.json) |
+| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsConditional`](Review/BallsConditional/Challenge.lean) | [Solution](Review/BallsConditional/Solution.lean) | [1](Review/BallsConditional/comparator.json) |
+| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsTilt`](Review/BallsTilt/Challenge.lean) | [Solution](Review/BallsTilt/Solution.lean) | [1](Review/BallsTilt/comparator.json) |
+| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsDisjointTilt`](Review/BallsDisjointTilt/Challenge.lean) | [Solution](Review/BallsDisjointTilt/Solution.lean) | [1](Review/BallsDisjointTilt/comparator.json) |
+| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsMain`](Review/BallsMain/Challenge.lean) | [Solution](Review/BallsMain/Solution.lean) | [4](Review/BallsMain/comparator.json) |
+| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsPacking`](Review/BallsPacking/Challenge.lean) | [Solution](Review/BallsPacking/Solution.lean) | [5](Review/BallsPacking/comparator.json) |
+| [rank-balls](papers/fixed-margins/companions/rank-balls.pdf) | [`BallsAvoid`](Review/BallsAvoid/Challenge.lean) | [Solution](Review/BallsAvoid/Solution.lean) | [5](Review/BallsAvoid/comparator.json) |
+
+## Paper 25
+
+[The largest rank balls in regular binary matrices](papers/fixed-margins/companions/largest-balls.pdf) · Volume 8, part E · [Experiment](<https://finite-mathematics.chmod007.chatgpt.site/#paper/25>)
+
+| Article | Statement group | Proof | Target list |
+|---|---|---|---|
+| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`RegularBalls`](Review/RegularBalls/Challenge.lean) | [Solution](Review/RegularBalls/Solution.lean) | [4](Review/RegularBalls/comparator.json) |
+| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsOuter`](Review/BallsOuter/Challenge.lean) | [Solution](Review/BallsOuter/Solution.lean) | [3](Review/BallsOuter/comparator.json) |
+| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsStability`](Review/BallsStability/Challenge.lean) | [Solution](Review/BallsStability/Solution.lean) | [1](Review/BallsStability/comparator.json) |
+| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsSwitch`](Review/BallsSwitch/Challenge.lean) | [Solution](Review/BallsSwitch/Solution.lean) | [3](Review/BallsSwitch/comparator.json) |
+| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsFiniteSearch`](Review/BallsFiniteSearch/Challenge.lean) | [Solution](Review/BallsFiniteSearch/Solution.lean) | [3](Review/BallsFiniteSearch/comparator.json) |
+| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsRectangle`](Review/BallsRectangle/Challenge.lean) | [Solution](Review/BallsRectangle/Solution.lean) | [3](Review/BallsRectangle/comparator.json) |
+| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsCorner`](Review/BallsCorner/Challenge.lean) | [Solution](Review/BallsCorner/Solution.lean) | [2](Review/BallsCorner/comparator.json) |
+| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsTwoEnds`](Review/BallsTwoEnds/Challenge.lean) | [Solution](Review/BallsTwoEnds/Solution.lean) | [1](Review/BallsTwoEnds/comparator.json) |
+| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsCrossing`](Review/BallsCrossing/Challenge.lean) | [Solution](Review/BallsCrossing/Solution.lean) | [1](Review/BallsCrossing/comparator.json) |
+| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsPrice`](Review/BallsPrice/Challenge.lean) | [Solution](Review/BallsPrice/Solution.lean) | [1](Review/BallsPrice/comparator.json) |
+| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsSharedLine`](Review/BallsSharedLine/Challenge.lean) | [Solution](Review/BallsSharedLine/Solution.lean) | [3](Review/BallsSharedLine/comparator.json) |
+| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsDegrees`](Review/BallsDegrees/Challenge.lean) | [Solution](Review/BallsDegrees/Solution.lean) | [1](Review/BallsDegrees/comparator.json) |
+| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsSigns`](Review/BallsSigns/Challenge.lean) | [Solution](Review/BallsSigns/Solution.lean) | [4](Review/BallsSigns/comparator.json) |
+| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsBalance`](Review/BallsBalance/Challenge.lean) | [Solution](Review/BallsBalance/Solution.lean) | [4](Review/BallsBalance/comparator.json) |
+| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsWeights`](Review/BallsWeights/Challenge.lean) | [Solution](Review/BallsWeights/Solution.lean) | [3](Review/BallsWeights/comparator.json) |
+| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsConcentration`](Review/BallsConcentration/Challenge.lean) | [Solution](Review/BallsConcentration/Solution.lean) | [5](Review/BallsConcentration/comparator.json) |
+| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsFourthPattern`](Review/BallsFourthPattern/Challenge.lean) | [Solution](Review/BallsFourthPattern/Solution.lean) | [2](Review/BallsFourthPattern/comparator.json) |
+| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsPlaces`](Review/BallsPlaces/Challenge.lean) | [Solution](Review/BallsPlaces/Solution.lean) | [3](Review/BallsPlaces/comparator.json) |
+| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsUniformGap`](Review/BallsUniformGap/Challenge.lean) | [Solution](Review/BallsUniformGap/Solution.lean) | [1](Review/BallsUniformGap/comparator.json) |
+| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsCenters`](Review/BallsCenters/Challenge.lean) | [Solution](Review/BallsCenters/Solution.lean) | [4](Review/BallsCenters/comparator.json) |
+| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsLeaders`](Review/BallsLeaders/Challenge.lean) | [Solution](Review/BallsLeaders/Solution.lean) | [4](Review/BallsLeaders/comparator.json) |
+| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsFourthPlace`](Review/BallsFourthPlace/Challenge.lean) | [Solution](Review/BallsFourthPlace/Solution.lean) | [3](Review/BallsFourthPlace/comparator.json) |
+| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsSpectrum`](Review/BallsSpectrum/Challenge.lean) | [Solution](Review/BallsSpectrum/Solution.lean) | [4](Review/BallsSpectrum/comparator.json) |
+| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsFinitePattern`](Review/BallsFinitePattern/Challenge.lean) | [Solution](Review/BallsFinitePattern/Solution.lean) | [6](Review/BallsFinitePattern/comparator.json) |
+| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsLabels`](Review/BallsLabels/Challenge.lean) | [Solution](Review/BallsLabels/Solution.lean) | [1](Review/BallsLabels/comparator.json) |
+| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsRelative`](Review/BallsRelative/Challenge.lean) | [Solution](Review/BallsRelative/Solution.lean) | [2](Review/BallsRelative/comparator.json) |
+| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsFamilies`](Review/BallsFamilies/Challenge.lean) | [Solution](Review/BallsFamilies/Solution.lean) | [1](Review/BallsFamilies/comparator.json) |
+| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsPictures`](Review/BallsPictures/Challenge.lean) | [Solution](Review/BallsPictures/Solution.lean) | [7](Review/BallsPictures/comparator.json) |
+| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsLogarithm`](Review/BallsLogarithm/Challenge.lean) | [Solution](Review/BallsLogarithm/Solution.lean) | [1](Review/BallsLogarithm/comparator.json) |
+| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsRandomCenter`](Review/BallsRandomCenter/Challenge.lean) | [Solution](Review/BallsRandomCenter/Solution.lean) | [1](Review/BallsRandomCenter/comparator.json) |
+| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsTwoTables`](Review/BallsTwoTables/Challenge.lean) | [Solution](Review/BallsTwoTables/Solution.lean) | [2](Review/BallsTwoTables/comparator.json) |
+| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsNearHalf`](Review/BallsNearHalf/Challenge.lean) | [Solution](Review/BallsNearHalf/Solution.lean) | [2](Review/BallsNearHalf/comparator.json) |
+| [largest-balls](papers/fixed-margins/companions/largest-balls.pdf) | [`BallsBitCount`](Review/BallsBitCount/Challenge.lean) | [Solution](Review/BallsBitCount/Solution.lean) | [2](Review/BallsBitCount/comparator.json) |
+
+## Paper 26
+
+[Low rank at fixed edge density and prescribed entry counts](papers/symmetric-rank/companions/symmetric-laws.pdf) · Volume 11, part B · [Experiment](<https://finite-mathematics.chmod007.chatgpt.site/#paper/26>)
+
+| Article | Statement group | Proof | Target list |
+|---|---|---|---|
 | [symmetric-laws](papers/symmetric-rank/companions/symmetric-laws.pdf) | [`SymmetricRepair`](Review/SymmetricRepair/Challenge.lean) | [Solution](Review/SymmetricRepair/Solution.lean) | [4](Review/SymmetricRepair/comparator.json) |
 | [symmetric-laws](papers/symmetric-rank/companions/symmetric-laws.pdf) | [`SymmLawsCompletion`](Review/SymmLawsCompletion/Challenge.lean) | [Solution](Review/SymmLawsCompletion/Solution.lean) | [2](Review/SymmLawsCompletion/comparator.json) |
 | [symmetric-laws](papers/symmetric-rank/companions/symmetric-laws.pdf) | [`SymmLawsEdges`](Review/SymmLawsEdges/Challenge.lean) | [Solution](Review/SymmLawsEdges/Solution.lean) | [2](Review/SymmLawsEdges/comparator.json) |
@@ -500,9 +631,40 @@ The [two additional estimates for Paper 11](papers/symmetric-rank/code/pfr/READM
 | [symmetric-laws](papers/symmetric-rank/companions/symmetric-laws.pdf) | [`SymmTypesCount`](Review/SymmTypesCount/Challenge.lean) | [Solution](Review/SymmTypesCount/Solution.lean) | [1](Review/SymmTypesCount/comparator.json) |
 | [symmetric-laws](papers/symmetric-rank/companions/symmetric-laws.pdf) | [`SymmLawsIid`](Review/SymmLawsIid/Challenge.lean) | [Solution](Review/SymmLawsIid/Solution.lean) | [5](Review/SymmLawsIid/comparator.json) |
 | [symmetric-laws](papers/symmetric-rank/companions/symmetric-laws.pdf) | [`SymmLawsGroup`](Review/SymmLawsGroup/Challenge.lean) | [Solution](Review/SymmLawsGroup/Solution.lean) | [3](Review/SymmLawsGroup/comparator.json) |
+
+## Paper 27
+
+[A square-root rank bound for prescribed off-diagonal entries](papers/symmetric-rank/companions/quadratic.pdf) · Volume 11, part C · [Experiment](<https://finite-mathematics.chmod007.chatgpt.site/#paper/27>)
+
+| Article | Statement group | Proof | Target list |
+|---|---|---|---|
 | [quadratic](papers/symmetric-rank/companions/quadratic.pdf) | [`SymmetricQuadratic`](Review/SymmetricQuadratic/Challenge.lean) | [Solution](Review/SymmetricQuadratic/Solution.lean) | [2](Review/SymmetricQuadratic/comparator.json) |
 | [quadratic](papers/symmetric-rank/companions/quadratic.pdf) | [`SymmetricCriterion`](Review/SymmetricCriterion/Challenge.lean) | [Solution](Review/SymmetricCriterion/Solution.lean) | [3](Review/SymmetricCriterion/comparator.json) |
 | [quadratic](papers/symmetric-rank/companions/quadratic.pdf) | [`SymmQuadraticLength`](Review/SymmQuadraticLength/Challenge.lean) | [Solution](Review/SymmQuadraticLength/Solution.lean) | [1](Review/SymmQuadraticLength/comparator.json) |
 | [quadratic](papers/symmetric-rank/companions/quadratic.pdf) | [`SymmQuadraticLimits`](Review/SymmQuadraticLimits/Challenge.lean) | [Solution](Review/SymmQuadraticLimits/Solution.lean) | [11](Review/SymmQuadraticLimits/comparator.json) |
 | [quadratic](papers/symmetric-rank/companions/quadratic.pdf) | [`SymmTextTable`](Review/SymmTextTable/Challenge.lean) | [Solution](Review/SymmTextTable/Solution.lean) | [6](Review/SymmTextTable/comparator.json) |
 | [quadratic](papers/symmetric-rank/companions/quadratic.pdf) | [`SymmQuadraticSteps`](Review/SymmQuadraticSteps/Challenge.lean) | [Solution](Review/SymmQuadraticSteps/Solution.lean) | [5](Review/SymmQuadraticSteps/comparator.json) |
+
+## Paper 28
+
+[Fixed corank of random symmetric matrices with a finite entry law](papers/symmetric-rank/corank/fixed-corank.pdf) · Volume 11, part D · [Experiment](<https://finite-mathematics.chmod007.chatgpt.site/#paper/28>)
+
+[Selected calculations](FiniteMath/Extensions/README.md) · 2 Lean files. These verify individual steps.
+
+## Paper 29
+
+[Growing corank of random symmetric matrices on a finite alphabet](papers/symmetric-rank/corank/growing-corank.pdf) · Volume 11, part E · [Experiment](<https://finite-mathematics.chmod007.chatgpt.site/#paper/29>)
+
+[Selected calculations](FiniteMath/Extensions/README.md) · 5 Lean files. These verify individual steps.
+
+## Paper 30
+
+[How a dense random graph loses rank](papers/symmetric-rank/corank/rank-loss.pdf) · Volume 11, part F · [Experiment](<https://finite-mathematics.chmod007.chatgpt.site/#paper/30>)
+
+[Selected calculations](FiniteMath/Extensions/README.md) · 4 Lean files. These verify individual steps.
+
+## Paper 31
+
+[Kernels of random weighted graphs](papers/symmetric-rank/corank/weighted-kernels.pdf) · Volume 11, part G · [Experiment](<https://finite-mathematics.chmod007.chatgpt.site/#paper/31>)
+
+[Selected calculations](FiniteMath/Extensions/README.md) · 5 Lean files. These verify individual steps.
